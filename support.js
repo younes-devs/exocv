@@ -6,8 +6,10 @@
 
 (function() {
 
-  var API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-    ? 'http://localhost:3000' : window.location.origin;
+  var API_BASE = (typeof EXOCV_API !== 'undefined')
+    ? EXOCV_API
+    : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        ? 'http://localhost:3000' : window.location.origin);
 
   /* ── CSS injecté ───────────────────────────────────── */
   var style = document.createElement('style');
