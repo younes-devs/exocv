@@ -55,6 +55,11 @@ const UserSchema = new mongoose.Schema({
   aiDayReset:  { type: Date, default: null },
   lastAiAt:    { type: Date, default: null },
 
+  // ── Limites free (1 par action toutes les 24h) ─────────────
+  lastImproveAt:     { type: Date, default: null },
+  lastCoverLetterAt: { type: Date, default: null },
+  lastScoreAt:       { type: Date, default: null },
+
   // ── Limite interview IA (15/jour, 3 min entre requêtes — plan Max) ──
   interviewUsedToday: { type: Number, default: 0 },
   interviewDayReset:  { type: Date, default: null },

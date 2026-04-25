@@ -149,7 +149,7 @@ function cvToText(cv) {
    pro   : 15/jour + 3 min cooldown
    max   : illimité
 ══════════════════════════════════════════════════════════════ */
-router.post('/improve', aiLimiter, verifyToken, requireVerified, checkAiAccess, async (req, res) => {
+router.post('/improve', aiLimiter, verifyToken, requireVerified, checkAiAccess('improve'), async (req, res) => {
   try {
     const { cv, jobDesc, lang } = req.body;
     if (!cv || typeof cv !== 'object') {
@@ -188,7 +188,7 @@ La langue de sortie doit être : ${langName}.`;
       return res.status(500).json({ error: 'Réponse IA invalide. Réessayez.' });
     }
 
-    await commitAiUsage(req.user);
+    await commitAiUsage(req.user, 'improve');
     console.log(`  ✓ IA improve : ${req.user.email} (plan: ${req.user.plan})`);
 
     return res.json({
@@ -210,7 +210,7 @@ La langue de sortie doit être : ${langName}.`;
    POST /ai/cover-letter
    Mêmes règles d'accès que /improve
 ══════════════════════════════════════════════════════════════ */
-router.post('/cover-letter', aiLimiter, verifyToken, requireVerified, checkAiAccess, async (req, res) => {
+router.post('/cover-letter', aiLimiter, verifyToken, requireVerified, checkAiAccess('coverLetter'), async (req, res) => {
   try {
     const { cv, jobDesc, lang } = req.body;
     if (!cv || typeof cv !== 'object') {
@@ -243,7 +243,7 @@ Réponds en ${langName}. Réponds UNIQUEMENT avec la lettre, sans titre ni expli
       800
     );
 
-    await commitAiUsage(req.user);
+    await commitAiUsage(req.user, 'coverLetter');
     console.log(`  ✓ IA cover-letter : ${req.user.email}`);
 
     return res.json({ ok: true, letter, plan: req.user.plan, aiCredits: req.user.aiCredits });
@@ -258,7 +258,7 @@ Réponds en ${langName}. Réponds UNIQUEMENT avec la lettre, sans titre ni expli
    POST /ai/score
    Mêmes règles d'accès que /improve
 ══════════════════════════════════════════════════════════════ */
-router.post('/score', aiLimiter, verifyToken, requireVerified, checkAiAccess, async (req, res) => {
+router.post('/score', aiLimiter, verifyToken, requireVerified, checkAiAccess('score'), async (req, res) => {
   try {
     const { cv } = req.body;
     if (!cv || typeof cv !== 'object') {
@@ -310,12 +310,8 @@ ${cvText}`;
       return res.status(500).json({ error: 'Score IA invalide. Réessayez.' });
     }
 
-    // Score ne consomme pas de crédit (lecture seule)
-    // mais on met à jour lastAiAt pour le cooldown pro
-    if (req.user.plan === 'pro') {
-      req.user.lastAiAt = new Date();
-      await req.user.save({ validateBeforeSave: false });
-    }
+    await commitAiUsage(req.user, 'score');
+    console.log(`  ✓ IA score : ${req.user.email} (plan: ${req.user.plan})`);
 
     res.json({ ...parsed, plan: req.user.plan });
 
