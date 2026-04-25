@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tableau de bord | ExoCV — Gérez vos CVs & Candidatures</title>
+  <meta name="description" content="Gérez vos CVs, suivez vos candidatures et consultez vos statistiques depuis votre tableau de bord ExoCV personnel."/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="canonical" href="https://exocv.com/dashboard.html"/>
+  <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    /* ══════════════════════════════════════════════════════════
+       RESET & VARIABLES
+    ══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:         #07090f;
+      --ink-2:       #0f1117;
+      --ink-3:       #161b28;
+      --ink-4:       #1e2438;
+      --gold:        #c8922a;
+      --gold-lt:     #e8b84b;
+      --gold-dim:    rgba(200,146,42,.2);
+      --gold-pale:   rgba(200,146,42,.07);
+      --purple:      #6c3fc5;
+      --purple-lt:   #9b6dff;
+      --purple-dim:  rgba(108,63,197,.2);
+      --purple-pale: rgba(108,63,197,.07);
+      --muted:       #8892b0;
+      --text:        #e8eaf0;
+      --border:      rgba(255,255,255,.09);
+      --border-2:    rgba(255,255,255,.05);
+      --ok:          #5cb85c;
+      --err:         #e05c5c;
+      --r:           10px;
+      --r2:          16px;
+    }
+
+    html {
+      font-family: 'Epilogue', sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Fond avec orbs */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(108,63,197,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(200,146,42,.05) 0%, transparent 60%);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       TOPBAR
+    ══════════════════════════════════════════════════════════ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      background: rgba(7,9,15,.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-2);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo strong { color: var(--gold); }
+
+    .topbar-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-link {
+      font-size: .78rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .topbar-link:hover { color: var(--gold); }
+
+    .btn-signout {
+      font-size: .78rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: 'Epilogue', sans-serif;
+      transition: all .2s;
+    }
+    .btn-signout:hover { border-color: var(--err); color: var(--err); }
+
+    /* ══════════════════════════════════════════════════════════
+       CONTENU PRINCIPAL
+    ══════════════════════════════════════════════════════════ */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      width: 100%;
+    }
+
+    /* En-tête de page */
+    .page-head { margin-bottom: 40px; }
+
+    .page-head-kicker {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-head-kicker::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .page-head-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .page-head-sub {
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       GRILLES DE CARDS
+    ══════════════════════════════════════════════════════════ */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .dash-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* Card de base */
+    .card {
+      background: var(--ink-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.015), transparent);
+      pointer-events: none;
+    }
+    .card.gold-glow {
+      border-color: var(--gold-dim);
+      box-shadow: 0 0 40px rgba(200,146,42,.06);
+    }
+    .card.purple-glow {
+      border-color: var(--purple-dim);
+      box-shadow: 0 0 40px rgba(108,63,197,.06);
+    }
+    .card.full { grid-column: 1 / -1; }
+
+    /* Icône de card */
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .card-icon.gold   { background: var(--gold-pale); border: 1px solid var(--gold-dim); color: var(--gold); }
+    .card-icon.purple { background: var(--purple-pale); border: 1px solid var(--purple-dim); color: var(--purple-lt); }
+    .card-icon.green  { background: rgba(92,184,92,.08); border: 1px solid rgba(92,184,92,.2); color: #5cb85c; }
+
+    .card-label {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .card-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .card-value.gold   { color: var(--gold-lt); }
+    .card-value.purple { color: var(--purple-lt); }
+    .card-sub { font-size: .75rem; color: var(--muted); }
+
+    /* Badge de plan */
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .plan-badge.free {
+      background: var(--ink-4);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .plan-badge.pro {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(59,130,246,.3);
+    }
+    .plan-badge.premium, .plan-badge.max {
+      background: linear-gradient(135deg, var(--purple), var(--purple-lt));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(108,63,197,.3);
+    }
+    .plan-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .4; }
+    }
+
+    /* Barre d'usage IA */
+    .usage-track {
+      height: 6px;
+      background: var(--ink-4);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .usage-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--purple), var(--purple-lt));
+      transition: width .8s cubic-bezier(.4,0,.2,1);
+    }
+    .usage-fill.full {
+      background: linear-gradient(90deg, #e05c5c, #f08080);
+    }
+    .usage-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       TITRES DE SECTIONS
+    ══════════════════════════════════════════════════════════ */
+    .section-title {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       FORMULAIRES
+    ══════════════════════════════════════════════════════════ */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-input {
+      background: var(--ink-3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .88rem;
+      outline: none;
+      transition: all .2s;
+      width: 100%;
+    }
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200,146,42,.1);
+    }
+
+    /* Wrapper input avec bouton œil */
+    .input-wrap { position: relative; }
+    .btn-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px;
+      transition: color .2s;
+    }
+    .btn-eye:hover { color: var(--gold); }
+
+    /* Indicateur de force du mot de passe */
+    .pwd-strength {
+      display: flex;
+      gap: 3px;
+      margin-top: 7px;
+    }
+    .pwd-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--ink-4);
+      transition: background .3s;
+    }
+    .pwd-bar.weak   { background: #e05c5c; }
+    .pwd-bar.medium { background: #e8a84b; }
+    .pwd-bar.strong { background: #5cb85c; }
+    .pwd-hint { font-size: .7rem; color: var(--muted); margin-top: 3px; }
+
+    /* Message d'alerte */
+    .alert {
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: .8rem;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp .25s ease;
+    }
+    .alert.ok {
+      background: rgba(92,184,92,.08);
+      border: 1px solid rgba(92,184,92,.2);
+      color: #6ee7b7;
+      display: flex;
+    }
+    .alert.err {
+      background: rgba(224,92,92,.08);
+      border: 1px solid rgba(224,92,92,.2);
+      color: #fca5a5;
+      display: flex;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       BOUTONS
+    ══════════════════════════════════════════════════════════ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      color: var(--ink);
+      border: none;
+      border-radius: var(--r);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .btn-primary .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(0,0,0,.2);
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .btn-primary.loading .spinner { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn-secondary {
+      padding: 10px 20px;
+      background: var(--ink-3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      color: var(--muted);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+    .btn-purple {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-lt));
+      color: #fff;
+      border: none;
+      border-radius: var(--r);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .btn-purple:hover { opacity: .9; transform: translateY(-1px); }
+
+    .btn-danger {
+      padding: 10px 20px;
+      background: none;
+      border: 1px solid rgba(224,92,92,.25);
+      border-radius: var(--r);
+      color: #e05c5c;
+      font-family: 'Epilogue', sans-serif;
+      font-size: .83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-danger:hover {
+      background: rgba(224,92,92,.06);
+      border-color: var(--err);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       TOGGLES DE NOTIFICATIONS
+    ══════════════════════════════════════════════════════════ */
+    .notif-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-2);
+    }
+    .notif-row:last-child { border-bottom: none; }
+
+    .notif-info { flex: 1; padding-right: 20px; }
+    .notif-info-title {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .notif-info-desc {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    /* Toggle switch style iOS */
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--ink-4);
+      border-radius: 23px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: .3s;
+    }
+    .toggle-track::before {
+      content: '';
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      left: 2px;
+      bottom: 2px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: .3s;
+    }
+    .toggle input:checked + .toggle-track {
+      background: rgba(108,63,197,.3);
+      border-color: var(--purple-lt);
+    }
+    .toggle input:checked + .toggle-track::before {
+      transform: translateX(19px);
+      background: var(--purple-lt);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       SECTION ABONNEMENT
+    ══════════════════════════════════════════════════════════ */
+    .sub-promo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sub-promo-text h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sub-promo-text p {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       ZONE DANGEREUSE
+    ══════════════════════════════════════════════════════════ */
+    .danger-zone {
+      border: 1px solid rgba(224,92,92,.15);
+      border-radius: var(--r2);
+      padding: 24px;
+      margin-top: 8px;
+      background: rgba(224,92,92,.02);
+    }
+    .danger-title {
+      font-size: .83rem;
+      font-weight: 700;
+      color: #e05c5c;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .danger-desc {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       TOASTS
+    ══════════════════════════════════════════════════════════ */
+    #toasts {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: .8rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+      animation: fadeUp .3s ease;
+    }
+    .toast.ok  { background: #1a3a1e; border: 1px solid #2d5a2d; color: #80c880; }
+    .toast.err { background: #3a1a1e; border: 1px solid #5a2d2d; color: #f08080; }
+
+    /* ══════════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .topbar { padding: 0 16px; }
+      .topbar-breadcrumb { display: none; }
+      .page { padding: 28px 16px 80px; }
+      .dash-grid { grid-template-columns: 1fr 1fr; }
+      .dash-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .dash-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       ENHANCED UI/UX — Dashboard Upgrade
+    ═══════════════════════════════════════════════ */
+
+    /* Scroll progress bar */
+    #dash-progress {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--purple), var(--gold), var(--gold-lt));
+      transition: width .08s linear;
+      border-radius: 0 2px 2px 0;
+      box-shadow: 0 0 8px rgba(200,146,42,.4);
+    }
+
+    /* Page stagger entrance */
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(20px) scale(.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    .dash-grid .card:nth-child(1) { animation: card-enter .5s .05s ease both; }
+    .dash-grid .card:nth-child(2) { animation: card-enter .5s .12s ease both; }
+    .dash-grid .card:nth-child(3) { animation: card-enter .5s .19s ease both; }
+    .dash-grid-2 .card:nth-child(1) { animation: card-enter .5s .26s ease both; }
+    .dash-grid-2 .card:nth-child(2) { animation: card-enter .5s .33s ease both; }
+    .card.full { animation: card-enter .5s .4s ease both; }
+
+    /* Card shimmer inner gradient */
+    .card::before {
+      background: linear-gradient(135deg, rgba(255,255,255,.025), transparent 60%);
+    }
+
+    /* Card hover lift */
+    .card {
+      transition: transform .22s cubic-bezier(.4,0,.2,1),
+                  box-shadow .22s,
+                  border-color .22s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 50px rgba(0,0,0,.5);
+    }
+    .card.gold-glow:hover {
+      border-color: rgba(200,146,42,.28);
+      box-shadow: 0 16px 50px rgba(0,0,0,.5), 0 0 30px rgba(200,146,42,.08);
+    }
+    .card.purple-glow:hover {
+      border-color: rgba(108,63,197,.28);
+      box-shadow: 0 16px 50px rgba(0,0,0,.5), 0 0 30px rgba(108,63,197,.08);
+    }
+
+    /* Btn-primary shimmer */
+    .btn-primary {
+      position: relative; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(200,146,42,.25);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute; top: 0; left: -150%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+      transform: skewX(-25deg);
+      animation: dash-shimmer 3.5s ease-in-out infinite;
+    }
+    @keyframes dash-shimmer { 0% { left: -150%; } 55%, 100% { left: 200%; } }
+    .btn-primary:hover {
+      opacity: .92;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200,146,42,.4);
+    }
+
+    /* Btn-purple shimmer */
+    .btn-purple {
+      position: relative; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(108,63,197,.3);
+    }
+    .btn-purple::after {
+      content: '';
+      position: absolute; top: 0; left: -150%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      transform: skewX(-25deg);
+      animation: dash-shimmer 3.5s .8s ease-in-out infinite;
+    }
+    .btn-purple:hover {
+      box-shadow: 0 8px 30px rgba(108,63,197,.45);
+    }
+
+    /* Toggle switch enhanced */
+    .toggle-track { transition: background .3s, border-color .3s, box-shadow .3s; }
+    .toggle input:checked + .toggle-track {
+      background: linear-gradient(135deg, var(--purple), var(--purple-lt));
+      border-color: var(--purple);
+      box-shadow: 0 0 12px rgba(108,63,197,.3);
+    }
+    .toggle-track::before { transition: transform .3s cubic-bezier(.34,1.56,.64,1), background .3s; }
+    .toggle input:checked + .toggle-track::before { background: #fff; }
+
+    /* Form input focus glow */
+    .form-input:focus {
+      border-color: rgba(200,146,42,.5);
+      box-shadow: 0 0 0 3px rgba(200,146,42,.1), 0 1px 6px rgba(0,0,0,.3);
+      background: var(--ink-4);
+    }
+
+    /* Plan badge glow */
+    .plan-badge.free {
+      transition: all .2s;
+    }
+    .plan-badge.premium {
+      animation: premium-pulse 3s ease-in-out infinite;
+      box-shadow: 0 4px 20px rgba(108,63,197,.35);
+    }
+    @keyframes premium-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(108,63,197,.35); }
+      50%       { box-shadow: 0 4px 32px rgba(108,63,197,.55); }
+    }
+
+    /* Usage fill animated shimmer */
+    .usage-fill { position: relative; overflow: hidden; }
+    .usage-fill::after {
+      content: '';
+      position: absolute; top: 0; left: -200%;
+      width: 80%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+      animation: dash-shimmer 2.5s ease-in-out infinite;
+    }
+
+    /* Card stat value counter animation */
+    .card-value {
+      transition: text-shadow .3s;
+    }
+    .card.gold-glow .card-value { text-shadow: 0 0 30px rgba(232,184,75,.2); }
+    .card.purple-glow .card-value { text-shadow: 0 0 30px rgba(155,109,255,.2); }
+
+    /* Notif row hover */
+    .notif-row {
+      transition: background .2s;
+      border-radius: var(--r);
+      padding: 14px 10px;
+      margin: 0 -10px;
+    }
+    .notif-row:hover { background: rgba(255,255,255,.025); }
+
+    /* Danger zone hover */
+    .danger-zone {
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .danger-zone:hover {
+      border-color: rgba(224,92,92,.25);
+      box-shadow: 0 0 30px rgba(224,92,92,.04);
+    }
+
+    /* Toast left border */
+    .toast { border-left: 3px solid currentColor; }
+    .toast.ok  { color: #80c880; border-left-color: #4ade80; }
+    .toast.err { color: #f08080; border-left-color: #f87171; }
+
+    /* Page head entrance */
+    .page-head { animation: card-enter .5s ease both; }
+
+    /* Page head kicker line gradient */
+    .page-head-kicker::before {
+      background: linear-gradient(90deg, var(--gold), transparent);
+      height: 1.5px;
+    }
+
+    /* Section title with animated line */
+    .section-title {
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 32px; height: 1px;
+      background: linear-gradient(90deg, var(--gold-dim), transparent);
+    }
+
+    /* Topbar scroll shadow */
+    .topbar {
+      transition: box-shadow .2s;
+    }
+    .topbar.scrolled {
+      box-shadow: 0 2px 30px rgba(0,0,0,.5), 0 1px 0 var(--border);
+    }
+
+    /* Signout button enhanced */
+    .btn-signout:hover {
+      background: rgba(224,92,92,.06);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       LIGHT MODE — Minimalist Gradient SaaS
+    ══════════════════════════════════════════════════════════ */
+    html[data-theme="light"] {
+      --ink:         #f4f6fb;
+      --ink-2:       #ffffff;
+      --ink-3:       #f1f4fa;
+      --ink-4:       #e6eaf5;
+      --gold:        #b07219;
+      --gold-lt:     #c8922a;
+      --gold-dim:    rgba(176,114,25,.18);
+      --gold-pale:   rgba(176,114,25,.07);
+      --purple:      #5a32a3;
+      --purple-lt:   #7c52d9;
+      --purple-dim:  rgba(90,50,163,.15);
+      --purple-pale: rgba(90,50,163,.06);
+      --muted:       rgba(15,23,42,.45);
+      --text:        #0d1117;
+      --border:      rgba(15,23,42,.09);
+      --border-2:    rgba(15,23,42,.05);
+      --ok:          #2e7d32;
+      --err:         #c62828;
+    }
+    html[data-theme="light"] html,
+    html[data-theme="light"] body {
+      background: #f4f6fb;
+      color: #0d1117;
+    }
+    html[data-theme="light"] body::before {
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(90,50,163,.05) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(176,114,25,.04) 0%, transparent 60%);
+    }
+    html[data-theme="light"] .topbar {
+      background: rgba(244,246,251,.92);
+      border-bottom-color: rgba(15,23,42,.08);
+    }
+    html[data-theme="light"] .topbar.scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,.08), 0 1px 0 rgba(15,23,42,.06);
+    }
+    html[data-theme="light"] .logo { color: #0d1117; }
+    html[data-theme="light"] .topbar-breadcrumb { color: rgba(15,23,42,.45); }
+    html[data-theme="light"] .topbar-link { color: rgba(15,23,42,.45); }
+    html[data-theme="light"] .topbar-link:hover { color: #b07219; }
+    html[data-theme="light"] .btn-signout {
+      border-color: rgba(15,23,42,.12);
+      color: rgba(15,23,42,.5);
+    }
+    html[data-theme="light"] .btn-signout:hover {
+      border-color: #c62828;
+      color: #c62828;
+      background: rgba(198,40,40,.05);
+    }
+    html[data-theme="light"] .page-head-kicker { color: #b07219; }
+    html[data-theme="light"] .page-head-kicker::before { background: #b07219; }
+    html[data-theme="light"] .page-head-title { color: #0d1117; }
+    html[data-theme="light"] .page-head-sub { color: rgba(15,23,42,.5); }
+    html[data-theme="light"] .card {
+      background: #ffffff;
+      border-color: rgba(15,23,42,.08);
+      box-shadow: 0 2px 12px rgba(15,23,42,.06);
+    }
+    html[data-theme="light"] .card:hover {
+      box-shadow: 0 8px 30px rgba(15,23,42,.1);
+      border-color: rgba(176,114,25,.25);
+    }
+    html[data-theme="light"] .card.gold-glow:hover {
+      box-shadow: 0 8px 30px rgba(176,114,25,.15);
+    }
+    html[data-theme="light"] .card.purple-glow:hover {
+      box-shadow: 0 8px 30px rgba(90,50,163,.12);
+    }
+    html[data-theme="light"] .card-label { color: rgba(15,23,42,.5); }
+    html[data-theme="light"] .card-sub { color: rgba(15,23,42,.4); }
+    html[data-theme="light"] .card-value { color: #0d1117; }
+    html[data-theme="light"] .card-icon.gold { background: rgba(176,114,25,.1); color: #b07219; }
+    html[data-theme="light"] .card-icon.green { background: rgba(46,125,50,.1); color: #2e7d32; }
+    html[data-theme="light"] .card-icon.purple { background: rgba(90,50,163,.1); color: #5a32a3; }
+    html[data-theme="light"] .plan-badge.free {
+      background: rgba(15,23,42,.06);
+      border-color: rgba(15,23,42,.12);
+      color: rgba(15,23,42,.6);
+    }
+    html[data-theme="light"] .plan-badge.pro {
+      background: rgba(176,114,25,.08);
+      border-color: rgba(176,114,25,.25);
+      color: #b07219;
+    }
+    html[data-theme="light"] .plan-badge.premium {
+      background: rgba(90,50,163,.08);
+      border-color: rgba(90,50,163,.2);
+      color: #5a32a3;
+    }
+    html[data-theme="light"] .section-title { color: #0d1117; }
+    html[data-theme="light"] .section-sub { color: rgba(15,23,42,.5); }
+    html[data-theme="light"] .usage-bar-bg { background: rgba(15,23,42,.08); }
+    html[data-theme="light"] .invoice-row {
+      border-bottom-color: rgba(15,23,42,.07);
+    }
+    html[data-theme="light"] .invoice-row:hover { background: rgba(15,23,42,.03); }
+    html[data-theme="light"] .invoice-amount { color: #0d1117; }
+    html[data-theme="light"] .invoice-date,
+    html[data-theme="light"] .invoice-desc { color: rgba(15,23,42,.5); }
+    html[data-theme="light"] .btn-upgrade {
+      background: linear-gradient(135deg, #b07219 0%, #c8922a 100%);
+    }
+    html[data-theme="light"] .btn-manage {
+      border-color: rgba(15,23,42,.15);
+      color: rgba(15,23,42,.6);
+    }
+    html[data-theme="light"] .btn-manage:hover {
+      border-color: #b07219;
+      color: #b07219;
+    }
+    html[data-theme="light"] #dash-progress {
+      background: linear-gradient(90deg, #b07219, #c8922a, #7c52d9);
+    }
+  </style>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+</head>
+<body>
+<div id="dash-progress"></div>
+
+<!-- ══ TOPBAR ══ -->
+<header class="topbar" id="dashTopbar">
+  <div class="topbar-left">
+    <a href="index.html" class="logo">Exo<b>CV</b></a>
+    <div class="topbar-breadcrumb">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+      <span data-i18n="dash.breadcrumb">Mon compte</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <a href="ai-cv-builder.html" class="topbar-link" data-i18n="dash.back">← Générateur</a>
+    <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Mode clair" aria-label="Mode clair">
+      <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <button class="btn-signout" onclick="handleLogout()" data-i18n="dash.signout">Déconnexion</button>
+  </div>
+</header>
+
+<!-- ══ CONTENU ══ -->
+<div class="page">
+
+  <!-- En-tête -->
+  <div class="page-head">
+    <div class="page-head-kicker" data-i18n="dash.kicker">Dashboard</div>
+    <h1 class="page-head-title" data-i18n="dash.title">Mon compte</h1>
+    <p class="page-head-sub" id="userEmailDisplay" data-i18n="dash.loading">Chargement...</p>
+  </div>
+
+  <!-- ── Grille de statistiques ── -->
+  <div class="dash-grid">
+
+    <div class="card gold-glow">
+      <div class="card-icon gold">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <div class="card-label" data-i18n="dash.plan.label">Plan actuel</div>
+      <div id="planBadgeWrap" style="margin-bottom:8px">
+        <span class="plan-badge free">
+          <span class="plan-dot"></span>
+          <span data-i18n="dash.plan.free">Gratuit</span>
+        </span>
+      </div>
+      <div class="card-sub" id="planDesc" data-i18n="dash.plan.free.desc">1 amélioration IA incluse</div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+      <div class="card-label" data-i18n="dash.member.label">Membre depuis</div>
+      <div class="card-value" id="memberSince" style="font-size:1.4rem">—</div>
+      <div class="card-sub" data-i18n="dash.member.sub">Date d'inscription</div>
+    </div>
+
+    <div class="card purple-glow">
+      <div class="card-icon purple">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="card-label" data-i18n="dash.ai.label">Utilisations IA</div>
+      <div class="card-value purple" id="aiCount">0</div>
+      <div class="card-sub" id="aiLimit" data-i18n="dash.ai.sub.free">sur 1 inclus</div>
+    </div>
+
+  </div>
+
+  <!-- ── Barres de quota IA ── -->
+  <div class="card full" style="margin-bottom:24px">
+    <div class="card-label" style="margin-bottom:10px" data-i18n="dash.quota.title">Quota IA</div>
+
+    <!-- Amélioration CV / Lettre / Score -->
+    <div style="font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between">
+      <span data-i18n="dash.quota.improve">Amélioration CV &amp; Score</span>
+      <span id="usageMax" data-i18n="dash.quota.free.included">1 inclus (gratuit)</span>
+    </div>
+    <div class="usage-track">
+      <div class="usage-fill" id="usageFill" style="width:0%"></div>
+    </div>
+    <div class="usage-labels" style="margin-bottom:14px">
+      <span id="usageLeft" data-i18n="dash.quota.used">0 utilisé</span>
+    </div>
+
+    <!-- Entretien IA (Max seulement) -->
+    <div id="itvQuotaRow" style="display:none">
+      <div style="font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between">
+        <span data-i18n="dash.quota.itv">Entretien IA</span>
+        <span style="color:var(--purple-lt)" data-i18n="dash.quota.itv.rate">15 / jour · 1 / 3 min</span>
+      </div>
+      <div class="usage-track">
+        <div class="usage-fill" id="itvUsageFill" style="width:0%"></div>
+      </div>
+      <div class="usage-labels">
+        <span id="itvUsageLeft" data-i18n="dash.quota.itv.used">0 utilisé aujourd'hui</span>
+        <span style="color:var(--muted)">Max ✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Analytics candidatures ── -->
+  <div class="card full" style="margin-bottom:24px" id="analyticsCard">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem">
+      <div class="section-title" data-i18n="dash.apps.title">Suivi des candidatures</div>
+      <a href="interview-prep.html" onclick="localStorage.setItem('itv_tab','apps')" style="
+        font-size:.72rem;font-weight:700;color:var(--purple-lt);
+        display:flex;align-items:center;gap:.3rem;text-decoration:none;
+        padding:.3rem .8rem;border-radius:7px;border:1px solid var(--purple-dim);
+        background:var(--purple-pale);transition:all .15s;
+      ">
+        <span data-i18n="dash.apps.seeall">Voir toutes</span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+
+    <!-- Empty state -->
+    <div id="analyticsEmpty" style="text-align:center;padding:2rem;color:var(--muted);font-size:.82rem;display:none">
+      <div style="font-size:2rem;margin-bottom:.7rem">📋</div>
+      <div style="font-weight:600;margin-bottom:.3rem" data-i18n="dash.apps.empty">Aucune candidature encore</div>
+      <div data-i18n-html="dash.apps.empty.sub.html">Commencez à suivre vos candidatures depuis la page <a href="interview-prep.html" style="color:var(--purple-lt)">Entretien</a>.</div>
+    </div>
+
+    <!-- Stats row -->
+    <div id="analyticsStats" style="display:none">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.5rem">
+        <div style="text-align:center;padding:.8rem;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid var(--border)">
+          <div id="anTotal" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;line-height:1">0</div>
+          <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:.2rem" data-i18n="dash.apps.total">Total</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:rgba(6,182,212,.05);border-radius:12px;border:1px solid rgba(6,182,212,.15)">
+          <div id="anItv" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#22d3ee;line-height:1">0</div>
+          <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:.2rem" data-i18n="dash.apps.interviews">Entretiens</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:rgba(251,191,36,.05);border-radius:12px;border:1px solid rgba(251,191,36,.15)">
+          <div id="anOffre" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#fbbf24;line-height:1">0</div>
+          <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:.2rem" data-i18n="dash.apps.offers">Offres reçues</div>
+        </div>
+        <div style="text-align:center;padding:.8rem;background:rgba(74,222,128,.05);border-radius:12px;border:1px solid rgba(74,222,128,.15)">
+          <div id="anOk" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#4ade80;line-height:1">0</div>
+          <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:.2rem" data-i18n="dash.apps.accepted">Acceptés</div>
+        </div>
+      </div>
+
+      <!-- Funnel -->
+      <div style="margin-bottom:1.2rem">
+        <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.8rem" data-i18n="dash.funnel.title">Entonnoir de conversion</div>
+        <div id="funnelChart" style="display:flex;flex-direction:column;gap:.5rem"></div>
+      </div>
+
+      <!-- Taux de succès -->
+      <div style="display:flex;gap:1.2rem;flex-wrap:wrap">
+        <div style="font-size:.76rem;color:var(--muted)">
+          <span data-i18n="dash.rate.interview">Taux entretien :</span> <strong id="anRateItv" style="color:var(--text)">—</strong>
+        </div>
+        <div style="font-size:.76rem;color:var(--muted)">
+          <span data-i18n="dash.rate.offer">Taux offre :</span> <strong id="anRateOffre" style="color:var(--text)">—</strong>
+        </div>
+        <div style="font-size:.76rem;color:var(--muted)">
+          <span data-i18n="dash.rate.accept">Taux acceptation :</span> <strong id="anRateOk" style="color:var(--text)">—</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="analyticsLoading" style="text-align:center;padding:1.5rem;color:var(--muted);font-size:.8rem;display:flex;align-items:center;justify-content:center;gap:.5rem">
+      <div style="width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--purple-lt);border-radius:50%;animation:fadeUp .7s linear infinite"></div>
+      <span data-i18n="dash.loading.text">Chargement…</span>
+    </div>
+  </div>
+
+  <!-- ── Abonnement ── -->
+  <div class="card full" style="margin-bottom:24px">
+    <div class="section-title" data-i18n="dash.sub.title">Abonnement</div>
+
+    <!-- Plan gratuit actif -->
+    <div id="subFree" class="sub-promo">
+      <div class="sub-promo-text">
+        <h3 data-i18n="dash.sub.upgrade.title">Passez à Pro ou Max</h3>
+        <p data-i18n="dash.sub.upgrade.sub">IA en continu, lettres de motivation, entretien et suivi de candidatures.</p>
+      </div>
+      <a href="pricing.html" class="btn-purple" id="subFreeBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span data-i18n="dash.sub.viewplans">Voir les plans</span>
+      </a>
+    </div>
+
+    <!-- Plan payant actif -->
+    <div id="subPremium" hidden class="sub-promo">
+      <div class="sub-promo-text">
+        <h3 style="color:var(--purple-lt)" id="subPremiumTitle">✦ Plan Pro actif</h3>
+        <p id="subPremiumDesc">IA 15 générations/jour et lettres de motivation incluses.</p>
+      </div>
+      <button class="btn-secondary" onclick="openPortal()" data-i18n="dash.sub.manage">
+        Gérer mon abonnement
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ── Changer mot de passe + Notifications (côte à côte) ── -->
+  <div class="dash-grid-2">
+
+    <!-- Changer le mot de passe -->
+    <div class="card">
+      <div class="section-title" data-i18n="dash.pwd.title">Changer le mot de passe</div>
+
+      <div class="alert" id="pwdAlert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="currentPwd" data-i18n="dash.pwd.current">Mot de passe actuel</label>
+        <div class="input-wrap">
+          <input
+            class="form-input"
+            type="password"
+            id="currentPwd"
+            placeholder="••••••••"
+            data-i18n-placeholder="dash.pwd.ph.current"
+            autocomplete="current-password"
+          />
+          <button type="button" class="btn-eye" onclick="toggleEye('currentPwd', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="newPwd" data-i18n="dash.pwd.new">Nouveau mot de passe</label>
+        <div class="input-wrap">
+          <input
+            class="form-input"
+            type="password"
+            id="newPwd"
+            placeholder="8 caractères minimum"
+            data-i18n-placeholder="dash.pwd.ph.new"
+            autocomplete="new-password"
+            oninput="checkPwdStrength(this.value)"
+          />
+          <button type="button" class="btn-eye" onclick="toggleEye('newPwd', this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="pwd-strength">
+          <div class="pwd-bar" id="pwdBar1"></div>
+          <div class="pwd-bar" id="pwdBar2"></div>
+          <div class="pwd-bar" id="pwdBar3"></div>
+        </div>
+        <div class="pwd-hint" id="pwdHint"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPwd" data-i18n="dash.pwd.confirm">Confirmer le nouveau mot de passe</label>
+        <input
+          class="form-input"
+          type="password"
+          id="confirmPwd"
+          placeholder="••••••••"
+          data-i18n-placeholder="dash.pwd.ph.confirm"
+          autocomplete="new-password"
+        />
+      </div>
+
+      <button class="btn-primary" id="btnChangePwd" onclick="changePassword()">
+        <div class="spinner"></div>
+        <span data-i18n="dash.pwd.btn">Mettre à jour le mot de passe</span>
+      </button>
+    </div>
+
+    <!-- Préférences de notifications -->
+    <div class="card">
+      <div class="section-title" data-i18n="dash.notif.title">Notifications email</div>
+
+      <div class="alert" id="notifAlert"></div>
+
+      <div class="notif-row">
+        <div class="notif-info">
+          <div class="notif-info-title" data-i18n="dash.notif.cv.title">Rappel CV non terminé</div>
+          <div class="notif-info-desc" data-i18n="dash.notif.cv.desc">Après 3 jours sans activité sur un CV</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notifCvReminder" onchange="saveNotifPrefs()"/>
+          <div class="toggle-track"></div>
+        </label>
+      </div>
+
+      <div class="notif-row">
+        <div class="notif-info">
+          <div class="notif-info-title" data-i18n="dash.notif.ats.title">Conseils ATS hebdomadaires</div>
+          <div class="notif-info-desc" data-i18n="dash.notif.ats.desc">Un conseil par semaine pour optimiser votre CV</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notifWeeklyTip" onchange="saveNotifPrefs()"/>
+          <div class="toggle-track"></div>
+        </label>
+      </div>
+
+      <div class="notif-row">
+        <div class="notif-info">
+          <div class="notif-info-title" data-i18n="dash.notif.plan.title">Expiration d'abonnement</div>
+          <div class="notif-info-desc" data-i18n="dash.notif.plan.desc">Alerte avant la fin de votre Premium</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notifPlanExpiry" onchange="saveNotifPrefs()"/>
+          <div class="toggle-track"></div>
+        </label>
+      </div>
+
+      <div class="notif-row">
+        <div class="notif-info">
+          <div class="notif-info-title" data-i18n="dash.notif.feat.title">Nouvelles fonctionnalités</div>
+          <div class="notif-info-desc" data-i18n="dash.notif.feat.desc">Mises à jour et améliorations de ExoCV</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="notifNewFeatures" onchange="saveNotifPrefs()"/>
+          <div class="toggle-track"></div>
+        </label>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ── Zone dangereuse ── -->
+  <div class="danger-zone">
+    <div class="danger-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span data-i18n="dash.danger.title">Zone dangereuse</span>
+    </div>
+    <p class="danger-desc" data-i18n-html="dash.danger.desc.html">
+      La suppression de votre compte est <strong>irréversible</strong>.
+      Toutes vos données et CV synchronisés dans le cloud seront définitivement effacés.
+    </p>
+    <button class="btn-danger" onclick="confirmDeleteAccount()" data-i18n="dash.danger.btn">
+      Supprimer mon compte
+    </button>
+  </div>
+
+</div><!-- /page -->
+
+<div id="toasts"></div>
+
+<script src="js/config.js"></script>
+<script src="security-frontend.js"></script>
+<script src="auth.js"></script>
+<script>
+  'use strict';
+
+  var API_BASE = EXOCV_API;
+
+  /* ── Vérification auth ── */
+  if (!Auth.isLoggedIn() || !Auth.isVerified()) {
+    localStorage.setItem('exocv_return', window.location.href);
+    window.location.href = 'login.html';
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     UTILITAIRES UI
+  ───────────────────────────────────────────────────────── */
+
+  function showToast(message, type) {
+    var toast         = document.createElement('div');
+    toast.className   = 'toast ' + (type || 'ok');
+    toast.textContent = message;
+    document.getElementById('toasts').appendChild(toast);
+    setTimeout(function() { toast.remove(); }, 3500);
+  }
+
+  function showAlert(id, type, message) {
+    var el = document.getElementById(id);
+    el.className     = 'alert ' + type;
+    el.textContent   = message;
+    el.style.display = 'flex';
+  }
+
+  function toggleEye(inputId, btn) {
+    var input  = document.getElementById(inputId);
+    var isPass = (input.type === 'password');
+    input.type = isPass ? 'text' : 'password';
+
+    btn.innerHTML = isPass
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+        '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94' +
+        'M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>' +
+        '<line x1="1" y1="1" x2="23" y2="23"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+        '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>' +
+        '<circle cx="12" cy="12" r="3"/></svg>';
+  }
+
+  function checkPwdStrength(value) {
+    var bar1 = document.getElementById('pwdBar1');
+    var bar2 = document.getElementById('pwdBar2');
+    var bar3 = document.getElementById('pwdBar3');
+    var hint = document.getElementById('pwdHint');
+
+    var score = 0;
+    if (value.length >= 8)                                  score++;
+    if (/[A-Z]/.test(value) && /[a-z]/.test(value))        score++;
+    if (/[0-9]/.test(value) || /[^A-Za-z0-9]/.test(value)) score++;
+
+    var classes = ['', 'weak', 'medium', 'strong'];
+    var labels  = ['', 'Faible', 'Moyen', 'Fort'];
+    var colors  = ['', '#e05c5c', '#e8a84b', '#5cb85c'];
+
+    bar1.className = 'pwd-bar' + (score >= 1 ? ' ' + classes[score] : '');
+    bar2.className = 'pwd-bar' + (score >= 2 ? ' ' + classes[score] : '');
+    bar3.className = 'pwd-bar' + (score >= 3 ? ' ' + classes[score] : '');
+
+    hint.textContent = value.length > 0 ? labels[score] : '';
+    hint.style.color = colors[score] || 'var(--muted)';
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     CHARGEMENT DU PROFIL
+  ───────────────────────────────────────────────────────── */
+  async function loadProfile() {
+    try {
+      var response = await fetch(API_BASE + '/auth/me', {
+        headers: { 'Authorization': 'Bearer ' + Auth.getToken() }
+      });
+      var data = await response.json();
+
+      if (!data.user) {
+        Auth.logout();
+        return;
+      }
+
+      var user = data.user;
+      Auth.saveSession(Auth.getToken(), user);
+
+      // Email affiché sous le titre
+      document.getElementById('userEmailDisplay').textContent = user.email;
+
+      // Badge de plan
+      var plan = user.plan || 'free';
+      var isPro  = (plan === 'pro');
+      var isMax  = (plan === 'max');
+      var isPaid = isPro || isMax;
+      var _t = (window.ExoCVI18n && window.ExoCVI18n.t) ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){ return k; };
+      var planBadgeHtml = isMax
+        ? '<span class="plan-badge max"><span class="plan-dot"></span>Max ✦</span>'
+        : isPro
+          ? '<span class="plan-badge pro"><span class="plan-dot"></span>Pro</span>'
+          : '<span class="plan-badge free"><span class="plan-dot"></span>' + _t('dash.plan.free') + '</span>';
+      document.getElementById('planBadgeWrap').innerHTML = planBadgeHtml;
+      document.getElementById('planDesc').textContent = isMax
+        ? _t('dash.plan.max.desc')
+        : isPro
+          ? _t('dash.plan.pro.desc')
+          : _t('dash.plan.free.desc');
+
+      // Afficher la bonne section abonnement
+      document.getElementById('subFree').hidden    = isPaid;
+      document.getElementById('subPremium').hidden = !isPaid;
+      if (isPaid) {
+        var subTitle = document.getElementById('subPremiumTitle');
+        var subDesc  = document.getElementById('subPremiumDesc');
+        if (subTitle) subTitle.textContent = isMax ? _t('dash.plan.max.active') : _t('dash.plan.pro.active');
+        if (subDesc)  subDesc.textContent  = isMax
+          ? _t('dash.plan.max.sub.desc')
+          : _t('dash.plan.pro.sub.desc');
+      }
+
+      // Gate analytics section to max plan only
+      var analyticsCard = document.getElementById('analyticsLoading') && document.getElementById('analyticsLoading').closest('.card');
+      if (analyticsCard && !isMax) {
+        document.getElementById('analyticsLoading').style.display = 'none';
+        document.getElementById('analyticsEmpty').style.display   = 'none';
+        document.getElementById('analyticsStats').style.display   = 'none';
+        var gateDiv = document.createElement('div');
+        gateDiv.style.cssText = 'text-align:center;padding:2rem 1rem;color:var(--muted)';
+        gateDiv.innerHTML = '<div style="font-size:2rem;margin-bottom:.7rem">🔒</div>'
+          + '<div style="font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:.4rem">Fonctionnalité Max</div>'
+          + '<div style="font-size:.82rem;margin-bottom:1rem;line-height:1.6">Le suivi de candidatures et les statistiques sont réservés au plan <strong>Max</strong>.</div>'
+          + '<a href="pricing.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple-lt));padding:9px 20px;border-radius:8px;text-decoration:none">⚡ Passer à Max — $12/mois</a>';
+        analyticsCard.appendChild(gateDiv);
+      }
+
+      // Date d'inscription
+      if (user.createdAt) {
+        var date = new Date(user.createdAt);
+        document.getElementById('memberSince').textContent = date.toLocaleDateString('fr-FR', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        });
+      }
+
+      // Statistiques IA
+      var used = user.cvGenerated || 0;
+      document.getElementById('aiCount').textContent = used;
+      document.getElementById('aiLimit').textContent = isMax
+        ? _t('dash.ai.limit.max')
+        : isPro
+          ? _t('dash.ai.limit.pro')
+          : _t('dash.ai.sub.free');
+
+      // Barre de quota
+      var pct  = isMax ? Math.min(used * 5, 80) : isPro ? Math.min(used / 15 * 100, 100) : Math.min(used * 100, 100);
+      var fill = document.getElementById('usageFill');
+      fill.style.width = pct + '%';
+      if (!isPaid && used >= 1) {
+        fill.classList.add('full');
+      }
+
+      document.getElementById('usageLeft').textContent = used + ' ' + _t('dash.quota.used.lbl');
+      document.getElementById('usageMax').textContent  = isMax ? _t('dash.quota.unlimited') : isPro ? '15/jour' : _t('dash.quota.free.included');
+
+      // Quota entretien IA (Max uniquement)
+      var itvRow = document.getElementById('itvQuotaRow');
+      if (itvRow) {
+        if (isMax) {
+          itvRow.style.display = '';
+          var itvUsed = user.interviewUsedToday || 0;
+          var itvPct  = Math.min(itvUsed / 15 * 100, 100);
+          var itvFill = document.getElementById('itvUsageFill');
+          if (itvFill) {
+            itvFill.style.width = itvPct + '%';
+            if (itvUsed >= 15) itvFill.classList.add('full');
+          }
+          var itvLeft = document.getElementById('itvUsageLeft');
+          if (itvLeft) itvLeft.textContent = itvUsed + ' / 15 ' + _t('dash.quota.today.lbl');
+        } else {
+          itvRow.style.display = 'none';
+        }
+      }
+
+    } catch (err) {
+      console.error('Erreur chargement profil:', err);
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     PRÉFÉRENCES DE NOTIFICATIONS
+  ───────────────────────────────────────────────────────── */
+  async function loadNotifPrefs() {
+    try {
+      var response = await fetch(API_BASE + '/notifications/preferences', {
+        headers: { 'Authorization': 'Bearer ' + Auth.getToken() }
+      });
+      var data = await response.json();
+
+      if (!data.ok) return;
+
+      var prefs = data.preferences;
+      document.getElementById('notifCvReminder').checked  = !!prefs.cvReminder;
+      document.getElementById('notifWeeklyTip').checked   = !!prefs.weeklyTip;
+      document.getElementById('notifPlanExpiry').checked  = !!prefs.planExpiry;
+      document.getElementById('notifNewFeatures').checked = !!prefs.newFeatures;
+
+    } catch (err) {
+      console.warn('Erreur chargement préférences notif:', err);
+    }
+  }
+
+  async function saveNotifPrefs() {
+    try {
+      var prefs = {
+        cvReminder:  document.getElementById('notifCvReminder').checked,
+        weeklyTip:   document.getElementById('notifWeeklyTip').checked,
+        planExpiry:  document.getElementById('notifPlanExpiry').checked,
+        newFeatures: document.getElementById('notifNewFeatures').checked
+      };
+
+      var response = await fetch(API_BASE + '/notifications/preferences', {
+        method:  'PUT',
+        headers: {
+          'Content-Type':  'application/json',
+          'Authorization': 'Bearer ' + Auth.getToken()
+        },
+        body: JSON.stringify(prefs)
+      });
+      var data = await response.json();
+
+      if (data.ok) {
+        showToast('✓ Préférences sauvegardées', 'ok');
+      }
+    } catch (err) {
+      showToast('Erreur réseau.', 'err');
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     CHANGER LE MOT DE PASSE
+  ───────────────────────────────────────────────────────── */
+  async function changePassword() {
+    var currentPwd = document.getElementById('currentPwd').value;
+    var newPwd     = document.getElementById('newPwd').value;
+    var confirmPwd = document.getElementById('confirmPwd').value;
+
+    // Masquer l'alerte précédente
+    document.getElementById('pwdAlert').style.display = 'none';
+
+    // Validation
+    if (!currentPwd) {
+      showAlert('pwdAlert', 'err', 'Entrez votre mot de passe actuel.');
+      return;
+    }
+    if (newPwd.length < 8) {
+      showAlert('pwdAlert', 'err', 'Le nouveau mot de passe doit faire au moins 8 caractères.');
+      return;
+    }
+    if (newPwd !== confirmPwd) {
+      showAlert('pwdAlert', 'err', 'Les mots de passe ne correspondent pas.');
+      return;
+    }
+    if (newPwd === currentPwd) {
+      showAlert('pwdAlert', 'err', 'Le nouveau mot de passe doit être différent de l\'ancien.');
+      return;
+    }
+
+    var btn = document.getElementById('btnChangePwd');
+    btn.disabled = true;
+    btn.classList.add('loading');
+
+    try {
+      var response = await fetch(API_BASE + '/auth/change-password', {
+        method:  'POST',
+        headers: {
+          'Content-Type':  'application/json',
+          'Authorization': 'Bearer ' + Auth.getToken()
+        },
+        body: JSON.stringify({
+          currentPassword: currentPwd,
+          newPassword:     newPwd
+        })
+      });
+      var data = await response.json();
+
+      if (data.ok) {
+        showAlert('pwdAlert', 'ok', '✓ Mot de passe mis à jour avec succès.');
+        // Vider les champs
+        document.getElementById('currentPwd').value = '';
+        document.getElementById('newPwd').value     = '';
+        document.getElementById('confirmPwd').value = '';
+        // Réinitialiser l'indicateur de force
+        ['pwdBar1','pwdBar2','pwdBar3'].forEach(function(id) {
+          document.getElementById(id).className = 'pwd-bar';
+        });
+        document.getElementById('pwdHint').textContent = '';
+      } else {
+        showAlert('pwdAlert', 'err', data.error || 'Erreur lors de la mise à jour.');
+      }
+    } catch (err) {
+      showAlert('pwdAlert', 'err', 'Erreur réseau. Vérifiez votre connexion.');
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     PORTAIL STRIPE
+  ───────────────────────────────────────────────────────── */
+  async function openPortal() {
+    try {
+      var response = await fetch(API_BASE + '/stripe/portal', {
+        headers: { 'Authorization': 'Bearer ' + Auth.getToken() }
+      });
+      var data = await response.json();
+
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        showToast(data.error || 'Erreur portail.', 'err');
+      }
+    } catch (err) {
+      showToast('Erreur réseau.', 'err');
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     SUPPRESSION DU COMPTE
+  ───────────────────────────────────────────────────────── */
+  async function confirmDeleteAccount() {
+    var confirmed1 = window.confirm(
+      '⚠ SUPPRESSION DÉFINITIVE\n\n' +
+      'Toutes vos données et CV cloud seront effacés.\n' +
+      'Cette action est irréversible.\n\n' +
+      'Confirmez-vous ?'
+    );
+    if (!confirmed1) return;
+
+    var confirmed2 = window.confirm(
+      'Dernière confirmation — voulez-vous vraiment supprimer votre compte ?'
+    );
+    if (!confirmed2) return;
+
+    try {
+      var response = await fetch(API_BASE + '/auth/delete-account', {
+        method:  'DELETE',
+        headers: { 'Authorization': 'Bearer ' + Auth.getToken() }
+      });
+      var data = await response.json();
+
+      if (data.ok) {
+        Auth.logout(false);
+        showToast('Compte supprimé. Au revoir !', 'ok');
+        setTimeout(function() {
+          window.location.href = 'index.html';
+        }, 1500);
+      } else {
+        showToast(data.error || 'Erreur lors de la suppression.', 'err');
+      }
+    } catch (err) {
+      showToast('Erreur réseau.', 'err');
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     DÉCONNEXION
+  ───────────────────────────────────────────────────────── */
+  function handleLogout() {
+    if (!window.confirm('Se déconnecter de ExoCV ?')) return;
+    Auth.logout();
+  }
+
+  /* ── Analytics candidatures ── */
+  async function loadAnalytics() {
+    var token = Auth.getToken();
+    if (!token) return;
+    try {
+      var r = await fetch(API_BASE + '/applications', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      if (!r.ok) throw new Error();
+      var d = await r.json();
+      var apps = d.applications || [];
+
+      document.getElementById('analyticsLoading').style.display = 'none';
+
+      if (!apps.length) {
+        document.getElementById('analyticsEmpty').style.display = 'block';
+        return;
+      }
+
+      var total = apps.length;
+      var itv   = apps.filter(function(a){ return a.status === 'entretien_planifie' || a.status === 'entretien_passe'; }).length;
+      var offre = apps.filter(function(a){ return a.status === 'offre_recue' || a.status === 'accepte'; }).length;
+      var ok    = apps.filter(function(a){ return a.status === 'accepte'; }).length;
+
+      document.getElementById('anTotal').textContent = total;
+      document.getElementById('anItv').textContent   = itv;
+      document.getElementById('anOffre').textContent = offre;
+      document.getElementById('anOk').textContent    = ok;
+
+      function pct(n, d) { return d ? Math.round(n / d * 100) : 0; }
+      document.getElementById('anRateItv').textContent   = pct(itv,   total) + '%';
+      document.getElementById('anRateOffre').textContent = pct(offre,  total) + '%';
+      document.getElementById('anRateOk').textContent    = pct(ok,     total) + '%';
+
+      var funnelData = [
+        { label: 'Candidatures envoyées', value: total, color: '#8892b0',   bg: 'rgba(136,146,176,.15)' },
+        { label: 'Entretiens obtenus',    value: itv,   color: '#22d3ee',   bg: 'rgba(6,182,212,.12)'   },
+        { label: 'Offres reçues',         value: offre, color: '#fbbf24',   bg: 'rgba(251,191,36,.12)'  },
+        { label: 'Postes acceptés',       value: ok,    color: '#4ade80',   bg: 'rgba(74,222,128,.12)'  }
+      ];
+      var maxVal = total || 1;
+      document.getElementById('funnelChart').innerHTML = funnelData.map(function(f) {
+        var w = Math.round(f.value / maxVal * 100);
+        return '<div style="display:flex;align-items:center;gap:.7rem">' +
+          '<div style="font-size:.72rem;color:var(--muted);width:140px;flex-shrink:0;text-align:right">' + f.label + '</div>' +
+          '<div style="flex:1;height:28px;background:var(--border-2);border-radius:6px;overflow:hidden">' +
+            '<div style="height:100%;width:' + w + '%;background:' + f.bg + ';border-left:3px solid ' + f.color + ';border-radius:0 4px 4px 0;display:flex;align-items:center;padding-left:.4rem;transition:width .7s cubic-bezier(.4,0,.2,1)">' +
+              '<span style="font-size:.68rem;font-weight:800;color:' + f.color + '">' + (f.value || '0') + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      document.getElementById('analyticsStats').style.display = 'block';
+    } catch(e) {
+      document.getElementById('analyticsLoading').style.display = 'none';
+      document.getElementById('analyticsEmpty').style.display   = 'block';
+    }
+  }
+
+  /* ── Initialisation ── */
+  loadProfile();
+  loadNotifPrefs();
+  loadAnalytics();
+
+  /* ── Scroll progress bar ── */
+  (function(){
+    var bar = document.getElementById('dash-progress');
+    var topbar = document.getElementById('dashTopbar');
+    if (!bar) return;
+    window.addEventListener('scroll', function(){
+      var p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+      bar.style.width = Math.min(p, 100) + '%';
+      if (topbar) topbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+  })();
+</script>
+<script src="support.js"></script>
+
+<style>
+.footer{background:var(--ink-2,#0f1117);border-top:1px solid var(--border-2,rgba(255,255,255,.05))}
+.footer-inner{max-width:1200px;margin:0 auto;padding:64px 2.5rem 48px;display:grid;grid-template-columns:280px 1fr;gap:48px}
+.footer-brand{display:flex;flex-direction:column;gap:16px}
+.footer-tagline{font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.6;max-width:220px}
+.footer-social{display:flex;align-items:center;gap:.5rem;margin-top:4px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.footer-col-title{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);cursor:default;font-family:inherit}
+.ft-chevron{display:none;transition:transform .25s}
+.footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
+.footer-col-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom{border-top:1px solid var(--border-2,rgba(255,255,255,.05));max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
+.footer-bottom-links{display:flex;align-items:center;gap:10px}
+.footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
+.footer-bottom-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
+.social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
+.social-btn:hover{transform:translateY(-3px);color:#fff}
+.social-btn.tiktok:hover{background:#010101;border-color:rgba(255,255,255,.2)}
+.social-btn.instagram:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-color:transparent}
+.social-btn.facebook:hover{background:#1877f2;border-color:transparent}
+.social-btn.linkedin:hover{background:#0a66c2;border-color:transparent}
+@media(max-width:900px){.footer-inner{grid-template-columns:1fr;gap:32px;padding:48px 2rem 32px}.footer-cols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.footer-inner{padding:40px 1.4rem 24px}.footer-cols{grid-template-columns:1fr}.footer-col-title{cursor:pointer;border-top:1px solid var(--border-2,rgba(255,255,255,.05));padding:14px 0}.ft-chevron{display:block}.footer-col-title[aria-expanded="true"] .ft-chevron{transform:rotate(180deg)}.footer-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease}.footer-col-title[aria-expanded="true"]+.footer-col-links{max-height:200px}.footer-bottom{padding:16px 1.4rem;flex-direction:column;align-items:flex-start;gap:6px}}
+html[data-theme="light"] .footer{background:#eef1f8;border-top-color:rgba(15,23,42,.07)}
+html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
+html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
+html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
+html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
+html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
+html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
+html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
+html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
+html[data-theme="light"] .social-btn:hover{color:#0f172a}
+</style>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
+        <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
+        <span>Exo<b>CV</b></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn tiktok" target="_blank" rel="noopener" title="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.82a4.85 4.85 0 01-1.07-.13z"/></svg></a>
+        <a href="#" class="social-btn instagram" target="_blank" rel="noopener" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="social-btn facebook" target="_blank" rel="noopener" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="social-btn linkedin" target="_blank" rel="noopener" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.product">Produit</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.create">Créer un CV</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.score">Score CV IA</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.cover">Lettre de motivation</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.tracker">Suivi des candidatures</a></li>
+          <li><a href="dashboard.html" data-i18n="footer.link.dashboard">Mon tableau de bord</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.pricing">Abonnement</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="pricing.html" data-i18n="footer.link.free">Gratuit</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.credit">Crédit IA — $2</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.pro">Pro — $7/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.max">Max — $12/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.compare">Comparer les plans</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.help">Aide</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="support.html" data-i18n="footer.link.support">Support</a></li>
+          <li><a href="legal.html" data-i18n="footer.link.tos">CGU</a></li>
+          <li><a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy" data-i18n="footer.copy">© 2026 ExoCV. Tous droits réservés.</span>
+    <div class="footer-bottom-links">
+      <a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a>
+      <span>·</span>
+      <a href="legal.html" data-i18n="footer.link.tos">CGU</a>
+    </div>
+  </div>
+</footer>
+<script>
+function ftToggle(btn){if(window.innerWidth>600)return;var e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',!e)}
+</script>
+</body>
+</html>

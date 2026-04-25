@@ -1,0 +1,297 @@
+/* ── cv-sync.js — Synchronisation cloud des CV ──
+   À charger APRÈS auth.js et AVANT profiles.js
+   Ajoute la sync automatique localStorage ↔ MongoDB
+   sans changer l'UX existante.
+───────────────────────────────────────────────── */
+'use strict';
+
+var CVSync = (function() {
+
+  var API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:3000' : window.location.origin;
+
+  var SYNC_INTERVAL_MS = 30 * 1000;   // sync auto toutes les 30s si actif
+  var LAST_SYNC_KEY    = 'exocv_last_sync';
+  var syncTimer        = null;
+  var isSyncing        = false;
+
+  /* ── Helpers ────────────────────────────────── */
+  function isConnected() {
+    return typeof Auth !== 'undefined' && Auth.isLoggedIn() && Auth.isVerified();
+  }
+
+  function headers() {
+    return {
+      'Content-Type':  'application/json',
+      'Authorization': 'Bearer ' + Auth.getToken()
+    };
+  }
+
+  function showSyncBadge(state) {
+    var el = document.getElementById('cloudSyncBadge');
+    if (!el) return;
+    el.className = 'cloud-sync-badge ' + state;
+    el.title = {
+      syncing: 'Synchronisation en cours...',
+      synced:  'CV sauvegardé dans le cloud',
+      error:   'Erreur de synchronisation',
+      offline: 'Mode hors ligne'
+    }[state] || '';
+  }
+
+  /* ── Collecter toutes les données locales ────── */
+  function collectLocalData() {
+    var profiles = [];
+    var data     = {};
+    var photos   = {};
+
+    try {
+      var raw = localStorage.getItem('exocv_profiles');
+      if (!raw) return null;
+      profiles = JSON.parse(raw);
+    } catch(e) { return null; }
+
+    profiles.forEach(function(meta) {
+      try {
+        var d = localStorage.getItem('exocv_profile_' + meta.id);
+        if (d) data[meta.id] = JSON.parse(d);
+        var p = localStorage.getItem('exocv_profile_' + meta.id + '_photo');
+        if (p) photos[meta.id] = p;
+      } catch(e) {}
+    });
+
+    return { profiles: profiles, data: data, photos: photos };
+  }
+
+  /* ── Sync vers cloud (push) ──────────────────── */
+  async function pushToCloud() {
+    if (!isConnected() || isSyncing) return false;
+
+    var local = collectLocalData();
+    if (!local || !local.profiles.length) return false;
+
+    isSyncing = true;
+    showSyncBadge('syncing');
+
+    try {
+      var res  = await fetch(API_BASE + '/cv/sync', {
+        method:  'POST',
+        headers: headers(),
+        body:    JSON.stringify(local)
+      });
+      var data = await res.json();
+
+      if (data.ok) {
+        localStorage.setItem(LAST_SYNC_KEY, Date.now().toString());
+        showSyncBadge('synced');
+        setTimeout(function() { showSyncBadge(''); }, 3000);
+        return true;
+      } else {
+        showSyncBadge('error');
+        return false;
+      }
+    } catch(e) {
+      showSyncBadge('offline');
+      return false;
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  /* ── Restauration depuis cloud (pull) ───────── */
+  async function pullFromCloud() {
+    if (!isConnected()) return false;
+
+    try {
+      var res  = await fetch(API_BASE + '/cv/restore/all', { headers: headers() });
+      var data = await res.json();
+
+      if (!data.ok || !data.profiles || !data.profiles.length) return false;
+
+      var cloudProfiles = data.profiles;
+
+      // Profils locaux actuels
+      var localRaw  = localStorage.getItem('exocv_profiles');
+      var localList = localRaw ? JSON.parse(localRaw) : [];
+
+      var merged    = [...localList];
+      var mergedIds = new Set(localList.map(function(p) { return p.id; }));
+
+      var restored = 0;
+
+      cloudProfiles.forEach(function(cp) {
+        var localId = cp.localId;
+
+        if (!mergedIds.has(localId)) {
+          // CV existe dans le cloud mais pas en local → restaurer
+          merged.push({
+            id:        localId,
+            name:      cp.name,
+            star:      cp.star,
+            tpl:       cp.tpl,
+            preview:   cp.preview,
+            thumb:     cp.thumb,
+            updatedAt: new Date(cp.updatedAt).getTime()
+          });
+          mergedIds.add(localId);
+
+          // Restaurer les données
+          if (cp.data) {
+            try {
+              localStorage.setItem('exocv_profile_' + localId, JSON.stringify(cp.data));
+            } catch(e) {}
+          }
+          if (cp.photo) {
+            try {
+              localStorage.setItem('exocv_profile_' + localId + '_photo', cp.photo);
+            } catch(e) {}
+          }
+          restored++;
+        } else {
+          // CV existe des deux côtés → prendre le plus récent
+          var localMeta = localList.find(function(p) { return p.id === localId; });
+          var cloudTime = new Date(cp.updatedAt).getTime();
+          var localTime = localMeta ? (localMeta.updatedAt || 0) : 0;
+
+          if (cloudTime > localTime) {
+            // Cloud plus récent → écraser le local
+            var idx = merged.findIndex(function(p) { return p.id === localId; });
+            if (idx > -1) {
+              merged[idx].name      = cp.name;
+              merged[idx].star      = cp.star;
+              merged[idx].updatedAt = cloudTime;
+              merged[idx].preview   = cp.preview;
+              merged[idx].thumb     = cp.thumb;
+            }
+            if (cp.data) {
+              try { localStorage.setItem('exocv_profile_' + localId, JSON.stringify(cp.data)); } catch(e) {}
+            }
+          }
+        }
+      });
+
+      // Sauvegarder la liste fusionnée
+      localStorage.setItem('exocv_profiles', JSON.stringify(merged));
+
+      return restored;
+    } catch(e) {
+      console.warn('CVSync pull error:', e);
+      return false;
+    }
+  }
+
+  /* ── Supprimer un CV du cloud ────────────────── */
+  async function deleteFromCloud(localId) {
+    if (!isConnected()) return;
+    try {
+      await fetch(API_BASE + '/cv/' + localId, {
+        method:  'DELETE',
+        headers: headers()
+      });
+    } catch(e) {}
+  }
+
+  /* ── Démarrer la sync auto ───────────────────── */
+  function startAutoSync() {
+    if (syncTimer) clearInterval(syncTimer);
+    if (!isConnected()) return;
+
+    // Sync immédiate au chargement
+    setTimeout(pushToCloud, 2000);
+
+    // Sync périodique
+    syncTimer = setInterval(function() {
+      if (document.visibilityState !== 'hidden') {
+        pushToCloud();
+      }
+    }, SYNC_INTERVAL_MS);
+
+    // Sync avant fermeture de la page
+    window.addEventListener('beforeunload', function() {
+      var local = collectLocalData();
+      if (local && local.profiles.length && isConnected()) {
+        // Utiliser sendBeacon pour une dernière sync fiable
+        var payload = JSON.stringify(local);
+        if (navigator.sendBeacon) {
+          var blob = new Blob([payload], { type: 'application/json' });
+          navigator.sendBeacon(API_BASE + '/cv/sync', blob);
+        }
+      }
+    });
+  }
+
+  /* ── Init ───────────────────────────────────── */
+  async function init() {
+    if (!isConnected()) {
+      showSyncBadge('offline');
+      return;
+    }
+
+    // Injecter le badge de sync dans le DOM
+    injectSyncBadge();
+
+    // Pull d'abord (récupérer les CV du cloud sur cet appareil)
+    var restored = await pullFromCloud();
+
+    if (restored > 0 && typeof renderProfilesList === 'function') {
+      renderProfilesList();
+      showToast && showToast('☁ ' + restored + ' CV récupéré' + (restored > 1 ? 's' : '') + ' depuis le cloud', 'ok');
+    }
+
+    // Démarrer la sync auto
+    startAutoSync();
+  }
+
+  /* ── Injecter badge dans l'UI ────────────────── */
+  function injectSyncBadge() {
+    if (document.getElementById('cloudSyncBadge')) return;
+
+    var badge = document.createElement('div');
+    badge.id  = 'cloudSyncBadge';
+    badge.className = 'cloud-sync-badge';
+    badge.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+      '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+    document.body.appendChild(badge);
+
+    // CSS
+    var style = document.createElement('style');
+    style.textContent = `
+      .cloud-sync-badge {
+        position: fixed; bottom: 90px; right: 32px; z-index: 8000;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--ink-3, #1c2237); border: 1px solid var(--border, rgba(255,255,255,.1));
+        display: flex; align-items: center; justify-content: center;
+        color: var(--muted, #8892b0); cursor: default;
+        transition: all .3s; opacity: .6;
+        font-family: 'Epilogue', sans-serif; font-size: .65rem;
+      }
+      .cloud-sync-badge:hover { opacity: 1; }
+      .cloud-sync-badge.syncing { color: #9b6dff; border-color: rgba(108,63,197,.4); opacity: 1; animation: syncSpin 1s linear infinite; }
+      .cloud-sync-badge.synced  { color: #5cb85c; border-color: rgba(92,184,92,.3); opacity: 1; }
+      .cloud-sync-badge.error   { color: #e05c5c; border-color: rgba(224,92,92,.3); opacity: 1; }
+      .cloud-sync-badge.offline { color: var(--muted, #8892b0); opacity: .4; }
+      @keyframes syncSpin {
+        to { transform: rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  /* ── API publique ────────────────────────────── */
+  return {
+    init:            init,
+    push:            pushToCloud,
+    pull:            pullFromCloud,
+    deleteFromCloud: deleteFromCloud,
+    startAutoSync:   startAutoSync
+  };
+
+})();
+
+/* ── Démarrer après le chargement ────────────── */
+document.addEventListener('DOMContentLoaded', function() {
+  // Attendre que les profils soient initialisés (profiles.js)
+  setTimeout(function() {
+    CVSync.init();
+  }, 500);
+});

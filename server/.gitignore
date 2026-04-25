@@ -1,0 +1,24 @@
+# Dépendances
+node_modules/
+
+# Variables d'environnement — JAMAIS committer
+.env
+.env.railway
+.env.local
+.env.production
+
+# Logs
+*.log
+*.err
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cache Puppeteer
+.cache/
+.local-chromium/
+
+# PM2
+ecosystem.config.js.bak

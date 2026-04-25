@@ -1,0 +1,291 @@
+/* ── customize.js ── */
+'use strict';
+
+/* ══════════════════════════════════════════════
+   CONFIG — couleurs & polices
+══════════════════════════════════════════════ */
+var CV_COLORS = [
+  { id: 'gold',     accent: '#c8922a', dark: '#0b1628', labelKey: 'colorGold'      },
+  { id: 'navy',     accent: '#1e3a5f', dark: '#0b1628', labelKey: 'colorNavy'      },
+  { id: 'crimson',  accent: '#b91c1c', dark: '#1a0a0a', labelKey: 'colorCrimson'   },
+  { id: 'emerald',  accent: '#065f46', dark: '#0a1a14', labelKey: 'colorEmerald'   },
+  { id: 'violet',   accent: '#5b21b6', dark: '#150d2e', labelKey: 'colorViolet'    },
+  { id: 'slate',    accent: '#374151', dark: '#111827', labelKey: 'colorSlate'     },
+  { id: 'rose',     accent: '#be185d', dark: '#1a0614', labelKey: 'colorRose'      },
+  { id: 'teal',     accent: '#0e7490', dark: '#061a20', labelKey: 'colorTeal'      },
+  { id: 'amber',    accent: '#b45309', dark: '#1a1000', labelKey: 'colorAmber'     },
+  { id: 'indigo',   accent: '#3730a3', dark: '#0d0c2e', labelKey: 'colorIndigo'    },
+  { id: 'graphite', accent: '#4b5563', dark: '#1f2937', labelKey: 'colorGraphite'  },
+  { id: 'copper',   accent: '#92400e', dark: '#1a0e00', labelKey: 'colorCopper'    },
+];
+
+var CV_FONTS = [
+  { id: 'epilogue',    family: "'Epilogue', Arial, sans-serif",       labelKey: 'fontEpilogue',     url: '' },
+  { id: 'georgia',     family: "Georgia, 'Times New Roman', serif",   labelKey: 'fontGeorgia',      url: '' },
+  { id: 'garamond',    family: "'EB Garamond', Georgia, serif",       labelKey: 'fontGaramond',     url: 'https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap' },
+  { id: 'lato',        family: "'Lato', Helvetica, sans-serif",       labelKey: 'fontLato',         url: 'https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap' },
+  { id: 'merriweather',family: "'Merriweather', Georgia, serif",      labelKey: 'fontMerriweather', url: 'https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap' },
+];
+
+/* Current selections */
+var cvAccentColor = '#c8922a';
+var cvDarkColor   = '#0b1628';
+var cvFontFamily  = "'Epilogue', Arial, sans-serif";
+var cvColorId     = 'gold';
+var cvFontId      = 'epilogue';
+
+/* ══════════════════════════════════════════════
+   INJECT STYLE INTO CV PAPER
+══════════════════════════════════════════════ */
+function applyCustomStyles() {
+  // Remove old injected style
+  var old = document.getElementById('cv-custom-style');
+  if (old) old.parentNode.removeChild(old);
+
+  // Create new <style> in document head
+  var style = document.createElement('style');
+  style.id = 'cv-custom-style';
+
+  // Override all template color references with CSS variables
+  style.textContent = [
+    /* ─ CSS Custom Props on .cv-paper ─ */
+    '.cv-paper { --cv-accent:' + cvAccentColor + '; --cv-dark:' + cvDarkColor + '; }',
+
+    /* ─ Classic ─ */
+    '.cv-classic .cv-header { background: var(--cv-dark) !important; }',
+    '.cv-classic .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-classic .cv-section-title { border-bottom-color: var(--cv-accent) !important; color: var(--cv-dark) !important; }',
+    '.cv-classic .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-classic .cv-tag { background: ' + hexToRgba(cvAccentColor,.08) + ' !important; border-color: ' + hexToRgba(cvAccentColor,.25) + ' !important; color: var(--cv-dark) !important; }',
+
+    /* ─ Modern ─ */
+    '.cv-modern-layout .cv-sidebar { background: var(--cv-dark) !important; }',
+    '.cv-modern-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-modern-layout .cv-sb-title { color: var(--cv-accent) !important; border-bottom-color: ' + hexToRgba(cvAccentColor,.3) + ' !important; }',
+    '.cv-modern-layout .cv-section-title { border-bottom-color: var(--cv-accent) !important; color: var(--cv-dark) !important; }',
+    '.cv-modern-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+
+    /* ─ Minimal ─ */
+    '.cv-minimal-layout .cv-header { border-bottom-color: var(--cv-dark) !important; }',
+    '.cv-minimal-layout .cv-name { color: var(--cv-dark) !important; }',
+    '.cv-minimal-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-minimal-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-minimal-layout .cv-tag { border-color: ' + hexToRgba(cvAccentColor,.4) + ' !important; color: var(--cv-dark) !important; }',
+
+    /* ─ Executive ─ */
+    '.cv-executive .cv-header { border-bottom-color: var(--cv-dark) !important; }',
+    '.cv-executive .cv-header::after { background: var(--cv-accent) !important; }',
+    '.cv-executive .cv-name { color: var(--cv-dark) !important; }',
+    '.cv-executive .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-executive .cv-section-title { color: var(--cv-dark) !important; }',
+    '.cv-executive .cv-section-title::before { background: var(--cv-accent) !important; }',
+    '.cv-executive .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-executive .cv-tag { color: var(--cv-dark) !important; border-color: var(--cv-dark) !important; }',
+
+    /* ─ Tech ─ */
+    '.cv-tech-layout .cv-accent-bar { background: linear-gradient(180deg, var(--cv-accent) 0%, var(--cv-dark) 100%) !important; }',
+    '.cv-tech-layout .cv-name { color: var(--cv-dark) !important; }',
+    '.cv-tech-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-tech-layout .cv-section-title { color: var(--cv-accent) !important; }',
+    '.cv-tech-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-tech-layout .cv-entry-date { color: var(--cv-accent) !important; background: ' + hexToRgba(cvAccentColor,.1) + ' !important; }',
+    '.cv-tech-layout .cv-tag { background: none !important; color: #333 !important; }',
+    '.cv-tech-layout .cv-tag::after { color: var(--cv-accent) !important; }',
+    '.cv-tech-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+
+    /* ─ Timeline ─ */
+    '.cv-timeline-layout .cv-header { background: var(--cv-dark) !important; }',
+    '.cv-timeline-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-timeline-layout .cv-section-title { border-bottom-color: var(--cv-accent) !important; color: var(--cv-dark) !important; }',
+    '.cv-timeline-layout .cv-entry::before { background: var(--cv-accent) !important; box-shadow: 0 0 0 1.5px var(--cv-accent) !important; }',
+    '.cv-timeline-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-timeline-layout .cv-entry-date { background: var(--cv-accent) !important; }',
+
+    /* ─ Elegant ─ */
+    '.cv-elegant .cv-photo { border-color: var(--cv-accent) !important; }',
+    '.cv-elegant .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-elegant .cv-elegant-rule::before, .cv-elegant .cv-elegant-rule::after { background: var(--cv-accent) !important; }',
+    '.cv-elegant .cv-elegant-ornament { color: var(--cv-accent) !important; }',
+    '.cv-elegant .cv-section-title { color: var(--cv-accent) !important; border-bottom-color: ' + hexToRgba(cvAccentColor,.3) + ' !important; }',
+    '.cv-elegant .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-elegant .cv-lang-level { color: var(--cv-accent) !important; }',
+
+    /* ─ Bold ─ */
+    '.cv-bold-layout .cv-header { border-bottom-color: var(--cv-accent) !important; }',
+    '.cv-bold-layout .cv-name { color: var(--cv-dark) !important; }',
+    '.cv-bold-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-bold-layout .cv-section-title { color: var(--cv-dark) !important; border-left-color: var(--cv-accent) !important; }',
+    '.cv-bold-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-bold-layout .cv-entry-date { color: var(--cv-accent) !important; }',
+    '.cv-bold-layout .cv-tag { background: var(--cv-dark) !important; }',
+    '.cv-bold-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+
+    /* ─ Compact ─ */
+    '.cv-compact-layout .cv-name { color: var(--cv-dark) !important; }',
+    '.cv-compact-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-compact-layout .cv-section-title { color: var(--cv-dark) !important; border-bottom-color: var(--cv-dark) !important; }',
+    '.cv-compact-detail .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-compact-layout .cv-tag::after { color: var(--cv-accent) !important; }',
+    '.cv-compact-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+
+    /* ─ Split ─ */
+    '.cv-split-layout .cv-split-sidebar { background: var(--cv-dark) !important; }',
+    '.cv-split-layout .cv-name { color: var(--cv-dark) !important; }',
+    '.cv-split-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-split-layout .cv-section-title { color: var(--cv-dark) !important; border-bottom-color: var(--cv-accent) !important; }',
+    '.cv-split-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-split-layout .cv-sb-title { color: var(--cv-accent) !important; border-bottom-color: ' + hexToRgba(cvAccentColor,.3) + ' !important; }',
+    '.cv-split-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+
+    /* ─ FONT applied to all cv-paper ─ */
+    '.cv-paper, .cv-paper * { font-family: ' + cvFontFamily + ' !important; }',
+    /* Keep display/heading font for names */
+    '.cv-paper .cv-name { font-family: "Cormorant Garamond", Georgia, serif !important; }',
+  ].join('\n');
+
+  document.head.appendChild(style);
+}
+
+/* ══════════════════════════════════════════════
+   UTILITY — hex to rgba
+══════════════════════════════════════════════ */
+function hexToRgba(hex, alpha) {
+  var r = parseInt(hex.slice(1,3), 16);
+  var g = parseInt(hex.slice(3,5), 16);
+  var b = parseInt(hex.slice(5,7), 16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+}
+
+/* ══════════════════════════════════════════════
+   LOAD FONT if needed
+══════════════════════════════════════════════ */
+function loadFont(fontObj) {
+  if (!fontObj.url) return;
+  var id = 'font-' + fontObj.id;
+  if (document.getElementById(id)) return;
+  var link = document.createElement('link');
+  link.id = id; link.rel = 'stylesheet'; link.href = fontObj.url;
+  document.head.appendChild(link);
+}
+
+/* ══════════════════════════════════════════════
+   RENDER COLOR PALETTE
+══════════════════════════════════════════════ */
+function renderColorPalette() {
+  var container = document.getElementById('colorPalette');
+  if (!container) return;
+
+  var html = CV_COLORS.map(function(c) {
+    return '<div class="color-swatch' + (c.id === cvColorId ? ' active' : '') + '" ' +
+      'data-color-id="' + c.id + '" ' +
+      'style="background:' + c.accent + ';" ' +
+      'title="' + t(c.labelKey) + '"></div>';
+  }).join('');
+
+  // Custom color picker
+  html += '<div class="color-swatch-custom" title="' + t('colorCustom') + '">' +
+    '<input type="color" id="customColorInput" value="' + cvAccentColor + '"/>' +
+  '</div>';
+
+  container.innerHTML = html;
+
+  // Wire swatches
+  container.querySelectorAll('.color-swatch').forEach(function(sw) {
+    sw.addEventListener('click', function() {
+      var id = sw.dataset.colorId;
+      var preset = CV_COLORS.find(function(c) { return c.id === id; });
+      if (!preset) return;
+      cvColorId     = preset.id;
+      cvAccentColor = preset.accent;
+      cvDarkColor   = preset.dark;
+      container.querySelectorAll('.color-swatch').forEach(function(s) { s.classList.remove('active'); });
+      sw.classList.add('active');
+      applyCustomStyles();
+      renderCV();
+      scheduleSave();
+    });
+  });
+
+  // Custom color input
+  var customInput = document.getElementById('customColorInput');
+  if (customInput) {
+    customInput.addEventListener('input', function() {
+      cvColorId     = 'custom';
+      cvAccentColor = this.value;
+      cvDarkColor   = '#0b1628';
+      container.querySelectorAll('.color-swatch').forEach(function(s) { s.classList.remove('active'); });
+      applyCustomStyles();
+      renderCV();
+    });
+    customInput.addEventListener('change', function() { scheduleSave(); });
+  }
+}
+
+/* ══════════════════════════════════════════════
+   RENDER FONT PICKER
+══════════════════════════════════════════════ */
+function renderFontPicker() {
+  var container = document.getElementById('fontPicker');
+  if (!container) return;
+
+  container.innerHTML = CV_FONTS.map(function(f) {
+    return '<button class="font-btn' + (f.id === cvFontId ? ' active' : '') + '" ' +
+      'data-font-id="' + f.id + '" ' +
+      'style="font-family:' + f.family + '">' +
+      t(f.labelKey) +
+    '</button>';
+  }).join('');
+
+  container.querySelectorAll('.font-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id  = btn.dataset.fontId;
+      var fnt = CV_FONTS.find(function(f) { return f.id === id; });
+      if (!fnt) return;
+      cvFontId     = fnt.id;
+      cvFontFamily = fnt.family;
+      loadFont(fnt);
+      container.querySelectorAll('.font-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      applyCustomStyles();
+      renderCV();
+      scheduleSave();
+    });
+  });
+}
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+function initCustomize() {
+  renderColorPalette();
+  renderFontPicker();
+  applyCustomStyles();
+}
+
+/* ══════════════════════════════════════════════
+   SAVE / RESTORE customization
+══════════════════════════════════════════════ */
+function getCustomizeState() {
+  return {
+    colorId:     cvColorId,
+    accentColor: cvAccentColor,
+    darkColor:   cvDarkColor,
+    fontId:      cvFontId,
+    fontFamily:  cvFontFamily
+  };
+}
+
+function restoreCustomizeState(state) {
+  if (!state) return;
+  if (state.colorId)     cvColorId     = state.colorId;
+  if (state.accentColor) cvAccentColor = state.accentColor;
+  if (state.darkColor)   cvDarkColor   = state.darkColor;
+  if (state.fontId)      cvFontId      = state.fontId;
+  if (state.fontFamily)  cvFontFamily  = state.fontFamily;
+  // Load font if needed
+  var fnt = CV_FONTS.find(function(f) { return f.id === cvFontId; });
+  if (fnt) loadFont(fnt);
+  applyCustomStyles();
+  renderColorPalette();
+  renderFontPicker();
+}

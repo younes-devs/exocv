@@ -1,0 +1,52 @@
+# ══════════════════════════════════════════════════
+# ExoCV — .gitignore
+# ══════════════════════════════════════════════════
+
+# ── Dépendances Node.js ────────────────────────────
+node_modules/
+server/node_modules/
+
+# ── Variables d'environnement (SECRETS) ───────────
+.env
+server/.env
+server/.env.railway
+*.env.local
+*.env.production
+
+# ── Logs serveur ──────────────────────────────────
+*.log
+*.err
+server/server.log
+server/server.err
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Cache & builds ────────────────────────────────
+.cache/
+dist/
+build/
+.next/
+
+# ── OS ────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ── Éditeurs ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Claude Code (session locale) ──────────────────
+.claude/
+
+# ── Puppeteer cache ───────────────────────────────
+server/.cache/
+.local-chromium/

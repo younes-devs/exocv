@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ExoCV — Page introuvable</title>
+  <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--gold:#c8922a;--gold-lt:#e8b84b;--gold-dim:rgba(200,146,42,.18);--gold-pale:rgba(200,146,42,.07);--muted:#8892b0;--text:#e8eaf0;--ink:#0c0f1a;--ink-2:#141826;--border:rgba(255,255,255,.1)}
+    html{font-family:'Epilogue',sans-serif;background:var(--ink);color:var(--text);min-height:100vh}
+    body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;position:relative;overflow:hidden}
+
+    /* Orbs */
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+    .orb-1{width:500px;height:500px;background:rgba(200,146,42,.08);top:-100px;left:-150px}
+    .orb-2{width:400px;height:400px;background:rgba(108,63,197,.07);bottom:-80px;right:-100px}
+
+    /* Logo */
+    .logo{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--text);text-decoration:none}
+    .logo strong{color:var(--gold)}
+
+    /* 404 number */
+    .num{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(7rem,20vw,14rem);
+      font-weight:700;line-height:1;
+      color:transparent;
+      background:linear-gradient(135deg,var(--gold-dim),var(--gold-pale));
+      -webkit-background-clip:text;background-clip:text;
+      border:none;
+      position:relative;z-index:1;
+      animation:float 4s ease-in-out infinite;
+      letter-spacing:-.04em;
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+    .title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;
+      margin-bottom:12px;position:relative;z-index:1;
+    }
+    .sub{font-size:.9rem;color:var(--muted);line-height:1.7;max-width:400px;margin:0 auto 36px;position:relative;z-index:1}
+
+    .actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+    .btn-home{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:13px 28px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+      color:var(--ink);border:none;border-radius:10px;
+      font-family:'Epilogue',sans-serif;font-size:.9rem;font-weight:700;
+      cursor:pointer;text-decoration:none;transition:all .2s;
+    }
+    .btn-home:hover{opacity:.9;transform:translateY(-2px)}
+    .btn-back{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:12px 24px;background:none;border:1px solid var(--border);border-radius:10px;
+      color:var(--muted);font-family:'Epilogue',sans-serif;font-size:.9rem;font-weight:600;
+      cursor:pointer;text-decoration:none;transition:all .2s;
+    }
+    .btn-back:hover{border-color:var(--gold);color:var(--gold)}
+
+    .gem{color:var(--gold);font-size:2rem;margin-bottom:16px;display:block;animation:float 4s .5s ease-in-out infinite}
+
+    /* Light mode */
+    html[data-theme="light"]{--gold:#6d28d9;--gold-lt:#7c3aed;--gold-dim:rgba(108,63,197,.18);--gold-pale:rgba(108,63,197,.07);--muted:rgba(15,23,42,.45);--text:#0d1117;--ink:#f4f6fb;--ink-2:#ffffff;--border:rgba(15,23,42,.09)}
+    html[data-theme="light"] body{background:#f4f6fb;color:#0d1117}
+    html[data-theme="light"] .orb-1{background:rgba(108,63,197,.06)}
+    html[data-theme="light"] .orb-2{background:rgba(90,50,163,.05)}
+    html[data-theme="light"] .logo{color:#0d1117}
+    html[data-theme="light"] .title{color:#0d1117}
+    html[data-theme="light"] .btn-home{background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#fff}
+    html[data-theme="light"] .btn-back{border-color:rgba(15,23,42,.15);color:rgba(15,23,42,.5)}
+    html[data-theme="light"] .btn-back:hover{border-color:#6d28d9;color:#6d28d9}
+  </style>
+  <script src="security-frontend.js"></script>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <a href="index.html" class="logo">Exo<b>CV</b></a>
+  <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Mode clair" aria-label="Mode clair" style="position:absolute;top:20px;right:24px;z-index:10">
+    <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+
+  <span class="gem">◈</span>
+  <div class="num">404</div>
+  <h1 class="title" data-i18n="404.title">Page introuvable</h1>
+  <p class="sub" data-i18n="404.sub">La page que vous cherchez n'existe pas ou a été déplacée. Pas de panique — votre CV vous attend.</p>
+
+  <div class="actions">
+    <a href="index.html" class="btn-home">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="404.home">Retour à l'accueil</span>
+    </a>
+    <a href="ai-cv-builder.html" class="btn-back">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
+      <span data-i18n="404.cv">Créer mon CV</span>
+    </a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connexion & Inscription | ExoCV — Accès Gratuit</title>
+  <meta name="description" content="Connectez-vous ou créez votre compte ExoCV gratuit. Sauvegardez vos CVs, accédez à l'IA et téléchargez en PDF depuis n'importe quel appareil."/>
+  <meta name="robots" content="noindex, follow"/>
+  <link rel="canonical" href="https://exocv.com/login.html"/>
+  <meta property="og:title"       content="Connexion — ExoCV"/>
+  <meta property="og:description" content="Accédez à votre espace ExoCV pour gérer vos CVs professionnels."/>
+  <meta property="og:url"         content="https://exocv.com/login.html"/>
+  <meta property="og:site_name"   content="ExoCV"/>
+  <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    /* ══════════════════════════════════════════════════════════
+       RESET & VARIABLES
+    ══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #07090f;
+      --ink-2:     #0f1117;
+      --ink-3:     #161b28;
+      --ink-4:     #1e2438;
+      --gold:      #c8922a;
+      --gold-lt:   #e8b84b;
+      --gold-dim:  rgba(200,146,42,.2);
+      --gold-pale: rgba(200,146,42,.07);
+      --muted:     #8892b0;
+      --text:      #e8eaf0;
+      --border:    rgba(255,255,255,.09);
+      --border-2:  rgba(255,255,255,.05);
+      --r:         10px;
+      --r2:        16px;
+    }
+
+    html {
+      font-family: 'Epilogue', sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       LAYOUT — Écran partagé gauche/droite
+    ══════════════════════════════════════════════════════════ */
+    body {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 520px;
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       PANNEAU GAUCHE — Pitch produit
+    ───────────────────────────────────────────────────────── */
+    .left {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0a0c16 0%, #0e1220 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 52px;
+      min-height: 100vh;
+    }
+
+    /* Orbs de lumière animés */
+    .left-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: orbFloat 9s ease-in-out infinite;
+    }
+    .left-orb-1 {
+      width: 480px;
+      height: 480px;
+      background: rgba(200,146,42,.1);
+      top: -80px;
+      left: -120px;
+    }
+    .left-orb-2 {
+      width: 320px;
+      height: 320px;
+      background: rgba(108,63,197,.1);
+      bottom: -40px;
+      right: -80px;
+      animation-delay: -2s;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0); }
+      50%       { transform: translate(16px, -24px); }
+    }
+
+    /* Grille de fond subtile */
+    .left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,146,42,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,146,42,.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 70% 70% at 40% 40%, black 30%, transparent 80%);
+    }
+
+    /* Logo */
+    .left-logo {
+      position: relative;
+      z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .left-logo-gem {
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(200,146,42,.6));
+    }
+    .left-logo strong { color: var(--gold-lt); }
+
+    /* Corps central du panneau gauche */
+    .left-body {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    /* Badge "Gratuit pour commencer" */
+    .left-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-pale);
+      border: 1px solid var(--gold-dim);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      width: fit-content;
+    }
+    .left-tag-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .4; }
+    }
+
+    /* Titre principal */
+    .left-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      margin-bottom: 20px;
+    }
+    .left-title em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+
+    /* Sous-titre */
+    .left-sub {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 380px;
+    }
+
+    /* Liste des avantages */
+    .left-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .left-perk {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .83rem;
+      color: var(--muted);
+    }
+    .left-perk-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--gold-pale);
+      border: 1px solid var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Bas de page gauche */
+    .left-bottom {
+      position: relative;
+      z-index: 1;
+      font-size: .72rem;
+      color: rgba(136,146,176,.35);
+    }
+    .left-bottom a {
+      color: rgba(200,146,42,.5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .left-bottom a:hover { color: var(--gold); }
+
+    /* ─────────────────────────────────────────────────────────
+       PANNEAU DROIT — Formulaire
+    ───────────────────────────────────────────────────────── */
+    .right {
+      background: var(--ink-2);
+      border-left: 1px solid var(--border-2);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* En-tête du panneau droit */
+    .right-header {
+      padding: 24px 40px;
+      border-bottom: 1px solid var(--border-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .right-header-title {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .right-header-back {
+      font-size: .78rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color .2s;
+    }
+    .right-header-back:hover { color: var(--gold); }
+
+    /* Corps du formulaire */
+    .right-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       ONGLETS LOGIN / REGISTER
+    ══════════════════════════════════════════════════════════ */
+    .auth-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 32px;
+      background: var(--ink-3);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-2);
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 9px;
+      border: none;
+      background: none;
+      font-family: 'Epilogue', sans-serif;
+      font-size: .83rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .auth-tab.active {
+      background: var(--ink-4);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       FORMULAIRES
+    ══════════════════════════════════════════════════════════ */
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .auth-form[hidden] { display: none; }
+
+    /* Groupe champ + label */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Champ de saisie */
+    .form-input {
+      background: var(--ink-3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .88rem;
+      outline: none;
+      transition: all .2s;
+      width: 100%;
+    }
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200,146,42,.1);
+    }
+    .form-input::placeholder { color: rgba(136,146,176,.3); }
+
+    /* Wrapper input + bouton œil */
+    .input-wrap { position: relative; }
+
+    .btn-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px;
+      transition: color .2s;
+    }
+    .btn-eye:hover { color: var(--gold); }
+
+    /* Barre de force du mot de passe */
+    .pwd-strength {
+      display: flex;
+      gap: 3px;
+      margin-top: 7px;
+    }
+    .pwd-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--ink-4);
+      transition: background .3s;
+    }
+    .pwd-bar.weak   { background: #e05c5c; }
+    .pwd-bar.medium { background: #e8a84b; }
+    .pwd-bar.strong { background: #5cb85c; }
+    .pwd-hint {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Checkbox */
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: .8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .form-check input[type="checkbox"] {
+      accent-color: var(--gold);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .form-check a { color: var(--gold); text-decoration: none; }
+    .form-check a:hover { text-decoration: underline; }
+
+    /* Lien "Mot de passe oublié" */
+    .forgot-link {
+      font-size: .75rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .forgot-link:hover { color: var(--gold); }
+
+    /* Message d'alerte */
+    .auth-alert {
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: .8rem;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp .25s ease;
+    }
+    .auth-alert.err {
+      background: rgba(224,92,92,.08);
+      border: 1px solid rgba(224,92,92,.2);
+      color: #fca5a5;
+      display: flex;
+    }
+    .auth-alert.ok {
+      background: rgba(92,184,92,.08);
+      border: 1px solid rgba(92,184,92,.2);
+      color: #6ee7b7;
+      display: flex;
+    }
+    .auth-alert.info {
+      background: var(--gold-pale);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      display: flex;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(-5px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Bouton de soumission */
+    .btn-auth {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      color: var(--ink);
+      border: none;
+      border-radius: var(--r);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: .02em;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-auth:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(200,146,42,.35);
+    }
+    .btn-auth:active { transform: none; }
+    .btn-auth:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    /* Spinner de chargement */
+    .btn-auth .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(0,0,0,.2);
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .btn-auth.loading .spinner  { display: block; }
+    .btn-auth.loading .btn-text { opacity: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Bouton Google OAuth ── */
+    .btn-google {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, transform .1s;
+      text-decoration: none;
+    }
+    .btn-google:hover {
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.2);
+      transform: translateY(-1px);
+    }
+    .btn-google:active { transform: translateY(0); }
+    .btn-google svg { flex-shrink: 0; }
+    html[data-theme="light"] .btn-google {
+      border-color: rgba(15,23,42,.15);
+      color: #0f172a;
+    }
+    html[data-theme="light"] .btn-google:hover {
+      background: rgba(15,23,42,.04);
+      border-color: rgba(15,23,42,.25);
+    }
+
+    /* Séparateur "ou" */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Lien de basculement login/register */
+    .switch-hint {
+      text-align: center;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .switch-hint a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .switch-hint a:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════════════════════
+       ÉTAT : VÉRIFICATION EMAIL EN ATTENTE
+    ══════════════════════════════════════════════════════════ */
+    .verify-state {
+      text-align: center;
+      display: none;
+      padding: 8px 0 12px;
+    }
+    .verify-state.visible { display: block; }
+
+    .verify-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gold-pale);
+      border: 1px solid var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--gold);
+    }
+    .verify-state h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .verify-state p {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .verify-email-hl {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .btn-resend {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 8px 18px;
+      color: var(--muted);
+      font-size: .78rem;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'Epilogue', sans-serif;
+    }
+    .btn-resend:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-resend:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ══════════════════════════════════════════════════════════
+       TOASTS
+    ══════════════════════════════════════════════════════════ */
+    #toasts {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: .8rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,.5);
+      animation: fadeUp .3s ease;
+    }
+    .toast.ok  { background: #1a3a1e; border: 1px solid #2d5a2d; color: #80c880; }
+    .toast.err { background: #3a1a1e; border: 1px solid #5a2d2d; color: #f08080; }
+
+    /* ══════════════════════════════════════════════════════════
+       RESPONSIVE MOBILE
+    ══════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+      /* Sur mobile : formulaire en premier, texte marketing en dessous */
+      .right { order: -1; border-left: none; }
+      .left  { order: 0; min-height: auto; padding: 28px 24px 32px; border-top: 1px solid var(--border-2); }
+      .left-perks { display: none; }
+      .left-title { font-size: 1.8rem; }
+      .right-body { padding: 28px 24px; }
+      .right-header { padding: 16px 24px; }
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       LIGHT MODE — Minimalist Gradient SaaS
+    ══════════════════════════════════════════════════════════ */
+    html[data-theme="light"] {
+      --ink:       #f4f6fb;
+      --ink-2:     #ffffff;
+      --ink-3:     #f1f4fa;
+      --ink-4:     #e6eaf5;
+      --gold:      #6d28d9;
+      --gold-lt:   #7c3aed;
+      --gold-dim:  rgba(108,63,197,.18);
+      --gold-pale: rgba(108,63,197,.07);
+      --muted:     rgba(15,23,42,.45);
+      --text:      #0d1117;
+      --border:    rgba(15,23,42,.09);
+      --border-2:  rgba(15,23,42,.05);
+    }
+    html[data-theme="light"] html { background: #f4f6fb; color: #0d1117; }
+    html[data-theme="light"] .left {
+      background: linear-gradient(160deg, #eef1f8 0%, #e8ecf6 100%);
+      border-right: 1px solid rgba(15,23,42,.07);
+    }
+    html[data-theme="light"] .left::before {
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(108,63,197,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 0% 100%, rgba(90,50,163,.05) 0%, transparent 60%);
+    }
+    html[data-theme="light"] .left-logo strong { color: #6d28d9; }
+    html[data-theme="light"] .left-tag {
+      background: rgba(108,63,197,.08);
+      border-color: rgba(108,63,197,.2);
+      color: #6d28d9;
+    }
+    html[data-theme="light"] .left-title { color: #0d1117; }
+    html[data-theme="light"] .left-sub { color: rgba(15,23,42,.55); }
+    html[data-theme="light"] .perk-item { color: rgba(15,23,42,.65); }
+    html[data-theme="light"] .perk-check {
+      background: rgba(108,63,197,.1);
+      color: #6d28d9;
+    }
+    html[data-theme="light"] .left-footer { color: rgba(15,23,42,.35); }
+    html[data-theme="light"] .right {
+      background: #ffffff;
+      border-left: 1px solid rgba(15,23,42,.07);
+    }
+    html[data-theme="light"] .right-header {
+      border-bottom-color: rgba(15,23,42,.07);
+    }
+    html[data-theme="light"] .right-header-title { color: #0d1117; }
+    html[data-theme="light"] .right-header-back {
+      color: rgba(15,23,42,.45);
+    }
+    html[data-theme="light"] .right-header-back:hover { color: #6d28d9; }
+    html[data-theme="light"] .tab-btn {
+      color: rgba(15,23,42,.45);
+      border-bottom-color: transparent;
+    }
+    html[data-theme="light"] .tab-btn.active {
+      color: #6d28d9;
+      border-bottom-color: #6d28d9;
+    }
+    html[data-theme="light"] .field-label { color: rgba(15,23,42,.6); }
+    html[data-theme="light"] .field-input {
+      background: #f4f6fb;
+      border-color: rgba(15,23,42,.12);
+      color: #0d1117;
+    }
+    html[data-theme="light"] .field-input:focus {
+      border-color: #6d28d9;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(108,63,197,.1);
+    }
+    html[data-theme="light"] .field-input::placeholder { color: rgba(15,23,42,.3); }
+    html[data-theme="light"] .field-hint { color: rgba(15,23,42,.4); }
+    html[data-theme="light"] .btn-submit {
+      background: linear-gradient(135deg, #6d28d9 0%, #9b6dff 100%);
+    }
+    html[data-theme="light"] .divider-text { color: rgba(15,23,42,.35); }
+    html[data-theme="light"] .divider-line { background: rgba(15,23,42,.1); }
+    html[data-theme="light"] .forgot-link { color: rgba(15,23,42,.4); }
+    html[data-theme="light"] .forgot-link:hover { color: #6d28d9; }
+    html[data-theme="light"] .auth-error {
+      background: rgba(198,40,40,.06);
+      border-color: rgba(198,40,40,.2);
+      color: #c62828;
+    }
+    html[data-theme="light"] .auth-success {
+      background: rgba(46,125,50,.06);
+      border-color: rgba(46,125,50,.2);
+      color: #2e7d32;
+    }
+  </style>
+  <script src="theme.js"></script>
+</head>
+<body>
+
+<!-- ══ PANNEAU GAUCHE ══ -->
+<div class="left">
+  <div class="left-orb left-orb-1"></div>
+  <div class="left-orb left-orb-2"></div>
+
+  <a href="index.html" class="left-logo">
+    <span class="left-logo-gem">◈</span>
+    Exo<b>CV</b>
+  </a>
+
+  <div class="left-body">
+
+    <div class="left-tag">
+      <span class="left-tag-dot"></span>
+      <span data-i18n="auth.left.tag">Gratuit pour commencer</span>
+    </div>
+
+    <h1 class="left-title">
+      Votre carrière mérite<br/>
+      un CV qui <em>performe</em>
+    </h1>
+
+    <p class="left-sub">
+      Rejoignez ExoCV et créez un CV optimisé ATS en quelques minutes.
+      Premier CV avec amélioration IA offert.
+    </p>
+
+    <div class="left-perks">
+
+      <div class="left-perk">
+        <div class="left-perk-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <span>
+          <strong style="color:var(--text)">ATS optimisé</strong>
+          — passe les filtres automatiques
+        </span>
+      </div>
+
+      <div class="left-perk">
+        <div class="left-perk-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <span>
+          <strong style="color:var(--text)">IA GPT-4o</strong>
+          — améliore votre CV pour chaque offre
+        </span>
+      </div>
+
+      <div class="left-perk">
+        <div class="left-perk-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+          </svg>
+        </div>
+        <span>
+          <strong style="color:var(--text)">Sync cloud</strong>
+          — vos CV sur tous vos appareils
+        </span>
+      </div>
+
+      <div class="left-perk">
+        <div class="left-perk-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <span>
+          <strong style="color:var(--text)">PDF haute qualité</strong>
+          — 6 templates professionnels
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="left-bottom">
+    Connexion sécurisée SSL ·
+    <a href="legal.html">CGU</a> ·
+    <a href="legal.html#privacy">Confidentialité</a>
+  </div>
+</div>
+
+<!-- ══ PANNEAU DROIT ══ -->
+<div class="right">
+
+  <div class="right-header">
+    <span class="right-header-title" id="rightHeaderTitle">Connexion</span>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Mode clair" aria-label="Mode clair">
+        <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a href="ai-cv-builder.html" class="right-header-back">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Retour au générateur
+      </a>
+    </div>
+  </div>
+
+  <div class="right-body">
+
+    <!-- ── État : Email en attente de vérification ── -->
+    <div class="verify-state" id="verifyState">
+      <div class="verify-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <h2 data-i18n="auth.verify.title">Vérifiez votre email</h2>
+      <p>
+        Un lien de confirmation a été envoyé à<br/>
+        <span class="verify-email-hl" id="verifyEmailDisplay"></span>
+      </p>
+      <p style="font-size:.75rem; margin-bottom:20px; color:rgba(136,146,176,.6)">
+        Vérifiez vos spams si vous ne le trouvez pas.
+      </p>
+      <button class="btn-resend" id="btnResend" onclick="resendVerification()">
+        Renvoyer l'email
+      </button>
+      <div style="margin-top:16px">
+        <a href="#" onclick="switchTab('login'); return false;"
+           style="font-size:.78rem; color:var(--muted); text-decoration:none;">
+          ← Retour à la connexion
+        </a>
+      </div>
+    </div>
+
+    <!-- ── Onglets ── -->
+    <div class="auth-tabs" id="authTabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')" data-i18n="auth.tab.login">
+        Se connecter
+      </button>
+      <button class="auth-tab" id="tabRegister" onclick="switchTab('register')" data-i18n="auth.tab.register">
+        Créer un compte
+      </button>
+    </div>
+
+    <!-- ── Formulaire : Connexion ── -->
+    <form class="auth-form" id="formLogin" onsubmit="handleLogin(event)">
+
+      <div class="auth-alert" id="loginAlert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="loginEmail" data-i18n="auth.label.email">Adresse email</label>
+        <input
+          class="form-input"
+          type="email"
+          id="loginEmail"
+          placeholder="vous@exemple.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <div class="form-label-row">
+          <label class="form-label" for="loginPwd" data-i18n="auth.label.password">Mot de passe</label>
+          <a href="reset-password.html" class="forgot-link" data-i18n="auth.forgot">Oublié ?</a>
+        </div>
+        <div class="input-wrap">
+          <input
+            class="form-input"
+            type="password"
+            id="loginPwd"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="btn-eye" onclick="toggleEye('loginPwd', this)"
+                  aria-label="Afficher le mot de passe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="form-check">
+        <input type="checkbox" id="stayLogged" checked/>
+        <span>Rester connecté <strong>30 jours</strong> — sinon 24h</span>
+      </label>
+
+      <button type="submit" class="btn-auth" id="btnLogin">
+        <div class="spinner"></div>
+        <span class="btn-text" data-i18n="auth.btn.login">Se connecter</span>
+      </button>
+
+      <div class="divider">ou</div>
+
+      <a class="btn-google" id="btnGoogleLogin" href="#">
+        <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          <path fill="none" d="M0 0h48v48H0z"/>
+        </svg>
+        <span data-i18n="auth.google.login">Continuer avec Google</span>
+      </a>
+
+      <div class="switch-hint">
+        <span data-i18n="auth.switch.register">Pas encore de compte ?</span>
+        <a href="#" onclick="switchTab('register'); return false;" data-i18n="auth.switch.signup">
+          Créer un compte gratuit
+        </a>
+      </div>
+
+    </form>
+
+    <!-- ── Formulaire : Inscription ── -->
+    <form class="auth-form" id="formRegister" hidden onsubmit="handleRegister(event)">
+
+      <div class="auth-alert" id="registerAlert"></div>
+
+      <div class="form-group">
+        <label class="form-label" for="regEmail">Adresse email</label>
+        <input
+          class="form-input"
+          type="email"
+          id="regEmail"
+          placeholder="vous@exemple.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regPwd">Mot de passe</label>
+        <div class="input-wrap">
+          <input
+            class="form-input"
+            type="password"
+            id="regPwd"
+            placeholder="8 caractères minimum"
+            autocomplete="new-password"
+            required
+            oninput="checkPwdStrength(this.value)"
+          />
+          <button type="button" class="btn-eye" onclick="toggleEye('regPwd', this)"
+                  aria-label="Afficher le mot de passe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="pwd-strength">
+          <div class="pwd-bar" id="pwdBar1"></div>
+          <div class="pwd-bar" id="pwdBar2"></div>
+          <div class="pwd-bar" id="pwdBar3"></div>
+        </div>
+        <div class="pwd-hint" id="pwdHint"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regPwd2" data-i18n="auth.label.confirm">Confirmer le mot de passe</label>
+        <div class="input-wrap">
+          <input
+            class="form-input"
+            type="password"
+            id="regPwd2"
+            placeholder="••••••••"
+            autocomplete="new-password"
+            required
+          />
+          <button type="button" class="btn-eye" onclick="toggleEye('regPwd2', this)"
+                  aria-label="Afficher le mot de passe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <label class="form-check">
+        <input type="checkbox" id="regTerms" required/>
+        <span>
+          J'accepte les <a href="legal.html">CGU</a> et la
+          <a href="legal.html#privacy">politique de confidentialité</a>
+        </span>
+      </label>
+
+      <button type="submit" class="btn-auth" id="btnRegister">
+        <div class="spinner"></div>
+        <span class="btn-text" data-i18n="auth.btn.register">Créer mon compte gratuit</span>
+      </button>
+
+      <div class="divider">ou</div>
+
+      <a class="btn-google" id="btnGoogleRegister" href="#">
+        <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          <path fill="none" d="M0 0h48v48H0z"/>
+        </svg>
+        <span data-i18n="auth.google.register">S'inscrire avec Google</span>
+      </a>
+
+      <div class="switch-hint">
+        <span data-i18n="auth.switch.login">Déjà un compte ?</span>
+        <a href="#" onclick="switchTab('login'); return false;" data-i18n="auth.switch.signin">Se connecter</a>
+      </div>
+
+    </form>
+
+  </div><!-- /right-body -->
+</div><!-- /right -->
+
+<div id="toasts"></div>
+
+<script src="js/config.js"></script>
+<script src="i18n.js"></script>
+<script src="security-frontend.js"></script>
+<script src="auth.js"></script>
+<script>
+  'use strict';
+
+  var API_BASE = EXOCV_API;
+
+  var pendingEmail = '';
+
+  /* ─────────────────────────────────────────────────────────
+     INITIALISATION
+  ───────────────────────────────────────────────────────── */
+  // ── Boutons Google OAuth : pointer vers le backend Railway ──
+  (function setGoogleLinks() {
+    var return_ = new URLSearchParams(window.location.search).get('return') || 'ai-cv-builder.html';
+    var url = EXOCV_API + '/auth/google?return=' + encodeURIComponent(return_);
+    var btnLogin    = document.getElementById('btnGoogleLogin');
+    var btnRegister = document.getElementById('btnGoogleRegister');
+    if (btnLogin)    btnLogin.href    = url;
+    if (btnRegister) btnRegister.href = url;
+  })();
+
+  (function init() {
+    // Rediriger si déjà connecté et vérifié
+    if (Auth.isLoggedIn() && Auth.isVerified()) {
+      window.location.href = Auth.getReturnUrl();
+      return;
+    }
+
+    // Détecter un token de vérification dans l'URL
+    var params = new URLSearchParams(window.location.search);
+    var token  = params.get('token');
+    var mode   = params.get('mode');
+
+    if (token && mode === 'verify') {
+      verifyEmailToken(token);
+    }
+
+    // ── Retour Google OAuth : lire le token depuis le fragment URL ──
+    var hash = window.location.hash;
+    if (hash && hash.includes('google_token=')) {
+      var googleToken = hash.replace(/.*google_token=/, '').split('&')[0];
+      var returnParam = params.get('return') || 'ai-cv-builder.html';
+      if (googleToken) {
+        // Vérifier le token en appelant /auth/me
+        fetch(API_BASE + '/auth/me', {
+          headers: { 'Authorization': 'Bearer ' + googleToken }
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.user) {
+            Auth.saveSession(googleToken, data.user);
+            // Nettoyer l'URL (retirer le fragment)
+            history.replaceState(null, '', window.location.pathname + window.location.search.replace(/[?&]google_ok=1/, '').replace(/[?&]return=[^&]+/, '') || window.location.pathname);
+            window.location.href = decodeURIComponent(returnParam);
+          } else {
+            showAlert('loginAlert', 'Erreur d\'authentification Google. Réessayez.', 'error');
+          }
+        })
+        .catch(function() {
+          showAlert('loginAlert', 'Erreur réseau. Réessayez.', 'error');
+        });
+        return; // Ne pas continuer init pendant la vérification
+      }
+    }
+
+    // ── Erreur Google OAuth ──
+    var googleError = params.get('error');
+    if (googleError) {
+      var msgs = {
+        google_denied:   'Connexion Google annulée.',
+        google_state:    'Session expirée. Réessayez.',
+        google_no_email: 'Impossible de récupérer votre email Google.',
+        google_failed:   'Erreur lors de la connexion Google. Réessayez.'
+      };
+      showAlert('loginAlert', msgs[googleError] || 'Erreur Google OAuth.', 'error');
+    }
+
+    // Afficher le lien dashboard si déjà connecté (non vérifié)
+    var dashLink = document.getElementById('dashLink');
+    if (dashLink && Auth.isLoggedIn()) {
+      dashLink.style.display = 'inline-flex';
+    }
+  })();
+
+  /* ─────────────────────────────────────────────────────────
+     NAVIGATION ENTRE ONGLETS
+  ───────────────────────────────────────────────────────── */
+  function switchTab(tab) {
+    var isLogin = (tab === 'login');
+
+    // Mettre à jour les onglets
+    document.getElementById('tabLogin').classList.toggle('active', isLogin);
+    document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+
+    // Afficher le bon formulaire
+    document.getElementById('formLogin').hidden    = !isLogin;
+    document.getElementById('formRegister').hidden = isLogin;
+
+    // Réinitialiser l'état de vérification
+    document.getElementById('verifyState').classList.remove('visible');
+    document.getElementById('authTabs').style.display = '';
+
+    // Mettre à jour le titre de l'en-tête
+    document.getElementById('rightHeaderTitle').textContent = isLogin
+      ? 'Connexion'
+      : 'Créer un compte';
+
+    clearAlerts();
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     AFFICHAGE DU MOT DE PASSE
+  ───────────────────────────────────────────────────────── */
+  function toggleEye(inputId, btn) {
+    var input  = document.getElementById(inputId);
+    var isPass = (input.type === 'password');
+
+    input.type = isPass ? 'text' : 'password';
+
+    // Changer l'icône selon l'état
+    if (isPass) {
+      btn.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+        '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94' +
+        'M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>' +
+        '<line x1="1" y1="1" x2="23" y2="23"/></svg>';
+    } else {
+      btn.innerHTML =
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+        '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>' +
+        '<circle cx="12" cy="12" r="3"/></svg>';
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     INDICATEUR DE FORCE DU MOT DE PASSE
+  ───────────────────────────────────────────────────────── */
+  function checkPwdStrength(value) {
+    var bar1 = document.getElementById('pwdBar1');
+    var bar2 = document.getElementById('pwdBar2');
+    var bar3 = document.getElementById('pwdBar3');
+    var hint = document.getElementById('pwdHint');
+
+    var score = 0;
+    if (value.length >= 8)                                  score++;
+    if (/[A-Z]/.test(value) && /[a-z]/.test(value))        score++;
+    if (/[0-9]/.test(value) || /[^A-Za-z0-9]/.test(value)) score++;
+
+    var classes = ['', 'weak', 'medium', 'strong'];
+    var labels  = ['', 'Faible', 'Moyen', 'Fort'];
+    var colors  = ['', '#e05c5c', '#e8a84b', '#5cb85c'];
+
+    bar1.className = 'pwd-bar' + (score >= 1 ? ' ' + classes[score] : '');
+    bar2.className = 'pwd-bar' + (score >= 2 ? ' ' + classes[score] : '');
+    bar3.className = 'pwd-bar' + (score >= 3 ? ' ' + classes[score] : '');
+
+    hint.textContent = value.length > 0 ? labels[score] : '';
+    hint.style.color = colors[score] || 'var(--muted)';
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     GESTION DES ALERTES
+  ───────────────────────────────────────────────────────── */
+  function showAlert(id, type, message) {
+    var el = document.getElementById(id);
+    el.className     = 'auth-alert ' + type;
+    el.textContent   = message;
+    el.style.display = 'flex';
+  }
+
+  function clearAlerts() {
+    var alertIds = ['loginAlert', 'registerAlert'];
+    alertIds.forEach(function(id) {
+      document.getElementById(id).style.display = 'none';
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     ÉTAT DE CHARGEMENT DES BOUTONS
+  ───────────────────────────────────────────────────────── */
+  function setLoading(btnId, isLoading) {
+    var btn   = document.getElementById(btnId);
+    btn.disabled = isLoading;
+    btn.classList.toggle('loading', isLoading);
+  }
+
+  /* ─────────────────────────────────────────────────────────
+     TOAST NOTIFICATION
+  ───────────────────────────────────────────────────────── */
+  function showToast(message, type) {
+    var toast         = document.createElement('div');
+    toast.className   = 'toast ' + (type || 'ok');
+    toast.textContent = message;
+    document.getElementById('toasts').appendChild(toast);
+    setTimeout(function() { toast.remove(); }, 3500);
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CONNEXION
+  ═══════════════════════════════════════════════════════════ */
+  async function handleLogin(event) {
+    event.preventDefault();
+    clearAlerts();
+
+    var email      = document.getElementById('loginEmail').value.trim();
+    var password   = document.getElementById('loginPwd').value;
+    var stayLogged = document.getElementById('stayLogged').checked;
+
+    setLoading('btnLogin', true);
+
+    try {
+      var data = await Auth.login(email, password, stayLogged);
+
+      // Erreur d'authentification
+      if (data.error || !data.token) {
+        showAlert('loginAlert', 'err', data.error || 'Identifiants incorrects.');
+        return;
+      }
+
+      // Email non encore vérifié
+      if (!data.user.verified) {
+        pendingEmail = email;
+        document.getElementById('verifyEmailDisplay').textContent = email;
+        document.getElementById('formLogin').hidden         = true;
+        document.getElementById('authTabs').style.display   = 'none';
+        document.getElementById('verifyState').classList.add('visible');
+        return;
+      }
+
+      // Connexion réussie
+      Auth.saveSession(data.token, data.user);
+      showToast('✓ Connexion réussie !', 'ok');
+      setTimeout(function() {
+        window.location.href = Auth.getReturnUrl();
+      }, 700);
+
+    } catch (err) {
+      showAlert('loginAlert', 'err', 'Impossible de joindre le serveur. Vérifiez votre connexion.');
+    } finally {
+      setLoading('btnLogin', false);
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     INSCRIPTION
+  ═══════════════════════════════════════════════════════════ */
+  async function handleRegister(event) {
+    event.preventDefault();
+    clearAlerts();
+
+    var email    = document.getElementById('regEmail').value.trim();
+    var password = document.getElementById('regPwd').value;
+    var confirm  = document.getElementById('regPwd2').value;
+
+    // Validation côté client
+    if (password !== confirm) {
+      showAlert('registerAlert', 'err', 'Les mots de passe ne correspondent pas.');
+      return;
+    }
+    if (password.length < 8) {
+      showAlert('registerAlert', 'err', 'Le mot de passe doit faire au moins 8 caractères.');
+      return;
+    }
+
+    setLoading('btnRegister', true);
+
+    try {
+      var data = await Auth.register(email, password);
+
+      if (data.error) {
+        showAlert('registerAlert', 'err', data.error);
+        return;
+      }
+
+      // Inscription réussie — afficher l'état de vérification email
+      pendingEmail = email;
+      document.getElementById('verifyEmailDisplay').textContent = email;
+      document.getElementById('formRegister').hidden      = true;
+      document.getElementById('authTabs').style.display   = 'none';
+      document.getElementById('verifyState').classList.add('visible');
+
+    } catch (err) {
+      showAlert('registerAlert', 'err', 'Impossible de joindre le serveur. Vérifiez votre connexion.');
+    } finally {
+      setLoading('btnRegister', false);
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     VÉRIFICATION EMAIL (lien reçu par mail)
+  ═══════════════════════════════════════════════════════════ */
+  async function verifyEmailToken(token) {
+    try {
+      var data = await Auth.verifyEmail(token);
+
+      if (data.token && data.user) {
+        Auth.saveSession(data.token, data.user);
+        showToast('✓ Email vérifié ! Bienvenue sur ExoCV.', 'ok');
+        setTimeout(function() {
+          window.location.href = Auth.getReturnUrl();
+        }, 900);
+      } else {
+        showAlert('loginAlert', 'err', data.error || 'Lien invalide ou expiré.');
+      }
+    } catch (err) {
+      showAlert('loginAlert', 'err', 'Erreur lors de la vérification.');
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     RENVOI DE L'EMAIL DE VÉRIFICATION
+  ═══════════════════════════════════════════════════════════ */
+  async function resendVerification() {
+    if (!pendingEmail) return;
+
+    var btn = document.getElementById('btnResend');
+    btn.disabled    = true;
+    btn.textContent = 'Envoi en cours...';
+
+    try {
+      var data = await Auth.resendVerification(pendingEmail);
+
+      if (data.ok) {
+        showToast('✓ Email renvoyé !', 'ok');
+
+        // Cooldown de 60 secondes avant de pouvoir renvoyer
+        var seconds  = 60;
+        var interval = setInterval(function() {
+          seconds--;
+          btn.textContent = 'Renvoyer dans ' + seconds + 's';
+          if (seconds <= 0) {
+            clearInterval(interval);
+            btn.disabled    = false;
+            btn.textContent = "Renvoyer l'email";
+          }
+        }, 1000);
+
+      } else {
+        showToast(data.error || 'Erreur lors du renvoi.', 'err');
+        btn.disabled    = false;
+        btn.textContent = "Renvoyer l'email";
+      }
+    } catch (err) {
+      showToast('Erreur réseau.', 'err');
+      btn.disabled    = false;
+      btn.textContent = "Renvoyer l'email";
+    }
+  }
+</script>
+<script src="support.js"></script>
+
+<style>
+.footer{background:var(--ink-2,#0f1117);border-top:1px solid var(--border-2,rgba(255,255,255,.05));grid-column:1/-1}
+.footer-inner{max-width:1200px;margin:0 auto;padding:64px 2.5rem 48px;display:grid;grid-template-columns:280px 1fr;gap:48px}
+.footer-brand{display:flex;flex-direction:column;gap:16px}
+.footer-tagline{font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.6;max-width:220px}
+.footer-social{display:flex;align-items:center;gap:.5rem;margin-top:4px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.footer-col-title{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);cursor:default;font-family:inherit}
+.ft-chevron{display:none;transition:transform .25s}
+.footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
+.footer-col-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom{border-top:1px solid var(--border-2,rgba(255,255,255,.05));max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
+.footer-bottom-links{display:flex;align-items:center;gap:10px}
+.footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
+.footer-bottom-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
+.social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
+.social-btn:hover{transform:translateY(-3px);color:#fff}
+.social-btn.tiktok:hover{background:#010101;border-color:rgba(255,255,255,.2)}
+.social-btn.instagram:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-color:transparent}
+.social-btn.facebook:hover{background:#1877f2;border-color:transparent}
+.social-btn.linkedin:hover{background:#0a66c2;border-color:transparent}
+@media(max-width:900px){.footer-inner{grid-template-columns:1fr;gap:32px;padding:48px 2rem 32px}.footer-cols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.footer-inner{padding:40px 1.4rem 24px}.footer-cols{grid-template-columns:1fr}.footer-col-title{cursor:pointer;border-top:1px solid var(--border-2,rgba(255,255,255,.05));padding:14px 0}.ft-chevron{display:block}.footer-col-title[aria-expanded="true"] .ft-chevron{transform:rotate(180deg)}.footer-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease}.footer-col-title[aria-expanded="true"]+.footer-col-links{max-height:200px}.footer-bottom{padding:16px 1.4rem;flex-direction:column;align-items:flex-start;gap:6px}}
+html[data-theme="light"] .footer{background:#eef1f8;border-top-color:rgba(15,23,42,.07)}
+html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
+html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
+html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
+html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
+html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
+html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
+html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
+html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
+html[data-theme="light"] .social-btn:hover{color:#0f172a}
+</style>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
+        <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
+        <span>Exo<b>CV</b></span>
+      </a>
+      <p class="footer-tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn tiktok" target="_blank" rel="noopener" title="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.82a4.85 4.85 0 01-1.07-.13z"/></svg></a>
+        <a href="#" class="social-btn instagram" target="_blank" rel="noopener" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="social-btn facebook" target="_blank" rel="noopener" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="social-btn linkedin" target="_blank" rel="noopener" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">Produit<svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="ai-cv-builder.html">Créer un CV</a></li>
+          <li><a href="ai-cv-builder.html">Score CV IA</a></li>
+          <li><a href="ai-cv-builder.html">Lettre de motivation</a></li>
+          <li><a href="interview-prep.html">Préparer mon entretien</a></li>
+          <li><a href="interview-prep.html">Suivi des candidatures</a></li>
+          <li><a href="dashboard.html">Mon tableau de bord</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">Abonnement<svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="pricing.html">Gratuit</a></li>
+          <li><a href="pricing.html">Crédit IA — $2</a></li>
+          <li><a href="pricing.html">Pro — $7/mois</a></li>
+          <li><a href="pricing.html">Max — $12/mois</a></li>
+          <li><a href="pricing.html">Comparer les plans</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">Aide<svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="support.html">Support</a></li>
+          <li><a href="legal.html">CGU</a></li>
+          <li><a href="legal.html#privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 ExoCV. Tous droits réservés.</span>
+    <div class="footer-bottom-links">
+      <a href="legal.html#privacy">Confidentialité</a>
+      <span>·</span>
+      <a href="legal.html">CGU</a>
+    </div>
+  </div>
+</footer>
+<script>
+function ftToggle(btn){if(window.innerWidth>600)return;var e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',!e)}
+</script>
+</body>
+</html>

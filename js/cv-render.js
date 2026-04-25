@@ -1,0 +1,765 @@
+/* ── cv-render.js ── */
+'use strict';
+
+var currentTemplate = 'classic';
+
+// ── DATE FORMAT ───────────────────────────────────────────────
+function fmtDate(s) {
+  if (!s) return '';
+  if (/^\d{4}-\d{2}$/.test(s)) {
+    var parts = s.split('-');
+    var y = parts[0], m = parseInt(parts[1], 10) - 1;
+    var months = {
+      fr: ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+      en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      ar: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+      es: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+      de: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']
+    };
+    return (months[cvLang] || months.fr)[m] + ' ' + y;
+  }
+  return s;
+}
+
+// ── MINI ICONS ────────────────────────────────────────────────
+var ICONS = {
+  email:    '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+  phone:    '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-5.99-5.99 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-.73a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 17z"/></svg>',
+  location: '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  linkedin: '<svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>',
+  globe:    '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>'
+};
+
+// ── COLLECT CV DATA ───────────────────────────────────────────
+function collectCVData() {
+  var f = collectFields();
+  return {
+    firstName: f.firstName,
+    lastName:  f.lastName,
+    jobTitle:  f.jobTitle,
+    email:     f.email,
+    phone:     f.phone,
+    city:      f.city,
+    country:   f.country,
+    linkedin:  f.linkedin,
+    website:   f.website,
+    summary:   f.summary,
+    photo:     (document.getElementById('togglePhoto').checked && photoDataUrl) ? photoDataUrl : null,
+    jobDesc:   (function(){ var el = document.getElementById('jobDesc'); return el ? el.value.trim() : ''; })(),
+    exps:      collectExps(),
+    edus:      collectEdus(),
+    skills:    getTagValues('skillTagsList'),
+    soft:      getTagValues('softTagsList'),
+    langs:     collectLangs(),
+    projs:     collectProjs(),
+    certs:     collectCerts(),
+    hobbies:   getTagValues('hobbiesTagsList')
+  };
+}
+
+function buildContacts(d) {
+  var items = [];
+  if (d.email)   items.push({ icon: 'email',    text: d.email });
+  if (d.phone)   items.push({ icon: 'phone',    text: d.phone });
+  var loc = [d.city, d.country].filter(Boolean).join(', ');
+  if (loc)       items.push({ icon: 'location', text: loc });
+  if (d.linkedin) items.push({ icon: 'linkedin', text: d.linkedin });
+  if (d.website)  items.push({ icon: 'globe',    text: d.website });
+  return items;
+}
+
+// ── RENDER SECTIONS — ATS-optimized semantic HTML ─────────────
+
+function renderExpSection(d, cls, present) {
+  var exps = (d.exps || []).filter(function(e) { return e.pos || e.company; });
+  if (!exps.length) return '';
+  var rows = exps.map(function(e) {
+    var dateStr = (e.start ? fmtDate(e.start) + ' — ' : '') + (e.current ? present : fmtDate(e.end));
+    return '<div class="cv-entry">' +
+      '<div class="cv-entry-head">' +
+        '<h3 class="cv-entry-title">' + (e.pos || '') + '</h3>' +
+        '<span class="cv-entry-date">' + dateStr + '</span>' +
+      '</div>' +
+      (e.company ? '<p class="cv-entry-org">' + e.company + '</p>' : '') +
+      (e.desc    ? '<p class="cv-entry-desc">' + e.desc + '</p>' : '') +
+    '</div>';
+  }).join('');
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvExp') + '</h2>' + rows + '</section>';
+}
+
+function renderEduSection(d, cls) {
+  var edus = (d.edus || []).filter(function(e) { return e.degree || e.school; });
+  if (!edus.length) return '';
+  var rows = edus.map(function(e) {
+    var dateStr = (e.sy || '') + (e.sy && e.ey ? ' — ' : '') + (e.ey || '');
+    return '<div class="cv-entry">' +
+      '<div class="cv-entry-head">' +
+        '<h3 class="cv-entry-title">' + (e.degree || '') + '</h3>' +
+        '<span class="cv-entry-date">' + dateStr + '</span>' +
+      '</div>' +
+      (e.school ? '<p class="cv-entry-org">' + e.school + '</p>' : '') +
+      (e.desc   ? '<p class="cv-entry-desc">' + e.desc + '</p>' : '') +
+    '</div>';
+  }).join('');
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvEdu') + '</h2>' + rows + '</section>';
+}
+
+function renderSkillSection(d) {
+  var html = '';
+  if (d.skills && d.skills.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSkills') + '</h2>' +
+      '<ul class="cv-tags-wrap">' + d.skills.map(function(s) { return '<li class="cv-tag">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  if (d.soft && d.soft.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSoft') + '</h2>' +
+      '<ul class="cv-tags-wrap">' + d.soft.map(function(s) { return '<li class="cv-tag">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  return html;
+}
+
+function getLangLevel(l) {
+  if (l.levelIdx !== undefined && l.levelIdx >= 0) {
+    var levels = (LANG[cvLang] || LANG.fr).levels;
+    return levels[l.levelIdx] || l.level || '';
+  }
+  return l.level || '';
+}
+
+function renderLangSection(d) {
+  var langs = (d.langs || []).filter(function(l) { return l.name; });
+  if (!langs.length) return '';
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvLangs') + '</h2>' +
+    '<ul class="cv-lang-wrap">' + langs.map(function(l) {
+      var lv = getLangLevel(l);
+      return '<li class="cv-lang-item">' + l.name + (lv ? '<span class="cv-lang-level"> — ' + lv + '</span>' : '') + '</li>';
+    }).join('') + '</ul></section>';
+}
+
+function renderProjSection(d) {
+  var projs = (d.projs || []).filter(function(p) { return p.name; });
+  if (!projs.length) return '';
+  var rows = projs.map(function(p) {
+    return '<div class="cv-entry">' +
+      '<div class="cv-entry-head">' +
+        '<h3 class="cv-entry-title">' + p.name + '</h3>' +
+        (p.link ? '<span class="cv-proj-link">' + p.link + '</span>' : '') +
+      '</div>' +
+      (p.tech ? '<p class="cv-entry-org">' + p.tech + '</p>' : '') +
+      (p.desc ? '<p class="cv-entry-desc">' + p.desc + '</p>' : '') +
+    '</div>';
+  }).join('');
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvProjects') + '</h2>' + rows + '</section>';
+}
+
+function renderCertSection(d) {
+  var certs = (d.certs || []).filter(function(c) { return c.name; });
+  if (!certs.length) return '';
+  var rows = certs.map(function(c) {
+    return '<div class="cv-entry">' +
+      '<div class="cv-entry-head">' +
+        '<h3 class="cv-entry-title">' + c.name + '</h3>' +
+        (c.year ? '<span class="cv-entry-date">' + c.year + '</span>' : '') +
+      '</div>' +
+      (c.org ? '<p class="cv-entry-org">' + c.org + (c.certId ? ' · ' + c.certId : '') + '</p>' : '') +
+    '</div>';
+  }).join('');
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvCerts') + '</h2>' + rows + '</section>';
+}
+
+function renderHobbiesSection(d) {
+  var hobbies = (d.hobbies || []);
+  if (!hobbies.length) return '';
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvHobbies') + '</h2>' +
+    '<ul class="cv-tags-wrap">' + hobbies.map(function(h) { return '<li class="cv-tag">' + h + '</li>'; }).join('') + '</ul></section>';
+}
+
+// ── CONTACTS — texte pur + label pour ATS ─────────────────────
+function renderContactsATS(contacts) {
+  // Chaque contact = texte lisible, icône SVG cachée via aria-hidden
+  return contacts.map(function(c) {
+    return '<span class="cv-contact-item">' +
+      '<span aria-hidden="true">' + ICONS[c.icon] + '</span>' +
+      ' ' + c.text +
+    '</span>';
+  }).join('');
+}
+
+// ── TEMPLATE: CLASSIC ─────────────────────────────────────────
+function renderClassic(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  return '<div class="cv-paper cv-classic' + rtl + '">' +
+    '<div class="cv-header">' +
+      '<div class="cv-header-row">' +
+        (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '<div>' +
+          '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+          (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+          '<div class="cv-contacts">' +
+            renderContactsATS(contacts) +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cv-body">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-classic', present) +
+      renderEduSection(d, 'cv-classic') +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: MODERN ──────────────────────────────────────────
+function renderModern(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  var sidebar =
+    '<div class="cv-sidebar">' +
+      (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+      '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+      (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+      (contacts.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvContact') + '</div>' +
+        contacts.map(function(c) {
+          return '<div class="cv-contact-item"><span aria-hidden="true">' + ICONS[c.icon] + '</span> ' + c.text + '</div>';
+        }).join('') + '</div>' : '') +
+      (d.skills && d.skills.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSkills') + '</div>' +
+        '<ul class="cv-sb-skill-list">' + d.skills.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+      (d.soft && d.soft.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSoft') + '</div>' +
+        '<ul class="cv-sb-skill-list">' + d.soft.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+      ((d.langs || []).filter(function(l){return l.name;}).length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvLangs') + '</div>' +
+        '<ul class="cv-sb-skill-list">' + d.langs.filter(function(l){return l.name;}).map(function(l) {
+          var lv = getLangLevel(l);
+          return '<li class="cv-lang-item"><span>' + l.name + '</span>' + (lv ? '<span class="cv-lang-level"> — ' + lv + '</span>' : '') + '</li>';
+        }).join('') + '</ul></div>' : '') +
+    '</div>';
+
+  var main =
+    '<div class="cv-main">' +
+      (d.summary ? '<div class="cv-summary">' + d.summary + '</div>' : '') +
+      renderExpSection(d, 'cv-modern', present) +
+      renderEduSection(d, 'cv-modern') +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>';
+
+  return '<div class="cv-paper cv-modern-layout' + rtl + '">' + sidebar + main + '</div>';
+}
+
+// ── TEMPLATE: MINIMAL ─────────────────────────────────────────
+function renderMinimal(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  return '<div class="cv-paper cv-minimal-layout' + rtl + '">' +
+    '<div class="cv-header">' +
+      '<div>' +
+        '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+        (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+        '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' +
+      '</div>' +
+      (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+    '</div>' +
+    (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+    renderExpSection(d, 'cv-minimal', present) +
+    renderEduSection(d, 'cv-minimal') +
+    renderSkillSection(d) +
+    renderLangSection(d) +
+    renderProjSection(d) +
+    renderCertSection(d) +
+    renderHobbiesSection(d) +
+  '</div>';
+}
+
+// ── TEMPLATE: EXECUTIVE ───────────────────────────────────────
+function renderExecutive(d) {
+  var rtl      = cvLang === 'ar' ? ' rtl' : '';
+  var present  = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  return '<div class="cv-paper cv-executive' + rtl + '">' +
+    '<div class="cv-header">' +
+      (d.photo ? '<div class="cv-photo-wrap"><img class="cv-photo" src="' + d.photo + '" alt="Photo"/></div>' : '') +
+      '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+      (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+      '<div class="cv-contacts">' +
+        renderContactsATS(contacts) +
+      '</div>' +
+    '</div>' +
+    '<div class="cv-body">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-executive', present) +
+      renderEduSection(d, 'cv-executive') +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: TECH ────────────────────────────────────────────
+function renderTech(d) {
+  var rtl      = cvLang === 'ar' ? ' rtl' : '';
+  var present  = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  // Tech uses pill-style dates — override exp section
+  var exps = (d.exps || []).filter(function(e) { return e.pos || e.company; });
+  var expHTML = '';
+  if (exps.length) {
+    expHTML = '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvExp') + '</h2>' +
+      exps.map(function(e) {
+        var dateStr = (e.start ? fmtDate(e.start) + ' — ' : '') + (e.current ? present : fmtDate(e.end));
+        return '<div class="cv-entry">' +
+          '<div class="cv-entry-head">' +
+            '<h3 class="cv-entry-title">' + (e.pos || '') + '</h3>' +
+            '<span class="cv-entry-date">' + dateStr + '</span>' +
+          '</div>' +
+          (e.company ? '<p class="cv-entry-org">' + e.company + '</p>' : '') +
+          (e.desc ? '<p class="cv-entry-desc">' + e.desc + '</p>' : '') +
+        '</div>';
+      }).join('') + '</section>';
+  }
+
+  return '<div class="cv-paper cv-tech-layout' + rtl + '">' +
+    '<div class="cv-accent-bar"></div>' +
+    '<div class="cv-tech-inner">' +
+      '<div class="cv-header">' +
+        (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '<div>' +
+          '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+          (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+          '<div class="cv-contacts">' +
+            renderContactsATS(contacts) +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      expHTML +
+      renderEduSection(d, 'cv-tech') +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: TIMELINE ────────────────────────────────────────
+function renderTimeline(d) {
+  var rtl      = cvLang === 'ar' ? ' rtl' : '';
+  var present  = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  // Timeline wraps exp & edu entries in a tl-entries container
+  function tlSection(items, titleKey, isTl) {
+    var filtered = items.filter(function(e) { return e.pos || e.company || e.degree || e.school; });
+    if (!filtered.length) return '';
+    var rows = filtered.map(function(e) {
+      var title  = e.pos || e.degree || '';
+      var org    = e.company || e.school || '';
+      var sy     = e.start || e.sy || '';
+      var ey     = e.end || e.ey || '';
+      var curr   = e.current || false;
+      var dateStr = sy ? (fmtDate(sy) || sy) + ' — ' + (curr ? present : (fmtDate(ey) || ey)) : (ey || '');
+      return '<div class="cv-entry">' +
+        '<div class="cv-entry-head">' +
+          '<h3 class="cv-entry-title">' + title + '</h3>' +
+          '<span class="cv-entry-date">' + dateStr + '</span>' +
+        '</div>' +
+        (org ? '<p class="cv-entry-org">' + org + '</p>' : '') +
+        (e.desc ? '<p class="cv-entry-desc">' + e.desc + '</p>' : '') +
+      '</div>';
+    }).join('');
+    return '<section class="cv-section"><h2 class="cv-section-title">' + tc(titleKey) + '</h2>' +
+      (isTl ? '<div class="cv-tl-entries">' + rows + '</div>' : rows) +
+    '</section>';
+  }
+
+  return '<div class="cv-paper cv-timeline-layout' + rtl + '">' +
+    '<div class="cv-header">' +
+      '<div class="cv-header-row">' +
+        (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '<div>' +
+          '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+          (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+          '<div class="cv-contacts">' +
+            renderContactsATS(contacts) +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cv-body">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      tlSection(d.exps || [], 'cvExp', true) +
+      tlSection(d.edus || [], 'cvEdu', true) +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: ELEGANT ─────────────────────────────────────────
+function renderElegant(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  return '<div class="cv-paper cv-elegant' + rtl + '">' +
+    '<div class="cv-header">' +
+      (d.photo ? '<div class="cv-elegant-photo-wrap"><img class="cv-photo" src="' + d.photo + '" alt="Photo"/></div>' : '') +
+      '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+      (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+      '<div class="cv-elegant-rule"><span class="cv-elegant-ornament">◆</span></div>' +
+      (contacts.length ? '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' : '') +
+    '</div>' +
+    '<div class="cv-elegant-body">' +
+      '<div class="cv-elegant-main">' +
+        (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+        renderExpSection(d, 'cv-elegant', present) +
+        renderEduSection(d, 'cv-elegant') +
+        renderProjSection(d) +
+        renderCertSection(d) +
+      '</div>' +
+      '<div class="cv-elegant-aside">' +
+        renderSkillSection(d) +
+        renderLangSection(d) +
+        renderHobbiesSection(d) +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: BOLD ────────────────────────────────────────────
+function renderBold(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  return '<div class="cv-paper cv-bold-layout' + rtl + '">' +
+    '<div class="cv-header">' +
+      '<div class="cv-bold-header-inner">' +
+        (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '<div class="cv-bold-header-text">' +
+          '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+          (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      (contacts.length ? '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' : '') +
+    '</div>' +
+    '<div class="cv-body">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-bold', present) +
+      renderEduSection(d, 'cv-bold') +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: COMPACT ─────────────────────────────────────────
+function renderCompact(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  var exps = (d.exps || []).filter(function(e) { return e.pos || e.company; });
+  var expHTML = '';
+  if (exps.length) {
+    expHTML = '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvExp') + '</h2>' +
+      '<table class="cv-compact-table"><tbody>' +
+      exps.map(function(e) {
+        var dateStr = (e.start ? fmtDate(e.start) + ' – ' : '') + (e.current ? present : fmtDate(e.end));
+        return '<tr class="cv-compact-row">' +
+          '<td class="cv-compact-date">' + dateStr + '</td>' +
+          '<td class="cv-compact-detail">' +
+            '<strong class="cv-entry-title">' + (e.pos || '') + '</strong>' +
+            (e.company ? '<span class="cv-compact-at"> @ ' + e.company + '</span>' : '') +
+            (e.desc ? '<br/><span class="cv-entry-desc">' + e.desc + '</span>' : '') +
+          '</td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table></section>';
+  }
+
+  var edus = (d.edus || []).filter(function(e) { return e.degree || e.school; });
+  var eduHTML = '';
+  if (edus.length) {
+    eduHTML = '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvEdu') + '</h2>' +
+      '<table class="cv-compact-table"><tbody>' +
+      edus.map(function(e) {
+        var dateStr = (e.sy || '') + (e.sy && e.ey ? ' – ' : '') + (e.ey || '');
+        return '<tr class="cv-compact-row">' +
+          '<td class="cv-compact-date">' + dateStr + '</td>' +
+          '<td class="cv-compact-detail">' +
+            '<strong class="cv-entry-title">' + (e.degree || '') + '</strong>' +
+            (e.school ? '<span class="cv-compact-at"> @ ' + e.school + '</span>' : '') +
+            (e.desc ? '<br/><span class="cv-entry-desc">' + e.desc + '</span>' : '') +
+          '</td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table></section>';
+  }
+
+  return '<div class="cv-paper cv-compact-layout' + rtl + '">' +
+    '<div class="cv-header">' +
+      (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+      '<div>' +
+        '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+        (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+        (contacts.length ? '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="cv-body">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      expHTML +
+      eduHTML +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: SPLIT ───────────────────────────────────────────
+function renderSplit(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  var sidebar =
+    '<div class="cv-split-sidebar">' +
+      (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+      (contacts.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvContact') + '</div>' +
+        contacts.map(function(c) {
+          return '<div class="cv-contact-item"><span aria-hidden="true">' + ICONS[c.icon] + '</span> ' + c.text + '</div>';
+        }).join('') + '</div>' : '') +
+      (d.skills && d.skills.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSkills') + '</div>' +
+        '<ul class="cv-sb-skill-list">' + d.skills.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+      (d.soft && d.soft.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSoft') + '</div>' +
+        '<ul class="cv-sb-skill-list">' + d.soft.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+      ((d.langs || []).filter(function(l) { return l.name; }).length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvLangs') + '</div>' +
+        '<ul class="cv-sb-skill-list">' + d.langs.filter(function(l) { return l.name; }).map(function(l) {
+          var lv = getLangLevel(l);
+          return '<li class="cv-lang-item"><span>' + l.name + '</span>' + (lv ? '<span class="cv-lang-level"> — ' + lv + '</span>' : '') + '</li>';
+        }).join('') + '</ul></div>' : '') +
+      (d.hobbies && d.hobbies.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvHobbies') + '</div>' +
+        '<ul class="cv-sb-skill-list">' + d.hobbies.map(function(h) { return '<li class="cv-sb-skill">' + h + '</li>'; }).join('') + '</ul></div>' : '') +
+    '</div>';
+
+  var main =
+    '<div class="cv-split-main">' +
+      '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+      (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-split', present) +
+      renderEduSection(d, 'cv-split') +
+      renderProjSection(d) +
+      renderCertSection(d) +
+    '</div>';
+
+  return '<div class="cv-paper cv-split-layout' + rtl + '">' + main + sidebar + '</div>';
+}
+
+// ── RENDER TO PREVIEW ─────────────────────────────────────────
+function renderCV() {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  var d = collectCVData();
+  var html = '';
+  switch (currentTemplate) {
+    case 'modern':    html = renderModern(d);    break;
+    case 'minimal':   html = renderMinimal(d);   break;
+    case 'executive': html = renderExecutive(d); break;
+    case 'tech':      html = renderTech(d);      break;
+    case 'timeline':  html = renderTimeline(d);  break;
+    case 'elegant':   html = renderElegant(d);   break;
+    case 'bold':      html = renderBold(d);      break;
+    case 'compact':   html = renderCompact(d);   break;
+    case 'split':     html = renderSplit(d);     break;
+    case 'classic':
+    default:          html = renderClassic(d);   break;
+  }
+  container.innerHTML = html;
+}
+
+// ── PDF EXPORT via Puppeteer backend ─────────────────────────
+var _API_BASE   = EXOCV_API;
+var PDF_SERVER = _API_BASE + '/generate-pdf';
+
+function exportPDF() {
+  // Re-render pour avoir le CV à jour
+  renderCV();
+
+  var d    = collectCVData();
+  var name = [(d.firstName || ''), (d.lastName || '')].filter(Boolean).join('_') || 'mon_cv';
+
+  // Récupérer le HTML du CV paper
+  var scaler = document.getElementById('cvPreviewScaler');
+  var cvEl   = scaler ? scaler.querySelector('.cv-paper') : null;
+  if (!cvEl) {
+    showToast(t('msgPdfError'), 'err');
+    return;
+  }
+
+  // Désactiver les boutons
+  var btnCta = document.getElementById('btnPdfCta');
+  var btnTb  = document.getElementById('btnPdfToolbar');
+  if (btnCta) btnCta.disabled = true;
+  if (btnTb)  btnTb.disabled  = true;
+  showToast(t('msgPdfStart'), '', 8000);
+
+  // Récupérer le CSS principal (main.css) + les styles de personnalisation
+  var cssText = '';
+  try {
+    Array.from(document.styleSheets).forEach(function(sheet) {
+      try {
+        if (sheet.href && sheet.href.indexOf('main.css') !== -1) {
+          Array.from(sheet.cssRules).forEach(function(rule) {
+            cssText += rule.cssText + '\n';
+          });
+        }
+      } catch(e) { /* cross-origin, skip */ }
+    });
+    var customStyle = document.getElementById('cv-custom-style');
+    if (customStyle) cssText += '\n' + customStyle.textContent;
+  } catch(e) {
+    console.warn('CSS collection error:', e);
+  }
+
+  // Récupérer la police personnalisée sélectionnée
+  var fontUrl = '';
+  if (typeof CV_FONTS !== 'undefined' && typeof cvFontId !== 'undefined') {
+    var selectedFont = CV_FONTS.find(function(f) { return f.id === cvFontId; });
+    if (selectedFont && selectedFont.url) fontUrl = selectedFont.url;
+  }
+
+  // Préparer le payload
+  var payload = {
+    html:     cvEl.outerHTML,
+    css:      cssText,
+    fontUrl:  fontUrl,
+    filename: name
+  };
+
+  // Envoyer au serveur Puppeteer (avec JWT)
+  var pdfHeaders = { 'Content-Type': 'application/json' };
+  if (typeof Auth !== 'undefined' && Auth.getToken()) {
+    pdfHeaders['Authorization'] = 'Bearer ' + Auth.getToken();
+  }
+  fetch(PDF_SERVER, {
+    method: 'POST',
+    headers: pdfHeaders,
+    body: JSON.stringify(payload)
+  })
+  .then(function(response) {
+    if (!response.ok) {
+      return response.json().then(function(err) {
+        throw new Error(err.error || t('msgServerError'));
+      });
+    }
+    return response.blob();
+  })
+  .then(function(blob) {
+    // Télécharger le PDF
+    var url  = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href     = url;
+    link.download = name + '_CV.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+
+    showToast(t('msgPdfDone'), 'ok');
+    if (btnCta) btnCta.disabled = false;
+    if (btnTb)  btnTb.disabled  = false;
+  })
+  .catch(function(err) {
+    console.error('PDF error:', err);
+    if (err.message.includes('fetch') || err.message.includes('Failed') || err.message.includes('NetworkError')) {
+      showToast(t('msgPdfServerDown'), 'err', 5000);
+      exportPDFFallback(cvEl, name, scaler, btnCta, btnTb);
+    } else if (err.message.toLowerCase().includes('attendez') || err.message.toLowerCase().includes('cooldown') || err.message.includes('10 min')) {
+      showToast('⏱ ' + err.message + ' — ' + t('aiUpgrade'), 'err', 6000);
+      if (btnCta) btnCta.disabled = false;
+      if (btnTb)  btnTb.disabled  = false;
+    } else {
+      showToast(t('msgPdfError') + ' : ' + err.message, 'err');
+      if (btnCta) btnCta.disabled = false;
+      if (btnTb)  btnTb.disabled  = false;
+    }
+  });
+}
+
+// ── FALLBACK : html2pdf si le serveur n'est pas disponible ───
+function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
+  if (typeof html2pdf === 'undefined') {
+    showToast(t('msgPdfError'), 'err');
+    if (btnCta) btnCta.disabled = false;
+    if (btnTb)  btnTb.disabled  = false;
+    return;
+  }
+  var savedTransform = scaler.style.transform;
+  var savedMargin    = scaler.style.marginBottom;
+  scaler.style.transform    = 'none';
+  scaler.style.marginBottom = '0';
+
+  // Auto-fit: zoom down to single A4 page if content overflows
+  var savedZoom = cvEl.style.zoom || '';
+  var paperH = cvEl.scrollHeight;
+  var a4H = 1110; // ~297mm at 96dpi with safety margin
+  if (paperH > a4H) {
+    cvEl.style.zoom = String(a4H / paperH);
+  }
+
+  function restoreStyles() {
+    scaler.style.transform    = savedTransform;
+    scaler.style.marginBottom = savedMargin;
+    cvEl.style.zoom = savedZoom;
+  }
+
+  var opt = {
+    margin:      0,
+    filename:    name + '_CV.pdf',
+    image:       { type: 'jpeg', quality: 0.97 },
+    html2canvas: { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 },
+    jsPDF:       { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  html2pdf().set(opt).from(cvEl).save()
+    .then(function() {
+      restoreStyles();
+      showToast(t('msgPdfDone'), 'ok');
+      if (btnCta) btnCta.disabled = false;
+      if (btnTb)  btnTb.disabled  = false;
+    })
+    .catch(function() {
+      restoreStyles();
+      showToast(t('msgPdfError'), 'err');
+      if (btnCta) btnCta.disabled = false;
+      if (btnTb)  btnTb.disabled  = false;
+    });
+}
+

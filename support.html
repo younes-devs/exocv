@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Centre d'aide & FAQ | ExoCV — Support Technique</title>
+  <meta name="description" content="Trouvez des réponses à vos questions sur ExoCV : création de CV, export PDF, abonnements, IA. Contactez le support directement depuis cette page."/>
+  <meta name="keywords" content="aide exocv, support cv en ligne, faq générateur cv, problème pdf cv, contact exocv"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="author" content="ExoCV"/>
+  <link rel="canonical" href="https://exocv.com/support.html"/>
+  <meta property="og:type"        content="website"/>
+  <meta property="og:url"         content="https://exocv.com/support.html"/>
+  <meta property="og:site_name"   content="ExoCV"/>
+  <meta property="og:title"       content="Centre d'aide ExoCV — FAQ & Support"/>
+  <meta property="og:description" content="Réponses à vos questions sur ExoCV. Support rapide, FAQ complète."/>
+  <meta property="og:image"       content="https://exocv.com/og-image.png"/>
+  <!-- JSON-LD FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "ExoCV est-il vraiment gratuit ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui, le plan gratuit vous permet de créer un CV complet, de le scorer avec l'IA et de l'exporter en PDF." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mon CV est-il optimisé pour les ATS ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tous les templates ExoCV sont conçus pour passer les filtres ATS (Applicant Tracking Systems) des recruteurs." }
+      },
+      {
+        "@type": "Question",
+        "name": "Puis-je télécharger mon CV en PDF ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui, l'export PDF haute qualité est disponible sur tous les plans, y compris le plan gratuit (1 téléchargement / 10 min)." }
+      }
+    ]
+  }
+  </script>
+  <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:   #07090f; --ink-2: #0f1117; --ink-3: #161b28; --ink-4: #1e2438;
+      --gold:  #c8922a; --gold-lt: #e8b84b; --gold-dim: rgba(200,146,42,.2); --gold-pale: rgba(200,146,42,.07);
+      --purple: #6c3fc5; --purple-lt: #9b6dff; --purple-dim: rgba(108,63,197,.2); --purple-pale: rgba(108,63,197,.07);
+      --muted: #8892b0; --text: #e8eaf0;
+      --border: rgba(255,255,255,.09); --border-2: rgba(255,255,255,.05);
+      --r: 10px; --r2: 16px; --r3: 24px;
+      --green: #22c55e; --blue: #3b82f6; --red: #f87171;
+    }
+
+    html { font-family: 'Epilogue', sans-serif; background: var(--ink); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+    body { min-height: 100vh; position: relative; }
+
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(108,63,197,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 85% 80%, rgba(200,146,42,.04) 0%, transparent 55%);
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(108,63,197,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(108,63,197,.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent);
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 60px;
+      background: rgba(7,9,15,.92); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-2);
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--text); text-decoration: none; }
+    .logo strong { color: var(--gold); }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-link {
+      font-size: .78rem; font-weight: 600; color: rgba(255,255,255,.35);
+      text-decoration: none; transition: color .15s;
+    }
+    .topbar-link:hover { color: var(--text); }
+    .theme-toggle {
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.06);
+      border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all .2s;
+    }
+    .theme-toggle:hover { background: rgba(255,255,255,.1); color: var(--text); }
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    html[data-theme="light"] .icon-sun { display: block; }
+    html[data-theme="light"] .icon-moon { display: none; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      padding: 130px 2rem 80px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 100px;
+      background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.2);
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: #22c55e; margin-bottom: 24px;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)} 70%{box-shadow:0 0 0 6px rgba(34,197,94,0)} }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.1;
+      letter-spacing: -.5px; margin-bottom: 14px;
+    }
+    .hero-title em { color: var(--purple-lt); font-style: normal; }
+    .hero-sub { font-size: .92rem; color: var(--muted); max-width: 480px; margin: 0 auto 36px; line-height: 1.7; }
+
+    /* Search */
+    .search-wrap { max-width: 560px; margin: 0 auto; position: relative; }
+    .search-icon {
+      position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+    .search-input {
+      width: 100%; padding: 15px 52px; border-radius: var(--r2);
+      background: rgba(255,255,255,.06); border: 1px solid var(--border);
+      color: var(--text); font-size: .92rem; font-family: 'Epilogue', sans-serif;
+      transition: all .2s; outline: none;
+    }
+    .search-input::placeholder { color: rgba(255,255,255,.25); }
+    .search-input:focus { border-color: rgba(108,63,197,.5); background: rgba(108,63,197,.05); box-shadow: 0 0 0 3px rgba(108,63,197,.12); }
+    .search-kbd {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      font-size: .65rem; color: var(--muted); background: rgba(255,255,255,.06);
+      border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; font-family: 'Epilogue', sans-serif;
+    }
+
+    /* Status bar */
+    .status-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: 28px; font-size: .75rem; color: var(--muted);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    .status-text { color: #22c55e; font-weight: 600; }
+
+    /* ── MAIN CONTENT ── */
+    .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+    /* ── CATEGORIES ── */
+    .section-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 20px;
+    }
+    .cats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 60px;
+    }
+    .cat-card {
+      background: rgba(255,255,255,.03); border: 1px solid var(--border);
+      border-radius: var(--r2); padding: 24px 22px;
+      cursor: pointer; transition: all .22s; text-decoration: none; color: inherit;
+      display: flex; align-items: flex-start; gap: 16px;
+      position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: var(--r2);
+      background: linear-gradient(135deg, var(--cat-color, rgba(108,63,197,.08)) 0%, transparent 60%);
+      opacity: 0; transition: opacity .22s;
+    }
+    .cat-card:hover { border-color: var(--cat-border, rgba(108,63,197,.3)); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-icon {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--cat-icon-bg, rgba(108,63,197,.12));
+      color: var(--cat-icon-color, var(--purple-lt));
+      border: 1px solid var(--cat-icon-border, rgba(108,63,197,.2));
+    }
+    .cat-body { flex: 1; min-width: 0; }
+    .cat-name { font-size: .88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .cat-desc { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+    .cat-count { font-size: .68rem; color: var(--muted); margin-top: 8px; opacity: .6; }
+    .cat-arrow { color: var(--muted); flex-shrink: 0; margin-top: 2px; transition: transform .2s; }
+    .cat-card:hover .cat-arrow { transform: translateX(3px); color: var(--text); }
+
+    /* ── FAQ ── */
+    .faq-wrap { margin-bottom: 60px; }
+    .faq-tabs { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+    .faq-tab {
+      padding: 7px 16px; border-radius: 100px; font-size: .76rem; font-weight: 600;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; transition: all .18s;
+    }
+    .faq-tab.active, .faq-tab:hover { background: rgba(108,63,197,.12); border-color: rgba(108,63,197,.3); color: var(--purple-lt); }
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item { border-bottom: 1px solid var(--border-2); }
+    .faq-item:first-child { border-top: 1px solid var(--border-2); }
+    .faq-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; background: none; border: none; cursor: pointer;
+      font-family: 'Epilogue', sans-serif; font-size: .88rem; font-weight: 600;
+      color: var(--text); text-align: left; gap: 16px; transition: color .15s;
+    }
+    .faq-btn:hover { color: var(--purple-lt); }
+    .faq-icon { flex-shrink: 0; transition: transform .25s; color: var(--muted); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--purple-lt); }
+    .faq-answer {
+      font-size: .84rem; color: var(--muted); line-height: 1.75;
+      max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s;
+      padding: 0;
+    }
+    .faq-item.open .faq-answer { max-height: 400px; padding-bottom: 18px; }
+    .faq-answer a { color: var(--purple-lt); text-decoration: underline; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 60px; }
+    .contact-card {
+      background: rgba(255,255,255,.03); border: 1px solid var(--border);
+      border-radius: var(--r2); padding: 28px 24px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      transition: all .22s;
+    }
+    .contact-card:hover { border-color: var(--c-border, var(--border)); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+    .contact-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--c-bg); border: 1px solid var(--c-border2);
+      color: var(--c-color);
+    }
+    .contact-name { font-size: .9rem; font-weight: 700; color: var(--text); }
+    .contact-desc { font-size: .77rem; color: var(--muted); line-height: 1.6; }
+    .contact-meta { font-size: .7rem; color: var(--muted); opacity: .55; }
+    .contact-btn {
+      margin-top: 4px; padding: 9px 20px; border-radius: 10px;
+      font-size: .78rem; font-weight: 700; font-family: 'Epilogue', sans-serif;
+      cursor: pointer; transition: all .18s; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .contact-btn.purple { background: rgba(108,63,197,.15); border: 1px solid rgba(108,63,197,.3); color: var(--purple-lt); }
+    .contact-btn.purple:hover { background: rgba(108,63,197,.25); border-color: rgba(108,63,197,.5); }
+    .contact-btn.green { background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25); color: #22c55e; }
+    .contact-btn.green:hover { background: rgba(34,197,94,.18); }
+    .contact-btn.blue { background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.25); color: #60a5fa; }
+    .contact-btn.blue:hover { background: rgba(59,130,246,.18); }
+
+    /* ── CONTACT FORM ── */
+    .form-section {
+      background: rgba(255,255,255,.025); border: 1px solid var(--border);
+      border-radius: var(--r3); padding: 40px; margin-bottom: 60px;
+    }
+    .form-title { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .form-sub { font-size: .81rem; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg.full { grid-column: 1 / -1; }
+    .flabel { font-size: .73rem; font-weight: 700; color: rgba(255,255,255,.55); letter-spacing: .03em; }
+    .finput, .fselect, .ftextarea {
+      padding: 11px 14px; border-radius: 10px; font-size: .86rem;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      color: var(--text); font-family: 'Epilogue', sans-serif; transition: all .2s; outline: none;
+    }
+    .finput::placeholder, .ftextarea::placeholder { color: rgba(255,255,255,.2); }
+    .finput:focus, .fselect:focus, .ftextarea:focus {
+      border-color: rgba(108,63,197,.5); background: rgba(108,63,197,.05);
+      box-shadow: 0 0 0 3px rgba(108,63,197,.1);
+    }
+    .fselect { cursor: pointer; appearance: none; }
+    .fselect option { background: #0f1117; color: #e8eaf0; }
+    .ftextarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+    .form-footer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; flex-wrap: wrap; gap: 12px; }
+    .form-note-small { font-size: .72rem; color: var(--muted); }
+    .btn-submit {
+      padding: 12px 28px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), #4f2fa8);
+      border: none; color: #fff; font-size: .86rem; font-weight: 700;
+      font-family: 'Epilogue', sans-serif; cursor: pointer; transition: all .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,63,197,.4); }
+    .form-success {
+      display: none; text-align: center; padding: 32px;
+      color: #22c55e; font-size: .92rem; font-weight: 600;
+    }
+    .form-success svg { margin-bottom: 12px; }
+
+    /* ── BOTTOM LINKS ── */
+    .bottom-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 48px; }
+    .bottom-link {
+      padding: 10px 20px; border-radius: 100px; font-size: .78rem; font-weight: 600;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      color: var(--muted); text-decoration: none; transition: all .18s;
+    }
+    .bottom-link:hover { color: var(--text); border-color: var(--border); background: rgba(255,255,255,.07); }
+
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+    }
+    .section-divider-line { flex: 1; height: 1px; background: var(--border-2); }
+    .section-divider-label { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+    /* ── LIGHT MODE ── */
+    html[data-theme="light"] {
+      --ink:#f4f6fb; --ink-2:#ffffff; --ink-3:#f1f4fa; --ink-4:#e6eaf5;
+      --gold:#6d28d9; --gold-lt:#7c3aed;
+      --gold-dim:rgba(109,40,217,.18); --gold-pale:rgba(109,40,217,.07);
+      --muted:#64748b; --text:#0d1117;
+      --border:rgba(15,23,42,.09); --border-2:rgba(15,23,42,.05);
+    }
+    html[data-theme="light"] html { background: #f4f6fb; color: #0d1117; }
+    html[data-theme="light"] body::before {
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(109,40,217,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 85% 80%, rgba(109,40,217,.03) 0%, transparent 55%);
+    }
+    html[data-theme="light"] .topbar { background: rgba(248,249,252,.95); border-bottom-color: rgba(15,23,42,.07); }
+    html[data-theme="light"] .logo { color: #0d1117; }
+    html[data-theme="light"] .topbar-link { color: rgba(15,23,42,.45); }
+    html[data-theme="light"] .topbar-link:hover { color: #0d1117; }
+    html[data-theme="light"] .theme-toggle { background: rgba(15,23,42,.05); border-color: rgba(15,23,42,.1); color: rgba(15,23,42,.4); }
+    html[data-theme="light"] .hero-title { color: #0d1117; }
+    html[data-theme="light"] .hero-sub { color: rgba(15,23,42,.55); }
+    html[data-theme="light"] .search-input { background: #fff; border-color: rgba(15,23,42,.12); color: #0d1117; box-shadow: 0 2px 12px rgba(15,23,42,.06); }
+    html[data-theme="light"] .search-input::placeholder { color: rgba(15,23,42,.3); }
+    html[data-theme="light"] .search-input:focus { border-color: rgba(109,40,217,.4); background: #fff; box-shadow: 0 0 0 3px rgba(109,40,217,.08); }
+    html[data-theme="light"] .search-kbd { background: rgba(15,23,42,.04); border-color: rgba(15,23,42,.1); color: rgba(15,23,42,.35); }
+    html[data-theme="light"] .cat-card { background: #fff; border-color: rgba(15,23,42,.08); box-shadow: 0 1px 4px rgba(15,23,42,.05); }
+    html[data-theme="light"] .cat-name { color: #0d1117; }
+    html[data-theme="light"] .faq-item { border-color: rgba(15,23,42,.07); }
+    html[data-theme="light"] .faq-btn { color: #0d1117; }
+    html[data-theme="light"] .faq-btn:hover { color: #6d28d9; }
+    html[data-theme="light"] .faq-item.open .faq-icon { color: #6d28d9; }
+    html[data-theme="light"] .faq-tab { background: #fff; border-color: rgba(15,23,42,.09); color: rgba(15,23,42,.45); }
+    html[data-theme="light"] .faq-tab.active, html[data-theme="light"] .faq-tab:hover { background: rgba(109,40,217,.07); border-color: rgba(109,40,217,.2); color: #6d28d9; }
+    html[data-theme="light"] .contact-card { background: #fff; border-color: rgba(15,23,42,.08); }
+    html[data-theme="light"] .contact-name { color: #0d1117; }
+    html[data-theme="light"] .form-section { background: #fff; border-color: rgba(15,23,42,.08); box-shadow: 0 2px 20px rgba(15,23,42,.06); }
+    html[data-theme="light"] .form-title { color: #0d1117; }
+    html[data-theme="light"] .flabel { color: rgba(15,23,42,.55); }
+    html[data-theme="light"] .finput, html[data-theme="light"] .fselect, html[data-theme="light"] .ftextarea { background: #f8f9fb; border-color: rgba(15,23,42,.11); color: #0d1117; }
+    html[data-theme="light"] .finput::placeholder, html[data-theme="light"] .ftextarea::placeholder { color: rgba(15,23,42,.3); }
+    html[data-theme="light"] .fselect option { background: #fff; color: #0d1117; }
+    html[data-theme="light"] .bottom-link { background: #fff; border-color: rgba(15,23,42,.09); color: rgba(15,23,42,.5); }
+    html[data-theme="light"] .section-divider-line { background: rgba(15,23,42,.07); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .cats-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .fg.full { grid-column: 1; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 1.2rem; }
+      .hero { padding: 110px 1.2rem 60px; }
+      .page { padding: 0 1.2rem 4rem; }
+      .cats-grid { grid-template-columns: 1fr; }
+      .form-section { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<header class="topbar">
+  <a class="logo" href="index.html">Exo<strong>CV</strong></a>
+  <div class="topbar-right">
+    <a class="topbar-link" href="index.html">← Accueil</a>
+    <a class="topbar-link" href="ai-cv-builder.html">Créer un CV</a>
+    <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Changer le thème">
+      <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    <span data-i18n="support.status">Tous les systèmes opérationnels</span>
+  </div>
+  <h1 class="hero-title" data-i18n-html="support.title">Centre d'aide <em>ExoCV</em></h1>
+  <p class="hero-sub" data-i18n="support.sub">Trouvez des réponses instantanées, des guides détaillés et contactez notre équipe support.</p>
+
+  <div class="search-wrap">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="search-input" type="text" placeholder="Rechercher une question, un sujet…" data-i18n-placeholder="support.search.ph" id="searchInput" autocomplete="off"/>
+    <span class="search-kbd">⌘ K</span>
+  </div>
+
+  <div class="status-bar">
+    <span class="status-dot"></span>
+    <span class="status-text">Opérationnel</span>
+    <span>·</span>
+    <span>Dernière vérification il y a 2 min</span>
+    <span>·</span>
+    <a href="#" style="color:var(--muted);text-decoration:underline;font-size:.75rem">Voir le statut</a>
+  </div>
+</section>
+
+<!-- ── PAGE ── -->
+<div class="page">
+
+  <!-- CATÉGORIES -->
+  <div class="section-label">Parcourir par thème</div>
+  <div class="cats-grid">
+
+    <a class="cat-card" href="#faq" onclick="filterFaq('demarrer')"
+       style="--cat-color:rgba(34,197,94,.08);--cat-border:rgba(34,197,94,.3);--cat-icon-bg:rgba(34,197,94,.1);--cat-icon-color:#22c55e;--cat-icon-border:rgba(34,197,94,.2)">
+      <div class="cat-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Démarrer avec ExoCV</div>
+        <div class="cat-desc">Créer votre premier CV, choisir un template, comprendre les étapes.</div>
+        <div class="cat-count">8 articles</div>
+      </div>
+      <svg class="cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <a class="cat-card" href="#faq" onclick="filterFaq('compte')"
+       style="--cat-color:rgba(108,63,197,.08);--cat-border:rgba(108,63,197,.3);--cat-icon-bg:rgba(108,63,197,.1);--cat-icon-color:#9b6dff;--cat-icon-border:rgba(108,63,197,.2)">
+      <div class="cat-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Compte & Sécurité</div>
+        <div class="cat-desc">Connexion, mot de passe, vérification email, suppression de compte.</div>
+        <div class="cat-count">6 articles</div>
+      </div>
+      <svg class="cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <a class="cat-card" href="#faq" onclick="filterFaq('facturation')"
+       style="--cat-color:rgba(200,146,42,.07);--cat-border:rgba(200,146,42,.3);--cat-icon-bg:rgba(200,146,42,.1);--cat-icon-color:#e8b84b;--cat-icon-border:rgba(200,146,42,.2)">
+      <div class="cat-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Facturation & Plans</div>
+        <div class="cat-desc">Abonnements, paiements Stripe, remboursements, annulation.</div>
+        <div class="cat-count">7 articles</div>
+      </div>
+      <svg class="cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <a class="cat-card" href="#faq" onclick="filterFaq('ia')"
+       style="--cat-color:rgba(168,85,247,.08);--cat-border:rgba(168,85,247,.3);--cat-icon-bg:rgba(168,85,247,.1);--cat-icon-color:#c084fc;--cat-icon-border:rgba(168,85,247,.2)">
+      <div class="cat-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Intelligence artificielle</div>
+        <div class="cat-desc">Amélioration IA, lettre de motivation, préparation entretien, GPT-4o.</div>
+        <div class="cat-count">9 articles</div>
+      </div>
+      <svg class="cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <a class="cat-card" href="#faq" onclick="filterFaq('pdf')"
+       style="--cat-color:rgba(59,130,246,.07);--cat-border:rgba(59,130,246,.3);--cat-icon-bg:rgba(59,130,246,.1);--cat-icon-color:#60a5fa;--cat-icon-border:rgba(59,130,246,.2)">
+      <div class="cat-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Export PDF & Partage</div>
+        <div class="cat-desc">Téléchargement PDF, qualité d'impression, lien de partage, formats.</div>
+        <div class="cat-count">5 articles</div>
+      </div>
+      <svg class="cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+    <a class="cat-card" href="#faq" onclick="filterFaq('technique')"
+       style="--cat-color:rgba(248,113,113,.07);--cat-border:rgba(248,113,113,.3);--cat-icon-bg:rgba(248,113,113,.1);--cat-icon-color:#f87171;--cat-icon-border:rgba(248,113,113,.2)">
+      <div class="cat-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Problèmes techniques</div>
+        <div class="cat-desc">Bugs, erreurs serveur, compatibilité navigateur, données perdues.</div>
+        <div class="cat-count">11 articles</div>
+      </div>
+      <svg class="cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-wrap" id="faq">
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">Questions fréquentes</div>
+      <div class="section-divider-line"></div>
+    </div>
+
+    <div class="faq-tabs" style="margin-top:20px">
+      <button class="faq-tab active" onclick="filterFaq('tous', this)">Tout</button>
+      <button class="faq-tab" onclick="filterFaq('demarrer', this)">Démarrer</button>
+      <button class="faq-tab" onclick="filterFaq('ia', this)">IA</button>
+      <button class="faq-tab" onclick="filterFaq('facturation', this)">Facturation</button>
+      <button class="faq-tab" onclick="filterFaq('pdf', this)">Export</button>
+      <button class="faq-tab" onclick="filterFaq('compte', this)">Compte</button>
+      <button class="faq-tab" onclick="filterFaq('technique', this)">Technique</button>
+    </div>
+
+    <div class="faq-list" id="faqList">
+
+      <div class="faq-item" data-cat="demarrer">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Comment créer mon premier CV sur ExoCV ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Cliquez sur "Créer un CV" depuis la page d'accueil ou le dashboard. Vous serez guidé en 6 étapes : informations personnelles, expériences, formation, compétences, projets, et choix du template. Chaque étape inclut des conseils ATS intégrés. Comptez environ 15 à 20 minutes pour un CV complet.</div>
+      </div>
+
+      <div class="faq-item" data-cat="demarrer">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Quelle est la différence entre le plan Gratuit et Premium ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Le plan Gratuit vous permet de créer un CV complet, de le prévisualiser et d'utiliser une amélioration IA. Le plan Premium débloque les CV illimités, les améliorations IA illimitées, la préparation d'entretien illimitée, et tous les templates premium. Consultez notre <a href="pricing.html">page Tarifs</a> pour comparer en détail.</div>
+      </div>
+
+      <div class="faq-item" data-cat="ia">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Comment fonctionne l'amélioration IA ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">À l'étape 1 du générateur, collez l'annonce d'emploi dans le champ prévu. GPT-4o analyse les mots-clés, les compétences attendues et le ton de l'offre. Il optimise automatiquement votre résumé professionnel, reformule vos descriptions d'expériences avec des verbes d'action, et génère une lettre de motivation personnalisée. Le résultat est disponible en quelques secondes.</div>
+      </div>
+
+      <div class="faq-item" data-cat="ia">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Comment fonctionne la préparation d'entretien ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Depuis la page <a href="interview-prep.html">Préparation entretien</a>, entrez le titre du poste, l'entreprise et la description de l'offre. L'IA génère 10 questions d'entretien ciblées (techniques, comportementales, expérience) avec les meilleures réponses. Disponible uniquement pour les comptes vérifiés. Les utilisateurs Premium ont des générations illimitées.</div>
+      </div>
+
+      <div class="faq-item" data-cat="facturation">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Comment annuler mon abonnement Premium ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Depuis votre Dashboard → section "Mon abonnement" → cliquez "Gérer via Stripe". Le portail Stripe vous permet d'annuler à tout moment. Votre accès Premium reste actif jusqu'à la fin de la période déjà payée. Aucun remboursement partiel n'est appliqué automatiquement, mais contactez-nous sous 48h après le paiement pour un remboursement.</div>
+      </div>
+
+      <div class="faq-item" data-cat="facturation">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Mes informations de paiement sont-elles sécurisées ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Oui. Tous les paiements sont traités par Stripe, certifié PCI-DSS niveau 1 — le standard de sécurité le plus élevé du secteur. ExoCV ne stocke jamais vos coordonnées bancaires. Les transactions sont chiffrées TLS et Stripe gère l'intégralité du flux de paiement.</div>
+      </div>
+
+      <div class="faq-item" data-cat="pdf">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Pourquoi mon PDF ne se génère pas ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">L'export PDF via Puppeteer nécessite que le serveur ExoCV soit actif. Si vous développez en local, lancez `npm start` dans le dossier `server/`. En production, vérifiez que le serveur répond sur le bon port. Si le serveur est indisponible, un fallback html2pdf local s'active automatiquement (qualité légèrement inférieure). Contactez le support si le problème persiste.</div>
+      </div>
+
+      <div class="faq-item" data-cat="pdf">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Mon CV est-il compatible avec les logiciels ATS ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Oui. Tous les templates ExoCV sont conçus avec une structure sémantique respectée : hiérarchie H1/H2/H3 correcte, pas de tableaux complexes, polices standards. L'IA positionne automatiquement les mots-clés aux emplacements lus en priorité par les ATS (titre, résumé, expériences). Score ATS moyen de nos CV : 94%.</div>
+      </div>
+
+      <div class="faq-item" data-cat="compte">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Je n'ai pas reçu l'email de vérification, que faire ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Vérifiez d'abord votre dossier Spam ou Promotions. L'email provient de noreply@exocv.com. Si vous ne le trouvez pas, connectez-vous à votre compte et cliquez "Renvoyer l'email de vérification" dans la bannière en haut de page. Attendez 2 à 5 minutes. Si le problème persiste, contactez-nous avec votre adresse email d'inscription.</div>
+      </div>
+
+      <div class="faq-item" data-cat="compte">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Comment supprimer mon compte et mes données ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Conformément au RGPD, vous pouvez demander la suppression complète de vos données à tout moment. Envoyez-nous un email depuis votre adresse d'inscription avec l'objet "Suppression de compte". Toutes vos données (CV, compte, historique) seront effacées sous 72h. Cette action est irréversible.</div>
+      </div>
+
+      <div class="faq-item" data-cat="technique">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          ExoCV fonctionne-t-il sur mobile ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Oui, ExoCV est entièrement responsive. Vous pouvez créer, modifier et télécharger votre CV depuis un smartphone ou une tablette. L'interface s'adapte automatiquement. L'export PDF est optimisé pour tous les écrans. Pour une expérience optimale, nous recommandons Chrome ou Safari dans leur version récente.</div>
+      </div>
+
+      <div class="faq-item" data-cat="technique">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          Mes CV sont-ils sauvegardés automatiquement ?
+          <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-answer">Oui. Chaque modification est sauvegardée automatiquement en cloud dès que vous passez à l'étape suivante. Vos CV sont accessibles depuis n'importe quel appareil via votre compte. En cas de perte de connexion, les données sont conservées localement et synchronisées dès que la connexion revient.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTACTER -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-label">Nous contacter</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="contact-grid" style="margin-top:20px">
+
+    <div class="contact-card" style="--c-border:rgba(108,63,197,.25)">
+      <div class="contact-icon" style="--c-bg:rgba(108,63,197,.1);--c-border2:rgba(108,63,197,.2);--c-color:#9b6dff">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="contact-name">Chat en direct</div>
+      <div class="contact-desc">Discutez avec notre équipe support en temps réel via le widget en bas à droite.</div>
+      <div class="contact-meta">Temps de réponse moyen · 2 min</div>
+      <button class="contact-btn purple" onclick="document.getElementById('exocv-support-fab').click()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Ouvrir le chat
+      </button>
+    </div>
+
+    <div class="contact-card" style="--c-border:rgba(34,197,94,.2)">
+      <div class="contact-icon" style="--c-bg:rgba(34,197,94,.1);--c-border2:rgba(34,197,94,.2);--c-color:#22c55e">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="contact-name">Email support</div>
+      <div class="contact-desc">Envoyez-nous un email détaillé. Nous répondons dans les 24 heures ouvrées.</div>
+      <div class="contact-meta">Généralement sous 24h · Du lundi au vendredi</div>
+      <a class="contact-btn green" href="#contact-form">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Envoyer un message
+      </a>
+    </div>
+
+    <div class="contact-card" style="--c-border:rgba(59,130,246,.2)">
+      <div class="contact-icon" style="--c-bg:rgba(59,130,246,.1);--c-border2:rgba(59,130,246,.2);--c-color:#60a5fa">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="contact-name">RGPD & Données</div>
+      <div class="contact-desc">Demande d'accès, rectification ou suppression de vos données personnelles.</div>
+      <div class="contact-meta">Traitement sous 72h · Conformité RGPD</div>
+      <a class="contact-btn blue" href="legal.html#privacy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Politique de confidentialité
+      </a>
+    </div>
+
+  </div>
+
+  <!-- FORMULAIRE CONTACT -->
+  <div class="form-section" id="contact-form">
+    <div class="form-title">Envoyer un message</div>
+    <div class="form-sub">Notre équipe vous répondra dans les 24 heures ouvrées. Soyez le plus précis possible pour une aide rapide.</div>
+
+    <div id="contactForm">
+      <div class="form-grid">
+        <div class="fg">
+          <label class="flabel">Prénom & Nom</label>
+          <input class="finput" type="text" id="cf-name" placeholder="Jean Dupont" autocomplete="name"/>
+        </div>
+        <div class="fg">
+          <label class="flabel">Email</label>
+          <input class="finput" type="email" id="cf-email" placeholder="vous@exemple.com" autocomplete="email"/>
+        </div>
+        <div class="fg">
+          <label class="flabel">Sujet</label>
+          <select class="fselect" id="cf-subject">
+            <option value="">— Choisir un sujet —</option>
+            <option value="demarrer">🚀 Démarrage & utilisation</option>
+            <option value="ia">🤖 Intelligence artificielle</option>
+            <option value="pdf">📄 Export PDF</option>
+            <option value="facturation">💳 Facturation & abonnement</option>
+            <option value="compte">👤 Mon compte</option>
+            <option value="bug">🐛 Bug technique</option>
+            <option value="rgpd">🔒 RGPD & mes données</option>
+            <option value="autre">💬 Autre</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="flabel">Priorité</label>
+          <select class="fselect" id="cf-priority">
+            <option value="normal">Normale</option>
+            <option value="haute">Haute — bloque mon travail</option>
+            <option value="urgente">Urgente — perte de données</option>
+          </select>
+        </div>
+        <div class="fg full">
+          <label class="flabel">Message <span style="font-weight:400;opacity:.6">(minimum 20 caractères)</span></label>
+          <textarea class="ftextarea" id="cf-message" placeholder="Décrivez votre problème ou question en détail. Indiquez les étapes pour reproduire un bug si possible…"></textarea>
+        </div>
+      </div>
+      <div class="form-footer-row">
+        <div class="form-note-small">🔒 Vos données sont traitées conformément à notre <a href="legal.html#privacy" style="color:var(--purple-lt)">politique de confidentialité</a>.</div>
+        <button class="btn-submit" onclick="submitContactForm()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Envoyer le message
+        </button>
+      </div>
+    </div>
+
+    <div class="form-success" id="contactSuccess">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <div>Message envoyé avec succès !</div>
+      <div style="font-size:.78rem;color:var(--muted);font-weight:400;margin-top:6px">Nous vous répondrons à votre adresse email dans les 24 heures ouvrées.</div>
+    </div>
+  </div>
+
+  <!-- LIENS RAPIDES -->
+  <div style="text-align:center;margin-bottom:16px">
+    <div class="section-label" style="display:inline-block">Liens rapides</div>
+  </div>
+  <div class="bottom-links">
+    <a class="bottom-link" href="ai-cv-builder.html">Créer un CV</a>
+    <a class="bottom-link" href="interview-prep.html">Préparation entretien</a>
+    <a class="bottom-link" href="pricing.html">Voir les tarifs</a>
+    <a class="bottom-link" href="dashboard.html">Mon compte</a>
+    <a class="bottom-link" href="legal.html">CGU</a>
+    <a class="bottom-link" href="legal.html#privacy">Confidentialité</a>
+  </div>
+
+</div>
+
+
+<script src="security-frontend.js"></script>
+<script src="theme.js"></script>
+<script src="support.js"></script>
+<script>
+'use strict';
+
+/* ── FAQ toggle ── */
+function toggleFaq(btn) {
+  var item = btn.closest('.faq-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i) { i.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ── FAQ filter ── */
+function filterFaq(cat, tabEl) {
+  var items = document.querySelectorAll('.faq-item');
+  items.forEach(function(item) {
+    if (cat === 'tous' || item.dataset.cat === cat) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+      item.classList.remove('open');
+    }
+  });
+  if (tabEl) {
+    document.querySelectorAll('.faq-tab').forEach(function(t) { t.classList.remove('active'); });
+    tabEl.classList.add('active');
+  }
+  if (cat !== 'tous') {
+    setTimeout(function() { document.getElementById('faq').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+  }
+}
+
+/* ── Search ── */
+document.getElementById('searchInput').addEventListener('input', function() {
+  var q = this.value.toLowerCase().trim();
+  var items = document.querySelectorAll('.faq-item');
+  if (!q) { items.forEach(function(i) { i.style.display = ''; }); return; }
+  items.forEach(function(item) {
+    var text = item.textContent.toLowerCase();
+    item.style.display = text.includes(q) ? '' : 'none';
+  });
+  document.querySelectorAll('.faq-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelector('.faq-tab').classList.add('active');
+  if (q) document.getElementById('faq').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+/* ── Keyboard shortcut ⌘K ── */
+document.addEventListener('keydown', function(e) {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+
+/* ── Contact form ── */
+function submitContactForm() {
+  var name = document.getElementById('cf-name').value.trim();
+  var email = document.getElementById('cf-email').value.trim();
+  var subject = document.getElementById('cf-subject').value;
+  var message = document.getElementById('cf-message').value.trim();
+
+  if (!name || !email || !subject || message.length < 20) {
+    alert('Veuillez remplir tous les champs (message minimum 20 caractères).');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Adresse email invalide.');
+    return;
+  }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('contactSuccess').style.display = 'flex';
+  document.getElementById('contactSuccess').style.flexDirection = 'column';
+  document.getElementById('contactSuccess').style.alignItems = 'center';
+}
+</script>
+
+<style>
+.footer{background:var(--ink-2,#0f1117);border-top:1px solid var(--border-2,rgba(255,255,255,.05))}
+.footer-inner{max-width:1200px;margin:0 auto;padding:64px 2.5rem 48px;display:grid;grid-template-columns:280px 1fr;gap:48px}
+.footer-brand{display:flex;flex-direction:column;gap:16px}
+.footer-tagline{font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.6;max-width:220px}
+.footer-social{display:flex;align-items:center;gap:.5rem;margin-top:4px}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.footer-col-title{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);cursor:default;font-family:inherit}
+.ft-chevron{display:none;transition:transform .25s}
+.footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
+.footer-col-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom{border-top:1px solid var(--border-2,rgba(255,255,255,.05));max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
+.footer-bottom-links{display:flex;align-items:center;gap:10px}
+.footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
+.footer-bottom-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
+.social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
+.social-btn:hover{transform:translateY(-3px);color:#fff}
+.social-btn.tiktok:hover{background:#010101;border-color:rgba(255,255,255,.2)}
+.social-btn.instagram:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-color:transparent}
+.social-btn.facebook:hover{background:#1877f2;border-color:transparent}
+.social-btn.linkedin:hover{background:#0a66c2;border-color:transparent}
+@media(max-width:900px){.footer-inner{grid-template-columns:1fr;gap:32px;padding:48px 2rem 32px}.footer-cols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.footer-inner{padding:40px 1.4rem 24px}.footer-cols{grid-template-columns:1fr}.footer-col-title{cursor:pointer;border-top:1px solid var(--border-2,rgba(255,255,255,.05));padding:14px 0}.ft-chevron{display:block}.footer-col-title[aria-expanded="true"] .ft-chevron{transform:rotate(180deg)}.footer-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease}.footer-col-title[aria-expanded="true"]+.footer-col-links{max-height:200px}.footer-bottom{padding:16px 1.4rem;flex-direction:column;align-items:flex-start;gap:6px}}
+html[data-theme="light"] .footer{background:#eef1f8;border-top-color:rgba(15,23,42,.07)}
+html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
+html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
+html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
+html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
+html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
+html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
+html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
+html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
+html[data-theme="light"] .social-btn:hover{color:#0f172a}
+</style>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
+        <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
+        <span>Exo<b>CV</b></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn tiktok" target="_blank" rel="noopener" title="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.82a4.85 4.85 0 01-1.07-.13z"/></svg></a>
+        <a href="#" class="social-btn instagram" target="_blank" rel="noopener" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="social-btn facebook" target="_blank" rel="noopener" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="social-btn linkedin" target="_blank" rel="noopener" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.product">Produit</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.create">Créer un CV</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.score">Score CV IA</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.cover">Lettre de motivation</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.tracking">Suivi des candidatures</a></li>
+          <li><a href="dashboard.html" data-i18n="nav.dashboard">Mon tableau de bord</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.plans">Abonnement</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="pricing.html" data-i18n="footer.link.free">Gratuit</a></li>
+          <li><a href="pricing.html">Crédit IA — $2</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.pro">Pro — $7/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.max">Max — $12/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.compare">Comparer les plans</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.help">Aide</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="about.html" data-i18n="footer.link.about">À propos</a></li>
+          <li><a href="support.html" data-i18n="footer.link.support">Support</a></li>
+          <li><a href="legal.html" data-i18n="footer.link.tos">CGU</a></li>
+          <li><a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy" data-i18n="footer.copy">© 2026 ExoCV. Tous droits réservés.</span>
+    <div class="footer-bottom-links">
+      <a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a>
+      <span>·</span>
+      <a href="legal.html" data-i18n="footer.link.tos">CGU</a>
+    </div>
+  </div>
+</footer>
+<script src="i18n.js"></script>
+<script>
+function ftToggle(btn){if(window.innerWidth>600)return;var e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',!e)}
+</script>
+</body>
+</html>

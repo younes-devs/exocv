@@ -1,0 +1,345 @@
+/**
+ * ExoCV — Serveur principal v2.0
+ * ─────────────────────────────────────────────────────────────
+ * PDF     : POST /generate-pdf  (Puppeteer)
+ * Auth    : /auth/*             (JWT + MongoDB + Email)
+ * Health  : GET  /health
+ */
+
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
+
+// Force Google DNS pour résoudre les SRV MongoDB Atlas (DNS local ne supporte pas SRV)
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
+const express    = require('express');
+const cors       = require('cors');
+const helmet     = require('helmet');
+const cookieParser = require('cookie-parser');
+const rateLimit  = require('express-rate-limit');
+const mongoose   = require('mongoose');
+const puppeteer  = require('puppeteer');
+const path       = require('path');
+
+const authRoutes             = require('./routes/auth.routes');
+const aiRoutes               = require('./routes/ai.routes');
+const paddleRoutes           = require('./routes/paddle.routes');
+const supportRoutes          = require('./routes/support.routes');
+const cvRoutes               = require('./routes/cv.routes');
+const applicationsRoutes     = require('./routes/applications.routes');
+const { router: notifRouter, runCvReminderJob, runWeeklyTipJob } = require('./routes/notifications.routes');
+const {
+  sanitizeInputs,
+  suspicionDetector,
+  checkOrigin
+} = require('./middleware/security');
+const { verifyToken }        = require('./middleware/auth');
+const { checkPdfCooldown }   = require('./middleware/planGate');
+
+const app  = express();
+const PORT = process.env.PORT || 3000;
+
+/* ══════════════════════════════════════════════════════════════
+   CONNEXION MONGODB
+══════════════════════════════════════════════════════════════ */
+// Vérifications variables d'environnement
+if (!process.env.JWT_SECRET)          console.warn('  ⚠ JWT_SECRET non défini dans .env');
+if (!process.env.OPENAI_API_KEY)      console.warn('  ⚠ OPENAI_API_KEY non défini — IA désactivée');
+if (!process.env.STRIPE_SECRET_KEY)   console.warn('  ⚠ STRIPE_SECRET_KEY non défini — Stripe désactivé');
+if (!process.env.SUPPORT_EMAIL)       console.warn('  ⚠ SUPPORT_EMAIL non défini — utilise FROM_EMAIL');
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(() => console.log('  ✓ MongoDB connecté'))
+  .catch(err => {
+    console.error('  ✗ MongoDB connexion échouée :', err.message);
+    console.error('  → Vérifiez MONGODB_URI dans votre fichier .env');
+  });
+
+/* ══════════════════════════════════════════════════════════════
+   MIDDLEWARE GLOBAUX
+══════════════════════════════════════════════════════════════ */
+
+// Sécurité HTTP headers
+app.use(helmet({
+  crossOriginEmbedderPolicy: false,
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc:  ["'self'"],
+      scriptSrc:   ["'self'", "'unsafe-inline'", "cdnjs.cloudflare.com", "fonts.googleapis.com"],
+      styleSrc:    ["'self'", "'unsafe-inline'", "fonts.googleapis.com"],
+      fontSrc:     ["'self'", "fonts.gstatic.com"],
+      imgSrc:      ["'self'", "data:", "blob:"],
+      connectSrc:  ["'self'", ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : [])],
+      frameSrc:    ["'none'"],
+      objectSrc:   ["'none'"],
+      baseUri:     ["'self'"],
+      formAction:  ["'self'"],
+      scriptSrcAttr: ["'unsafe-inline'"],
+      upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null
+    }
+  },
+  hsts: {
+    maxAge:            63072000,   // 2 ans
+    includeSubDomains: true,
+    preload:           true
+  },
+  referrerPolicy:             { policy: 'strict-origin-when-cross-origin' },
+  permittedCrossDomainPolicies: false,
+  crossOriginOpenerPolicy:    { policy: 'same-origin' },
+  crossOriginResourcePolicy:  { policy: 'same-origin' }
+}));
+
+// Permissions-Policy — désactive les APIs sensibles non utilisées
+app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)');
+  next();
+});
+
+// CORS
+const allowedOrigins = [
+  'http://localhost',
+  'http://127.0.0.1',
+  /^http:\/\/localhost:\d+$/,
+  /^http:\/\/127\.0\.0\.1:\d+$/,
+  'https://exocv.com',
+  'https://www.exocv.com',
+  process.env.FRONTEND_URL,
+  process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null
+].filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  exposedHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'],
+  credentials: true
+}));
+
+// Détection activité suspecte
+app.use(suspicionDetector);
+
+// Vérification origine (anti-CSRF en production)
+app.use(checkOrigin);
+
+// Cookie parser — pour l'état CSRF de Google OAuth
+app.use(cookieParser());
+
+// Webhook Stripe — raw body AVANT express.json (ordre critique)
+app.use('/paddle/webhook', express.raw({ type: 'application/json' }));
+
+// Body parser — 10mb pour les photos base64
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Sanitisation globale inputs (anti-XSS + anti-injection NoSQL)
+app.use(sanitizeInputs);
+
+// Rate limiter global (protection DDoS basique)
+const globalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,  // 15 min
+  max: 300,
+  standardHeaders: true, legacyHeaders: false,
+  message: { error: 'Trop de requêtes. Réessayez dans 15 minutes.' }
+});
+app.use(globalLimiter);
+
+// Fichiers statiques frontend
+app.use(express.static(path.join(__dirname, '..')));  // sert les fichiers HTML/CSS/JS de CV/
+
+/* ══════════════════════════════════════════════════════════════
+   ROUTES AUTH
+══════════════════════════════════════════════════════════════ */
+app.use('/auth', authRoutes);
+app.use('/ai',     aiRoutes);
+app.use('/paddle',  paddleRoutes);
+app.use('/support', supportRoutes);
+app.use('/cv',           cvRoutes);
+app.use('/applications', applicationsRoutes);
+app.use('/notifications', notifRouter);
+
+/* ══════════════════════════════════════════════════════════════
+   ROUTE : POST /generate-pdf
+   Body : { html, css, filename }
+   → Puppeteer → PDF A4 pixel-perfect
+══════════════════════════════════════════════════════════════ */
+const pdfLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, max: 20,
+  message: { error: 'Quota PDF atteint (20/heure). Réessayez plus tard.' }
+});
+
+app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req, res) => {
+  const { html, css, filename, fontUrl } = req.body;
+  if (!html) return res.status(400).json({ error: 'Champ html manquant.' });
+
+  // Polices de base toujours disponibles (template styles les référencent)
+  const baseFontsUrl = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500;600;700;800&family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Merriweather:wght@300;400;700&display=swap';
+  const extraFontLink = (fontUrl && /^https:\/\/fonts\.googleapis\.com\//.test(fontUrl))
+    ? `<link href="${fontUrl}" rel="stylesheet"/>` : '';
+
+  const fullHtml = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="${baseFontsUrl}" rel="stylesheet"/>
+  ${extraFontLink}
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: 210mm 297mm; margin: 0; }
+    html, body {
+      width: 210mm;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    /* PDF context: remove preview min-height so content height drives page count */
+    .cv-paper { min-height: 0 !important; }
+    ${css || ''}
+  </style>
+</head>
+<body>${html}</body>
+</html>`;
+
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      headless: 'new',
+      args: ['--no-sandbox','--disable-setuid-sandbox','--disable-dev-shm-usage','--disable-gpu','--font-rendering-hinting=medium']
+    });
+    const page = await browser.newPage();
+    await page.setContent(fullHtml, { waitUntil: 'networkidle0', timeout: 30000 });
+    await Promise.race([
+      page.evaluateHandle('document.fonts.ready'),
+      new Promise(resolve => setTimeout(resolve, 5000))
+    ]);
+
+    // Auto-fit: scale down to single A4 page if content overflows
+    await page.evaluate(() => {
+      var paper = document.querySelector('.cv-paper');
+      if (!paper) return;
+      var h = paper.scrollHeight;
+      var a4h = 1110; // 297mm at 96dpi with small safety margin
+      if (h > a4h) {
+        paper.style.zoom = String(a4h / h);
+      }
+    });
+
+    const pdfBuffer = await page.pdf({
+      format: 'A4', printBackground: true,
+      margin: { top: 0, right: 0, bottom: 0, left: 0 },
+      preferCSSPageSize: true, displayHeaderFooter: false,
+      pageRanges: '1'  // sécurité : forcer page 1 seulement
+    });
+    await browser.close();
+
+    const safeName = (filename || 'mon_cv').replace(/[^a-zA-Z0-9_\-]/g, '_');
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${safeName}_CV.pdf"`);
+    res.setHeader('Content-Length', pdfBuffer.length);
+    res.setHeader('Cache-Control', 'no-store');
+    // Mettre à jour lastPdfAt pour le cooldown free
+    if (req.user && req.user.plan === 'free') {
+      req.user.lastPdfAt = new Date();
+      await req.user.save({ validateBeforeSave: false }).catch(() => {});
+    }
+    res.end(pdfBuffer);
+    console.log(`  ✓ PDF : ${safeName}_CV.pdf (${Math.round(pdfBuffer.length / 1024)} Ko)`);
+
+  } catch (err) {
+    if (browser) await browser.close().catch(() => {});
+    console.error('  ✗ PDF :', err.message);
+    res.status(500).json({ error: 'Échec génération PDF. Réessayez.' });
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   HEALTH CHECK — version minimale en production
+══════════════════════════════════════════════════════════════ */
+app.get('/health', async (req, res) => {
+  const isProd = process.env.NODE_ENV === 'production';
+  if (isProd) {
+    // En prod : juste le statut, aucune info système
+    const ok = mongoose.connection.readyState === 1;
+    return res.status(ok ? 200 : 503).json({ status: ok ? 'ok' : 'degraded' });
+  }
+  const dbState  = mongoose.connection.readyState;
+  const dbStatus = { 0: 'disconnected', 1: 'connected', 2: 'connecting', 3: 'disconnecting' };
+  res.json({
+    status:    'ok',
+    mongodb:   dbStatus[dbState] || 'unknown',
+    timestamp: new Date().toISOString()
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   404 catch-all
+══════════════════════════════════════════════════════════════ */
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route introuvable.' });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   ERROR HANDLER GLOBAL
+══════════════════════════════════════════════════════════════ */
+app.use((err, req, res, next) => {
+  console.error('  ✗ Erreur non gérée :', err);
+  res.status(500).json({ error: 'Erreur serveur interne.' });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   DÉMARRAGE
+══════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   CRON JOBS — Notifications email
+   node-cron optionnel — installer avec : npm install node-cron
+══════════════════════════════════════════════════════════════ */
+try {
+  const cron = require('node-cron');
+  // Rappel CV non terminé — chaque jour à 10h UTC
+  cron.schedule('0 10 * * *', function() {
+    console.log('  ⏰ Cron : CV reminder job');
+    runCvReminderJob();
+  });
+  // Conseil hebdomadaire — chaque lundi à 9h UTC
+  cron.schedule('0 9 * * 1', function() {
+    console.log('  ⏰ Cron : Weekly tip job');
+    runWeeklyTipJob();
+  });
+  console.log('  ✓ Cron jobs planifiés');
+} catch(e) {
+  console.warn('  ⚠ node-cron non installé — cron jobs désactivés. Installez avec : npm install node-cron');
+}
+
+app.listen(PORT, () => {
+  console.log(`
+  ◈ ExoCV Server v2.0 démarré
+  → http://localhost:${PORT}
+
+  Routes disponibles :
+  → POST /auth/register     — Inscription
+  → POST /auth/login        — Connexion
+  → GET  /auth/verify/:tok  — Vérification email
+  → POST /auth/resend       — Renvoi email
+  → POST /auth/forgot       — Mot de passe oublié
+  → POST /auth/reset        — Réinitialisation MDP
+  → GET  /auth/me           — Profil (protégée)
+  → POST /auth/refresh      — Renouveler token
+  → POST /stripe/checkout   — Créer session paiement
+  → POST /stripe/webhook    — Événements Stripe
+  → GET  /stripe/portal     — Portail gestion abonnement
+  → GET  /stripe/status     — Statut plan utilisateur
+  → POST /ai/improve        — Amélioration CV par IA
+  → POST /ai/cover-letter   — Lettre de motivation IA
+  → POST /generate-pdf      — Export PDF
+  → GET  /cv/all            — Liste CV cloud
+  → POST /cv/sync           — Synchronisation CV cloud
+  → GET  /cv/restore/all    — Restauration depuis cloud
+  → GET  /notifications/preferences — Préférences notifications
+  → PUT  /notifications/preferences — Mettre à jour préférences
+  → POST /support/contact           — Formulaire de contact
+  → GET  /health            — État du serveur
+  `);
+});

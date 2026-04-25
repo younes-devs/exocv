@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>À propos d'ExoCV | L'IA au Service de Votre Carrière</title>
+  <meta name="description" content="ExoCV est une plateforme IA de nouvelle génération pour créer des CV professionnels optimisés ATS, passer les filtres et décrocher les postes qui comptent."/>
+  <meta name="keywords" content="ExoCV, à propos, plateforme cv IA, startup carrière, cv intelligent, ATS optimisé"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="author" content="ExoCV"/>
+  <link rel="canonical" href="https://exocv.com/about.html"/>
+  <meta property="og:type"        content="website"/>
+  <meta property="og:url"         content="https://exocv.com/about.html"/>
+  <meta property="og:site_name"   content="ExoCV"/>
+  <meta property="og:title"       content="À propos d'ExoCV — L'IA au Service de Votre Carrière"/>
+  <meta property="og:description" content="Découvrez la mission d'ExoCV : rendre la recherche d'emploi plus juste et efficace grâce à l'IA."/>
+  <meta property="og:image"       content="https://exocv.com/og-image.png"/>
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "url": "https://exocv.com/about.html",
+    "name": "À propos d'ExoCV",
+    "description": "ExoCV est une plateforme IA pour créer des CV professionnels optimisés ATS et décrocher les postes qui comptent.",
+    "publisher": { "@type": "Organization", "name": "ExoCV", "url": "https://exocv.com" }
+  }
+  </script>
+  <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="js/config.js"></script>
+  <script src="security-frontend.js"></script>
+  <script src="auth.js"></script>
+  <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-family: 'Epilogue', sans-serif; font-size: 16px; overflow-x: hidden; scroll-behavior: smooth; }
+  body { background: #07090f; color: #e8eaf0; min-height: 100vh; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; }
+
+  :root {
+    --gold: #c8922a; --gold-lt: #e8b84b; --gold-dim: rgba(200,146,42,.2); --gold-pale: rgba(200,146,42,.07);
+    --purple: #6d28d9; --purple-lt: #9b6dff; --purple-dim: rgba(108,63,197,.2);
+    --navy: #0b1628; --ink: #0c0f1a; --ink-2: #141826; --ink-3: #1c2237;
+    --muted: #8892b0; --text: #e8eaf0;
+    --border: rgba(255,255,255,.09); --border-2: rgba(255,255,255,.05);
+    --r: 10px; --r2: 16px; --r3: 24px;
+  }
+
+  /* NOISE */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    opacity: .4;
+  }
+
+  /* AMBIENT */
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(108,63,197,.14) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 90% 85%, rgba(200,146,42,.05) 0%, transparent 55%);
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 64px;
+    background: rgba(7,9,15,.88); backdrop-filter: blur(20px) saturate(150%);
+    border-bottom: 1px solid var(--border-2);
+  }
+  .nav-logo { display: flex; align-items: center; gap: .4rem; text-decoration: none; }
+  .nav-gem { color: var(--gold); font-size: 1.2rem; filter: drop-shadow(0 0 8px rgba(200,146,42,.5)); }
+  .nav-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: #fff; letter-spacing: -.01em; }
+  .nav-name b { color: var(--gold-lt); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-link {
+    font-size: .8rem; font-weight: 600; color: rgba(255,255,255,.4);
+    padding: .4rem .85rem; border-radius: var(--r); transition: color .15s;
+  }
+  .nav-link:hover { color: #fff; }
+  .btn-nav-cta {
+    font-size: .8rem; font-weight: 700;
+    padding: .48rem 1.1rem; border-radius: var(--r);
+    background: linear-gradient(135deg, var(--purple), #4f2fa8);
+    color: #fff; border: none; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(108,63,197,.35);
+    transition: all .2s;
+  }
+  .btn-nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(108,63,197,.5); }
+  .theme-toggle {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,.06); border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all .2s;
+  }
+  .theme-toggle:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  /* PAGE WRAP */
+  .page { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 140px 2rem 100px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .3rem 1rem; border-radius: 100px;
+    background: rgba(108,63,197,.1); border: 1px solid rgba(108,63,197,.28);
+    font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--purple-lt); margin-bottom: 1.6rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 700; line-height: 1.08; letter-spacing: -.5px;
+    color: #fff; margin-bottom: 1.4rem;
+  }
+  .hero-title em { color: var(--gold-lt); font-style: normal; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted); line-height: 1.75;
+    max-width: 580px; margin: 0 auto 2.4rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .82rem 1.8rem; border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple), #4f2fa8);
+    color: #fff; font-size: .9rem; font-weight: 700;
+    box-shadow: 0 6px 28px rgba(108,63,197,.42), inset 0 1px 0 rgba(255,255,255,.15);
+    transition: all .2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(108,63,197,.56); }
+
+  /* ── STATS ── */
+  .stats-band {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border-2);
+    border-bottom: 1px solid var(--border-2);
+    background: rgba(255,255,255,.018);
+    padding: 56px 2rem;
+  }
+  .stats-grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; text-align: center;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 700; line-height: 1;
+    color: var(--gold-lt); margin-bottom: .35rem;
+  }
+  .stat-label {
+    font-size: .78rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .07em;
+  }
+  .stat-item + .stat-item {
+    border-left: 1px solid var(--border-2);
+  }
+
+  /* ── SECTION SHARED ── */
+  .section {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 96px 2rem;
+  }
+  .section-label {
+    font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .9rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .section-label::before {
+    content: ''; display: inline-block; width: 20px; height: 1.5px;
+    background: var(--gold); opacity: .7;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    font-weight: 700; line-height: 1.12; letter-spacing: -.3px;
+    color: #fff; margin-bottom: 1.2rem;
+  }
+  .section-title em { color: var(--purple-lt); font-style: normal; }
+  .section-body {
+    font-size: .97rem; color: var(--muted); line-height: 1.82;
+    max-width: 620px;
+  }
+  .section-body p + p { margin-top: 1rem; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    position: relative; z-index: 1;
+    height: 1px; background: var(--border-2);
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* ── MISSION SPLIT ── */
+  .mission-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+  .mission-visual {
+    position: relative;
+    border-radius: 20px; overflow: hidden;
+    background: linear-gradient(135deg, rgba(108,63,197,.14) 0%, rgba(200,146,42,.06) 100%);
+    border: 1px solid var(--border);
+    padding: 40px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .mv-line {
+    height: 10px; border-radius: 5px;
+    background: rgba(255,255,255,.07);
+    position: relative; overflow: hidden;
+  }
+  .mv-line::after {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    border-radius: 5px;
+    animation: barGrow 2.8s ease-out forwards;
+  }
+  .mv-line:nth-child(1)::after { background: linear-gradient(90deg, var(--purple), var(--purple-lt)); width: 88%; }
+  .mv-line:nth-child(2)::after { background: linear-gradient(90deg, var(--gold), var(--gold-lt)); width: 72%; animation-delay: .2s; }
+  .mv-line:nth-child(3)::after { background: linear-gradient(90deg, #06b6d4, #22d3ee); width: 94%; animation-delay: .4s; }
+  .mv-line:nth-child(4)::after { background: linear-gradient(90deg, var(--purple), var(--purple-lt)); width: 61%; animation-delay: .6s; }
+  .mv-line:nth-child(5)::after { background: linear-gradient(90deg, var(--gold), var(--gold-lt)); width: 83%; animation-delay: .8s; }
+  @keyframes barGrow { from { width: 0; } }
+  .mv-badge {
+    position: absolute; bottom: 20px; right: 20px;
+    background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: .72rem; font-weight: 700; color: #4ade80;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .mv-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse-dot 2s infinite; }
+  @keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.5)} 70%{box-shadow:0 0 0 6px rgba(74,222,128,0)} }
+
+  /* ── VALUES ── */
+  .values-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem; margin-top: 3rem;
+  }
+  .value-card {
+    background: rgba(255,255,255,.03); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 26px;
+    transition: border-color .2s, transform .2s;
+  }
+  .value-card:hover { border-color: rgba(108,63,197,.35); transform: translateY(-3px); }
+  .value-icon {
+    width: 40px; height: 40px; border-radius: 10px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .value-icon.purple { background: rgba(108,63,197,.15); border: 1px solid rgba(108,63,197,.3); }
+  .value-icon.gold { background: rgba(200,146,42,.12); border: 1px solid rgba(200,146,42,.28); }
+  .value-icon.cyan { background: rgba(6,182,212,.1); border: 1px solid rgba(6,182,212,.25); }
+  .value-title {
+    font-size: .97rem; font-weight: 700; color: #fff;
+    margin-bottom: .5rem;
+  }
+  .value-desc { font-size: .84rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── TECH STACK ── */
+  .tech-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-top: 3rem;
+  }
+  .tech-card {
+    background: rgba(255,255,255,.025); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tech-card-tag {
+    font-size: .6rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--purple-lt); background: rgba(108,63,197,.12);
+    border: 1px solid rgba(108,63,197,.2); border-radius: 20px;
+    padding: .18rem .55rem; width: fit-content;
+  }
+  .tech-card-label {
+    font-size: .92rem; font-weight: 700; color: #fff;
+  }
+  .tech-card-sub {
+    font-size: .77rem; color: var(--muted); line-height: 1.5;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { margin-top: 3rem; position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 6px; bottom: 6px;
+    width: 1.5px; background: linear-gradient(180deg, var(--purple) 0%, var(--gold) 50%, rgba(255,255,255,.05) 100%);
+  }
+  .tl-item { position: relative; margin-bottom: 32px; }
+  .tl-item::before {
+    content: ''; position: absolute; left: -28px; top: 5px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--gold); border: 2px solid #07090f;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .tl-year {
+    font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .3rem;
+  }
+  .tl-event {
+    font-size: .97rem; font-weight: 700; color: #fff; margin-bottom: .3rem;
+  }
+  .tl-desc { font-size: .84rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 100px 2rem 120px;
+  }
+  .cta-card {
+    max-width: 680px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(108,63,197,.12) 0%, rgba(200,146,42,.05) 100%);
+    border: 1px solid rgba(108,63,197,.25); border-radius: 28px;
+    padding: 60px 48px;
+    position: relative; overflow: hidden;
+  }
+  .cta-card::before {
+    content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,63,197,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700; color: #fff; margin-bottom: .9rem; line-height: 1.15;
+    position: relative; z-index: 1;
+  }
+  .cta-sub {
+    font-size: .92rem; color: var(--muted); line-height: 1.7;
+    margin-bottom: 2rem; position: relative; z-index: 1;
+  }
+  .cta-btns { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .82rem 1.8rem; border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple), #4f2fa8);
+    color: #fff; font-size: .88rem; font-weight: 700;
+    box-shadow: 0 6px 24px rgba(108,63,197,.4);
+    transition: all .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(108,63,197,.55); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .82rem 1.8rem; border-radius: 12px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.7); font-size: .88rem; font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--ink-2); border-top: 1px solid var(--border-2); position: relative; z-index: 1; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; padding: 64px 2.5rem 48px; display: grid; grid-template-columns: 280px 1fr; gap: 48px; }
+  .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+  .footer-logo { display: flex; align-items: center; gap: .4rem; }
+  .footer-gem { color: var(--gold); font-size: 1.1rem; }
+  .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: #fff; }
+  .footer-name b { color: var(--gold-lt); }
+  .footer-tagline { font-size: .82rem; color: rgba(255,255,255,.3); line-height: 1.6; max-width: 220px; }
+  .footer-social { display: flex; align-items: center; gap: .5rem; margin-top: 4px; }
+  .social-btn { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,.06); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); transition: all .18s; }
+  .social-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .footer-col-title { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: none; padding: 0 0 12px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55); cursor: default; font-family: inherit; }
+  .ft-chevron { transition: transform .2s; flex-shrink: 0; }
+  .footer-col-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col-links a { font-size: .82rem; color: rgba(255,255,255,.35); transition: color .15s; }
+  .footer-col-links a:hover { color: var(--gold-lt); }
+  .footer-bottom { border-top: 1px solid var(--border-2); max-width: 1200px; margin: 0 auto; padding: 18px 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .footer-copy { font-size: .76rem; color: rgba(255,255,255,.2); }
+  .footer-bottom-links { display: flex; align-items: center; gap: 10px; }
+  .footer-bottom-links a { font-size: .76rem; color: rgba(255,255,255,.28); transition: color .15s; }
+  .footer-bottom-links a:hover { color: var(--gold-lt); }
+  .footer-bottom-links span { color: rgba(255,255,255,.15); font-size: .72rem; }
+
+  /* ── LIGHT THEME ── */
+  html[data-theme="light"] body { background: #f5f6fa; color: #0d1117; }
+  html[data-theme="light"] .nav { background: rgba(245,246,250,.94); border-bottom-color: rgba(15,23,42,.07); }
+  html[data-theme="light"] .nav-name { color: #0d1117; }
+  html[data-theme="light"] .nav-link { color: rgba(15,23,42,.5); }
+  html[data-theme="light"] .nav-link:hover { color: #0d1117; }
+  html[data-theme="light"] .theme-toggle { background: rgba(15,23,42,.06); border-color: rgba(15,23,42,.12); color: #64748b; }
+  html[data-theme="light"] .hero-title { color: #0d1117; }
+  html[data-theme="light"] .hero-sub { color: #64748b; }
+  html[data-theme="light"] .stats-band { background: rgba(15,23,42,.025); border-color: rgba(15,23,42,.08); }
+  html[data-theme="light"] .stat-label { color: #64748b; }
+  html[data-theme="light"] .section-title { color: #0d1117; }
+  html[data-theme="light"] .section-body { color: #475569; }
+  html[data-theme="light"] .value-card { background: #fff; border-color: rgba(15,23,42,.09); box-shadow: 0 1px 6px rgba(15,23,42,.06); }
+  html[data-theme="light"] .value-card:hover { border-color: rgba(108,63,197,.3); }
+  html[data-theme="light"] .value-title { color: #0d1117; }
+  html[data-theme="light"] .value-desc { color: #64748b; }
+  html[data-theme="light"] .tech-card { background: #fff; border-color: rgba(15,23,42,.09); }
+  html[data-theme="light"] .tech-card-label { color: #0d1117; }
+  html[data-theme="light"] .tech-card-sub { color: #64748b; }
+  html[data-theme="light"] .tl-event { color: #0d1117; }
+  html[data-theme="light"] .tl-desc { color: #64748b; }
+  html[data-theme="light"] .divider { background: rgba(15,23,42,.07); }
+  html[data-theme="light"] .mission-visual { background: linear-gradient(135deg, rgba(108,63,197,.07) 0%, rgba(200,146,42,.04) 100%); border-color: rgba(15,23,42,.1); }
+  html[data-theme="light"] .mv-line { background: rgba(15,23,42,.07); }
+  html[data-theme="light"] .cta-card { background: linear-gradient(135deg, rgba(108,63,197,.07) 0%, rgba(200,146,42,.03) 100%); border-color: rgba(108,63,197,.2); }
+  html[data-theme="light"] .cta-title { color: #0d1117; }
+  html[data-theme="light"] .cta-sub { color: #64748b; }
+  html[data-theme="light"] .btn-secondary { background: rgba(15,23,42,.06); border-color: rgba(15,23,42,.15); color: rgba(15,23,42,.6); }
+  html[data-theme="light"] .btn-secondary:hover { background: rgba(15,23,42,.1); color: #0d1117; }
+  html[data-theme="light"] .footer { background: #eef1f8; border-top-color: rgba(15,23,42,.07); }
+  html[data-theme="light"] .footer-tagline { color: rgba(15,23,42,.4); }
+  html[data-theme="light"] .footer-copy { color: rgba(15,23,42,.35); }
+  html[data-theme="light"] .footer-col-title { color: rgba(15,23,42,.5); }
+  html[data-theme="light"] .footer-col-links a { color: rgba(15,23,42,.45); }
+  html[data-theme="light"] .footer-col-links a:hover { color: #6d28d9; }
+  html[data-theme="light"] .footer-bottom { border-top-color: rgba(15,23,42,.07); }
+  html[data-theme="light"] .footer-bottom-links a { color: rgba(15,23,42,.4); }
+  html[data-theme="light"] .footer-bottom-links a:hover { color: #6d28d9; }
+  html[data-theme="light"] .footer-bottom-links span { color: rgba(15,23,42,.2); }
+  html[data-theme="light"] .social-btn { background: rgba(15,23,42,.05); border-color: rgba(15,23,42,.1); color: #64748b; }
+  html[data-theme="light"] .footer-name { color: #0d1117; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .mission-grid { grid-template-columns: 1fr; gap: 40px; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .tech-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .stat-item + .stat-item { border-left: none; }
+    .stat-item:nth-child(odd) { border-right: 1px solid var(--border-2); }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 2rem 32px; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 110px 1.4rem 70px; }
+    .section { padding: 64px 1.4rem; }
+    .values-grid { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .cta-card { padding: 40px 24px; }
+    .nav { padding: 0 1.2rem; }
+    .footer-inner { padding: 40px 1.4rem 24px; }
+    .footer-cols { grid-template-columns: 1fr; }
+    .footer-col-title { cursor: pointer; border-top: 1px solid var(--border-2); padding: 14px 0; }
+    .footer-col-title[aria-expanded="true"] .ft-chevron { transform: rotate(180deg); }
+    .footer-col-links { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .footer-col-title[aria-expanded="true"] + .footer-col-links { max-height: 200px; }
+    .footer-bottom { padding: 16px 1.4rem; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .btn-nav-cta span { display: none; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <span class="nav-gem">◈</span>
+    <span class="nav-name">Exo<b>CV</b></span>
+  </a>
+  <div class="nav-right">
+    <a href="pricing.html" class="nav-link" data-i18n="nav.pricing">Tarifs</a>
+    <a href="support.html" class="nav-link" data-i18n="nav.help">Aide</a>
+    <button class="theme-toggle" onclick="ExoCVTheme.toggle()" aria-label="Changer le thème">
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <a href="ai-cv-builder.html" class="btn-nav-cta">
+      <span>Créer mon CV</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span data-i18n="about.eyebrow">À propos d'ExoCV</span>
+    </div>
+    <h1 class="hero-title" data-i18n-html="about.hero.title">
+      Remettre le talent<br>au <em>centre de la candidature</em>
+    </h1>
+    <p class="hero-sub" data-i18n="about.hero.sub">
+      ExoCV est née d'une conviction simple : chaque candidat mérite les mêmes outils que les professionnels des grandes entreprises — pour se présenter, convaincre, et décrocher le poste qu'il mérite.
+    </p>
+    <a href="ai-cv-builder.html" class="hero-cta">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span data-i18n="about.hero.cta">Créer mon CV gratuitement</span>
+    </a>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label" data-i18n="about.stat1.lbl">CV générés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10</div>
+        <div class="stat-label" data-i18n="about.stat2.lbl">Templates pro</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label" data-i18n="about.stat3.lbl">Langues supportées</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">94%</div>
+        <div class="stat-label" data-i18n="about.stat4.lbl">Taux de passage ATS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <section class="section">
+    <div class="mission-grid">
+      <div>
+        <div class="section-label" data-i18n="about.mission.label">Notre mission</div>
+        <h2 class="section-title" data-i18n-html="about.mission.title">Le marché de l'emploi a changé.<br>Nos outils <em>aussi</em>.</h2>
+        <div class="section-body">
+          <p>Les recruteurs reçoivent en moyenne 250 candidatures par poste. Les systèmes ATS en rejettent 75% avant qu'un humain ne les lise. Pas parce que les candidats manquent de compétences — mais parce qu'ils manquent d'outils.</p>
+          <p>ExoCV est construite pour combler cet écart. Grâce à l'intelligence artificielle, nous transformons vos expériences en un CV structuré, optimisé ATS, et adapté au poste que vous visez. En quelques minutes, pas en plusieurs heures.</p>
+          <p>Notre mission : rendre accessible à tous ce que seuls les candidats les mieux accompagnés pouvaient faire jusqu'ici.</p>
+        </div>
+      </div>
+      <div class="mission-visual">
+        <div class="mv-line"></div>
+        <div class="mv-line"></div>
+        <div class="mv-line"></div>
+        <div class="mv-line"></div>
+        <div class="mv-line"></div>
+        <div class="mv-badge">
+          <span class="mv-badge-dot"></span>
+          Score ATS · 94 / 100
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- VALEURS -->
+  <section class="section">
+    <div class="section-label" data-i18n="about.values.label">Nos valeurs</div>
+    <h2 class="section-title" data-i18n-html="about.values.title">Ce qui nous guide<br>au <em>quotidien</em></h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon purple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b6dff" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="value-title">L'IA au service de l'humain</div>
+        <div class="value-desc">Nous n'utilisons pas l'IA pour remplacer votre voix — mais pour l'amplifier. Chaque suggestion, chaque reformulation reste la vôtre, améliorée.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="value-title">Confidentialité absolue</div>
+        <div class="value-desc">Vos données vous appartiennent. Nous ne les revendons pas, ne les partageons pas, et ne les utilisons pas pour entraîner des modèles sans votre consentement explicite.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon cyan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <div class="value-title">Accessibilité d'abord</div>
+        <div class="value-desc">Un CV professionnel ne devrait pas coûter une fortune. Notre plan gratuit est pensé pour que chacun puisse commencer — sans carte bancaire, sans délai.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon purple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b6dff" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="value-title">Excellence technique</div>
+        <div class="value-desc">Des templates conçus par des designers, optimisés pour les parseurs ATS, testés sur des milliers de candidatures réelles. Chaque pixel a sa raison d'être.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="value-title">Centré sur le candidat</div>
+        <div class="value-desc">Chaque décision de produit est prise en pensant à une seule personne : vous, en train de préparer votre candidature un dimanche soir avant un entretien lundi matin.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon cyan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
+        </div>
+        <div class="value-title">Amélioration continue</div>
+        <div class="value-desc">ExoCV évolue chaque semaine. Nouveaux templates, nouvelles langues, nouvelles fonctionnalités IA — guidés par les retours de notre communauté.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TECH -->
+  <section class="section">
+    <div class="section-label" data-i18n="about.tech.label">Notre technologie</div>
+    <h2 class="section-title" data-i18n-html="about.tech.title">Construit avec les<br>meilleures <em>fondations</em></h2>
+    <p class="section-body">ExoCV s'appuie sur une stack technologique moderne, conçue pour la performance, la sécurité et la scalabilité — exactement comme vous le feriez dans une équipe engineering de premier plan.</p>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <span class="tech-card-tag">IA</span>
+        <div class="tech-card-label">GPT-4o mini</div>
+        <div class="tech-card-sub">Optimisation du contenu, rédaction de lettres de motivation, préparation aux entretiens, scoring ATS.</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-card-tag">Backend</span>
+        <div class="tech-card-label">Node.js & MongoDB</div>
+        <div class="tech-card-sub">Architecture REST sécurisée, authentification JWT, rate limiting, protection contre les injections.</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-card-tag">Rendu</span>
+        <div class="tech-card-label">Puppeteer PDF</div>
+        <div class="tech-card-sub">Export PDF haute fidélité via Chromium headless — les templates s'impriment exactement comme ils s'affichent.</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-card-tag">Paiement</span>
+        <div class="tech-card-label">Paddle & Stripe</div>
+        <div class="tech-card-sub">Transactions sécurisées, gestion d'abonnements, facturation automatique dans 200+ pays.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HISTOIRE -->
+  <section class="section">
+    <div class="section-label" data-i18n="about.history.label">Notre parcours</div>
+    <h2 class="section-title" data-i18n-html="about.history.title">De l'idée au<br>produit <em>complet</em></h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2024 — Genèse</div>
+        <div class="tl-event">Une frustration, une idée</div>
+        <div class="tl-desc">Tout commence par un constat : les outils de CV existants sont soit trop génériques, soit trop chers, soit ignorants des réalités des systèmes ATS. ExoCV naît de la volonté de faire mieux.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2025 — Lancement</div>
+        <div class="tl-event">Premier CV généré par l'IA</div>
+        <div class="tl-desc">Lancement de la plateforme avec 5 templates, l'intégration GPT-4o mini, et l'export PDF. Les premiers utilisateurs créent leurs CV en moins de 10 minutes.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2025 — Croissance</div>
+        <div class="tl-event">10 templates, 5 langues, plans premium</div>
+        <div class="tl-desc">Ajout du score ATS, de la lettre de motivation IA, du suivi de candidatures, de la préparation aux entretiens, et d'un système d'abonnements complet avec Paddle.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026 — Aujourd'hui</div>
+        <div class="tl-event">50 000 CV générés et en croissance</div>
+        <div class="tl-desc">ExoCV continue d'évoluer avec sa communauté. Nouvelles fonctionnalités IA, optimisations templates, support multilingue étendu — le meilleur reste à venir.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="cta-card">
+      <h2 class="cta-title" data-i18n-html="about.cta.title">Prêt à transformer<br>votre candidature ?</h2>
+      <p class="cta-sub" data-i18n="about.cta.sub">Rejoignez des milliers de candidats qui ont déjà créé un CV qui passe les filtres ATS et impressionne les recruteurs.</p>
+      <div class="cta-btns">
+        <a href="ai-cv-builder.html" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span data-i18n="about.cta.btn1">Créer mon CV — c'est gratuit</span>
+        </a>
+        <a href="pricing.html" class="btn-secondary">
+          <span data-i18n="about.cta.btn2">Voir les plans</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">
+        <span class="footer-gem">◈</span>
+        <span class="footer-name">Exo<b>CV</b></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="TikTok" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.82a4.85 4.85 0 01-1.07-.13z"/></svg>
+        </a>
+        <a href="#" class="social-btn" title="Instagram" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="social-btn" title="LinkedIn" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.product">Produit</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.create">Créer un CV</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.score">Score CV IA</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.cover">Lettre de motivation</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.tracking">Suivi des candidatures</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.plans">Abonnement</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="pricing.html" data-i18n="footer.link.free">Gratuit</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.pro">Pro — $7/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.max">Max — $12/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.compare">Comparer les plans</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.help">Aide</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="about.html" data-i18n="footer.link.about">À propos</a></li>
+          <li><a href="support.html" data-i18n="footer.link.support">Support</a></li>
+          <li><a href="legal.html" data-i18n="footer.link.tos">CGU</a></li>
+          <li><a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy" data-i18n="footer.copy">© 2026 ExoCV. Tous droits réservés.</span>
+    <div class="footer-bottom-links">
+      <a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a>
+      <span>·</span>
+      <a href="legal.html" data-i18n="footer.link.tos">CGU</a>
+    </div>
+  </div>
+</footer>
+
+<script src="theme.js"></script>
+<script src="i18n.js"></script>
+<script>
+function ftToggle(btn) {
+  if (window.innerWidth > 600) return;
+  var e = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', !e);
+}
+</script>
+</body>
+</html>

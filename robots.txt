@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Pages privées (pas d'indexation)
+Disallow: /login.html
+Disallow: /dashboard.html
+Disallow: /reset-password.html
+Disallow: /404.html
+
+# Anciens noms (redirects) — évite l'indexation des doublons
+Disallow: /app.html
+Disallow: /auth.html
+Disallow: /interview.html
+
+# Dossiers serveur
+Disallow: /server/
+
+# Sitemap
+Sitemap: https://exocv.com/sitemap.xml
