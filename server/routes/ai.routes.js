@@ -18,31 +18,46 @@ const aiLimiter = rateLimit({
 const ITV_COOLDOWN_MS = 3 * 60 * 1000;  // 3 min entre entretiens
 const ITV_DAY_LIMIT   = 15;             // 15 entretiens/jour
 
-const OPENAI_TIMEOUT_MS = 30_000; // 30s max
+const AI_TIMEOUT_MS = 30_000; // 30s max
 
-/* ── Helper OpenAI ── */
-async function callOpenAI(messages, maxTokens) {
+/* ── Helper IA (Gemini 2.0 Flash) ── */
+async function callAI(messages, maxTokens) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), OPENAI_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+
+  // Séparer le message système des messages utilisateur
+  let systemInstruction = null;
+  const contents = [];
+  for (const msg of messages) {
+    if (msg.role === 'system') {
+      systemInstruction = { parts: [{ text: msg.content }] };
+    } else {
+      contents.push({
+        role:  msg.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: msg.content }]
+      });
+    }
+  }
+
+  const body = {
+    contents,
+    generationConfig: { maxOutputTokens: maxTokens, temperature: 0.7 }
+  };
+  if (systemInstruction) body.systemInstruction = systemInstruction;
 
   let response;
   try {
-    response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method:  'POST',
-      headers: {
-        'Content-Type':  'application/json',
-        'Authorization': 'Bearer ' + process.env.OPENAI_API_KEY
-      },
-      body: JSON.stringify({
-        model:       'gpt-4o-mini',
-        messages:    messages,
-        max_tokens:  maxTokens,
-        temperature: 0.7
-      }),
-      signal: controller.signal
-    });
+    response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+      {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(body),
+        signal:  controller.signal
+      }
+    );
   } catch (err) {
-    if (err.name === 'AbortError') throw new Error('Délai OpenAI dépassé. Réessayez.');
+    if (err.name === 'AbortError') throw new Error('Délai IA dépassé. Réessayez.');
     throw err;
   } finally {
     clearTimeout(timer);
@@ -50,11 +65,11 @@ async function callOpenAI(messages, maxTokens) {
 
   if (!response.ok) {
     const err = await response.json().catch(() => ({}));
-    throw new Error(err.error?.message || 'Erreur OpenAI ' + response.status);
+    throw new Error(err.error?.message || 'Erreur IA ' + response.status);
   }
 
   const data = await response.json();
-  return data.choices[0].message.content.trim();
+  return data.candidates[0].content.parts[0].text.trim();
 }
 
 /* ── Nettoyage anti-prompt injection ── */
@@ -155,7 +170,7 @@ router.post('/improve', aiLimiter, verifyToken, requireVerified, checkAiAccess, 
     if (!cv || typeof cv !== 'object') {
       return res.status(400).json({ error: 'Données CV manquantes ou invalides.' });
     }
-    if (!process.env.OPENAI_API_KEY) {
+    if (!process.env.GEMINI_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
@@ -176,7 +191,7 @@ La langue de sortie doit être : ${langName}.`;
       ? `CV du candidat :\n${cvText}\n\nOffre d'emploi :\n${sanitizedJobDesc.slice(0, 2000)}\n\nAméliore ce CV pour maximiser l'adéquation avec l'offre. Retourne ce JSON :\n{"summary":"...","exps":[{"index":0,"desc":"..."}],"skills":["..."],"improvements":["..."]}`
       : `CV du candidat :\n${cvText}\n\nAméliore ce CV de manière générale pour maximiser le score ATS. Retourne ce JSON :\n{"summary":"...","exps":[{"index":0,"desc":"..."}],"improvements":["..."]}`;
 
-    const raw = await callOpenAI(
+    const raw = await callAI(
       [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
       1500
     );
@@ -225,7 +240,7 @@ router.post('/cover-letter', aiLimiter, verifyToken, requireVerified, checkAiAcc
         error: 'Description de l\'offre requise pour générer une lettre de motivation.'
       });
     }
-    if (!process.env.OPENAI_API_KEY) {
+    if (!process.env.GEMINI_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
@@ -238,7 +253,7 @@ Réponds en ${langName}. Réponds UNIQUEMENT avec la lettre, sans titre ni expli
 
     const userPrompt = `Profil du candidat :\n${cvToText(sanitizedCV)}\n\nOffre d'emploi :\n${sanitizedJobDesc.slice(0, 2000)}\n\nRédige une lettre de motivation professionnelle de 3-4 paragraphes, ~300 mots. Commence par une accroche percutante. Termine par un appel à l'action. Pas d'objet ni de formule d'appel.`;
 
-    const letter = await callOpenAI(
+    const letter = await callAI(
       [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
       800
     );
@@ -264,7 +279,7 @@ router.post('/score', aiLimiter, verifyToken, requireVerified, checkAiAccess, as
     if (!cv || typeof cv !== 'object') {
       return res.status(400).json({ error: 'Données CV invalides.' });
     }
-    if (!process.env.OPENAI_API_KEY) {
+    if (!process.env.GEMINI_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
@@ -294,7 +309,7 @@ Commentaires en français, 1 phrase max.
 CV :
 ${cvText}`;
 
-    const raw = await callOpenAI([
+    const raw = await callAI([
       { role: 'system', content: systemPrompt },
       { role: 'user',   content: userPrompt }
     ], 700);
@@ -336,7 +351,7 @@ router.post('/interview', aiLimiter, verifyToken, requireVerified, requirePlan([
     if (!title || typeof title !== 'string' || title.trim().length < 2) {
       return res.status(400).json({ error: 'Titre du poste requis.' });
     }
-    if (!process.env.OPENAI_API_KEY) {
+    if (!process.env.GEMINI_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
@@ -380,7 +395,7 @@ Mélange : technique, comportemental, expérience.
 Réponds UNIQUEMENT avec ce JSON :
 {"questions":[{"q":"question","a":"réponse détaillée (3-5 phrases)","type":"technique|comportemental|experience"}]}`;
 
-    const raw = await callOpenAI([{ role: 'user', content: prompt }], 3000);
+    const raw = await callAI([{ role: 'user', content: prompt }], 3000);
 
     let result;
     try {
