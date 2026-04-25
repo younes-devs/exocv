@@ -13,4 +13,4 @@ var EXOCV_API = (
   window.location.hostname === '127.0.0.1'
 )
   ? 'http://localhost:3000'
-  : 'https://YOUR_RAILWAY_URL.up.railway.app'; // ← à remplacer après déploiement Railway
+  : 'https://exocv-production.up.railway.app';
