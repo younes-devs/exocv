@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ExoCV — i18n System
  * Supported languages: fr, en, ar
  * Storage: localStorage('exocv-lang')
@@ -106,7 +106,7 @@
       'idx.max.f2':         'Entretien IA illimité',
       'idx.max.f3':         'Suivi de candidatures',
       'idx.max.cta':        'Passer Max',
-      'idx.trust.stripe':   'Paiement sécurisé Stripe',
+      'idx.trust.stripe':   'Paiement sécurisé Paddle',
       'idx.trust.nocommit': 'Sans engagement — annulez quand vous voulez',
       'idx.trust.immediate':'Accès immédiat après paiement',
 
@@ -364,7 +364,7 @@
       'faq.q2':              'Puis-je annuler mon abonnement ?',
       'faq.a2':              'Oui, à tout moment depuis votre dashboard → "Gérer mon abonnement". L\'annulation prend effet à la fin de la période payée. Aucune pénalité, aucune question posée.',
       'faq.q3':              'Mes données de paiement sont-elles sécurisées ?',
-      'faq.a3':              '100%. Les paiements sont traités par Stripe — le leader mondial des paiements en ligne, certifié PCI-DSS. ExoCV ne voit jamais vos coordonnées bancaires.',
+      'faq.a3':              '100%. Les paiements sont traités par Paddle — prestataire de paiement certifié PCI-DSS. ExoCV ne voit jamais vos coordonnées bancaires.',
       'faq.q4':              'Quelle est la différence entre les plans ?',
       'faq.a4':              'Gratuit : 1 amélioration IA offerte, export PDF (1/10 min). Crédit IA $2 : achat ponctuel d\'1 génération IA supplémentaire. Pro $7/mois : 15 générations IA/jour, PDF illimité. Max $12/mois : tout du Pro + entretien IA, suivi des candidatures et statistiques.',
       'trust.ssl':           'Paiement sécurisé SSL',
@@ -719,7 +719,7 @@
       'idx.max.f2':         'Unlimited AI interview',
       'idx.max.f3':         'Application tracker',
       'idx.max.cta':        'Go Max',
-      'idx.trust.stripe':   'Secure payment by Stripe',
+      'idx.trust.stripe':   'Secure payment by Paddle',
       'idx.trust.nocommit': 'No commitment — cancel anytime',
       'idx.trust.immediate':'Immediate access after payment',
 
@@ -977,7 +977,7 @@
       'faq.q2':              'Can I cancel my subscription?',
       'faq.a2':              'Yes, anytime from your dashboard → "Manage subscription". Cancellation takes effect at the end of the paid period. No penalty, no questions asked.',
       'faq.q3':              'Is my payment data secure?',
-      'faq.a3':              '100%. Payments are processed by Stripe — the global leader in online payments, PCI-DSS certified. ExoCV never sees your banking details.',
+      'faq.a3':              '100%. Payments are processed by Paddle — PCI-DSS certified payment provider. ExoCV never sees your banking details.',
       'faq.q4':              'What is the difference between plans?',
       'faq.a4':              'Free: 1 free AI improvement, PDF export (1/10 min). AI Credit $2: one-time purchase of 1 extra AI generation. Pro $7/mo: 15 AI generations/day, unlimited PDF. Max $12/mo: everything in Pro + AI interview, application tracking and stats.',
       'trust.ssl':           'Secure SSL payment',
@@ -1332,7 +1332,7 @@
       'idx.max.f2':         'مقابلة ذكاء اصطناعي غير محدودة',
       'idx.max.f3':         'تتبع الطلبات',
       'idx.max.cta':        'الانتقال إلى Max',
-      'idx.trust.stripe':   'دفع آمن عبر Stripe',
+      'idx.trust.stripe':   'دفع آمن عبر Paddle',
       'idx.trust.nocommit': 'بدون التزام — إلغاء في أي وقت',
       'idx.trust.immediate':'وصول فوري بعد الدفع',
 
@@ -1590,7 +1590,7 @@
       'faq.q2':              'هل يمكنني إلغاء اشتراكي؟',
       'faq.a2':              'نعم، في أي وقت من لوحة التحكم ← إدارة الاشتراك. يسري الإلغاء في نهاية الفترة المدفوعة. لا غرامات ولا أسئلة.',
       'faq.q3':              'هل بيانات الدفع الخاصة بي آمنة؟',
-      'faq.a3':              '100%. تُعالَج المدفوعات عبر Stripe — الرائد العالمي في المدفوعات عبر الإنترنت، بشهادة PCI-DSS. لا ترى ExoCV أبداً بياناتك البنكية.',
+      'faq.a3':              '100%. تُعالَج المدفوعات عبر Paddle — مزوّد دفع معتمد PCI-DSS. لا ترى ExoCV أبداً بياناتك البنكية.',
       'faq.q4':              'ما الفرق بين الخطط؟',
       'faq.a4':              'مجاني: تحسين ذكاء اصطناعي واحد، تصدير PDF. رصيد $2: شراء توليد إضافي. Pro $7/شهر: 15 توليداً/يوم، PDF غير محدود. Max $12/شهر: كل شيء في Pro + مقابلة وتتبع طلبات وإحصائيات.',
       'trust.ssl':           'دفع آمن SSL',

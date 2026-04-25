@@ -1654,7 +1654,7 @@
   ───────────────────────────────────────────────────────── */
   async function openPortal() {
     try {
-      var response = await fetch(API_BASE + '/stripe/portal', {
+      var response = await fetch(API_BASE + '/paddle/portal', {
         headers: { 'Authorization': 'Bearer ' + Auth.getToken() }
       });
       var data = await response.json();

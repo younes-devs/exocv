@@ -955,10 +955,7 @@
       </svg>
     </button>
     <div class="faq-answer" data-i18n="faq.a3">
-      100%. Les paiements sont traités par Stripe — le leader mondial
-      des paiements en ligne, certifié PCI-DSS. ExoCV ne voit
-      jamais vos coordonnées bancaires.
-    </div>
+      100%. Les paiements sont traités par Paddle — prestataire de paiement certifié PCI-DSS. </div>
   </div>
 
   <div class="faq-item">
@@ -1103,7 +1100,7 @@
     btn.classList.add('loading');
 
     try {
-      var response = await fetch(API_BASE + '/stripe/checkout', {
+      var response = await fetch(API_BASE + '/paddle/checkout', {
         method:  'POST',
         headers: {
           'Content-Type':  'application/json',
@@ -1145,7 +1142,7 @@
     btn.classList.add('loading');
 
     try {
-      var response = await fetch(API_BASE + '/stripe/checkout', {
+      var response = await fetch(API_BASE + '/paddle/checkout', {
         method:  'POST',
         headers: {
           'Content-Type':  'application/json',
@@ -1181,7 +1178,7 @@
     btn.classList.add('loading');
 
     try {
-      var response = await fetch(API_BASE + '/stripe/portal', {
+      var response = await fetch(API_BASE + '/paddle/portal', {
         headers: { 'Authorization': 'Bearer ' + Auth.getToken() }
       });
       var data = await response.json();

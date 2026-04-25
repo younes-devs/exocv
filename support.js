@@ -1,4 +1,4 @@
-/* ── support.js — Widget de support flottant ExoCV ──
+﻿/* ── support.js — Widget de support flottant ExoCV ──
    À inclure sur toutes les pages via <script src="support.js"></script>
    S'injecte automatiquement, aucun HTML requis dans les pages.
 ─────────────────────────────────────────────────────── */
@@ -193,7 +193,7 @@
     },
     {
       q: 'Comment annuler mon abonnement Premium ?',
-      a: 'Depuis votre tableau de bord → "Gérer mon abonnement" → portail Stripe → Annuler. L\'annulation prend effet à la fin de la période payée.'
+      a: 'Depuis votre tableau de bord → "Gérer mon abonnement" → portail Paddle → Annuler. L\'annulation prend effet à la fin de la période payée.'
     },
     {
       q: 'Le serveur PDF doit-il être démarré ?',
