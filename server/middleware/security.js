@@ -203,14 +203,20 @@ function checkOrigin(req, res, next) {
 
   const origin  = req.headers.origin  || '';
   const referer = req.headers.referer || '';
-  const allowed = process.env.FRONTEND_URL || '';
 
-  if (!allowed) return next();
+  // Liste des origines autorisées — doit rester alignée avec le CORS de server.js
+  const allowedOrigins = [
+    'http://localhost',
+    'http://127.0.0.1',
+    'https://exocv.com',
+    'https://www.exocv.com',
+    process.env.FRONTEND_URL,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null
+  ].filter(Boolean);
 
-  const fromOrigin  = origin.startsWith(allowed);
-  const fromReferer = referer.startsWith(allowed);
+  const isAllowed = (str) => allowedOrigins.some((a) => str.startsWith(a));
 
-  if (!fromOrigin && !fromReferer) {
+  if (!isAllowed(origin) && !isAllowed(referer)) {
     console.warn(`  ⚠ Origin non autorisé : "${origin || referer}" sur ${req.path} depuis ${req.ip}`);
     return res.status(403).json({ error: 'Origine non autorisée.' });
   }
