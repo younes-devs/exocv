@@ -1103,8 +1103,9 @@
       var response = await fetch(API_BASE + '/paddle/checkout', {
         method:  'POST',
         headers: {
-          'Content-Type':  'application/json',
-          'Authorization': 'Bearer ' + Auth.getToken()
+          'Content-Type':    'application/json',
+          'Authorization':   'Bearer ' + Auth.getToken(),
+          'X-Requested-With': 'XMLHttpRequest'
         },
         body: JSON.stringify({
           priceId:    priceId,
@@ -1145,8 +1146,9 @@
       var response = await fetch(API_BASE + '/paddle/checkout', {
         method:  'POST',
         headers: {
-          'Content-Type':  'application/json',
-          'Authorization': 'Bearer ' + Auth.getToken()
+          'Content-Type':    'application/json',
+          'Authorization':   'Bearer ' + Auth.getToken(),
+          'X-Requested-With': 'XMLHttpRequest'
         },
         body: JSON.stringify({
           priceId:    'STRIPE_PRICE_AI_CREDIT',

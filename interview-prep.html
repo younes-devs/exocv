@@ -1105,7 +1105,7 @@ async function generate() {
   try {
     var r = await fetch(API_BASE + '/ai/interview', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken() },
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ title: title, company: company, description: desc })
     });
     var d = await r.json();
@@ -1589,7 +1589,7 @@ async function saveApp() {
     var url    = API_BASE + '/applications' + (editingId ? '/' + editingId : '');
     var r = await fetch(url, {
       method:  method,
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken() },
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' },
       body:    JSON.stringify(payload)
     });
     var d = await r.json();

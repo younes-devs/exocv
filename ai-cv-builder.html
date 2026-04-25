@@ -1098,7 +1098,7 @@ async function generateLetterApp() {
   try {
     var r = await fetch(AI_BASE + '/ai/cover-letter', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken() },
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ cv: cv, jobDesc: jobDesc, lang: lang })
     });
     var d = await r.json();
@@ -1290,7 +1290,7 @@ async function fetchScore(isRescore) {
   try {
     var r = await fetch(AI_BASE + '/ai/score', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken() },
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ cv: cv })
     });
     var d = await r.json();

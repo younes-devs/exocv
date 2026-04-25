@@ -62,7 +62,7 @@ var Auth = {
   register: async function(email, password) {
     var res = await fetch(API_BASE + '/auth/register', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ email, password })
     });
     return res.json();
@@ -71,7 +71,7 @@ var Auth = {
   login: async function(email, password, stayLogged) {
     var res = await fetch(API_BASE + '/auth/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ email: email, password: password, stayLogged: !!stayLogged })
     });
     return res.json();
@@ -85,7 +85,7 @@ var Auth = {
   resendVerification: async function(email) {
     var res = await fetch(API_BASE + '/auth/resend', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({ email })
     });
     return res.json();

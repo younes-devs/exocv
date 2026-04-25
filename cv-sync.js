@@ -22,8 +22,9 @@ var CVSync = (function() {
 
   function headers() {
     return {
-      'Content-Type':  'application/json',
-      'Authorization': 'Bearer ' + Auth.getToken()
+      'Content-Type':    'application/json',
+      'Authorization':   'Bearer ' + Auth.getToken(),
+      'X-Requested-With': 'XMLHttpRequest'
     };
   }
 

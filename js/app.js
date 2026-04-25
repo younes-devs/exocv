@@ -562,7 +562,7 @@ function launchAI() {
   showAiModal('loading');
 
   var token = Auth.getToken();
-  var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+  var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, 'X-Requested-With': 'XMLHttpRequest' };
   var lang    = typeof cvLang !== 'undefined' ? cvLang : 'fr';
 
   fetch(AI_BASE + '/ai/improve', {

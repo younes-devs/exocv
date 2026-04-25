@@ -369,7 +369,7 @@
       try {
         var res  = await fetch(API_BASE + '/support/contact', {
           method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
           body:    JSON.stringify({ email: email, subject: subject, message: message })
         });
         var data = await res.json();

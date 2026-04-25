@@ -664,7 +664,7 @@ function exportPDF() {
   };
 
   // Envoyer au serveur Puppeteer (avec JWT)
-  var pdfHeaders = { 'Content-Type': 'application/json' };
+  var pdfHeaders = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
   if (typeof Auth !== 'undefined' && Auth.getToken()) {
     pdfHeaders['Authorization'] = 'Bearer ' + Auth.getToken();
   }

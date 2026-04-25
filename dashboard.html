@@ -1617,8 +1617,9 @@
       var response = await fetch(API_BASE + '/auth/change-password', {
         method:  'POST',
         headers: {
-          'Content-Type':  'application/json',
-          'Authorization': 'Bearer ' + Auth.getToken()
+          'Content-Type':    'application/json',
+          'Authorization':   'Bearer ' + Auth.getToken(),
+          'X-Requested-With': 'XMLHttpRequest'
         },
         body: JSON.stringify({
           currentPassword: currentPwd,
