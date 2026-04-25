@@ -237,7 +237,7 @@
   .mv-line:nth-child(5)::after { background: linear-gradient(90deg, var(--gold), var(--gold-lt)); width: 83%; animation-delay: .8s; }
   @keyframes barGrow { from { width: 0; } }
   .mv-badge {
-    position: absolute; bottom: 20px; right: 20px;
+    margin-top: 10px; align-self: flex-end;
     background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3);
     border-radius: 8px; padding: 8px 14px;
     font-size: .72rem; font-weight: 700; color: #4ade80;
@@ -431,6 +431,19 @@
   html[data-theme="light"] .social-btn { background: rgba(15,23,42,.05); border-color: rgba(15,23,42,.1); color: #64748b; }
   html[data-theme="light"] .footer-name { color: #0d1117; }
 
+  /* Light mode: replace gold accents with purple */
+  html[data-theme="light"] .nav-gem { color: var(--purple); filter: drop-shadow(0 0 8px rgba(108,63,197,.45)); }
+  html[data-theme="light"] .nav-name b { color: var(--purple); }
+  html[data-theme="light"] .hero-title em { color: var(--purple); }
+  html[data-theme="light"] .stat-num { color: var(--purple); }
+  html[data-theme="light"] .section-label { color: var(--purple); }
+  html[data-theme="light"] .section-label::before { background: var(--purple); }
+  html[data-theme="light"] .timeline::before { background: linear-gradient(180deg, var(--purple) 0%, var(--purple-lt) 60%, rgba(15,23,42,.1) 100%); }
+  html[data-theme="light"] .tl-year { color: var(--purple); }
+  html[data-theme="light"] .tl-item::before { background: var(--purple); border-color: #f5f6fa; box-shadow: 0 0 0 2px var(--purple); }
+  html[data-theme="light"] .footer-gem { color: var(--purple); }
+  html[data-theme="light"] .footer-name b { color: var(--purple); }
+
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     .mission-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -531,9 +544,9 @@
         <div class="section-label" data-i18n="about.mission.label">Notre mission</div>
         <h2 class="section-title" data-i18n-html="about.mission.title">Le marché de l'emploi a changé.<br>Nos outils <em>aussi</em>.</h2>
         <div class="section-body">
-          <p>Les recruteurs reçoivent en moyenne 250 candidatures par poste. Les systèmes ATS en rejettent 75% avant qu'un humain ne les lise. Pas parce que les candidats manquent de compétences — mais parce qu'ils manquent d'outils.</p>
-          <p>ExoCV est construite pour combler cet écart. Grâce à l'intelligence artificielle, nous transformons vos expériences en un CV structuré, optimisé ATS, et adapté au poste que vous visez. En quelques minutes, pas en plusieurs heures.</p>
-          <p>Notre mission : rendre accessible à tous ce que seuls les candidats les mieux accompagnés pouvaient faire jusqu'ici.</p>
+          <p data-i18n="about.mission.p1">Les recruteurs reçoivent en moyenne 250 candidatures par poste. Les systèmes ATS en rejettent 75% avant qu'un humain ne les lise. Pas parce que les candidats manquent de compétences — mais parce qu'ils manquent d'outils.</p>
+          <p data-i18n="about.mission.p2">ExoCV est construite pour combler cet écart. Grâce à l'intelligence artificielle, nous transformons vos expériences en un CV structuré, optimisé ATS, et adapté au poste que vous visez. En quelques minutes, pas en plusieurs heures.</p>
+          <p data-i18n="about.mission.p3">Notre mission : rendre accessible à tous ce que seuls les candidats les mieux accompagnés pouvaient faire jusqu'ici.</p>
         </div>
       </div>
       <div class="mission-visual">
@@ -561,43 +574,43 @@
         <div class="value-icon purple">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b6dff" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
-        <div class="value-title">L'IA au service de l'humain</div>
-        <div class="value-desc">Nous n'utilisons pas l'IA pour remplacer votre voix — mais pour l'amplifier. Chaque suggestion, chaque reformulation reste la vôtre, améliorée.</div>
+        <div class="value-title" data-i18n="about.val1.title">L'IA au service de l'humain</div>
+        <div class="value-desc" data-i18n="about.val1.desc">Nous n'utilisons pas l'IA pour remplacer votre voix — mais pour l'amplifier. Chaque suggestion, chaque reformulation reste la vôtre, améliorée.</div>
       </div>
       <div class="value-card">
         <div class="value-icon gold">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <div class="value-title">Confidentialité absolue</div>
-        <div class="value-desc">Vos données vous appartiennent. Nous ne les revendons pas, ne les partageons pas, et ne les utilisons pas pour entraîner des modèles sans votre consentement explicite.</div>
+        <div class="value-title" data-i18n="about.val2.title">Confidentialité absolue</div>
+        <div class="value-desc" data-i18n="about.val2.desc">Vos données vous appartiennent. Nous ne les revendons pas, ne les partageons pas, et ne les utilisons pas pour entraîner des modèles sans votre consentement explicite.</div>
       </div>
       <div class="value-card">
         <div class="value-icon cyan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
         </div>
-        <div class="value-title">Accessibilité d'abord</div>
-        <div class="value-desc">Un CV professionnel ne devrait pas coûter une fortune. Notre plan gratuit est pensé pour que chacun puisse commencer — sans carte bancaire, sans délai.</div>
+        <div class="value-title" data-i18n="about.val3.title">Accessibilité d'abord</div>
+        <div class="value-desc" data-i18n="about.val3.desc">Un CV professionnel ne devrait pas coûter une fortune. Notre plan gratuit est pensé pour que chacun puisse commencer — sans carte bancaire, sans délai.</div>
       </div>
       <div class="value-card">
         <div class="value-icon purple">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b6dff" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
-        <div class="value-title">Excellence technique</div>
-        <div class="value-desc">Des templates conçus par des designers, optimisés pour les parseurs ATS, testés sur des milliers de candidatures réelles. Chaque pixel a sa raison d'être.</div>
+        <div class="value-title" data-i18n="about.val4.title">Excellence technique</div>
+        <div class="value-desc" data-i18n="about.val4.desc">Des templates conçus par des designers, optimisés pour les parseurs ATS, testés sur des milliers de candidatures réelles. Chaque pixel a sa raison d'être.</div>
       </div>
       <div class="value-card">
         <div class="value-icon gold">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8b84b" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
-        <div class="value-title">Centré sur le candidat</div>
-        <div class="value-desc">Chaque décision de produit est prise en pensant à une seule personne : vous, en train de préparer votre candidature un dimanche soir avant un entretien lundi matin.</div>
+        <div class="value-title" data-i18n="about.val5.title">Centré sur le candidat</div>
+        <div class="value-desc" data-i18n="about.val5.desc">Chaque décision de produit est prise en pensant à une seule personne : vous, en train de préparer votre candidature un dimanche soir avant un entretien lundi matin.</div>
       </div>
       <div class="value-card">
         <div class="value-icon cyan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
         </div>
-        <div class="value-title">Amélioration continue</div>
-        <div class="value-desc">ExoCV évolue chaque semaine. Nouveaux templates, nouvelles langues, nouvelles fonctionnalités IA — guidés par les retours de notre communauté.</div>
+        <div class="value-title" data-i18n="about.val6.title">Amélioration continue</div>
+        <div class="value-desc" data-i18n="about.val6.desc">ExoCV évolue chaque semaine. Nouveaux templates, nouvelles langues, nouvelles fonctionnalités IA — guidés par les retours de notre communauté.</div>
       </div>
     </div>
   </section>
@@ -608,27 +621,27 @@
   <section class="section">
     <div class="section-label" data-i18n="about.tech.label">Notre technologie</div>
     <h2 class="section-title" data-i18n-html="about.tech.title">Construit avec les<br>meilleures <em>fondations</em></h2>
-    <p class="section-body">ExoCV s'appuie sur une stack technologique moderne, conçue pour la performance, la sécurité et la scalabilité — exactement comme vous le feriez dans une équipe engineering de premier plan.</p>
+    <p class="section-body" data-i18n="about.tech.body">ExoCV s'appuie sur une stack technologique moderne, conçue pour la performance, la sécurité et la scalabilité — exactement comme vous le feriez dans une équipe engineering de premier plan.</p>
     <div class="tech-grid">
       <div class="tech-card">
-        <span class="tech-card-tag">IA</span>
+        <span class="tech-card-tag" data-i18n="about.tech1.tag">IA</span>
         <div class="tech-card-label">GPT-4o mini</div>
-        <div class="tech-card-sub">Optimisation du contenu, rédaction de lettres de motivation, préparation aux entretiens, scoring ATS.</div>
+        <div class="tech-card-sub" data-i18n="about.tech1.sub">Optimisation du contenu, rédaction de lettres de motivation, préparation aux entretiens, scoring ATS.</div>
       </div>
       <div class="tech-card">
-        <span class="tech-card-tag">Backend</span>
-        <div class="tech-card-label">Node.js & MongoDB</div>
-        <div class="tech-card-sub">Architecture REST sécurisée, authentification JWT, rate limiting, protection contre les injections.</div>
+        <span class="tech-card-tag" data-i18n="about.tech2.tag">Backend</span>
+        <div class="tech-card-label">Node.js &amp; MongoDB</div>
+        <div class="tech-card-sub" data-i18n="about.tech2.sub">Architecture REST sécurisée, authentification JWT, rate limiting, protection contre les injections.</div>
       </div>
       <div class="tech-card">
-        <span class="tech-card-tag">Rendu</span>
+        <span class="tech-card-tag" data-i18n="about.tech3.tag">Rendu</span>
         <div class="tech-card-label">Puppeteer PDF</div>
-        <div class="tech-card-sub">Export PDF haute fidélité via Chromium headless — les templates s'impriment exactement comme ils s'affichent.</div>
+        <div class="tech-card-sub" data-i18n="about.tech3.sub">Export PDF haute fidélité via Chromium headless — les templates s'impriment exactement comme ils s'affichent.</div>
       </div>
       <div class="tech-card">
-        <span class="tech-card-tag">Paiement</span>
+        <span class="tech-card-tag" data-i18n="about.tech4.tag">Paiement</span>
         <div class="tech-card-label">Paddle</div>
-        <div class="tech-card-sub">Transactions sécurisées, gestion d'abonnements, facturation automatique dans 200+ pays.</div>
+        <div class="tech-card-sub" data-i18n="about.tech4.sub">Transactions sécurisées, gestion d'abonnements, facturation automatique dans 200+ pays.</div>
       </div>
     </div>
   </section>
@@ -641,24 +654,24 @@
     <h2 class="section-title" data-i18n-html="about.history.title">De l'idée au<br>produit <em>complet</em></h2>
     <div class="timeline">
       <div class="tl-item">
-        <div class="tl-year">2024 — Genèse</div>
-        <div class="tl-event">Une frustration, une idée</div>
-        <div class="tl-desc">Tout commence par un constat : les outils de CV existants sont soit trop génériques, soit trop chers, soit ignorants des réalités des systèmes ATS. ExoCV naît de la volonté de faire mieux.</div>
+        <div class="tl-year" data-i18n="about.tl1.year">2024 — Genèse</div>
+        <div class="tl-event" data-i18n="about.tl1.event">Une frustration, une idée</div>
+        <div class="tl-desc" data-i18n="about.tl1.desc">Tout commence par un constat : les outils de CV existants sont soit trop génériques, soit trop chers, soit ignorants des réalités des systèmes ATS. ExoCV naît de la volonté de faire mieux.</div>
       </div>
       <div class="tl-item">
-        <div class="tl-year">2025 — Lancement</div>
-        <div class="tl-event">Premier CV généré par l'IA</div>
-        <div class="tl-desc">Lancement de la plateforme avec 5 templates, l'intégration GPT-4o mini, et l'export PDF. Les premiers utilisateurs créent leurs CV en moins de 10 minutes.</div>
+        <div class="tl-year" data-i18n="about.tl2.year">2025 — Lancement</div>
+        <div class="tl-event" data-i18n="about.tl2.event">Premier CV généré par l'IA</div>
+        <div class="tl-desc" data-i18n="about.tl2.desc">Lancement de la plateforme avec 5 templates, l'intégration GPT-4o mini, et l'export PDF. Les premiers utilisateurs créent leurs CV en moins de 10 minutes.</div>
       </div>
       <div class="tl-item">
-        <div class="tl-year">2025 — Croissance</div>
-        <div class="tl-event">10 templates, 5 langues, plans premium</div>
-        <div class="tl-desc">Ajout du score ATS, de la lettre de motivation IA, du suivi de candidatures, de la préparation aux entretiens, et d'un système d'abonnements complet avec Paddle.</div>
+        <div class="tl-year" data-i18n="about.tl3.year">2025 — Croissance</div>
+        <div class="tl-event" data-i18n="about.tl3.event">10 templates, 5 langues, plans premium</div>
+        <div class="tl-desc" data-i18n="about.tl3.desc">Ajout du score ATS, de la lettre de motivation IA, du suivi de candidatures, de la préparation aux entretiens, et d'un système d'abonnements complet avec Paddle.</div>
       </div>
       <div class="tl-item">
-        <div class="tl-year">2026 — Aujourd'hui</div>
-        <div class="tl-event">50 000 CV générés et en croissance</div>
-        <div class="tl-desc">ExoCV continue d'évoluer avec sa communauté. Nouvelles fonctionnalités IA, optimisations templates, support multilingue étendu — le meilleur reste à venir.</div>
+        <div class="tl-year" data-i18n="about.tl4.year">2026 — Aujourd'hui</div>
+        <div class="tl-event" data-i18n="about.tl4.event">50 000 CV générés et en croissance</div>
+        <div class="tl-desc" data-i18n="about.tl4.desc">ExoCV continue d'évoluer avec sa communauté. Nouvelles fonctionnalités IA, optimisations templates, support multilingue étendu — le meilleur reste à venir.</div>
       </div>
     </div>
   </section>

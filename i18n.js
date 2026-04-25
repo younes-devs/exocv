@@ -281,6 +281,50 @@
       'about.cta.btn1':        'Créer mon CV — c\'est gratuit',
       'about.cta.btn2':        'Voir les plans',
 
+      /* ABOUT — mission body */
+      'about.mission.p1':      'Les recruteurs reçoivent en moyenne 250 candidatures par poste. Les systèmes ATS en rejettent 75% avant qu\'un humain ne les lise. Pas parce que les candidats manquent de compétences — mais parce qu\'ils manquent d\'outils.',
+      'about.mission.p2':      'ExoCV est construite pour combler cet écart. Grâce à l\'intelligence artificielle, nous transformons vos expériences en un CV structuré, optimisé ATS, et adapté au poste que vous visez. En quelques minutes, pas en plusieurs heures.',
+      'about.mission.p3':      'Notre mission : rendre accessible à tous ce que seuls les candidats les mieux accompagnés pouvaient faire jusqu\'ici.',
+
+      /* ABOUT — values */
+      'about.val1.title':      'L\'IA au service de l\'humain',
+      'about.val1.desc':       'Nous n\'utilisons pas l\'IA pour remplacer votre voix — mais pour l\'amplifier. Chaque suggestion, chaque reformulation reste la vôtre, améliorée.',
+      'about.val2.title':      'Confidentialité absolue',
+      'about.val2.desc':       'Vos données vous appartiennent. Nous ne les revendons pas, ne les partageons pas, et ne les utilisons pas pour entraîner des modèles sans votre consentement explicite.',
+      'about.val3.title':      'Accessibilité d\'abord',
+      'about.val3.desc':       'Un CV professionnel ne devrait pas coûter une fortune. Notre plan gratuit est pensé pour que chacun puisse commencer — sans carte bancaire, sans délai.',
+      'about.val4.title':      'Excellence technique',
+      'about.val4.desc':       'Des templates conçus par des designers, optimisés pour les parseurs ATS, testés sur des milliers de candidatures réelles. Chaque pixel a sa raison d\'être.',
+      'about.val5.title':      'Centré sur le candidat',
+      'about.val5.desc':       'Chaque décision de produit est prise en pensant à une seule personne : vous, en train de préparer votre candidature un dimanche soir avant un entretien lundi matin.',
+      'about.val6.title':      'Amélioration continue',
+      'about.val6.desc':       'ExoCV évolue chaque semaine. Nouveaux templates, nouvelles langues, nouvelles fonctionnalités IA — guidés par les retours de notre communauté.',
+
+      /* ABOUT — tech */
+      'about.tech.body':       'ExoCV s\'appuie sur une stack technologique moderne, conçue pour la performance, la sécurité et la scalabilité.',
+      'about.tech1.tag':       'IA',
+      'about.tech1.sub':       'Optimisation du contenu, rédaction de lettres de motivation, préparation aux entretiens, scoring ATS.',
+      'about.tech2.tag':       'Backend',
+      'about.tech2.sub':       'Architecture REST sécurisée, authentification JWT, rate limiting, protection contre les injections.',
+      'about.tech3.tag':       'Rendu',
+      'about.tech3.sub':       'Export PDF haute fidélité via Chromium headless — les templates s\'impriment exactement comme ils s\'affichent.',
+      'about.tech4.tag':       'Paiement',
+      'about.tech4.sub':       'Transactions sécurisées, gestion d\'abonnements, facturation automatique dans 200+ pays.',
+
+      /* ABOUT — timeline */
+      'about.tl1.year':        '2024 — Genèse',
+      'about.tl1.event':       'Une frustration, une idée',
+      'about.tl1.desc':        'Tout commence par un constat : les outils de CV existants sont soit trop génériques, soit trop chers, soit ignorants des réalités des systèmes ATS. ExoCV naît de la volonté de faire mieux.',
+      'about.tl2.year':        '2025 — Lancement',
+      'about.tl2.event':       'Premier CV généré par l\'IA',
+      'about.tl2.desc':        'Lancement de la plateforme avec 5 templates, l\'intégration GPT-4o mini, et l\'export PDF. Les premiers utilisateurs créent leurs CV en moins de 10 minutes.',
+      'about.tl3.year':        '2025 — Croissance',
+      'about.tl3.event':       '10 templates, 5 langues, plans premium',
+      'about.tl3.desc':        'Ajout du score ATS, de la lettre de motivation IA, du suivi de candidatures, de la préparation aux entretiens, et d\'un système d\'abonnements complet avec Paddle.',
+      'about.tl4.year':        '2026 — Aujourd\'hui',
+      'about.tl4.event':       '50 000 CV générés et en croissance',
+      'about.tl4.desc':        'ExoCV continue d\'évoluer avec sa communauté. Nouvelles fonctionnalités IA, optimisations templates, support multilingue étendu — le meilleur reste à venir.',
+
       /* INTERVIEW PAGE */
       'interview.nav.mycv':     'Mon CV',
       'interviewpage.title':    'Préparez votre entretien<br/>avec l\'<em>IA</em>',
@@ -894,6 +938,50 @@
       'about.cta.btn1':        'Create my CV — it\'s free',
       'about.cta.btn2':        'View plans',
 
+      /* ABOUT — mission body */
+      'about.mission.p1':      'Recruiters receive an average of 250 applications per position. ATS systems reject 75% of them before a human ever reads them. Not because candidates lack skills — but because they lack tools.',
+      'about.mission.p2':      'ExoCV is built to close that gap. Using artificial intelligence, we transform your experience into a structured, ATS-optimized CV tailored to the job you\'re targeting. In minutes, not hours.',
+      'about.mission.p3':      'Our mission: make accessible to everyone what only the best-supported candidates could do before.',
+
+      /* ABOUT — values */
+      'about.val1.title':      'AI in service of people',
+      'about.val1.desc':       'We don\'t use AI to replace your voice — but to amplify it. Every suggestion, every rephrasing remains yours, just improved.',
+      'about.val2.title':      'Absolute privacy',
+      'about.val2.desc':       'Your data belongs to you. We don\'t sell it, share it, or use it to train models without your explicit consent.',
+      'about.val3.title':      'Accessibility first',
+      'about.val3.desc':       'A professional CV shouldn\'t cost a fortune. Our free plan is designed so anyone can start — no credit card, no delay.',
+      'about.val4.title':      'Technical excellence',
+      'about.val4.desc':       'Templates designed by designers, optimized for ATS parsers, tested on thousands of real applications. Every pixel has a purpose.',
+      'about.val5.title':      'Candidate-centered',
+      'about.val5.desc':       'Every product decision is made with one person in mind: you, preparing your application on a Sunday evening before a Monday morning interview.',
+      'about.val6.title':      'Continuous improvement',
+      'about.val6.desc':       'ExoCV evolves every week. New templates, new languages, new AI features — guided by our community\'s feedback.',
+
+      /* ABOUT — tech */
+      'about.tech.body':       'ExoCV is built on a modern technology stack, designed for performance, security, and scalability.',
+      'about.tech1.tag':       'AI',
+      'about.tech1.sub':       'Content optimization, cover letter writing, interview preparation, ATS scoring.',
+      'about.tech2.tag':       'Backend',
+      'about.tech2.sub':       'Secure REST architecture, JWT authentication, rate limiting, injection protection.',
+      'about.tech3.tag':       'Rendering',
+      'about.tech3.sub':       'High-fidelity PDF export via headless Chromium — templates print exactly as they appear.',
+      'about.tech4.tag':       'Payment',
+      'about.tech4.sub':       'Secure transactions, subscription management, automatic billing in 200+ countries.',
+
+      /* ABOUT — timeline */
+      'about.tl1.year':        '2024 — Genesis',
+      'about.tl1.event':       'A frustration, an idea',
+      'about.tl1.desc':        'It all starts with a realization: existing CV tools are either too generic, too expensive, or oblivious to how ATS systems work. ExoCV is born from the desire to do better.',
+      'about.tl2.year':        '2025 — Launch',
+      'about.tl2.event':       'First AI-generated CV',
+      'about.tl2.desc':        'Platform launch with 5 templates, GPT-4o mini integration, and PDF export. First users create their CVs in under 10 minutes.',
+      'about.tl3.year':        '2025 — Growth',
+      'about.tl3.event':       '10 templates, 5 languages, premium plans',
+      'about.tl3.desc':        'Added ATS score, AI cover letter, application tracking, interview preparation, and a full subscription system with Paddle.',
+      'about.tl4.year':        '2026 — Today',
+      'about.tl4.event':       '50,000 CVs generated and growing',
+      'about.tl4.desc':        'ExoCV keeps evolving with its community. New AI features, template optimizations, extended multilingual support — the best is yet to come.',
+
       /* INTERVIEW PAGE */
       'interview.nav.mycv':     'My CV',
       'interviewpage.title':    'Prepare your interview<br/>with <em>AI</em>',
@@ -1506,6 +1594,50 @@
       'about.cta.sub':         'انضم لآلاف المرشّحين الذين أنشأوا سيرة ذاتية تجتاز مرشّحات ATS.',
       'about.cta.btn1':        'إنشاء سيرتي الذاتية — مجاناً',
       'about.cta.btn2':        'عرض الخطط',
+
+      /* ABOUT — mission body */
+      'about.mission.p1':      'يستقبل المسؤولون عن التوظيف ما معدله 250 طلباً لكل منصب. ترفض أنظمة ATS 75% منها قبل أن يقرأها أي إنسان. ليس لأن المرشّحين يفتقرون للكفاءة — بل لأنهم يفتقرون للأدوات.',
+      'about.mission.p2':      'بُنيت ExoCV لسدّ هذه الفجوة. بفضل الذكاء الاصطناعي، نحوّل تجاربك إلى سيرة ذاتية منظّمة ومُحسَّنة لأنظمة ATS، مُكيَّفة مع الوظيفة التي تستهدفها. في دقائق لا ساعات.',
+      'about.mission.p3':      'مهمتنا: جعل ما كان حكراً على المرشّحين الأكثر دعماً متاحاً للجميع.',
+
+      /* ABOUT — values */
+      'about.val1.title':      'الذكاء الاصطناعي في خدمة الإنسان',
+      'about.val1.desc':       'لا نستخدم الذكاء الاصطناعي ليحلّ محلّ صوتك — بل ليُضخّمه. كل اقتراح وكل إعادة صياغة تبقى ملكك، لكنها أفضل.',
+      'about.val2.title':      'خصوصية مطلقة',
+      'about.val2.desc':       'بياناتك ملك لك. لا نبيعها ولا نشاركها ولا نستخدمها لتدريب النماذج دون موافقتك الصريحة.',
+      'about.val3.title':      'إمكانية الوصول أولاً',
+      'about.val3.desc':       'لا ينبغي أن تكلّف السيرة الذاتية الاحترافية ثروة. خطتنا المجانية مصمّمة لكي يبدأ الجميع — دون بطاقة بنكية، دون تأخير.',
+      'about.val4.title':      'التميّز التقني',
+      'about.val4.desc':       'قوالب صمّمها مصمّمون محترفون، مُحسَّنة لمحلّلات ATS، واختُبرت على آلاف الطلبات الحقيقية. كل تفصيل له هدفه.',
+      'about.val5.title':      'تمحوّر حول المرشّح',
+      'about.val5.desc':       'كل قرار في المنتج يُتّخذ بشخص واحد في الذهن: أنت، وأنت تُعدّ طلبك ليلة الأحد قبل مقابلة يوم الاثنين.',
+      'about.val6.title':      'تحسين مستمر',
+      'about.val6.desc':       'تتطوّر ExoCV كل أسبوع. قوالب جديدة، لغات جديدة، ميزات ذكاء اصطناعي جديدة — بتوجيه من ملاحظات مجتمعنا.',
+
+      /* ABOUT — tech */
+      'about.tech.body':       'تعتمد ExoCV على مجموعة تقنيات حديثة، مصمّمة للأداء والأمان وقابلية التوسّع.',
+      'about.tech1.tag':       'ذكاء اصطناعي',
+      'about.tech1.sub':       'تحسين المحتوى، كتابة خطابات التغطية، التحضير للمقابلات، تقييم ATS.',
+      'about.tech2.tag':       'الخلفية',
+      'about.tech2.sub':       'بنية REST آمنة، مصادقة JWT، تحديد معدل الطلبات، الحماية من الحقن.',
+      'about.tech3.tag':       'التصيير',
+      'about.tech3.sub':       'تصدير PDF عالي الجودة عبر Chromium بلا واجهة — تطبع القوالب تماماً كما تظهر.',
+      'about.tech4.tag':       'الدفع',
+      'about.tech4.sub':       'معاملات آمنة، إدارة اشتراكات، فوترة تلقائية في أكثر من 200 دولة.',
+
+      /* ABOUT — timeline */
+      'about.tl1.year':        '2024 — البداية',
+      'about.tl1.event':       'إحباط وفكرة',
+      'about.tl1.desc':        'كل شيء بدأ بملاحظة: أدوات السيرة الذاتية الموجودة إما عامة جداً، أو باهظة الثمن، أو تجهل واقع أنظمة ATS. وُلدت ExoCV من إرادة الارتقاء بها.',
+      'about.tl2.year':        '2025 — الإطلاق',
+      'about.tl2.event':       'أول سيرة ذاتية تُنشئها الذكاء الاصطناعي',
+      'about.tl2.desc':        'إطلاق المنصة بـ 5 قوالب، وتكامل GPT-4o mini، وتصدير PDF. أول المستخدمين أنشأوا سيرتهم في أقل من 10 دقائق.',
+      'about.tl3.year':        '2025 — النمو',
+      'about.tl3.event':       '10 قوالب، 5 لغات، خطط مدفوعة',
+      'about.tl3.desc':        'أضفنا تقييم ATS، وخطاب التغطية بالذكاء الاصطناعي، وتتبّع الطلبات، والتحضير للمقابلات، ونظام اشتراكات متكامل مع Paddle.',
+      'about.tl4.year':        '2026 — اليوم',
+      'about.tl4.event':       '50,000 سيرة ذاتية ونموّ مستمر',
+      'about.tl4.desc':        'تواصل ExoCV التطوّر مع مجتمعها. ميزات ذكاء اصطناعي جديدة، تحسينات للقوالب، دعم متعدد اللغات موسَّع — الأفضل لا يزال قادماً.',
 
       /* INTERVIEW PAGE */
       'interview.nav.mycv':     'سيرتي الذاتية',
