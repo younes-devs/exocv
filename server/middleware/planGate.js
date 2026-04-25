@@ -113,29 +113,36 @@ function checkAiAccess(action) {
       return next();
     }
 
-    // ── FREE : 1 fois toutes les 24h par action ───────────────
+    // ── FREE : 1 gratuit toutes les 24h, puis crédits ($2/unité) ──
     const actionKey = action === 'coverLetter' ? 'lastCoverLetterAt'
                     : action === 'score'        ? 'lastScoreAt'
                     :                             'lastImproveAt';
 
-    const lastUsed = user[actionKey] ? new Date(user[actionKey]).getTime() : 0;
-    const diff     = now - lastUsed;
+    const lastUsed  = user[actionKey] ? new Date(user[actionKey]).getTime() : 0;
+    const diff      = now - lastUsed;
+    const in24h     = diff < AI_FREE_COOLDOWN_MS;
 
-    if (diff < AI_FREE_COOLDOWN_MS) {
-      const remainMs  = AI_FREE_COOLDOWN_MS - diff;
-      const remainH   = Math.floor(remainMs / (60 * 60 * 1000));
-      const remainMin = Math.ceil((remainMs % (60 * 60 * 1000)) / (60 * 1000));
-      const label = remainH > 0
-        ? `${remainH}h${remainMin > 0 ? remainMin + 'min' : ''}`
-        : `${remainMin} minute${remainMin > 1 ? 's' : ''}`;
-      return res.status(429).json({
-        error:     `Plan Gratuit : 1 utilisation toutes les 24h. Revenez dans ${label}.`,
-        cooldown:  true,
-        remainSec: Math.ceil(remainMs / 1000)
-      });
-    }
+    // Gratuit disponible (24h écoulées)
+    if (!in24h) return next();
 
-    return next();
+    // Dans les 24h mais a des crédits
+    if (user.aiCredits > 0) return next();
+
+    // Dans les 24h, plus de crédits
+    const remainMs  = AI_FREE_COOLDOWN_MS - diff;
+    const remainH   = Math.floor(remainMs / (60 * 60 * 1000));
+    const remainMin = Math.ceil((remainMs % (60 * 60 * 1000)) / (60 * 1000));
+    const label = remainH > 0
+      ? `${remainH}h${remainMin > 0 ? remainMin + 'min' : ''}`
+      : `${remainMin} minute${remainMin > 1 ? 's' : ''}`;
+
+    return res.status(429).json({
+      error:     `Plan Gratuit : quota journalier atteint. Revenez dans ${label} ou achetez un crédit IA ($2).`,
+      cooldown:  true,
+      remainSec: Math.ceil(remainMs / 1000),
+      upgrade:   true,
+      noCredits: true
+    });
   };
 }
 
@@ -152,7 +159,17 @@ async function commitAiUsage(user, action) {
     const actionKey = action === 'coverLetter' ? 'lastCoverLetterAt'
                     : action === 'score'        ? 'lastScoreAt'
                     :                             'lastImproveAt';
-    user[actionKey]  = now;
+
+    const lastUsed = user[actionKey] ? new Date(user[actionKey]).getTime() : 0;
+    const in24h    = (now - lastUsed) < AI_FREE_COOLDOWN_MS;
+
+    if (in24h && user.aiCredits > 0) {
+      // Consomme un crédit (utilisation dans les 24h)
+      user.aiCredits -= 1;
+    } else {
+      // Utilisation gratuite — on remet le compteur 24h
+      user[actionKey] = now;
+    }
     user.cvGenerated = (user.cvGenerated || 0) + 1;
   } else if (user.plan === 'pro') {
     user.aiUsedToday = (user.aiUsedToday || 0) + 1;
