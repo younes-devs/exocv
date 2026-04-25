@@ -20,42 +20,27 @@ const ITV_DAY_LIMIT   = 15;             // 15 entretiens/jour
 
 const AI_TIMEOUT_MS = 30_000; // 30s max
 
-/* ── Helper IA (Gemini 2.0 Flash) ── */
+/* ── Helper IA (Groq — llama-3.3-70b) ── */
 async function callAI(messages, maxTokens) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
 
-  // Séparer le message système des messages utilisateur
-  let systemInstruction = null;
-  const contents = [];
-  for (const msg of messages) {
-    if (msg.role === 'system') {
-      systemInstruction = { parts: [{ text: msg.content }] };
-    } else {
-      contents.push({
-        role:  msg.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: msg.content }]
-      });
-    }
-  }
-
-  const body = {
-    contents,
-    generationConfig: { maxOutputTokens: maxTokens, temperature: 0.7 }
-  };
-  if (systemInstruction) body.systemInstruction = systemInstruction;
-
   let response;
   try {
-    response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-      {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(body),
-        signal:  controller.signal
-      }
-    );
+    response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method:  'POST',
+      headers: {
+        'Content-Type':  'application/json',
+        'Authorization': 'Bearer ' + process.env.GROQ_API_KEY
+      },
+      body: JSON.stringify({
+        model:       'llama-3.3-70b-versatile',
+        messages:    messages,
+        max_tokens:  maxTokens,
+        temperature: 0.7
+      }),
+      signal: controller.signal
+    });
   } catch (err) {
     if (err.name === 'AbortError') throw new Error('Délai IA dépassé. Réessayez.');
     throw err;
@@ -69,7 +54,7 @@ async function callAI(messages, maxTokens) {
   }
 
   const data = await response.json();
-  return data.candidates[0].content.parts[0].text.trim();
+  return data.choices[0].message.content.trim();
 }
 
 /* ── Nettoyage anti-prompt injection ── */
@@ -170,7 +155,7 @@ router.post('/improve', aiLimiter, verifyToken, requireVerified, checkAiAccess, 
     if (!cv || typeof cv !== 'object') {
       return res.status(400).json({ error: 'Données CV manquantes ou invalides.' });
     }
-    if (!process.env.GEMINI_API_KEY) {
+    if (!process.env.GROQ_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
@@ -240,7 +225,7 @@ router.post('/cover-letter', aiLimiter, verifyToken, requireVerified, checkAiAcc
         error: 'Description de l\'offre requise pour générer une lettre de motivation.'
       });
     }
-    if (!process.env.GEMINI_API_KEY) {
+    if (!process.env.GROQ_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
@@ -279,7 +264,7 @@ router.post('/score', aiLimiter, verifyToken, requireVerified, checkAiAccess, as
     if (!cv || typeof cv !== 'object') {
       return res.status(400).json({ error: 'Données CV invalides.' });
     }
-    if (!process.env.GEMINI_API_KEY) {
+    if (!process.env.GROQ_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
@@ -351,7 +336,7 @@ router.post('/interview', aiLimiter, verifyToken, requireVerified, requirePlan([
     if (!title || typeof title !== 'string' || title.trim().length < 2) {
       return res.status(400).json({ error: 'Titre du poste requis.' });
     }
-    if (!process.env.GEMINI_API_KEY) {
+    if (!process.env.GROQ_API_KEY) {
       return res.status(503).json({ error: 'Service IA non configuré.' });
     }
 
