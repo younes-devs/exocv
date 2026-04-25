@@ -173,12 +173,12 @@ Réponds UNIQUEMENT en JSON valide, sans markdown, sans explication.
 La langue de sortie doit être : ${langName}.`;
 
     const userPrompt = hasOffer
-      ? `CV du candidat :\n${cvText}\n\nOffre d'emploi :\n${sanitizedJobDesc.slice(0, 2000)}\n\nAméliore ce CV pour maximiser l'adéquation avec l'offre. Retourne ce JSON :\n{"summary":"...","exps":[{"index":0,"desc":"..."}],"skills":["..."],"improvements":["..."]}`
-      : `CV du candidat :\n${cvText}\n\nAméliore ce CV de manière générale pour maximiser le score ATS. Retourne ce JSON :\n{"summary":"...","exps":[{"index":0,"desc":"..."}],"improvements":["..."]}`;
+      ? `CV du candidat :\n${cvText}\n\nOffre d'emploi :\n${sanitizedJobDesc.slice(0, 2000)}\n\nAméliore ce CV pour maximiser l'adéquation avec l'offre. Retourne ce JSON (uniquement les champs non vides) :\n{"jobTitle":"...","summary":"...","exps":[{"index":0,"desc":"..."}],"edus":[{"index":0,"desc":"..."}],"skills":["..."],"soft":["..."],"projs":[{"index":0,"desc":"..."}],"improvements":["..."]}`
+      : `CV du candidat :\n${cvText}\n\nAméliore ce CV de manière générale pour maximiser le score ATS. Retourne ce JSON (uniquement les champs non vides) :\n{"jobTitle":"...","summary":"...","exps":[{"index":0,"desc":"..."}],"edus":[{"index":0,"desc":"..."}],"soft":["..."],"projs":[{"index":0,"desc":"..."}],"improvements":["..."]}`;
 
     const raw = await callAI(
       [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
-      1500
+      2500
     );
 
     let result;

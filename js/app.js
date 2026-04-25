@@ -612,6 +612,11 @@ function buildComparisonView(old, improved) {
       '</div></div>';
   }
 
+  // Titre du poste
+  if (improved.jobTitle) {
+    html += section('Titre du poste', old.jobTitle, improved.jobTitle);
+  }
+
   // Résumé
   if (improved.summary) {
     html += section('Résumé professionnel', old.summary, improved.summary);
@@ -627,12 +632,40 @@ function buildComparisonView(old, improved) {
     });
   }
 
-  // Compétences (si offre fournie)
+  // Formation
+  if (improved.edus && improved.edus.length) {
+    var oldEdus = old.edus || [];
+    improved.edus.forEach(function(e) {
+      var oe = oldEdus[e.index] || {};
+      var label = 'Formation' + (oe.degree ? ' — ' + oe.degree : oe.school ? ' — ' + oe.school : ' ' + (e.index + 1));
+      html += section(label, oe.desc, e.desc);
+    });
+  }
+
+  // Compétences techniques (si offre fournie)
   if (improved.skills && improved.skills.length) {
     html += section('Compétences techniques',
       (old.skills || []).join(', '),
       improved.skills.join(', ')
     );
+  }
+
+  // Compétences comportementales
+  if (improved.soft && improved.soft.length) {
+    html += section('Compétences comportementales',
+      (old.soft || []).join(', '),
+      improved.soft.join(', ')
+    );
+  }
+
+  // Projets
+  if (improved.projs && improved.projs.length) {
+    var oldProjs = old.projs || [];
+    improved.projs.forEach(function(e) {
+      var op = oldProjs[e.index] || {};
+      var label = 'Projet' + (op.name ? ' — ' + op.name : ' ' + (e.index + 1));
+      html += section(label, op.desc, e.desc);
+    });
   }
 
   // Liste des améliorations
@@ -680,6 +713,15 @@ function closeAiModal() {
 function applyAiImprovements() {
   if (!aiImproved) return;
 
+  // Appliquer le titre du poste
+  if (aiImproved.jobTitle) {
+    var jobTitleEl = document.getElementById('jobTitle');
+    if (jobTitleEl) {
+      jobTitleEl.value = aiImproved.jobTitle;
+      jobTitleEl.dispatchEvent(new Event('input'));
+    }
+  }
+
   // Appliquer le summary
   if (aiImproved.summary) {
     var summaryEl = document.getElementById('summary');
@@ -704,13 +746,52 @@ function applyAiImprovements() {
     });
   }
 
-  // Appliquer les compétences si fournies
+  // Appliquer les descriptions de formation
+  if (aiImproved.edus && aiImproved.edus.length) {
+    var eduCards = document.querySelectorAll('.edu-card');
+    aiImproved.edus.forEach(function(e) {
+      var card = eduCards[e.index];
+      if (card) {
+        var descEl = card.querySelector('.edu-desc');
+        if (descEl && e.desc) {
+          descEl.value = e.desc;
+          descEl.dispatchEvent(new Event('input'));
+        }
+      }
+    });
+  }
+
+  // Appliquer les compétences techniques si fournies
   if (aiImproved.skills && aiImproved.skills.length) {
     var skillList = document.getElementById('skillTagsList');
     if (skillList) {
       skillList.innerHTML = '';
       aiImproved.skills.forEach(function(s) { appendTag(s, skillList); });
     }
+  }
+
+  // Appliquer les compétences comportementales
+  if (aiImproved.soft && aiImproved.soft.length) {
+    var softList = document.getElementById('softTagsList');
+    if (softList) {
+      softList.innerHTML = '';
+      aiImproved.soft.forEach(function(s) { appendTag(s, softList); });
+    }
+  }
+
+  // Appliquer les descriptions de projets
+  if (aiImproved.projs && aiImproved.projs.length) {
+    var projCards = document.querySelectorAll('.proj-card');
+    aiImproved.projs.forEach(function(e) {
+      var card = projCards[e.index];
+      if (card) {
+        var descEl = card.querySelector('.proj-desc');
+        if (descEl && e.desc) {
+          descEl.value = e.desc;
+          descEl.dispatchEvent(new Event('input'));
+        }
+      }
+    });
   }
 
   // Re-render le CV + sauvegarder
