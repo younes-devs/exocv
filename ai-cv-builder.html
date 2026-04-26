@@ -1014,10 +1014,7 @@
           </button>
         </div>
         <div id="ltErrApp" style="display:none;padding:.7rem 1rem;border-radius:8px;background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.22);color:#f87171;font-size:.78rem;margin-bottom:.8rem"></div>
-        <div id="ltUpApp" style="display:none;padding:.9rem 1rem;border-radius:10px;background:rgba(200,146,42,.07);border:1px solid rgba(200,146,42,.22);font-size:.8rem;margin-bottom:.8rem">
-          <div style="font-weight:700;color:#e8b84b;margin-bottom:.3rem" data-i18n="app.letter.quota.title">Quota gratuit atteint</div>
-          <div style="color:#8892b0" data-i18n-html="app.letter.quota.msg">Passez à <a href="pricing.html" style="color:#e8b84b">Premium</a> pour générer des lettres en illimité.</div>
-        </div>
+        <div id="ltUpApp" style="display:none;padding:.9rem 1rem;border-radius:10px;background:rgba(200,146,42,.07);border:1px solid rgba(200,146,42,.22);font-size:.8rem;margin-bottom:.8rem"></div>
       </div>
 
       <!-- Résultat -->
@@ -1103,8 +1100,18 @@ async function generateLetterApp() {
     });
     var d = await r.json();
     if (!r.ok) {
-      if (d.upgrade) { document.getElementById('ltUpApp').style.display = 'block'; }
-      else { var _te = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){return k;}; document.getElementById('ltErrApp').textContent = d.error || _te('app.letter.err.server'); document.getElementById('ltErrApp').style.display = 'block'; }
+      if (d.upgrade || d.cooldown || d.noCredits) {
+        var ltUp = document.getElementById('ltUpApp');
+        ltUp.innerHTML =
+          '<div style="font-weight:700;color:#e8b84b;margin-bottom:.35rem">⏳ Quota atteint</div>' +
+          '<div style="color:#c8d0e0;font-size:.78rem">' + (d.error || 'Quota gratuit atteint.') + '</div>' +
+          (d.noCredits ? '<div style="margin-top:.5rem"><a href="pricing.html" style="color:#e8b84b;font-size:.78rem;font-weight:700">→ Acheter des crédits ($2)</a></div>' : '');
+        ltUp.style.display = 'block';
+      } else {
+        var _te = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){return k;};
+        document.getElementById('ltErrApp').textContent = d.error || _te('app.letter.err.server');
+        document.getElementById('ltErrApp').style.display = 'block';
+      }
       return;
     }
     var letter = d.letter || d.content || d.text || '';
