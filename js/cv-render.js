@@ -627,22 +627,14 @@ function fitPreview() {
   if (ratio > 0.72) ratio = 0.72;  // plafond desktop
   if (ratio < 0.20) ratio = 0.20;  // plancher mini
 
-  if (window.innerWidth <= 768) {
-    // Mobile : zoom affecte layout ET taille visuelle → pas de débordement horizontal
-    scaler.style.transform       = 'none';   // annule scale() de la classe CSS
-    scaler.style.transformOrigin = '';
-    scaler.style.marginBottom    = '0';      // annule le margin-bottom négatif
-    scaler.style.zoom            = String(ratio);
-    scaler.style.display         = 'inline-block';
-  } else {
-    // Desktop : scale() + marge négative pour compenser la hauteur
-    scaler.style.zoom            = '';
-    scaler.style.display         = 'inline-block';
-    var hideH = Math.round(PAPER_H * (1 - ratio));
-    scaler.style.transform       = 'scale(' + ratio + ')';
-    scaler.style.transformOrigin = 'top center';
-    scaler.style.marginBottom    = '-' + hideH + 'px';
-  }
+  // Approche unifiée mobile + desktop : transform:scale() + marginBottom négatif
+  // L'overflow:hidden sur .preview-stage / .preview-shell empêche le débordement horizontal
+  var hideH = Math.round(PAPER_H * (1 - ratio));
+  scaler.style.zoom            = '';   // s'assurer que zoom n'interfère pas
+  scaler.style.display         = 'inline-block';
+  scaler.style.transform       = 'scale(' + ratio + ')';
+  scaler.style.transformOrigin = 'top center';
+  scaler.style.marginBottom    = '-' + hideH + 'px';
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
