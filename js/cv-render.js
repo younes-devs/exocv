@@ -606,55 +606,54 @@ function renderCV() {
 }
 
 /* ── Mise à l'échelle dynamique du preview ────────────────────
-   Calcule le ratio pour que le CV (794px) tienne dans le stage.
-   Appeler après renderCV() et sur window.resize. */
+   Approche universelle prouvée (iOS Safari, Chrome, Firefox, Android).
+   Stage flex justify-content:center → scaler centré à stageW/2.
+   Bord visuel gauche = (padL+padR)/2 > 0  → jamais clipé.
+   Bord visuel droit  = stageW-(padL+padR)/2 < stageW → jamais clipé.
+   maxHeight + overflow:hidden → exactement 1 page A4 en hauteur.
+   Pas de zoom, pas de branche mobile/desktop.
+───────────────────────────────────────────────────────────── */
 function fitPreview() {
   var scaler = document.getElementById('cvPreviewScaler');
   if (!scaler) return;
   var stage = document.querySelector('.preview-stage');
   if (!stage) return;
 
-  var stageW = stage.offsetWidth;
-  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)  || 16;
-  var padR   = parseFloat(getComputedStyle(stage).paddingRight) || 16;
-  var availW = stageW - padL - padR;
-  if (availW <= 0) return;
+  // Réinitialiser tout style inline des passes précédentes
+  stage.style.width   = '';
+  stage.style.height  = '';
+  stage.style.padding = '';
+  stage.style.margin  = '';
+  stage.style.display = '';
 
   var PAPER_W = 794;
   var PAPER_H = 1122;
 
+  var stageW = stage.offsetWidth;
+  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)   || 16;
+  var padR   = parseFloat(getComputedStyle(stage).paddingRight)  || 16;
+  var padT   = parseFloat(getComputedStyle(stage).paddingTop)    || 40;
+  var padB   = parseFloat(getComputedStyle(stage).paddingBottom) || 40;
+  var availW = stageW - padL - padR;
+  if (availW <= 0) return;
+
   var ratio = availW / PAPER_W;
-  if (ratio > 0.72) ratio = 0.72;  // plafond desktop
-  if (ratio < 0.20) ratio = 0.20;  // plancher mini
+  if (ratio > 0.72) ratio = 0.72;
+  if (ratio < 0.20) ratio = 0.20;
 
-  var padT = parseFloat(getComputedStyle(stage).paddingTop)    || 16;
-  var padB = parseFloat(getComputedStyle(stage).paddingBottom) || 16;
-  var isMobile = window.innerWidth <= 900 || stageW < 700;
+  var hideH     = Math.round(PAPER_H * (1 - ratio));
+  var visH      = PAPER_H - hideH;
+  var maxStageH = padT + visH + padB;
 
-  if (isMobile) {
-    // Mobile : zoom réduit layout+visuel (pas de crop horizontal)
-    // + hauteur du stage forcée à ratio×PAPER_H pour ne montrer qu'une page A4
-    scaler.style.zoom            = String(ratio);
-    scaler.style.transform       = 'none';
-    scaler.style.transformOrigin = '';
-    scaler.style.marginBottom    = '0';
-    scaler.style.display         = 'block';
+  scaler.style.zoom            = '';
+  scaler.style.display         = 'inline-block';
+  scaler.style.transform       = 'scale(' + ratio + ')';
+  scaler.style.transformOrigin = 'top center';
+  scaler.style.marginBottom    = '-' + hideH + 'px';
+  scaler.style.width           = '';
 
-    // Contraindre la hauteur à exactement 1 page A4 réduite
-    var stageH = Math.round(PAPER_H * ratio) + padT + padB;
-    stage.style.height   = stageH + 'px';
-    stage.style.overflow = 'hidden';
-  } else {
-    // Desktop : transform:scale() + marge négative = coupe la hauteur proprement
-    stage.style.height = '';   // réinitialiser si on vient du mobile
-
-    scaler.style.zoom            = '';
-    scaler.style.display         = 'inline-block';
-    var hideH = Math.round(PAPER_H * (1 - ratio));
-    scaler.style.transform       = 'scale(' + ratio + ')';
-    scaler.style.transformOrigin = 'top center';
-    scaler.style.marginBottom    = '-' + hideH + 'px';
-  }
+  stage.style.maxHeight = maxStageH + 'px';
+  stage.style.overflow  = 'hidden';
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
