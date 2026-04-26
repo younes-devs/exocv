@@ -663,6 +663,23 @@ function exportPDF() {
   if (btnTb)  btnTb.disabled  = true;
   showToast(t('msgPdfStart'), '', 8000);
 
+  // iOS : ouvrir l'onglet ICI, PENDANT le geste utilisateur (avant tout fetch async)
+  // → évite le blocage popup/share une fois le geste expiré (~1s sur Safari)
+  var isIOS   = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  var iosWin  = null;
+  if (isIOS) {
+    iosWin = window.open('', '_blank');
+    if (iosWin) {
+      iosWin.document.write(
+        '<html><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/>' +
+        '<style>body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;' +
+        'height:100vh;margin:0;background:#0c0f1a;color:#fff;flex-direction:column;gap:12px;}' +
+        'p{font-size:1rem;opacity:.8;}</style></head>' +
+        '<body><p>⏳ Génération du PDF…</p><p style="font-size:.8rem;opacity:.5">Ne fermez pas cet onglet</p></body></html>'
+      );
+    }
+  }
+
   // Récupérer la police personnalisée sélectionnée
   var fontUrl = '';
   if (typeof CV_FONTS !== 'undefined' && typeof cvFontId !== 'undefined') {
@@ -735,45 +752,32 @@ function exportPDF() {
       return response.blob();
     })
     .then(function(blob) {
-      // Télécharger le PDF
-      var url    = URL.createObjectURL(blob);
-      var isIOS  = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      var pdfFile = new File([blob], name + '_CV.pdf', { type: 'application/pdf' });
+      var url = URL.createObjectURL(blob);
 
-      if (isIOS && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-        // iOS 15+ : Web Share API → sheet système avec "Enregistrer dans Fichiers"
-        navigator.share({ files: [pdfFile], title: name + '_CV' })
-          .then(function() {
-            showToast('✓ PDF partagé', 'ok');
-          })
-          .catch(function() {
-            // Annulé ou erreur → ouvrir dans Safari + instructions
-            var newWin = window.open(url, '_blank');
-            if (!newWin) window.location.href = url;
-            showToast('📥 PDF ouvert — appuyez sur ⬆ puis "Enregistrer dans Fichiers"', '', 7000);
-          })
-          .finally(function() {
-            setTimeout(function() { URL.revokeObjectURL(url); }, 10000);
-            if (btnCta) btnCta.disabled = false;
-            if (btnTb)  btnTb.disabled  = false;
-          });
-        return; // Ne pas tomber sur le showToast/enableBtn global
-      } else if (isIOS) {
-        // iOS < 15 sans Share API → ouvrir dans Safari + instructions visibles
-        var newWin = window.open(url, '_blank');
-        if (!newWin) window.location.href = url;
-        setTimeout(function() { URL.revokeObjectURL(url); }, 12000);
-        showToast('📥 PDF ouvert — appuyez sur ⬆ puis "Enregistrer dans Fichiers"', '', 8000);
-      } else {
-        // Android / desktop : téléchargement direct via a.download
-        var link = document.createElement('a');
-        link.href     = url;
-        link.download = name + '_CV.pdf';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      if (isIOS) {
+        // iOS : naviguer l'onglet pré-ouvert vers le blob
+        // (window.open était appelé AVANT le fetch pendant le geste utilisateur actif)
+        if (iosWin && !iosWin.closed) {
+          iosWin.location.href = url;
+        } else {
+          // Onglet bloqué ou fermé → naviguer la page courante
+          window.location.href = url;
+        }
+        showToast('📥 PDF ouvert — appuyez sur ⬆ → "Enregistrer dans Fichiers"', '', 9000);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 20000);
+        if (btnCta) btnCta.disabled = false;
+        if (btnTb)  btnTb.disabled  = false;
+        return;
       }
+
+      // Android / desktop : téléchargement direct via a.download
+      var link = document.createElement('a');
+      link.href     = url;
+      link.download = name + '_CV.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
 
       showToast(t('msgPdfDone'), 'ok');
       if (btnCta) btnCta.disabled = false;
@@ -781,6 +785,10 @@ function exportPDF() {
     })
     .catch(function(err) {
       console.error('PDF error:', err);
+      // Fermer l'onglet iOS pré-ouvert si la génération a échoué
+      if (iosWin && !iosWin.closed) {
+        try { iosWin.close(); } catch(e) {}
+      }
       if (err.message.includes('fetch') || err.message.includes('Failed') || err.message.includes('NetworkError')) {
         showToast(t('msgPdfServerDown'), 'err', 5000);
         exportPDFFallback(cvEl, name, scaler, btnCta, btnTb);
