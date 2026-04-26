@@ -77,6 +77,10 @@ function showStep6Unlocked() {
   if (contentEl) contentEl.style.display = 'block';
   // Mettre à jour la sidebar auth (email, premium status)
   initHeaderAuth();
+  // Ajuster l'échelle du preview après affichage
+  setTimeout(function() {
+    if (typeof fitPreview === 'function') fitPreview();
+  }, 50);
 }
 
 function updateStep6UserBadge() {
@@ -565,9 +569,13 @@ function launchAI() {
   var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, 'X-Requested-With': 'XMLHttpRequest' };
   var lang    = typeof cvLang !== 'undefined' ? cvLang : 'fr';
 
+  // Strip photo from payload (not needed by AI + can exceed server 100KB limit)
+  var cvPayload = Object.assign({}, aiOldData);
+  delete cvPayload.photo;
+
   fetch(AI_BASE + '/ai/improve', {
     method: 'POST', headers: headers,
-    body: JSON.stringify({ cv: aiOldData, jobDesc: aiOldData.jobDesc || '', lang: lang })
+    body: JSON.stringify({ cv: cvPayload, jobDesc: aiOldData.jobDesc || '', lang: lang })
   })
   .then(function(r) { return r.json(); })
   .then(function(data) {
@@ -975,6 +983,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Initialiser le menu auth dans le header
   initHeaderAuth();
+
+  // Recalculer l'échelle du preview au redimensionnement (mobile/landscape rotation)
+  var _fitPreviewTimer = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(_fitPreviewTimer);
+    _fitPreviewTimer = setTimeout(function() {
+      if (typeof fitPreview === 'function') fitPreview();
+    }, 120);
+  });
 
   console.log('%cExoCV loaded ✓', 'color:#c8922a;font-weight:bold;font-size:13px;');
 });

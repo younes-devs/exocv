@@ -189,11 +189,15 @@ function checkOrigin(req, res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
 
   // Vérification X-Requested-With sur toutes les mutations (anti-CSRF léger)
-  const xrw = req.headers['x-requested-with'] || '';
-  if (!xrw) {
+  // Exception : si un JWT Authorization est présent, c'est suffisant
+  // (les tokens localStorage ne peuvent pas être volés par CSRF)
+  const xrw     = req.headers['x-requested-with'] || '';
+  const authHdr = req.headers.authorization || '';
+  const hasJwt  = authHdr.startsWith('Bearer ') && authHdr.length > 15;
+  if (!xrw && !hasJwt) {
     // Toléré en dev pour faciliter les tests curl/Postman
     if (process.env.NODE_ENV === 'production') {
-      console.warn(`  ⚠ X-Requested-With absent : ${req.ip} → ${req.path}`);
+      console.warn(`  ⚠ X-Requested-With absent et pas de JWT : ${req.ip} → ${req.path}`);
       return res.status(403).json({ error: 'Requête non autorisée.' });
     }
   }

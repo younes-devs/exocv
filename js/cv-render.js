@@ -602,6 +602,37 @@ function renderCV() {
     default:          html = renderClassic(d);   break;
   }
   container.innerHTML = html;
+  fitPreview();
+}
+
+/* ── Mise à l'échelle dynamique du preview ────────────────────
+   Calcule le ratio pour que le CV (794px) tienne dans le stage.
+   Appeler après renderCV() et sur window.resize. */
+function fitPreview() {
+  var scaler = document.getElementById('cvPreviewScaler');
+  if (!scaler) return;
+  var stage = document.querySelector('.preview-stage');
+  if (!stage) return;
+
+  var stageW = stage.offsetWidth;
+  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)  || 40;
+  var padR   = parseFloat(getComputedStyle(stage).paddingRight) || 40;
+  var availW = stageW - padL - padR;
+  if (availW <= 0) return;
+
+  var PAPER_W = 794;
+  var PAPER_H = 1122;
+
+  var ratio = availW / PAPER_W;
+  if (ratio > 0.72) ratio = 0.72;  // plafond desktop
+  if (ratio < 0.20) ratio = 0.20;  // plancher mini
+
+  var hideH = Math.round(PAPER_H * (1 - ratio));
+
+  scaler.style.transform       = 'scale(' + ratio + ')';
+  scaler.style.transformOrigin = 'top center';
+  scaler.style.marginBottom    = '-' + hideH + 'px';
+  scaler.style.display         = 'inline-block';
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────

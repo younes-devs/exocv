@@ -1270,7 +1270,14 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   .btn-pdf-cta, .btn-share-cta, .btn-ai-cta,
   .btn-letter-cta, .btn-score-cta { width: 100%; justify-content: center; }
   .cta-group { flex-direction: column; gap: .6rem; }
-  .preview-scaler { transform: scale(.48); margin-bottom: -54%; }
+  /* preview-scaler — échelle gérée par JS (fitPreview) */
+
+  /* Empêche le débordement horizontal du preview sur la page */
+  .preview-stage {
+    overflow-x: hidden;
+    justify-content: center;
+    padding: 1.2rem .8rem;
+  }
 
   /* CV lang buttons */
   .cv-lang-buttons { flex-wrap: wrap; }
@@ -1345,7 +1352,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   .date-pair { flex-direction: column; }
   .date-sep { display: none; }
   .cv-lang-buttons { flex-direction: column; }
-  .preview-scaler { transform: scale(.38); margin-bottom: -64%; }
+  /* preview-scaler — échelle gérée par JS sur mobile aussi */
 }
 /* ── Bouton "Plus" dans bottom nav ── */
 .mbn-more-circle {
