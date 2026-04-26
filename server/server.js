@@ -211,6 +211,11 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-split-main,
     .cv-elegant-main,
     .cv-modern-main { min-width: 0; }
+    /* Largeurs explicites colonnes principales — empêche flex:1 de sous-distribuer en Puppeteer */
+    .cv-split-sidebar   { flex: 0 0 238px !important; width: 238px !important; max-width: 238px !important; }
+    .cv-split-main      { flex: 0 0 556px !important; width: 556px !important; max-width: 556px !important; min-width: 0 !important; }
+    .cv-modern-layout .cv-sidebar { flex: 0 0 255px !important; width: 255px !important; max-width: 255px !important; }
+    .cv-modern-layout .cv-main    { flex: 0 0 539px !important; width: 539px !important; max-width: 539px !important; min-width: 0 !important; }
     /* Forcer fond blanc partout (écrase le dark-theme injecté via main.css) */
     html, body, .cv-paper { background: #ffffff !important; }
     ${css || ''}
