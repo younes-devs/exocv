@@ -627,20 +627,27 @@ function fitPreview() {
   if (ratio > 0.72) ratio = 0.72;  // plafond desktop
   if (ratio < 0.20) ratio = 0.20;  // plancher mini
 
+  var padT = parseFloat(getComputedStyle(stage).paddingTop)    || 16;
+  var padB = parseFloat(getComputedStyle(stage).paddingBottom) || 16;
   var isMobile = window.innerWidth <= 900 || stageW < 700;
 
   if (isMobile) {
-    // Mobile/tablet : zoom réduit layout ET visuel → pas de débordement, pas de crop
-    // transform:scale() ne change PAS le layout (794px) → overflow:hidden clip le CV
-    // zoom change layout+visuel simultanément → le CV entier tient dans le container
+    // Mobile : zoom réduit layout+visuel (pas de crop horizontal)
+    // + hauteur du stage forcée à ratio×PAPER_H pour ne montrer qu'une page A4
+    scaler.style.zoom            = String(ratio);
     scaler.style.transform       = 'none';
     scaler.style.transformOrigin = '';
     scaler.style.marginBottom    = '0';
-    scaler.style.zoom            = String(ratio);
     scaler.style.display         = 'block';
+
+    // Contraindre la hauteur à exactement 1 page A4 réduite
+    var stageH = Math.round(PAPER_H * ratio) + padT + padB;
+    stage.style.height   = stageH + 'px';
+    stage.style.overflow = 'hidden';
   } else {
-    // Desktop : transform:scale() + marge négative pour compenser la hauteur
-    // Le stage est assez large → pas de crop horizontal
+    // Desktop : transform:scale() + marge négative = coupe la hauteur proprement
+    stage.style.height = '';   // réinitialiser si on vient du mobile
+
     scaler.style.zoom            = '';
     scaler.style.display         = 'inline-block';
     var hideH = Math.round(PAPER_H * (1 - ratio));
