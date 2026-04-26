@@ -712,6 +712,9 @@ function exportPDF() {
         if (customStyle) cssText += '\n' + customStyle.textContent;
       } catch(e) {}
 
+      // Forcer fond blanc en contexte PDF (écrase le dark theme de main.css)
+      cssText += '\n/* PDF reset */\nhtml,body{background:#ffffff!important;overflow:hidden;}\n';
+
       // Préparer le payload
       var payload = {
         html:     cvEl.outerHTML,
@@ -742,13 +745,25 @@ function exportPDF() {
     .then(function(blob) {
       // Télécharger le PDF
       var url  = URL.createObjectURL(blob);
-      var link = document.createElement('a');
-      link.href     = url;
-      link.download = name + '_CV.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+      if (isIOS) {
+        // iOS Safari ignore a.download sur les blob URLs → ouvrir dans un nouvel onglet
+        var newWin = window.open(url, '_blank');
+        if (!newWin) {
+          // Popup bloqué : forcer via window.location (dernier recours)
+          window.location.href = url;
+        }
+        setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+      } else {
+        var link = document.createElement('a');
+        link.href     = url;
+        link.download = name + '_CV.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      }
 
       showToast(t('msgPdfDone'), 'ok');
       if (btnCta) btnCta.disabled = false;
@@ -806,18 +821,52 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
     jsPDF:       { unit: 'mm', format: 'a4', orientation: 'portrait' }
   };
 
-  html2pdf().set(opt).from(cvEl).save()
-    .then(function() {
-      restoreStyles();
-      showToast(t('msgPdfDone'), 'ok');
-      if (btnCta) btnCta.disabled = false;
-      if (btnTb)  btnTb.disabled  = false;
-    })
-    .catch(function() {
-      restoreStyles();
-      showToast(t('msgPdfError'), 'err');
-      if (btnCta) btnCta.disabled = false;
-      if (btnTb)  btnTb.disabled  = false;
-    });
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  if (isIOS) {
+    // iOS Safari : a.download ne déclenche pas de téléchargement sur les blob URLs
+    // → sortir en base64 data URL et ouvrir dans un nouvel onglet
+    html2pdf().set(opt).from(cvEl).toPdf().get('pdf')
+      .then(function(pdf) {
+        restoreStyles();
+        var dataUri = pdf.output('datauristring');
+        var newWin = window.open('', '_blank');
+        if (newWin) {
+          newWin.document.write(
+            '<!DOCTYPE html><html><head><title>' + name + '_CV</title></head>' +
+            '<body style="margin:0;background:#000">' +
+            '<embed width="100%" height="100%" src="' + dataUri + '" type="application/pdf"/>' +
+            '</body></html>'
+          );
+          newWin.document.close();
+        } else {
+          // Popup bloqué : téléchargement classique
+          pdf.save(name + '_CV.pdf');
+        }
+        showToast(t('msgPdfDone'), 'ok');
+        if (btnCta) btnCta.disabled = false;
+        if (btnTb)  btnTb.disabled  = false;
+      })
+      .catch(function() {
+        restoreStyles();
+        showToast(t('msgPdfError'), 'err');
+        if (btnCta) btnCta.disabled = false;
+        if (btnTb)  btnTb.disabled  = false;
+      });
+  } else {
+    html2pdf().set(opt).from(cvEl).save()
+      .then(function() {
+        restoreStyles();
+        showToast(t('msgPdfDone'), 'ok');
+        if (btnCta) btnCta.disabled = false;
+        if (btnTb)  btnTb.disabled  = false;
+      })
+      .catch(function() {
+        restoreStyles();
+        showToast(t('msgPdfError'), 'err');
+        if (btnCta) btnCta.disabled = false;
+        if (btnTb)  btnTb.disabled  = false;
+      });
+  }
 }
 

@@ -44,6 +44,11 @@ function goToStep(n) {
     if (Auth.isLoggedIn() && Auth.isVerified()) {
       showStep6Unlocked();
       renderCV();
+      // Sécurité : re-calculer l'échelle après l'animation d'entrée (.42s)
+      // car offsetWidth peut être incorrect si le layout n'est pas encore peint
+      setTimeout(function() {
+        if (typeof fitPreview === 'function') fitPreview();
+      }, 480);
     } else {
       showStep6Lock();
     }

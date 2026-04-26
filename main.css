@@ -1273,16 +1273,37 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   /* preview-scaler — échelle gérée par JS via zoom (fitPreview) */
   /* Fallback CSS avant l'init JS : annule scale(0.72) et le margin négatif */
   .preview-scaler {
-    transform: none;
-    margin-bottom: 0;
+    transform: none !important;
+    margin-bottom: 0 !important;
   }
 
   /* Empêche le débordement horizontal du preview sur la page */
   .preview-stage {
     overflow-x: hidden;
     justify-content: center;
-    padding: 1.2rem .8rem;
+    padding: 1rem .6rem;
+    min-height: 200px;
   }
+
+  /* Preview-shell : pas de hauteur fixe sur mobile */
+  .preview-shell { overflow: visible; }
+
+  /* Boutons CTA : forcer display:flex (pas inline-flex) pour que width:100% fonctionne */
+  .cta-group { width: 100%; }
+  .btn-pdf-cta, .btn-share-cta, .btn-ai-cta,
+  .btn-letter-cta, .btn-score-cta, #prev6 {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* Template picker : cartes plus petites, 3 par ligne */
+  .template-picker {
+    gap: .55rem;
+    justify-content: center;
+  }
+  .tpl-preview { width: 82px; height: 108px; }
 
   /* CV lang buttons */
   .cv-lang-buttons { flex-wrap: wrap; }
