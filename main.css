@@ -883,8 +883,9 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
     linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
   background-size: 20px 20px;
-  padding: 2.5rem; overflow-x: auto;
+  padding: 2.5rem; overflow-x: hidden;
   display: flex; justify-content: center; min-height: 340px;
+  width: 100%; max-width: 900px; box-sizing: border-box;
 }
 .preview-scaler {
   transform: scale(0.72); transform-origin: top center;

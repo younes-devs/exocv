@@ -638,15 +638,15 @@ function fitPreview() {
   if (availW <= 0) return;
 
   var ratio = availW / PAPER_W;
-  if (ratio > 0.90) ratio = 0.90;   // permet de remplir le stage sur grands écrans
+  if (ratio > 1.00) ratio = 1.00;   // pas d'agrandissement au-delà du format réel
   if (ratio < 0.20) ratio = 0.20;
 
-  var hideH    = Math.round(PAPER_H * (1 - ratio));
-  var visH     = PAPER_H - hideH;
+  var hideH = Math.round(PAPER_H * (1 - ratio));
 
-  // Hauteur max = 60 % de la hauteur viewport (ne jamais dépasser la fenêtre)
-  var maxVisH   = Math.round(window.innerHeight * 0.60);
-  var maxStageH = Math.min(padT + visH + padB, maxVisH);
+  // Hauteur affichée = 60 % de la hauteur visuelle du CV, plafonnée à 65 % du viewport
+  var targetVisH = Math.round(PAPER_H * ratio * 0.60);
+  var maxVisH    = Math.round(window.innerHeight * 0.65);
+  var maxStageH  = Math.min(padT + targetVisH + padB, maxVisH);
 
   scaler.style.zoom            = '';
   scaler.style.display         = 'inline-block';
