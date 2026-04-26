@@ -196,9 +196,9 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    /* PDF context */
+    /* PDF context — base neutre, avant le CSS du template */
     .cv-paper { min-height: 0 !important; width: 794px !important; background: #ffffff !important; }
-    /* Garantir que les layouts flex remplissent bien la largeur disponible */
+    /* Layouts flex : s'assurer qu'ils occupent bien les 794px */
     .cv-split-layout,
     .cv-modern-layout,
     .cv-elegant-body,
@@ -207,20 +207,21 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-compact-layout,
     .cv-classic,
     .cv-executive { width: 100%; }
-    /* min-width:0 sur les flex-children pour que flex:1 distribue correctement */
     .cv-split-main,
     .cv-elegant-main,
     .cv-modern-main { min-width: 0; }
-    /* Largeurs explicites colonnes principales — empêche flex:1 de sous-distribuer en Puppeteer */
-    .cv-split-sidebar   { flex: 0 0 238px !important; width: 238px !important; max-width: 238px !important; }
-    .cv-split-main      { flex: 0 0 556px !important; width: 556px !important; max-width: 556px !important; min-width: 0 !important; }
-    .cv-modern-layout .cv-sidebar { flex: 0 0 255px !important; width: 255px !important; max-width: 255px !important; }
-    .cv-modern-layout .cv-main    { flex: 0 0 539px !important; width: 539px !important; max-width: 539px !important; min-width: 0 !important; }
-    /* Forcer fond blanc partout (écrase le dark-theme injecté via main.css) */
-    html, body, .cv-paper { background: #ffffff !important; }
     ${css || ''}
-    /* Override final : rétablir blanc après le dark-theme de main.css */
-    html, body { background: #ffffff !important; color: #111 !important; }
+    /* ── Overrides PDF garantis — placés APRÈS main.css pour toujours gagner ── */
+    /* Fond blanc */
+    html, body, .cv-paper { background: #ffffff !important; color: #111 !important; }
+    /* Colonnes bicolore/modern : largeurs explicites pour Puppeteer */
+    .cv-split-sidebar            { flex: 0 0 238px !important; width: 238px !important; max-width: 238px !important; min-width: 238px !important; }
+    .cv-split-main               { flex: 0 0 556px !important; width: 556px !important; max-width: 556px !important; min-width: 0 !important; }
+    .cv-modern-layout .cv-sidebar{ flex: 0 0 255px !important; width: 255px !important; max-width: 255px !important; min-width: 255px !important; }
+    .cv-modern-layout .cv-main   { flex: 0 0 539px !important; width: 539px !important; max-width: 539px !important; min-width: 0 !important; }
+    /* text-align justify → left dans le PDF (pre-line + justify = dernières lignes non justifiées = vide à droite) */
+    .cv-paper .cv-entry-desc,
+    .cv-paper .cv-summary        { text-align: left !important; }
   </style>
 </head>
 <body>${html}</body>
