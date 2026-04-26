@@ -247,22 +247,11 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
       new Promise(resolve => setTimeout(resolve, 5000))
     ]);
 
-    // Auto-fit: scale down to single A4 page if content overflows
-    await page.evaluate(() => {
-      var paper = document.querySelector('.cv-paper');
-      if (!paper) return;
-      var h = paper.scrollHeight;
-      var a4h = 1110; // 297mm at 96dpi with small safety margin
-      if (h > a4h) {
-        paper.style.zoom = String(a4h / h);
-      }
-    });
-
     const pdfBuffer = await page.pdf({
       format: 'A4', printBackground: true,
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
       preferCSSPageSize: true, displayHeaderFooter: false,
-      pageRanges: '1'  // sécurité : forcer page 1 seulement
+      // pas de pageRanges : si le contenu dépasse 1 page, le PDF inclut les pages suivantes
     });
     await browser.close();
 
