@@ -705,7 +705,7 @@ function exportPDF() {
       } catch(e) {}
 
       // Forcer fond blanc en contexte PDF (écrase le dark theme de main.css)
-      cssText += '\n/* PDF reset */\nhtml,body{background:#ffffff!important;overflow:hidden;}\n';
+      // Aucun reset supplémentaire nécessaire : server.js gère déjà le fond blanc et le viewport
 
       // Préparer le payload
       var payload = {

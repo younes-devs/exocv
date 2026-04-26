@@ -181,23 +181,41 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
 <html lang="fr">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=794, initial-scale=1.0"/>
   <link href="${baseFontsUrl}" rel="stylesheet"/>
   ${extraFontLink}
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     @page { size: 210mm 297mm; margin: 0; }
     html, body {
-      width: 210mm;
+      width: 794px;
       margin: 0;
       padding: 0;
-      background: #fff;
+      background: #ffffff;
+      overflow: visible;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    /* PDF context: remove preview min-height so content height drives page count */
-    .cv-paper { min-height: 0 !important; }
+    /* PDF context */
+    .cv-paper { min-height: 0 !important; width: 794px !important; background: #ffffff !important; }
+    /* Garantir que les layouts flex remplissent bien la largeur disponible */
+    .cv-split-layout,
+    .cv-modern-layout,
+    .cv-elegant-body,
+    .cv-timeline-layout,
+    .cv-bold-layout,
+    .cv-compact-layout,
+    .cv-classic,
+    .cv-executive { width: 100%; }
+    /* min-width:0 sur les flex-children pour que flex:1 distribue correctement */
+    .cv-split-main,
+    .cv-elegant-main,
+    .cv-modern-main { min-width: 0; }
+    /* Forcer fond blanc partout (écrase le dark-theme injecté via main.css) */
+    html, body, .cv-paper { background: #ffffff !important; }
     ${css || ''}
+    /* Override final : rétablir blanc après le dark-theme de main.css */
+    html, body { background: #ffffff !important; color: #111 !important; }
   </style>
 </head>
 <body>${html}</body>
@@ -210,6 +228,8 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
       args: ['--no-sandbox','--disable-setuid-sandbox','--disable-dev-shm-usage','--disable-gpu','--font-rendering-hinting=medium']
     });
     const page = await browser.newPage();
+    // Viewport exactement = largeur cv-paper pour que flex:1 distribute correctement
+    await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 1 });
     await page.setContent(fullHtml, { waitUntil: 'networkidle0', timeout: 30000 });
     await Promise.race([
       page.evaluateHandle('document.fonts.ready'),
