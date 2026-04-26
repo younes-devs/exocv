@@ -638,12 +638,15 @@ function fitPreview() {
   if (availW <= 0) return;
 
   var ratio = availW / PAPER_W;
-  if (ratio > 0.72) ratio = 0.72;
+  if (ratio > 0.90) ratio = 0.90;   // permet de remplir le stage sur grands écrans
   if (ratio < 0.20) ratio = 0.20;
 
-  var hideH     = Math.round(PAPER_H * (1 - ratio));
-  var visH      = PAPER_H - hideH;
-  var maxStageH = padT + visH + padB;
+  var hideH    = Math.round(PAPER_H * (1 - ratio));
+  var visH     = PAPER_H - hideH;
+
+  // Hauteur max = 60 % de la hauteur viewport (ne jamais dépasser la fenêtre)
+  var maxVisH   = Math.round(window.innerHeight * 0.60);
+  var maxStageH = Math.min(padT + visH + padB, maxVisH);
 
   scaler.style.zoom            = '';
   scaler.style.display         = 'inline-block';
