@@ -744,18 +744,29 @@ function exportPDF() {
     })
     .then(function(blob) {
       // Télécharger le PDF
-      var url  = URL.createObjectURL(blob);
-      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      var url    = URL.createObjectURL(blob);
+      var isIOS  = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      var pdfFile = new File([blob], name + '_CV.pdf', { type: 'application/pdf' });
 
-      if (isIOS) {
-        // iOS Safari ignore a.download sur les blob URLs → ouvrir dans un nouvel onglet
+      if (isIOS && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        // iOS 15+ : Web Share API avec fichier → ouvre "Enregistrer dans Fichiers" / AirDrop
+        navigator.share({ files: [pdfFile], title: name + '_CV' })
+          .catch(function() {
+            // Annulé par l'utilisateur ou erreur → fallback onglet
+            window.open(url, '_blank');
+          })
+          .finally(function() {
+            setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+          });
+      } else if (isIOS) {
+        // iOS < 15 sans Share API → ouvrir le PDF dans un nouvel onglet
+        // L'utilisateur peut appuyer sur ⬆ Partager → Enregistrer dans Fichiers
         var newWin = window.open(url, '_blank');
-        if (!newWin) {
-          // Popup bloqué : forcer via window.location (dernier recours)
-          window.location.href = url;
-        }
-        setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+        if (!newWin) window.location.href = url;
+        setTimeout(function() { URL.revokeObjectURL(url); }, 8000);
+        showToast('Appuyez sur ⬆ → "Enregistrer dans Fichiers"', '', 5000);
       } else {
+        // Android / desktop : téléchargement direct via a.download
         var link = document.createElement('a');
         link.href     = url;
         link.download = name + '_CV.pdf';
@@ -824,24 +835,21 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 
   if (isIOS) {
-    // iOS Safari : a.download ne déclenche pas de téléchargement sur les blob URLs
-    // → sortir en base64 data URL et ouvrir dans un nouvel onglet
+    // iOS : générer le blob puis utiliser Web Share API si disponible
     html2pdf().set(opt).from(cvEl).toPdf().get('pdf')
       .then(function(pdf) {
         restoreStyles();
-        var dataUri = pdf.output('datauristring');
-        var newWin = window.open('', '_blank');
-        if (newWin) {
-          newWin.document.write(
-            '<!DOCTYPE html><html><head><title>' + name + '_CV</title></head>' +
-            '<body style="margin:0;background:#000">' +
-            '<embed width="100%" height="100%" src="' + dataUri + '" type="application/pdf"/>' +
-            '</body></html>'
-          );
-          newWin.document.close();
+        var pdfBlob = pdf.output('blob');
+        var pdfFile = new File([pdfBlob], name + '_CV.pdf', { type: 'application/pdf' });
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          navigator.share({ files: [pdfFile], title: name + '_CV' })
+            .catch(function() { pdf.save(name + '_CV.pdf'); });
         } else {
-          // Popup bloqué : téléchargement classique
-          pdf.save(name + '_CV.pdf');
+          // Fallback : ouvrir en onglet
+          var uri = URL.createObjectURL(pdfBlob);
+          var nw = window.open(uri, '_blank');
+          if (!nw) pdf.save(name + '_CV.pdf');
+          setTimeout(function() { URL.revokeObjectURL(uri); }, 8000);
         }
         showToast(t('msgPdfDone'), 'ok');
         if (btnCta) btnCta.disabled = false;

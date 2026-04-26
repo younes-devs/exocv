@@ -1277,16 +1277,23 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
     margin-bottom: 0 !important;
   }
 
-  /* Empêche le débordement horizontal du preview sur la page */
-  .preview-stage {
+  /* ── Containment : empêche le cv-paper 794px d'élargir toute la page ── */
+  body, .main-content, .step, #step6, #step6Content {
     overflow-x: hidden;
-    justify-content: center;
-    padding: 1rem .6rem;
-    min-height: 200px;
+    max-width: 100%;
   }
 
-  /* Preview-shell : pas de hauteur fixe sur mobile */
-  .preview-shell { overflow: visible; }
+  /* preview-shell conserve overflow:hidden (clip le cv-paper si zoom pas encore appliqué) */
+  .preview-shell { overflow: hidden; border-radius: var(--r2); }
+
+  /* preview-stage : scroll interne désactivé, centrage */
+  .preview-stage {
+    overflow: hidden;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem .6rem;
+    min-height: 180px;
+  }
 
   /* Boutons CTA : forcer display:flex (pas inline-flex) pour que width:100% fonctionne */
   .cta-group { width: 100%; }
@@ -1298,10 +1305,10 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
     box-sizing: border-box;
   }
 
-  /* Template picker : cartes plus petites, 3 par ligne */
+  /* Template picker : 3 cartes par ligne sur mobile */
   .template-picker {
     gap: .55rem;
-    justify-content: center;
+    justify-content: flex-start;
   }
   .tpl-preview { width: 82px; height: 108px; }
 
