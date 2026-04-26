@@ -741,22 +741,29 @@ function exportPDF() {
       var pdfFile = new File([blob], name + '_CV.pdf', { type: 'application/pdf' });
 
       if (isIOS && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-        // iOS 15+ : Web Share API avec fichier → ouvre "Enregistrer dans Fichiers" / AirDrop
+        // iOS 15+ : Web Share API → sheet système avec "Enregistrer dans Fichiers"
         navigator.share({ files: [pdfFile], title: name + '_CV' })
+          .then(function() {
+            showToast('✓ PDF partagé', 'ok');
+          })
           .catch(function() {
-            // Annulé par l'utilisateur ou erreur → fallback onglet
-            window.open(url, '_blank');
+            // Annulé ou erreur → ouvrir dans Safari + instructions
+            var newWin = window.open(url, '_blank');
+            if (!newWin) window.location.href = url;
+            showToast('📥 PDF ouvert — appuyez sur ⬆ puis "Enregistrer dans Fichiers"', '', 7000);
           })
           .finally(function() {
-            setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+            setTimeout(function() { URL.revokeObjectURL(url); }, 10000);
+            if (btnCta) btnCta.disabled = false;
+            if (btnTb)  btnTb.disabled  = false;
           });
+        return; // Ne pas tomber sur le showToast/enableBtn global
       } else if (isIOS) {
-        // iOS < 15 sans Share API → ouvrir le PDF dans un nouvel onglet
-        // L'utilisateur peut appuyer sur ⬆ Partager → Enregistrer dans Fichiers
+        // iOS < 15 sans Share API → ouvrir dans Safari + instructions visibles
         var newWin = window.open(url, '_blank');
         if (!newWin) window.location.href = url;
-        setTimeout(function() { URL.revokeObjectURL(url); }, 8000);
-        showToast('Appuyez sur ⬆ → "Enregistrer dans Fichiers"', '', 5000);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 12000);
+        showToast('📥 PDF ouvert — appuyez sur ⬆ puis "Enregistrer dans Fichiers"', '', 8000);
       } else {
         // Android / desktop : téléchargement direct via a.download
         var link = document.createElement('a');

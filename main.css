@@ -1579,12 +1579,15 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   break-after: avoid;
 }
 
-/* Orphans/widows : min 2 lignes de chaque côté d'un saut */
+/* Texte justifié + orphans/widows globaux pour tous les templates */
 .cv-paper .cv-entry-desc,
 .cv-paper .cv-summary {
+  text-align: justify;
   orphans: 2;
   widows: 2;
 }
+/* Exception executive : résumé centré en italique */
+.cv-executive .cv-summary { text-align: center; }
 
 /* Sidebar Modern : s'étire sur toutes les pages */
 .cv-modern-layout .cv-sidebar {
