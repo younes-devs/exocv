@@ -627,14 +627,27 @@ function fitPreview() {
   if (ratio > 0.72) ratio = 0.72;  // plafond desktop
   if (ratio < 0.20) ratio = 0.20;  // plancher mini
 
-  // Approche unifiée mobile + desktop : transform:scale() + marginBottom négatif
-  // L'overflow:hidden sur .preview-stage / .preview-shell empêche le débordement horizontal
-  var hideH = Math.round(PAPER_H * (1 - ratio));
-  scaler.style.zoom            = '';   // s'assurer que zoom n'interfère pas
-  scaler.style.display         = 'inline-block';
-  scaler.style.transform       = 'scale(' + ratio + ')';
-  scaler.style.transformOrigin = 'top center';
-  scaler.style.marginBottom    = '-' + hideH + 'px';
+  var isMobile = window.innerWidth <= 900 || stageW < 700;
+
+  if (isMobile) {
+    // Mobile/tablet : zoom réduit layout ET visuel → pas de débordement, pas de crop
+    // transform:scale() ne change PAS le layout (794px) → overflow:hidden clip le CV
+    // zoom change layout+visuel simultanément → le CV entier tient dans le container
+    scaler.style.transform       = 'none';
+    scaler.style.transformOrigin = '';
+    scaler.style.marginBottom    = '0';
+    scaler.style.zoom            = String(ratio);
+    scaler.style.display         = 'block';
+  } else {
+    // Desktop : transform:scale() + marge négative pour compenser la hauteur
+    // Le stage est assez large → pas de crop horizontal
+    scaler.style.zoom            = '';
+    scaler.style.display         = 'inline-block';
+    var hideH = Math.round(PAPER_H * (1 - ratio));
+    scaler.style.transform       = 'scale(' + ratio + ')';
+    scaler.style.transformOrigin = 'top center';
+    scaler.style.marginBottom    = '-' + hideH + 'px';
+  }
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
