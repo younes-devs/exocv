@@ -127,6 +127,15 @@ router.post('/login', loginLimiter, authStrictLimiter, validateAuthBody, async (
 
     // Succès — remettre les tentatives à zéro
     await user.resetLoginAttempts();
+
+    // Vérifier si l'email est confirmé
+    if (!user.verified) {
+      return res.status(403).json({
+        error: 'Veuillez vérifier votre adresse email avant de vous connecter. Vérifiez votre boîte mail (et vos spams).',
+        notVerified: true
+      });
+    }
+
     user.lastLogin = new Date();
     await user.save({ validateBeforeSave: false });
 

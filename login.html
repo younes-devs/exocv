@@ -1297,14 +1297,24 @@
     try {
       var data = await Auth.login(email, password, stayLogged);
 
+      // Email non encore vérifié (403 notVerified)
+      if (data.notVerified) {
+        pendingEmail = email;
+        document.getElementById('verifyEmailDisplay').textContent = email;
+        document.getElementById('formLogin').hidden         = true;
+        document.getElementById('authTabs').style.display   = 'none';
+        document.getElementById('verifyState').classList.add('visible');
+        return;
+      }
+
       // Erreur d'authentification
       if (data.error || !data.token) {
         showAlert('loginAlert', 'err', data.error || 'Identifiants incorrects.');
         return;
       }
 
-      // Email non encore vérifié
-      if (!data.user.verified) {
+      // Email non encore vérifié (fallback si token présent mais user non vérifié)
+      if (data.user && !data.user.verified) {
         pendingEmail = email;
         document.getElementById('verifyEmailDisplay').textContent = email;
         document.getElementById('formLogin').hidden         = true;
