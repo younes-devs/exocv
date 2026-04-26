@@ -219,9 +219,14 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-split-main               { flex: 0 0 556px !important; width: 556px !important; max-width: 556px !important; min-width: 0 !important; }
     .cv-modern-layout .cv-sidebar{ flex: 0 0 255px !important; width: 255px !important; max-width: 255px !important; min-width: 255px !important; }
     .cv-modern-layout .cv-main   { flex: 0 0 539px !important; width: 539px !important; max-width: 539px !important; min-width: 0 !important; }
-    /* text-align justify → left dans le PDF (pre-line + justify = dernières lignes non justifiées = vide à droite) */
+    /* text-align justify → left dans le PDF (pre-line + justify = vide à droite sur dernières lignes) */
     .cv-paper .cv-entry-desc,
     .cv-paper .cv-summary        { text-align: left !important; }
+    /* Structure title/date : le titre prend toute la largeur, la date passe dessous si besoin */
+    .cv-paper .cv-entry-head     { flex-wrap: wrap !important; align-items: baseline !important; gap: 2px 8px !important; }
+    .cv-paper .cv-entry-title    { flex: 1 1 55% !important; min-width: 0 !important; overflow-wrap: break-word !important; }
+    .cv-paper .cv-entry-date,
+    .cv-paper .cv-proj-link      { flex: 0 0 auto !important; white-space: nowrap !important; max-width: 42% !important; overflow: hidden !important; text-overflow: ellipsis !important; }
   </style>
 </head>
 <body>${html}</body>
