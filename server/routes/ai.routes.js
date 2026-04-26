@@ -163,14 +163,12 @@ router.post('/improve', aiLimiter, verifyToken, requireVerified, checkAiAccess('
     const sanitizedJobDesc = sanitizeForPrompt(jobDesc, 3000);
 
     const cvText   = cvToText(sanitizedCV);
-    const langName = lang === 'ar' ? 'arabe' : lang === 'en' ? 'anglais'
-                   : lang === 'es' ? 'espagnol' : lang === 'de' ? 'allemand' : 'français';
     const hasOffer = sanitizedJobDesc && sanitizedJobDesc.trim().length > 20;
 
     const systemPrompt = `Tu es un expert en recrutement et rédaction de CV professionnels ATS.
 Tu reçois un CV existant et tu dois l'améliorer pour maximiser son score ATS.
 Réponds UNIQUEMENT en JSON valide, sans markdown, sans explication.
-La langue de sortie doit être : ${langName}.`;
+IMPORTANT : détecte la langue du contenu du CV (français, anglais, arabe, espagnol, etc.) et réponds OBLIGATOIREMENT dans cette même langue. Ne traduis rien.`;
 
     const userPrompt = hasOffer
       ? `CV du candidat :\n${cvText}\n\nOffre d'emploi :\n${sanitizedJobDesc.slice(0, 2000)}\n\nAméliore ce CV pour maximiser l'adéquation avec l'offre. Retourne ce JSON (uniquement les champs non vides) :\n{"jobTitle":"...","summary":"...","exps":[{"index":0,"desc":"..."}],"edus":[{"index":0,"desc":"..."}],"skills":["..."],"soft":["..."],"projs":[{"index":0,"desc":"..."}],"improvements":["..."]}`
@@ -230,11 +228,10 @@ router.post('/cover-letter', aiLimiter, verifyToken, requireVerified, checkAiAcc
     }
 
     const cvText   = cvToText(sanitizedCV);
-    const langName = lang === 'ar' ? 'arabe' : lang === 'en' ? 'anglais'
-                   : lang === 'es' ? 'espagnol' : lang === 'de' ? 'allemand' : 'français';
 
     const systemPrompt = `Tu es un expert en recrutement spécialisé dans la rédaction de lettres de motivation percutantes.
-Réponds en ${langName}. Réponds UNIQUEMENT avec la lettre, sans titre ni explication.`;
+IMPORTANT : détecte la langue du CV du candidat et réponds OBLIGATOIREMENT dans cette même langue. Ne traduis rien.
+Réponds UNIQUEMENT avec la lettre, sans titre ni explication.`;
 
     const userPrompt = `Profil du candidat :\n${cvToText(sanitizedCV)}\n\nOffre d'emploi :\n${sanitizedJobDesc.slice(0, 2000)}\n\nRédige une lettre de motivation professionnelle de 3-4 paragraphes, ~300 mots. Commence par une accroche percutante. Termine par un appel à l'action. Pas d'objet ni de formule d'appel.`;
 
@@ -372,6 +369,7 @@ router.post('/interview', aiLimiter, verifyToken, requireVerified, requirePlan([
 Génère exactement 10 questions d'entretien pour le poste : "${safeTitle}"${safeCompany ? ` chez ${safeCompany}` : ''}.
 ${safeDesc ? `\nOffre :\n${safeDesc}\n` : ''}
 Mélange : technique, comportemental, expérience.
+IMPORTANT : détecte la langue du titre du poste${safeDesc ? ' et de l\'offre' : ''} et réponds OBLIGATOIREMENT dans cette même langue. Ne traduis rien.
 
 Réponds UNIQUEMENT avec ce JSON :
 {"questions":[{"q":"question","a":"réponse détaillée (3-5 phrases)","type":"technique|comportemental|experience"}]}`;
