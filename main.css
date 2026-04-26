@@ -1270,7 +1270,12 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   .btn-pdf-cta, .btn-share-cta, .btn-ai-cta,
   .btn-letter-cta, .btn-score-cta { width: 100%; justify-content: center; }
   .cta-group { flex-direction: column; gap: .6rem; }
-  /* preview-scaler — échelle gérée par JS (fitPreview) */
+  /* preview-scaler — échelle gérée par JS via zoom (fitPreview) */
+  /* Fallback CSS avant l'init JS : annule scale(0.72) et le margin négatif */
+  .preview-scaler {
+    transform: none;
+    margin-bottom: 0;
+  }
 
   /* Empêche le débordement horizontal du preview sur la page */
   .preview-stage {

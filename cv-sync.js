@@ -233,12 +233,62 @@ var CVSync = (function() {
     // Injecter le badge de sync dans le DOM
     injectSyncBadge();
 
+    // Capturer l'état local AVANT le pull pour détecter un appareil vierge
+    var preActiveId = localStorage.getItem('exocv_active');
+    var isNewDevice = false;
+    try {
+      var preListRaw = localStorage.getItem('exocv_profiles');
+      var preList    = preListRaw ? JSON.parse(preListRaw) : [];
+
+      if (preList.length === 0) {
+        isNewDevice = true;
+      } else if (preList.length === 1 && preActiveId) {
+        // 1 seul profil — vérifier s'il est vide (auto-créé au démarrage)
+        try {
+          var preDataRaw = localStorage.getItem('exocv_profile_' + preActiveId);
+          var preData    = preDataRaw ? JSON.parse(preDataRaw) : null;
+          if (preData) {
+            var f = preData.fields || {};
+            var noFields = !f.firstName && !f.lastName && !f.jobTitle && !f.email;
+            var noExp    = !preData.exps || preData.exps.length === 0;
+            isNewDevice  = noFields && noExp;
+          } else {
+            isNewDevice = true; // données manquantes = profil vierge
+          }
+        } catch(e) { isNewDevice = true; }
+      }
+    } catch(e) {}
+
     // Pull d'abord (récupérer les CV du cloud sur cet appareil)
     var restored = await pullFromCloud();
 
     if (restored > 0 && typeof renderProfilesList === 'function') {
       renderProfilesList();
       showToast && showToast('☁ ' + restored + ' CV récupéré' + (restored > 1 ? 's' : '') + ' depuis le cloud', 'ok');
+
+      // Sur appareil vierge : charger automatiquement le CV le plus récent du cloud
+      if (isNewDevice && typeof loadProfileAndClose === 'function') {
+        try {
+          var allProfiles = JSON.parse(localStorage.getItem('exocv_profiles') || '[]');
+          // Exclure le profil vierge auto-créé, trier par date décroissante
+          var candidates = allProfiles
+            .filter(function(p) { return p.id !== preActiveId; })
+            .sort(function(a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+
+          if (candidates.length > 0) {
+            var target = candidates[0];
+            setTimeout(function() {
+              if (typeof loadProfileAndClose === 'function') {
+                loadProfileAndClose(target.id);
+                showToast && showToast(
+                  '✓ CV "' + (target.name || target.preview || 'votre CV') + '" restauré',
+                  'ok', 4000
+                );
+              }
+            }, 200);
+          }
+        } catch(e) { console.warn('CVSync auto-load error:', e); }
+      }
     }
 
     // Démarrer la sync auto

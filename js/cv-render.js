@@ -615,8 +615,8 @@ function fitPreview() {
   if (!stage) return;
 
   var stageW = stage.offsetWidth;
-  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)  || 40;
-  var padR   = parseFloat(getComputedStyle(stage).paddingRight) || 40;
+  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)  || 16;
+  var padR   = parseFloat(getComputedStyle(stage).paddingRight) || 16;
   var availW = stageW - padL - padR;
   if (availW <= 0) return;
 
@@ -627,12 +627,22 @@ function fitPreview() {
   if (ratio > 0.72) ratio = 0.72;  // plafond desktop
   if (ratio < 0.20) ratio = 0.20;  // plancher mini
 
-  var hideH = Math.round(PAPER_H * (1 - ratio));
-
-  scaler.style.transform       = 'scale(' + ratio + ')';
-  scaler.style.transformOrigin = 'top center';
-  scaler.style.marginBottom    = '-' + hideH + 'px';
-  scaler.style.display         = 'inline-block';
+  if (window.innerWidth <= 768) {
+    // Mobile : zoom affecte layout ET taille visuelle → pas de débordement horizontal
+    scaler.style.transform       = 'none';   // annule scale() de la classe CSS
+    scaler.style.transformOrigin = '';
+    scaler.style.marginBottom    = '0';      // annule le margin-bottom négatif
+    scaler.style.zoom            = String(ratio);
+    scaler.style.display         = 'inline-block';
+  } else {
+    // Desktop : scale() + marge négative pour compenser la hauteur
+    scaler.style.zoom            = '';
+    scaler.style.display         = 'inline-block';
+    var hideH = Math.round(PAPER_H * (1 - ratio));
+    scaler.style.transform       = 'scale(' + ratio + ')';
+    scaler.style.transformOrigin = 'top center';
+    scaler.style.marginBottom    = '-' + hideH + 'px';
+  }
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
@@ -661,24 +671,6 @@ function exportPDF() {
   if (btnTb)  btnTb.disabled  = true;
   showToast(t('msgPdfStart'), '', 8000);
 
-  // Récupérer le CSS principal (main.css) + les styles de personnalisation
-  var cssText = '';
-  try {
-    Array.from(document.styleSheets).forEach(function(sheet) {
-      try {
-        if (sheet.href && sheet.href.indexOf('main.css') !== -1) {
-          Array.from(sheet.cssRules).forEach(function(rule) {
-            cssText += rule.cssText + '\n';
-          });
-        }
-      } catch(e) { /* cross-origin, skip */ }
-    });
-    var customStyle = document.getElementById('cv-custom-style');
-    if (customStyle) cssText += '\n' + customStyle.textContent;
-  } catch(e) {
-    console.warn('CSS collection error:', e);
-  }
-
   // Récupérer la police personnalisée sélectionnée
   var fontUrl = '';
   if (typeof CV_FONTS !== 'undefined' && typeof cvFontId !== 'undefined') {
@@ -686,62 +678,97 @@ function exportPDF() {
     if (selectedFont && selectedFont.url) fontUrl = selectedFont.url;
   }
 
-  // Préparer le payload
-  var payload = {
-    html:     cvEl.outerHTML,
-    css:      cssText,
-    fontUrl:  fontUrl,
-    filename: name
-  };
+  // Trouver l'URL réelle de main.css (pour les URLs versionnées type main.css?v=xxx)
+  var cssUrl = '/main.css';
+  try {
+    Array.from(document.styleSheets).forEach(function(sheet) {
+      if (sheet.href && sheet.href.indexOf('main.css') !== -1) {
+        cssUrl = sheet.href;
+      }
+    });
+  } catch(e) {}
 
-  // Envoyer au serveur Puppeteer (avec JWT)
-  var pdfHeaders = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
-  if (typeof Auth !== 'undefined' && Auth.getToken()) {
-    pdfHeaders['Authorization'] = 'Bearer ' + Auth.getToken();
-  }
-  fetch(PDF_SERVER, {
-    method: 'POST',
-    headers: pdfHeaders,
-    body: JSON.stringify(payload)
-  })
-  .then(function(response) {
-    if (!response.ok) {
-      return response.json().then(function(err) {
-        throw new Error(err.error || t('msgServerError'));
+  // Récupérer le CSS via fetch (fiable sur mobile — contourne les restrictions cssRules)
+  fetch(cssUrl)
+    .then(function(r) { return r.ok ? r.text() : Promise.resolve(''); })
+    .catch(function() {
+      // Fallback cssRules (desktop uniquement, peut échouer sur mobile)
+      var fallback = '';
+      try {
+        Array.from(document.styleSheets).forEach(function(sheet) {
+          try {
+            if (sheet.href && sheet.href.indexOf('main.css') !== -1) {
+              Array.from(sheet.cssRules).forEach(function(rule) { fallback += rule.cssText + '\n'; });
+            }
+          } catch(e) {}
+        });
+      } catch(e) {}
+      return fallback;
+    })
+    .then(function(cssText) {
+      // Ajouter les styles de personnalisation
+      try {
+        var customStyle = document.getElementById('cv-custom-style');
+        if (customStyle) cssText += '\n' + customStyle.textContent;
+      } catch(e) {}
+
+      // Préparer le payload
+      var payload = {
+        html:     cvEl.outerHTML,
+        css:      cssText,
+        fontUrl:  fontUrl,
+        filename: name
+      };
+
+      // Envoyer au serveur Puppeteer (avec JWT)
+      var pdfHeaders = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
+      if (typeof Auth !== 'undefined' && Auth.getToken()) {
+        pdfHeaders['Authorization'] = 'Bearer ' + Auth.getToken();
+      }
+      return fetch(PDF_SERVER, {
+        method: 'POST',
+        headers: pdfHeaders,
+        body: JSON.stringify(payload)
       });
-    }
-    return response.blob();
-  })
-  .then(function(blob) {
-    // Télécharger le PDF
-    var url  = URL.createObjectURL(blob);
-    var link = document.createElement('a');
-    link.href     = url;
-    link.download = name + '_CV.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    })
+    .then(function(response) {
+      if (!response.ok) {
+        return response.json().then(function(err) {
+          throw new Error(err.error || t('msgServerError'));
+        });
+      }
+      return response.blob();
+    })
+    .then(function(blob) {
+      // Télécharger le PDF
+      var url  = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href     = url;
+      link.download = name + '_CV.pdf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
 
-    showToast(t('msgPdfDone'), 'ok');
-    if (btnCta) btnCta.disabled = false;
-    if (btnTb)  btnTb.disabled  = false;
-  })
-  .catch(function(err) {
-    console.error('PDF error:', err);
-    if (err.message.includes('fetch') || err.message.includes('Failed') || err.message.includes('NetworkError')) {
-      showToast(t('msgPdfServerDown'), 'err', 5000);
-      exportPDFFallback(cvEl, name, scaler, btnCta, btnTb);
-    } else if (err.message.toLowerCase().includes('attendez') || err.message.toLowerCase().includes('cooldown') || err.message.includes('10 min')) {
-      showToast('⏱ ' + err.message + ' — ' + t('aiUpgrade'), 'err', 6000);
+      showToast(t('msgPdfDone'), 'ok');
       if (btnCta) btnCta.disabled = false;
       if (btnTb)  btnTb.disabled  = false;
-    } else {
-      showToast(t('msgPdfError') + ' : ' + err.message, 'err');
-      if (btnCta) btnCta.disabled = false;
-      if (btnTb)  btnTb.disabled  = false;
-    }
-  });
+    })
+    .catch(function(err) {
+      console.error('PDF error:', err);
+      if (err.message.includes('fetch') || err.message.includes('Failed') || err.message.includes('NetworkError')) {
+        showToast(t('msgPdfServerDown'), 'err', 5000);
+        exportPDFFallback(cvEl, name, scaler, btnCta, btnTb);
+      } else if (err.message.toLowerCase().includes('attendez') || err.message.toLowerCase().includes('cooldown') || err.message.includes('10 min')) {
+        showToast('⏱ ' + err.message + ' — ' + t('aiUpgrade'), 'err', 6000);
+        if (btnCta) btnCta.disabled = false;
+        if (btnTb)  btnTb.disabled  = false;
+      } else {
+        showToast(t('msgPdfError') + ' : ' + err.message, 'err');
+        if (btnCta) btnCta.disabled = false;
+        if (btnTb)  btnTb.disabled  = false;
+      }
+    });
 }
 
 // ── FALLBACK : html2pdf si le serveur n'est pas disponible ───
