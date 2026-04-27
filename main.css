@@ -1271,11 +1271,11 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   .btn-pdf-cta, .btn-share-cta, .btn-ai-cta,
   .btn-letter-cta, .btn-score-cta { width: 100%; justify-content: center; }
   .cta-group { flex-direction: column; gap: .6rem; }
-  /* preview-scaler — valeur de secours avant l'init JS (inline JS prend le dessus) */
+  /* preview-scaler — JS gère tout, CSS ne scale plus */
   .preview-scaler {
-    transform: scale(0.42);
-    transform-origin: top center;
-    margin-bottom: -652px;
+    transform: none;
+    transform-origin: top left;
+    margin-bottom: 0;
   }
 
   /* ── Containment : empêche le cv-paper 794px d'élargir toute la page ── */

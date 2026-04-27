@@ -630,6 +630,14 @@ function fitPreview() {
   stage.style.overflowX = '';
   stage.style.overflowY = '';
 
+  // Réinitialiser le scaler (annule tout CSS mobile résiduel)
+  scaler.style.transform       = '';
+  scaler.style.transformOrigin = '';
+  scaler.style.position        = '';
+  scaler.style.width           = '';
+  scaler.style.height          = '';
+  scaler.style.marginBottom    = '';
+
   // Réinitialiser position/transform sur .cv-paper (passes précédentes mobile)
   var paper = scaler.querySelector('.cv-paper');
   if (paper) {
@@ -657,13 +665,15 @@ function fitPreview() {
     var scaledW = Math.round(PAPER_W * ratio);
     var scaledH = Math.round(PAPER_H * ratio);
 
-    // Scaler = wrapper à la vraie taille réduite (position:relative)
+    // Scaler = wrapper à la vraie taille réduite — jamais scalé lui-même
     scaler.style.zoom            = '';
+    scaler.style.transform       = 'none';
+    scaler.style.transformOrigin = 'top left';
     scaler.style.display         = 'block';
     scaler.style.position        = 'relative';
     scaler.style.width           = scaledW + 'px';
     scaler.style.height          = scaledH + 'px';
-    scaler.style.marginBottom    = '';
+    scaler.style.marginBottom    = '0';
 
     // .cv-paper sort du flux → position:absolute + scale
     // Safari iPhone ne déforme plus le layout flex/bicolonne
