@@ -5,7 +5,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://exocv.com/</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-04-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://exocv.com/"/>
@@ -17,7 +17,7 @@
   <!-- Pricing -->
   <url>
     <loc>https://exocv.com/pricing.html</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://exocv.com/pricing.html"/>
@@ -28,7 +28,7 @@
   <!-- Interview Prep (anciennement interview.html) -->
   <url>
     <loc>https://exocv.com/interview-prep.html</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://exocv.com/interview-prep.html"/>
@@ -40,7 +40,7 @@
   <!-- About -->
   <url>
     <loc>https://exocv.com/about.html</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -48,7 +48,7 @@
   <!-- Support / FAQ -->
   <url>
     <loc>https://exocv.com/support.html</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-04-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
@@ -56,7 +56,7 @@
   <!-- Legal -->
   <url>
     <loc>https://exocv.com/legal.html</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-04-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
