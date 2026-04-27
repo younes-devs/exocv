@@ -641,19 +641,21 @@ function fitPreview() {
     if (ratio < 0.36) ratio = 0.36;
     if (ratio > 0.50) ratio = 0.50;
 
-    // zoom (pas transform:scale) : layout ET visuel réduits ensemble
-    // → le scroll vertical est naturel et 1:1 avec le contenu
-    scaler.style.transform       = '';
-    scaler.style.transformOrigin = '';
-    scaler.style.marginBottom    = '';
-    scaler.style.zoom            = String(ratio);
-    scaler.style.display         = 'block';
-    scaler.style.width           = '';
+    var scaledH = Math.round(PAPER_H * ratio);
 
-    // Scrollable vertical — ne pas couper le preview sur mobile
-    stage.style.maxHeight = '70vh';
-    stage.style.overflowY = 'auto';
-    stage.style.overflowX = 'hidden';
+    scaler.style.zoom            = '';
+    scaler.style.display         = 'block';
+    scaler.style.width           = PAPER_W + 'px';
+    scaler.style.transform       = 'scale(' + ratio + ')';
+    scaler.style.transformOrigin = 'top left';
+    scaler.style.marginBottom    = '-' + (PAPER_H - scaledH) + 'px';
+
+    stage.style.maxHeight    = '70vh';
+    stage.style.overflowY    = 'auto';
+    stage.style.overflowX    = 'hidden';
+    stage.style.display      = 'flex';
+    stage.style.justifyContent = 'center';
+    stage.style.alignItems   = 'flex-start';
     return;
   }
 
