@@ -630,16 +630,19 @@ function fitPreview() {
   stage.style.overflowX = '';
   stage.style.overflowY = '';
 
-  var PAPER_W  = 794;
-  var PAPER_H  = 1122;
-  var isMobile = window.innerWidth <= 768;
-
-  // Réinitialiser le transform éventuel sur .cv-paper (passes précédentes mobile)
+  // Réinitialiser position/transform sur .cv-paper (passes précédentes mobile)
   var paper = scaler.querySelector('.cv-paper');
   if (paper) {
+    paper.style.position        = '';
+    paper.style.top             = '';
+    paper.style.left            = '';
     paper.style.transform       = '';
     paper.style.transformOrigin = '';
   }
+
+  var PAPER_W  = 794;
+  var PAPER_H  = 1122;
+  var isMobile = window.innerWidth <= 768;
 
   /* ── MOBILE (≤ 768px) ──────────────────────────────────────── */
   if (isMobile) {
@@ -654,14 +657,19 @@ function fitPreview() {
     var scaledW = Math.round(PAPER_W * ratio);
     var scaledH = Math.round(PAPER_H * ratio);
 
+    // Scaler = wrapper à la vraie taille réduite (position:relative)
     scaler.style.zoom            = '';
-    scaler.style.transform       = '';
-    scaler.style.transformOrigin = '';
-    scaler.style.marginBottom    = '';
+    scaler.style.display         = 'block';
+    scaler.style.position        = 'relative';
     scaler.style.width           = scaledW + 'px';
     scaler.style.height          = scaledH + 'px';
-    scaler.style.display         = 'block';
+    scaler.style.marginBottom    = '';
 
+    // .cv-paper sort du flux → position:absolute + scale
+    // Safari iPhone ne déforme plus le layout flex/bicolonne
+    paper.style.position         = 'absolute';
+    paper.style.top              = '0';
+    paper.style.left             = '0';
     paper.style.transform        = 'scale(' + ratio + ')';
     paper.style.transformOrigin  = 'top left';
 
