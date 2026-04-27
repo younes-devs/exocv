@@ -1320,19 +1320,31 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   .btn-pdf-cta, .btn-share-cta, .btn-ai-cta,
   .btn-letter-cta, .btn-score-cta { width: 100%; justify-content: center; }
   .cta-group { flex-direction: column; gap: .6rem; }
-  /* ── Preview mobile : JS gère tout le scaling/hauteur ── */
+  /* ── Preview mobile ── */
 
-  /* Containment : empêche l'iframe 794px d'élargir toute la page */
+  /* Containment : empêche le .cv-paper 794px d'élargir la page */
   body, .main-content, .step, #step6, #step6Content {
     overflow-x: hidden;
     max-width: 100%;
   }
 
-  /* preview-shell clipe l'iframe avant que JS ait calculé le ratio */
+  /* Shell : clip le scaler avant que JS calcule le ratio */
   .preview-shell { overflow: hidden; border-radius: var(--r2); }
 
-  /* preview-stage : padding réduit sur mobile, JS gère la hauteur */
-  .preview-stage { padding: 0; }
+  /* Stage : JS gère la hauteur ; scroll iOS avec momentum */
+  .preview-stage {
+    padding: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Scaler : zoom géré par JS, pas de transform */
+  .preview-scaler { zoom: 1; transform: none; }
+
+  /* Toolbar mobile : masquer le texte des gros boutons pour gagner de la place */
+  .btn-toolbar-share span,
+  .btn-toolbar-share #i18n-shareBtn { display: none; }
+  .preview-zoom-group { margin-right: 6px; }
+  .btn-toolbar-zoom { width: 32px; height: 32px; } /* plus grand pour les doigts */
 
 
   /* Boutons CTA : forcer display:flex (pas inline-flex) pour que width:100% fonctionne */
