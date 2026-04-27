@@ -605,20 +605,17 @@ function renderCV() {
   fitPreview();
 }
 
-/* ── Pinch-to-zoom sur le preview mobile ─────────────────────
-   Deux doigts → zoom entre 0.30× et 1.0×
-   Listeners sur le stage, paper résolu dynamiquement à chaque geste
+/* ── Pinch-to-zoom mobile ────────────────────────────────────
+   Utilise zoom (même prop que fitPreview mobile) → cohérent
 ───────────────────────────────────────────────────────────── */
 function initPinchZoom(stage, scaler) {
   if (stage.dataset.pinch === '1') return;
   stage.dataset.pinch = '1';
 
-  var PAPER_W = 794;
-  var PAPER_H = 1122;
-  var MIN_R   = 0.30;
-  var MAX_R   = 1.0;
+  var MIN_R = 0.25;
+  var MAX_R = 1.0;
   var startDist  = 0;
-  var startRatio = 0.45;
+  var startRatio = 0.44;
 
   function getDist(t) {
     var dx = t[0].clientX - t[1].clientX;
@@ -629,9 +626,8 @@ function initPinchZoom(stage, scaler) {
   stage.addEventListener('touchstart', function(e) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
-    startDist = getDist(e.touches);
-    var m = (scaler.style.transform || '').match(/scale\(([^)]+)\)/);
-    startRatio = m ? parseFloat(m[1]) : 0.45;
+    startDist  = getDist(e.touches);
+    startRatio = parseFloat(scaler.style.zoom) || 0.44;
   }, { passive: false });
 
   stage.addEventListener('touchmove', function(e) {
@@ -639,46 +635,48 @@ function initPinchZoom(stage, scaler) {
     e.preventDefault();
     var ratio = startRatio * (getDist(e.touches) / startDist);
     ratio = Math.max(MIN_R, Math.min(MAX_R, ratio));
-    var hideH = Math.round(PAPER_H * (1 - ratio));
-    scaler.style.transform    = 'scale(' + ratio + ')';
-    scaler.style.marginBottom = '-' + hideH + 'px';
+    scaler.style.zoom = String(ratio);
   }, { passive: false });
 }
 
-/* ── Mise à l'échelle dynamique du preview ────────────────────
-   Approche universelle prouvée (iOS Safari, Chrome, Firefox, Android).
-   Stage flex justify-content:center → scaler centré à stageW/2.
-   Bord visuel gauche = (padL+padR)/2 > 0  → jamais clipé.
-   Bord visuel droit  = stageW-(padL+padR)/2 < stageW → jamais clipé.
-   maxHeight + overflow:hidden → exactement 1 page A4 en hauteur.
-   Pas de zoom, pas de branche mobile/desktop.
+/* ── Mise à l'échelle du preview ─────────────────────────────
+   DESKTOP : transform:scale sur le scaler (layout box 794px,
+             débordement géré par overflow:hidden sur le stage).
+   MOBILE  : CSS zoom sur le scaler.
+             zoom réduit layout ET visuel → scaler tient dans
+             le stage sans aucun débordement, pas de trick
+             position/marginBottom. Natif iOS Safari (WebKit).
 ───────────────────────────────────────────────────────────── */
 function fitPreview() {
   var scaler = document.getElementById('cvPreviewScaler');
   if (!scaler) return;
-  var stage = document.querySelector('.preview-stage');
+  var stage  = document.querySelector('.preview-stage');
   if (!stage) return;
 
-  // Réinitialiser les styles inline des passes précédentes
-  stage.style.width     = '';
-  stage.style.height    = '';
-  stage.style.padding   = '';
-  stage.style.margin    = '';
-  stage.style.display   = '';
-  stage.style.maxHeight = '';
-  stage.style.overflow  = '';
-  stage.style.overflowX = '';
-  stage.style.overflowY = '';
+  var PAPER_W  = 794;
+  var PAPER_H  = 1122;
+  var isMobile = window.innerWidth <= 768;
 
-  // Réinitialiser le scaler (annule tout CSS mobile résiduel)
+  /* ── Reset complet des styles inline ── */
+  stage.style.maxHeight      = '';
+  stage.style.overflowX      = '';
+  stage.style.overflowY      = '';
+  stage.style.display        = '';
+  stage.style.justifyContent = '';
+  stage.style.alignItems     = '';
+  stage.style.padding        = '';
+
+  scaler.style.zoom            = '';
   scaler.style.transform       = '';
   scaler.style.transformOrigin = '';
+  scaler.style.marginBottom    = '';
+  scaler.style.display         = '';
+  scaler.style.filter          = '';
   scaler.style.position        = '';
   scaler.style.width           = '';
   scaler.style.height          = '';
-  scaler.style.marginBottom    = '';
 
-  // Réinitialiser position/transform sur .cv-paper (passes précédentes mobile)
+  /* Nettoyer les styles injectés par d'anciens passes sur .cv-paper */
   var paper = scaler.querySelector('.cv-paper');
   if (paper) {
     paper.style.position        = '';
@@ -686,34 +684,24 @@ function fitPreview() {
     paper.style.left            = '';
     paper.style.transform       = '';
     paper.style.transformOrigin = '';
+    paper.style.zoom            = '';
   }
 
-  var PAPER_W  = 794;
-  var PAPER_H  = 1122;
-  var isMobile = window.innerWidth <= 768;
-
   /* ── MOBILE (≤ 768px) ──────────────────────────────────────── */
-  /* Même technique que desktop : on scale le SCALER (pas le paper).
-     Le paper reste dans le flux normal → bicolonne/modern conservent
-     leur flex layout à 794px, puis tout est réduit visuellement.
-     transformOrigin:top center + justify-content:center → CV centré
-     même si son layout box (794px) déborde le stage (~350px). */
   if (isMobile) {
-    var vw     = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    var availW = vw - 40;           // 40px = marges step + respiration
-    var ratio  = availW / PAPER_W;
-    if (ratio > 1.0)  ratio = 1.0;
-    if (ratio < 0.30) ratio = 0.30;
+    var vw    = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    var ratio = (vw - 32) / PAPER_W;   /* 32px = padding .step mobile (1rem × 2) */
+    if (ratio > 0.90) ratio = 0.90;
+    if (ratio < 0.25) ratio = 0.25;
 
-    var hideH = Math.round(PAPER_H * (1 - ratio));
-
-    scaler.style.zoom            = '';
-    scaler.style.display         = 'inline-block';
-    scaler.style.transform       = 'scale(' + ratio + ')';
-    scaler.style.transformOrigin = 'top center';
-    scaler.style.marginBottom    = '-' + hideH + 'px';
-    scaler.style.width           = '';
-    scaler.style.filter          = 'none';
+    /* zoom : réduit layout + visuel → scaler réellement petit,
+       aucun débordement, aucun clip nécessaire.
+       Propriété native WebKit → fiable sur iOS Safari & Chrome mobile. */
+    scaler.style.zoom         = String(ratio);
+    scaler.style.display      = 'block';
+    scaler.style.transform    = 'none';
+    scaler.style.marginBottom = '0';
+    scaler.style.filter       = 'none';
 
     stage.style.maxHeight      = '60vh';
     stage.style.overflowY      = 'auto';
@@ -721,6 +709,7 @@ function fitPreview() {
     stage.style.display        = 'flex';
     stage.style.justifyContent = 'center';
     stage.style.alignItems     = 'flex-start';
+    stage.style.padding        = '8px 0';
 
     initPinchZoom(stage, scaler);
     return;
@@ -738,14 +727,11 @@ function fitPreview() {
 
   var hideH = Math.round(PAPER_H * (1 - ratio));
 
-  scaler.style.zoom            = '';
   scaler.style.display         = 'inline-block';
   scaler.style.transform       = 'scale(' + ratio + ')';
   scaler.style.transformOrigin = 'top center';
   scaler.style.marginBottom    = '-' + hideH + 'px';
-  scaler.style.width           = '';
 
-  // Desktop : scroll vertical interne — pas de clipping, on voit tout
   stage.style.maxHeight = 'calc(100vh - 220px)';
   stage.style.overflowY = 'auto';
   stage.style.overflowX = 'hidden';
