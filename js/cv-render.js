@@ -605,6 +605,58 @@ function renderCV() {
   fitPreview();
 }
 
+/* ── Pinch-to-zoom sur le preview mobile ─────────────────────
+   Deux doigts → zoom entre 0.22× et 1.0×
+   Mis à jour à chaque renderCV() via fitPreview()
+───────────────────────────────────────────────────────────── */
+var _pinchZoomInited = false;
+
+function initPinchZoom(stage, scaler, paper, currentRatio) {
+  var PAPER_W  = 794;
+  var PAPER_H  = 1122;
+  var MIN_R    = 0.22;
+  var MAX_R    = 1.0;
+
+  var startDist  = 0;
+  var startRatio = currentRatio;
+  var activeRatio = currentRatio;
+
+  function getDist(t) {
+    var dx = t[0].clientX - t[1].clientX;
+    var dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  // Réinitialiser les anciens listeners proprement via le remplacement du nœud
+  var newStage = stage.cloneNode(false);
+  while (stage.firstChild) newStage.appendChild(stage.firstChild);
+  stage.parentNode.replaceChild(newStage, stage);
+  stage = newStage;
+
+  stage.addEventListener('touchstart', function(e) {
+    if (e.touches.length !== 2) return;
+    e.preventDefault();
+    startDist  = getDist(e.touches);
+    startRatio = activeRatio;
+  }, { passive: false });
+
+  stage.addEventListener('touchmove', function(e) {
+    if (e.touches.length !== 2) return;
+    e.preventDefault();
+    var dist  = getDist(e.touches);
+    var ratio = startRatio * (dist / startDist);
+    ratio = Math.max(MIN_R, Math.min(MAX_R, ratio));
+    activeRatio = ratio;
+
+    var scaledW = Math.round(PAPER_W * ratio);
+    var scaledH = Math.round(PAPER_H * ratio);
+
+    scaler.style.width           = scaledW + 'px';
+    scaler.style.height          = scaledH + 'px';
+    paper.style.transform        = 'scale(' + ratio + ')';
+  }, { passive: false });
+}
+
 /* ── Mise à l'échelle dynamique du preview ────────────────────
    Approche universelle prouvée (iOS Safari, Chrome, Firefox, Android).
    Stage flex justify-content:center → scaler centré à stageW/2.
@@ -689,6 +741,8 @@ function fitPreview() {
     stage.style.display          = 'flex';
     stage.style.justifyContent   = 'center';
     stage.style.alignItems       = 'flex-start';
+
+    initPinchZoom(stage, scaler, paper, ratio);
     return;
   }
 
