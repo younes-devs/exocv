@@ -588,12 +588,21 @@ var _previewPendingRender = false;
 var _previewUserZoom      = 0;  // paliers ±1 ajoutés au ratio auto (×0.08)
 
 /* Initialise l'iframe avec le shell HTML + lien main.css.
-   Appelé la première fois que renderCV() est exécuté. */
+   Appelé la première fois que renderCV() est exécuté.
+
+   ⚠️  srcdoc + addEventListener('load') est peu fiable sur iOS Safari
+   (WKWebView) : l'événement peut ne jamais se déclencher.
+   On utilise contentDocument.write() qui est SYNCHRONE et fonctionne
+   sur tous les navigateurs. Si contentDocument n'est pas accessible
+   (rare), on tombe sur le fallback srcdoc + polling. */
 function initPreviewFrame() {
   var frame = document.getElementById('cvPreviewFrame');
   if (!frame || _previewFrameReady) return;
 
-  // Trouver l'URL versionnée de main.css (ex: main.css?v=...)
+  // Les boutons zoom ne dépendent PAS de l'iframe — init immédiate
+  initPreviewZoomBtns();
+
+  // URL versionnée de main.css (ex: main.css?v=...)
   var cssHref = window.location.origin + '/main.css';
   try {
     Array.from(document.styleSheets).forEach(function(s) {
@@ -601,24 +610,50 @@ function initPreviewFrame() {
     });
   } catch(e) {}
 
-  frame.srcdoc =
+  var shellHTML =
     '<!DOCTYPE html><html lang="fr"><head>' +
     '<meta charset="UTF-8">' +
     '<link rel="stylesheet" href="' + cssHref + '">' +
     '<style>html,body{margin:0;padding:0;overflow:hidden;background:#fff;width:794px}</style>' +
     '</head><body></body></html>';
 
-  frame.addEventListener('load', function onFrameLoad() {
-    _previewFrameReady = true;
-    initPreviewZoomBtns();
-    if (_previewPendingRender) {
-      _previewPendingRender = false;
-      renderCV();
+  /* ── Méthode principale : écriture synchrone ── */
+  try {
+    var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+    if (doc) {
+      doc.open();
+      doc.write(shellHTML);
+      doc.close();
+      _previewFrameReady = true;
+      if (_previewPendingRender) {
+        _previewPendingRender = false;
+        renderCV();
+      }
+      return;
     }
-  });
+  } catch(e) {}
+
+  /* ── Fallback : srcdoc + polling (si contentDocument inaccessible) ── */
+  frame.srcdoc = shellHTML;
+  var _pollCount = 0;
+  var _poll = setInterval(function() {
+    _pollCount++;
+    try {
+      var d = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (d && d.body) {
+        clearInterval(_poll);
+        _previewFrameReady = true;
+        if (_previewPendingRender) {
+          _previewPendingRender = false;
+          renderCV();
+        }
+      }
+    } catch(e) {}
+    if (_pollCount > 40) clearInterval(_poll); // abandon après 2 s
+  }, 50);
 }
 
-/* Câble les boutons +/− de zoom (appelé une seule fois après le chargement de l'iframe). */
+/* Câble les boutons +/− de zoom. */
 function initPreviewZoomBtns() {
   var btnIn  = document.getElementById('btnZoomIn');
   var btnOut = document.getElementById('btnZoomOut');
