@@ -906,21 +906,15 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   /* height set dynamically by JS */
 }
 
-/* ── Iframe de prévisualisation ──────────────────────────────
-   Élément remplacé (comme une image) — transform:scale dessus
-   est fiable sur tous les navigateurs et tous les templates.
-   Le CSS du CV est isolé dans l'iframe, zéro conflit possible.
+/* ── Scaler du preview ───────────────────────────────────────
+   display:block sur le stage (pas flex) + pas de filter sur le
+   scaler → les deux causes des bugs iOS Safari sont supprimées.
+   transform:scale + margin-bottom trick géré par JS.
 ────────────────────────────────────────────────────────────── */
-#cvPreviewFrame {
-  display: block;
-  border: none;
-  width: 794px;
-  height: 1122px;
-  background: #fff;
-  box-shadow: 0 8px 48px rgba(0,0,0,.52);
-  border-radius: 2px;
+.preview-scaler {
+  display: inline-block;
   transform-origin: top left;
-  /* transform, marginLeft, marginTop, marginBottom : JS */
+  /* transform, margin* : JS */
 }
 
 /* ── Contrôles zoom dans la toolbar ── */

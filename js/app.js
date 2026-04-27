@@ -934,6 +934,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // Wire all events first
   wireEvents();
 
+  // Init preview zoom buttons (no dependency on step 6 being active)
+  if (typeof initPreviewZoomBtns === 'function') initPreviewZoomBtns();
+
   // Init profile system (migrates old data if needed)
   var activeId = initProfiles();
 

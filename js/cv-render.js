@@ -582,45 +582,22 @@ function renderSplit(d) {
   return '<div class="cv-paper cv-split-layout' + rtl + '">' + main + sidebar + '</div>';
 }
 
-// ── PREVIEW : état de l'iframe ────────────────────────────────
-var _previewFrameReady    = false;
-var _previewPendingRender = false;
-var _previewUserZoom      = 0;  // paliers ±1 ajoutés au ratio auto (×0.08)
+// ── PREVIEW : zoom utilisateur ───────────────────────────────
+var _previewUserZoom = 0;  // paliers ±1, chacun = ±0.08 du ratio auto
 
-/* Initialise l'iframe avec preview-shell.html (vrai fichier src).
-   C'est la SEULE approche fiable sur iOS Safari / WKWebView :
-   - srcdoc → load event ne se déclenche pas dans WKWebView
-   - contentDocument.write() → bloqué par WKWebView
-   - frame.src = '/preview-shell.html' → load event TOUJOURS fiable */
-function initPreviewFrame() {
-  var frame = document.getElementById('cvPreviewFrame');
-  if (!frame || _previewFrameReady) return;
-
-  // Les boutons zoom ne dépendent PAS de l'iframe — init immédiate
-  initPreviewZoomBtns();
-
-  frame.addEventListener('load', function() {
-    _previewFrameReady = true;
-    if (_previewPendingRender) {
-      _previewPendingRender = false;
-      renderCV();
-    }
-  });
-
-  frame.src = '/preview-shell.html';
-}
-
-/* Câble les boutons +/− de zoom. */
+/* Câble les boutons +/− de zoom. Appelé une fois au chargement. */
 function initPreviewZoomBtns() {
   var btnIn  = document.getElementById('btnZoomIn');
   var btnOut = document.getElementById('btnZoomOut');
-  if (btnIn) {
+  if (btnIn && !btnIn._zpluswired) {
+    btnIn._zpluswired = true;
     btnIn.addEventListener('click', function() {
       _previewUserZoom = Math.min(_previewUserZoom + 1, 5);
       fitPreview();
     });
   }
-  if (btnOut) {
+  if (btnOut && !btnOut._zminuswired) {
+    btnOut._zminuswired = true;
     btnOut.addEventListener('click', function() {
       _previewUserZoom = Math.max(_previewUserZoom - 1, -5);
       fitPreview();
@@ -630,16 +607,8 @@ function initPreviewZoomBtns() {
 
 // ── RENDER TO PREVIEW ─────────────────────────────────────────
 function renderCV() {
-  var frame = document.getElementById('cvPreviewFrame');
-  if (!frame) return;
-
-  /* Iframe pas encore prête → init + mise en attente */
-  if (!_previewFrameReady) {
-    _previewPendingRender = true;
-    initPreviewFrame();
-    return;
-  }
-
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
   var d = collectCVData();
   var html = '';
   switch (currentTemplate) {
@@ -655,59 +624,49 @@ function renderCV() {
     case 'classic':
     default:          html = renderClassic(d);   break;
   }
-
-  var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-  if (doc && doc.body) {
-    doc.body.innerHTML = html;
-
-    /* Injecter les styles de personnalisation (couleurs, police)
-       afin que le preview reflète les choix de l'utilisateur. */
-    var customStyle = document.getElementById('cv-custom-style');
-    if (customStyle && doc.head) {
-      var iframeStyle = doc.getElementById('cv-iframe-custom');
-      if (!iframeStyle) {
-        iframeStyle = doc.createElement('style');
-        iframeStyle.id = 'cv-iframe-custom';
-        doc.head.appendChild(iframeStyle);
-      }
-      iframeStyle.textContent = customStyle.textContent;
-    }
-  }
+  container.innerHTML = html;
   fitPreview();
 }
 
-/* ── Mise à l'échelle du preview (iframe) ───────────────────────
-   Principe : l'iframe est un élément "remplacé" (comme une image).
-   transform:scale() sur l'élément iframe scale proprement sa
-   représentation visuelle, sans aucun conflit CSS interne.
+/* ── Mise à l'échelle du preview ─────────────────────────────
+   On applique transform:scale sur le scaler (un div ordinaire).
+
+   Pourquoi ça marche maintenant alors que ça plantait avant :
+   • L'ancien stage avait display:flex + overflow:hidden
+     → bug iOS Safari : le clipping se faisait sur l'origine du
+     transform, pas sur les bords visuels → contenu coupé.
+   • L'ancien scaler avait filter:drop-shadow
+     → iOS Safari créait un calque de composition séparé qui
+     perturbait le clipping du parent.
+   Les deux causes sont supprimées :
+   • stage = display:block (plus de flex)
+   • scaler = pas de filter (plus de calque composition)
 
    La formule margin-bottom = -(PAPER_H - scaledH - padding)
-   efface la hauteur de layout excédentaire produite par le
-   transform (layout box de l'iframe reste 1122px), de sorte
-   que la hauteur effective du stage = scaledH + 2×padding.
-
-   Même logique sur PC et mobile — aucun cas particulier.
+   efface la hauteur layout excédentaire issue du transform
+   (la boîte layout reste 1122 px sans le trick).
+   Résultat : hauteur effective du stage = scaledH + 2×padding.
+   Même logique PC et mobile, aucun cas particulier.
 ────────────────────────────────────────────────────────────── */
 function fitPreview() {
-  var frame = document.getElementById('cvPreviewFrame');
-  var stage = document.getElementById('previewStage');
-  if (!frame || !stage) return;
+  var scaler = document.getElementById('cvPreviewScaler');
+  var stage  = document.getElementById('previewStage');
+  if (!scaler || !stage) return;
 
   var PAPER_W  = 794;
   var PAPER_H  = 1122;
   var isMobile = window.innerWidth <= 768;
   var padding  = isMobile ? 12 : 20;
 
-  /* Largeur disponible dans le stage */
   var stageW = stage.offsetWidth;
   if (stageW <= 0) return;
 
-  /* Ratio de base : CV remplit la largeur disponible */
+  /* Ratio auto : CV remplit la largeur disponible */
   var autoRatio = (stageW - padding * 2) / PAPER_W;
   if (autoRatio > 1.0)  autoRatio = 1.0;
   if (autoRatio < 0.20) autoRatio = 0.20;
 
-  /* Ajustement utilisateur (boutons + / −) */
+  /* Ajustement utilisateur (+/−) */
   var ratio = autoRatio + _previewUserZoom * 0.08;
   if (ratio > 1.0)  ratio = 1.0;
   if (ratio < 0.20) ratio = 0.20;
@@ -719,25 +678,24 @@ function fitPreview() {
   var offsetL = Math.round((stageW - scaledW) / 2);
   if (offsetL < 0) offsetL = 0;
 
-  /* Appliquer la transformation sur l'élément iframe */
-  frame.style.transform       = 'scale(' + ratio + ')';
-  frame.style.transformOrigin = 'top left';
-  frame.style.marginLeft      = offsetL + 'px';
-  frame.style.marginTop       = padding + 'px';
-  frame.style.marginBottom    = '-' + (PAPER_H - scaledH - padding) + 'px';
-  frame.style.marginRight     = '0';
+  scaler.style.display         = 'inline-block';
+  scaler.style.transform       = 'scale(' + ratio + ')';
+  scaler.style.transformOrigin = 'top left';
+  scaler.style.marginLeft      = offsetL + 'px';
+  scaler.style.marginTop       = padding + 'px';
+  scaler.style.marginBottom    = '-' + (PAPER_H - scaledH - padding) + 'px';
+  scaler.style.marginRight     = '0';
 
-  /* Hauteur du stage = CV mis à l'échelle + padding haut + bas */
+  /* Hauteur du stage */
   var stageContent = scaledH + padding * 2;
   var maxH = isMobile
     ? Math.round(window.innerHeight * 0.62)
     : Math.round(window.innerHeight * 0.72);
   var finalH = Math.min(stageContent, maxH);
-
   stage.style.height    = finalH + 'px';
   stage.style.overflowY = stageContent > maxH ? 'auto' : 'hidden';
 
-  /* Indicateur de zoom dans la toolbar */
+  /* Indicateur zoom */
   var pctEl = document.getElementById('previewZoomPct');
   if (pctEl) pctEl.textContent = Math.round(ratio * 100) + '%';
 }
@@ -753,10 +711,9 @@ function exportPDF() {
   var d    = collectCVData();
   var name = [(d.firstName || ''), (d.lastName || '')].filter(Boolean).join('_') || 'mon_cv';
 
-  // Récupérer le HTML du CV paper depuis l'iframe
-  var _pf  = document.getElementById('cvPreviewFrame');
-  var _doc = _pf && (_pf.contentDocument || (_pf.contentWindow && _pf.contentWindow.document));
-  var cvEl = _doc ? _doc.querySelector('.cv-paper') : null;
+  // Récupérer le HTML du CV paper depuis le scaler (div, même document)
+  var scaler = document.getElementById('cvPreviewScaler');
+  var cvEl   = scaler ? scaler.querySelector('.cv-paper') : null;
   if (!cvEl) {
     showToast(t('msgPdfError'), 'err');
     return;
