@@ -638,8 +638,8 @@ function fitPreview() {
   if (isMobile) {
     var mobileAvailW = stage.clientWidth;        // pleine largeur du stage
     var ratio = mobileAvailW / PAPER_W;
-    if (ratio < 0.40) ratio = 0.40;
-    if (ratio > 0.65) ratio = 0.65;
+    if (ratio < 0.36) ratio = 0.36;
+    if (ratio > 0.50) ratio = 0.50;
 
     // zoom (pas transform:scale) : layout ET visuel réduits ensemble
     // → le scroll vertical est naturel et 1:1 avec le contenu

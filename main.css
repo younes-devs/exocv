@@ -1298,33 +1298,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
     max-height: 70vh;
   }
 
-  /* Bi-colonne → mono-colonne dans le preview mobile uniquement
-     (le PDF n'a pas .preview-stage donc n'est pas affecté) */
-  .preview-stage .cv-split-layout {
-    flex-direction: column !important;
-  }
-  .preview-stage .cv-split-sidebar {
-    width: 100% !important;
-    min-height: auto !important;
-    padding: 24px 28px 16px !important;
-  }
-  .preview-stage .cv-split-main {
-    width: 100% !important;
-    flex: none !important;
-    padding: 20px 28px !important;
-  }
-  .preview-stage .cv-modern-layout {
-    flex-direction: column !important;
-  }
-  .preview-stage .cv-modern-layout .cv-sidebar {
-    width: 100% !important;
-    min-height: auto !important;
-    padding: 24px 24px 16px !important;
-  }
-  .preview-stage .cv-modern-layout .cv-main {
-    width: 100% !important;
-    flex: none !important;
-  }
 
   /* Boutons CTA : forcer display:flex (pas inline-flex) pour que width:100% fonctionne */
   .cta-group { width: 100%; }
