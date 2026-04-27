@@ -685,7 +685,7 @@ function fitPreview() {
 
     stage.style.maxHeight        = '70vh';
     stage.style.overflowY        = 'auto';
-    stage.style.overflowX        = 'hidden';
+    stage.style.overflowX        = 'auto';
     stage.style.display          = 'flex';
     stage.style.justifyContent   = 'center';
     stage.style.alignItems       = 'flex-start';

@@ -1302,9 +1302,9 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   /* preview-shell conserve overflow:hidden (clip le cv-paper si zoom pas encore appliqué) */
   .preview-shell { overflow: hidden; border-radius: var(--r2); }
 
-  /* preview-stage mobile : scroll vertical, centré */
+  /* preview-stage mobile : scroll vertical + horizontal */
   .preview-stage {
-    overflow-x: hidden;
+    overflow-x: auto;
     overflow-y: auto;
     justify-content: center;
     align-items: flex-start;
