@@ -659,8 +659,8 @@ function fitPreview() {
 
     var mobileAvailW = stage.clientWidth - 32;
     var ratio = mobileAvailW / PAPER_W;
-    if (ratio > 0.40) ratio = 0.40;
-    if (ratio < 0.28) ratio = 0.28;
+    if (ratio > 0.35) ratio = 0.35;
+    if (ratio < 0.26) ratio = 0.26;
 
     var scaledW = Math.round(PAPER_W * ratio);
     var scaledH = Math.round(PAPER_H * ratio);
