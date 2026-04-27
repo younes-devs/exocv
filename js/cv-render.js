@@ -657,10 +657,10 @@ function fitPreview() {
     var paper = scaler.querySelector('.cv-paper');
     if (!paper) return;
 
-    var mobileAvailW = stage.clientWidth - 8;
+    var mobileAvailW = stage.clientWidth - 32;
     var ratio = mobileAvailW / PAPER_W;
-    if (ratio > 0.5)  ratio = 0.5;
-    if (ratio < 0.32) ratio = 0.32;
+    if (ratio > 0.40) ratio = 0.40;
+    if (ratio < 0.28) ratio = 0.28;
 
     var scaledW = Math.round(PAPER_W * ratio);
     var scaledH = Math.round(PAPER_H * ratio);
