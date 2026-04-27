@@ -606,20 +606,20 @@ function renderCV() {
 }
 
 /* ── Pinch-to-zoom sur le preview mobile ─────────────────────
-   Deux doigts → zoom entre 0.22× et 1.0×
-   Mis à jour à chaque renderCV() via fitPreview()
+   Deux doigts → zoom entre 0.3× et 1.0×
+   Listeners attachés une seule fois sur le stage via data-pinch
 ───────────────────────────────────────────────────────────── */
-var _pinchZoomInited = false;
+function initPinchZoom(stage, scaler, paper) {
+  if (stage.dataset.pinch === '1') return; // déjà initialisé
+  stage.dataset.pinch = '1';
 
-function initPinchZoom(stage, scaler, paper, currentRatio) {
-  var PAPER_W  = 794;
-  var PAPER_H  = 1122;
-  var MIN_R    = 0.22;
-  var MAX_R    = 1.0;
+  var PAPER_W = 794;
+  var PAPER_H = 1122;
+  var MIN_R   = 0.30;
+  var MAX_R   = 1.0;
 
   var startDist  = 0;
-  var startRatio = currentRatio;
-  var activeRatio = currentRatio;
+  var startRatio = 0.45;
 
   function getDist(t) {
     var dx = t[0].clientX - t[1].clientX;
@@ -627,33 +627,27 @@ function initPinchZoom(stage, scaler, paper, currentRatio) {
     return Math.sqrt(dx * dx + dy * dy);
   }
 
-  // Réinitialiser les anciens listeners proprement via le remplacement du nœud
-  var newStage = stage.cloneNode(false);
-  while (stage.firstChild) newStage.appendChild(stage.firstChild);
-  stage.parentNode.replaceChild(newStage, stage);
-  stage = newStage;
+  function getCurrentRatio() {
+    var m = (paper.style.transform || '').match(/scale\(([^)]+)\)/);
+    return m ? parseFloat(m[1]) : 0.45;
+  }
 
   stage.addEventListener('touchstart', function(e) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
     startDist  = getDist(e.touches);
-    startRatio = activeRatio;
+    startRatio = getCurrentRatio();
   }, { passive: false });
 
   stage.addEventListener('touchmove', function(e) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
-    var dist  = getDist(e.touches);
-    var ratio = startRatio * (dist / startDist);
+    var ratio = startRatio * (getDist(e.touches) / startDist);
     ratio = Math.max(MIN_R, Math.min(MAX_R, ratio));
-    activeRatio = ratio;
 
-    var scaledW = Math.round(PAPER_W * ratio);
-    var scaledH = Math.round(PAPER_H * ratio);
-
-    scaler.style.width           = scaledW + 'px';
-    scaler.style.height          = scaledH + 'px';
-    paper.style.transform        = 'scale(' + ratio + ')';
+    scaler.style.width    = Math.round(PAPER_W * ratio) + 'px';
+    scaler.style.height   = Math.round(PAPER_H * ratio) + 'px';
+    paper.style.transform = 'scale(' + ratio + ')';
   }, { passive: false });
 }
 
@@ -709,10 +703,10 @@ function fitPreview() {
     var paper = scaler.querySelector('.cv-paper');
     if (!paper) return;
 
-    var mobileAvailW = stage.clientWidth - 32;
+    var mobileAvailW = stage.clientWidth - 16;
     var ratio = mobileAvailW / PAPER_W;
-    if (ratio > 0.28) ratio = 0.28;
-    if (ratio < 0.22) ratio = 0.22;
+    if (ratio > 1.0)  ratio = 1.0;
+    if (ratio < 0.30) ratio = 0.30;
 
     var scaledW = Math.round(PAPER_W * ratio);
     var scaledH = Math.round(PAPER_H * ratio);
@@ -742,7 +736,7 @@ function fitPreview() {
     stage.style.justifyContent   = 'center';
     stage.style.alignItems       = 'flex-start';
 
-    initPinchZoom(stage, scaler, paper, ratio);
+    initPinchZoom(stage, scaler, paper);
     return;
   }
 
