@@ -634,28 +634,43 @@ function fitPreview() {
   var PAPER_H  = 1122;
   var isMobile = window.innerWidth <= 768;
 
+  // Réinitialiser le transform éventuel sur .cv-paper (passes précédentes mobile)
+  var paper = scaler.querySelector('.cv-paper');
+  if (paper) {
+    paper.style.transform       = '';
+    paper.style.transformOrigin = '';
+  }
+
   /* ── MOBILE (≤ 768px) ──────────────────────────────────────── */
   if (isMobile) {
-    var mobileAvailW = stage.clientWidth;        // pleine largeur du stage
-    var ratio = mobileAvailW / PAPER_W;
-    if (ratio < 0.36) ratio = 0.36;
-    if (ratio > 0.50) ratio = 0.50;
+    var paper = scaler.querySelector('.cv-paper');
+    if (!paper) return;
 
+    var mobileAvailW = stage.clientWidth - 8;
+    var ratio = mobileAvailW / PAPER_W;
+    if (ratio > 0.5)  ratio = 0.5;
+    if (ratio < 0.32) ratio = 0.32;
+
+    var scaledW = Math.round(PAPER_W * ratio);
     var scaledH = Math.round(PAPER_H * ratio);
 
     scaler.style.zoom            = '';
+    scaler.style.transform       = '';
+    scaler.style.transformOrigin = '';
+    scaler.style.marginBottom    = '';
+    scaler.style.width           = scaledW + 'px';
+    scaler.style.height          = scaledH + 'px';
     scaler.style.display         = 'block';
-    scaler.style.width           = PAPER_W + 'px';
-    scaler.style.transform       = 'scale(' + ratio + ')';
-    scaler.style.transformOrigin = 'top left';
-    scaler.style.marginBottom    = '-' + (PAPER_H - scaledH) + 'px';
 
-    stage.style.maxHeight    = '70vh';
-    stage.style.overflowY    = 'auto';
-    stage.style.overflowX    = 'hidden';
-    stage.style.display      = 'flex';
-    stage.style.justifyContent = 'center';
-    stage.style.alignItems   = 'flex-start';
+    paper.style.transform        = 'scale(' + ratio + ')';
+    paper.style.transformOrigin  = 'top left';
+
+    stage.style.maxHeight        = '70vh';
+    stage.style.overflowY        = 'auto';
+    stage.style.overflowX        = 'hidden';
+    stage.style.display          = 'flex';
+    stage.style.justifyContent   = 'center';
+    stage.style.alignItems       = 'flex-start';
     return;
   }
 
