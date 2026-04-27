@@ -412,6 +412,22 @@ function initTagsInput(inputId, listId, fieldId) {
       if (last) list.removeChild(last);
     }
   });
+
+  // Bouton "+" pour mobile (et desktop) — évite la dépendance à la touche Entrée
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tags-add-btn';
+  btn.setAttribute('aria-label', 'Ajouter');
+  btn.textContent = '+';
+  btn.addEventListener('click', function() {
+    var val = input.value.trim().replace(/,\s*$/, '');
+    if (!val) { input.focus(); return; }
+    appendTag(val, document.getElementById(listId));
+    input.value = '';
+    scheduleSave();
+    input.focus();
+  });
+  field.appendChild(btn);
 }
 
 function appendTag(text, listEl) {

@@ -697,6 +697,21 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   padding: .15rem .3rem; background: transparent;
 }
 .tags-input::placeholder { color: rgba(255,255,255,.18); }
+.tags-add-btn {
+  flex-shrink: 0; align-self: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(200,146,42,.18); border: 1px solid rgba(200,146,42,.35);
+  color: var(--gold-lt); font-size: 1.1rem; line-height: 1;
+  cursor: pointer; transition: background .15s, transform .1s;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+}
+.tags-add-btn:hover { background: rgba(200,146,42,.35); transform: scale(1.1); }
+html[data-theme="light"] .tags-add-btn {
+  background: rgba(108,63,197,.12); border-color: rgba(108,63,197,.3);
+  color: #6d28d9;
+}
+html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22); }
 
 /* ── SUBSECTION ── */
 .subsection { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--border-2); }
