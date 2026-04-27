@@ -1303,15 +1303,15 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   /* preview-shell conserve overflow:hidden (clip le cv-paper si zoom pas encore appliqué) */
   .preview-shell { overflow: hidden; border-radius: var(--r2); }
 
-  /* preview-stage mobile : scroll vertical + horizontal */
+  /* preview-stage mobile : JS gère overflow/maxHeight */
   .preview-stage {
-    overflow-x: auto;
+    overflow-x: hidden;
     overflow-y: auto;
     justify-content: center;
     align-items: flex-start;
     padding: .25rem 0;
     min-height: 180px;
-    max-height: 70vh;
+    max-height: 60vh;
   }
 
 

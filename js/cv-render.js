@@ -630,21 +630,18 @@ function initPinchZoom(stage, scaler) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
     startDist = getDist(e.touches);
-    var p = scaler.querySelector('.cv-paper');
-    var m = p ? (p.style.transform || '').match(/scale\(([^)]+)\)/) : null;
+    var m = (scaler.style.transform || '').match(/scale\(([^)]+)\)/);
     startRatio = m ? parseFloat(m[1]) : 0.45;
   }, { passive: false });
 
   stage.addEventListener('touchmove', function(e) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
-    var p = scaler.querySelector('.cv-paper');
-    if (!p) return;
     var ratio = startRatio * (getDist(e.touches) / startDist);
     ratio = Math.max(MIN_R, Math.min(MAX_R, ratio));
-    scaler.style.width    = Math.round(PAPER_W * ratio) + 'px';
-    scaler.style.height   = Math.round(PAPER_H * ratio) + 'px';
-    p.style.transform     = 'scale(' + ratio + ')';
+    var hideH = Math.round(PAPER_H * (1 - ratio));
+    scaler.style.transform    = 'scale(' + ratio + ')';
+    scaler.style.marginBottom = '-' + hideH + 'px';
   }, { passive: false });
 }
 
@@ -696,49 +693,31 @@ function fitPreview() {
   var isMobile = window.innerWidth <= 768;
 
   /* ── MOBILE (≤ 768px) ──────────────────────────────────────── */
+  /* Même technique que desktop : on scale le SCALER (pas le paper).
+     Le paper reste dans le flux normal → bicolonne/modern conservent
+     leur flex layout à 794px, puis tout est réduit visuellement.
+     transformOrigin:top center + justify-content:center → CV centré
+     même si son layout box (794px) déborde le stage (~350px). */
   if (isMobile) {
-    var paper = scaler.querySelector('.cv-paper');
-    if (!paper) return;
-
-    // Sortir le paper du flux AVANT de mesurer — évite que le scaler
-    // se force à 794px et fausse clientWidth sur iOS Safari
-    paper.style.position        = 'absolute';
-    paper.style.top             = '0';
-    paper.style.left            = '0';
-    paper.style.transform       = 'none';
-    paper.style.transformOrigin = 'top left';
-
-    // Scaler : relatif, taille nulle le temps du calcul
-    scaler.style.zoom            = '';
-    scaler.style.transform       = 'none';
-    scaler.style.transformOrigin = 'top left';
-    scaler.style.display         = 'block';
-    scaler.style.position        = 'relative';
-    scaler.style.filter          = 'none';
-    scaler.style.width           = '0';
-    scaler.style.height          = '0';
-    scaler.style.marginBottom    = '0';
-
-    // Utiliser window.innerWidth (ou visualViewport) : plus fiable que
-    // stage.clientWidth qui peut être pollué par le paper avant le layout
-    var vw = (window.visualViewport ? window.visualViewport.width : window.innerWidth);
-    var stepPad = 32;   // padding horizontal du .step sur mobile (1rem × 2)
-    var mobileAvailW = vw - stepPad - 8;
-    var ratio = mobileAvailW / PAPER_W;
+    var vw     = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    var availW = vw - 40;           // 40px = marges step + respiration
+    var ratio  = availW / PAPER_W;
     if (ratio > 1.0)  ratio = 1.0;
     if (ratio < 0.30) ratio = 0.30;
 
-    var scaledW = Math.round(PAPER_W * ratio);
-    var scaledH = Math.round(PAPER_H * ratio);
+    var hideH = Math.round(PAPER_H * (1 - ratio));
 
-    // Appliquer les tailles finales
-    scaler.style.width  = scaledW + 'px';
-    scaler.style.height = scaledH + 'px';
-    paper.style.transform = 'scale(' + ratio + ')';
+    scaler.style.zoom            = '';
+    scaler.style.display         = 'inline-block';
+    scaler.style.transform       = 'scale(' + ratio + ')';
+    scaler.style.transformOrigin = 'top center';
+    scaler.style.marginBottom    = '-' + hideH + 'px';
+    scaler.style.width           = '';
+    scaler.style.filter          = 'none';
 
-    stage.style.maxHeight      = '70vh';
+    stage.style.maxHeight      = '60vh';
     stage.style.overflowY      = 'auto';
-    stage.style.overflowX      = 'auto';
+    stage.style.overflowX      = 'hidden';
     stage.style.display        = 'flex';
     stage.style.justifyContent = 'center';
     stage.style.alignItems     = 'flex-start';
