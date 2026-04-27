@@ -1287,13 +1287,43 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   /* preview-shell conserve overflow:hidden (clip le cv-paper si zoom pas encore appliqué) */
   .preview-shell { overflow: hidden; border-radius: var(--r2); }
 
-  /* preview-stage mobile : padding horizontal quasi nul pour maximiser la largeur utile */
+  /* preview-stage mobile : scroll vertical, pas de clipping dur */
   .preview-stage {
-    overflow: hidden;
-    justify-content: center;
-    align-items: flex-start;
-    padding: .25rem 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
     min-height: 180px;
+    max-height: 70vh;
+  }
+
+  /* Bi-colonne → mono-colonne dans le preview mobile uniquement
+     (le PDF n'a pas .preview-stage donc n'est pas affecté) */
+  .preview-stage .cv-split-layout {
+    flex-direction: column !important;
+  }
+  .preview-stage .cv-split-sidebar {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 24px 28px 16px !important;
+  }
+  .preview-stage .cv-split-main {
+    width: 100% !important;
+    flex: none !important;
+    padding: 20px 28px !important;
+  }
+  .preview-stage .cv-modern-layout {
+    flex-direction: column !important;
+  }
+  .preview-stage .cv-modern-layout .cv-sidebar {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 24px 24px 16px !important;
+  }
+  .preview-stage .cv-modern-layout .cv-main {
+    width: 100% !important;
+    flex: none !important;
   }
 
   /* Boutons CTA : forcer display:flex (pas inline-flex) pour que width:100% fonctionne */

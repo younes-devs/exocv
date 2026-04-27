@@ -636,22 +636,24 @@ function fitPreview() {
 
   /* ── MOBILE (≤ 768px) ──────────────────────────────────────── */
   if (isMobile) {
-    var mobileAvailW = stage.clientWidth - 8;   // presque toute la largeur, 4px chaque côté
+    var mobileAvailW = stage.clientWidth;        // pleine largeur du stage
     var ratio = mobileAvailW / PAPER_W;
-    if (ratio < 0.43) ratio = 0.43;             // plancher : CV lisible
-    if (ratio > 0.62) ratio = 0.62;             // plafond : évite rendu bizarre
+    if (ratio < 0.40) ratio = 0.40;
+    if (ratio > 0.65) ratio = 0.65;
 
-    var hideH = Math.round(PAPER_H * (1 - ratio));
-
-    scaler.style.zoom            = '';
-    scaler.style.display         = 'inline-block';
-    scaler.style.transform       = 'scale(' + ratio + ')';
-    scaler.style.transformOrigin = 'top center';
-    scaler.style.marginBottom    = '-' + hideH + 'px';
+    // zoom (pas transform:scale) : layout ET visuel réduits ensemble
+    // → le scroll vertical est naturel et 1:1 avec le contenu
+    scaler.style.transform       = '';
+    scaler.style.transformOrigin = '';
+    scaler.style.marginBottom    = '';
+    scaler.style.zoom            = String(ratio);
+    scaler.style.display         = 'block';
     scaler.style.width           = '';
 
-    stage.style.maxHeight = '58vh';
-    stage.style.overflow  = 'hidden';
+    // Scrollable vertical — ne pas couper le preview sur mobile
+    stage.style.maxHeight = '70vh';
+    stage.style.overflowY = 'auto';
+    stage.style.overflowX = 'hidden';
     return;
   }
 
