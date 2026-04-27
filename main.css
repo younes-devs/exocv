@@ -1292,7 +1292,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
     overflow: hidden;
     justify-content: center;
     align-items: flex-start;
-    padding: 1rem .6rem;
+    padding: .5rem .25rem;
     min-height: 180px;
   }
 

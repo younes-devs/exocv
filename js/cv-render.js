@@ -637,16 +637,22 @@ function fitPreview() {
   var availW = stageW - padL - padR;
   if (availW <= 0) return;
 
+  var isMobile = window.innerWidth <= 768;
+
   var ratio = availW / PAPER_W;
-  if (ratio > 1.00) ratio = 1.00;   // pas d'agrandissement au-delà du format réel
-  if (ratio < 0.20) ratio = 0.20;
+  if (ratio > 1.00) ratio = 1.00;
+  if (isMobile && ratio < 0.33) ratio = 0.33;
+  if (!isMobile && ratio < 0.45) ratio = 0.45;
 
   var hideH = Math.round(PAPER_H * (1 - ratio));
 
-  // Hauteur affichée = 60 % de la hauteur visuelle du CV, plafonnée à 65 % du viewport
-  var targetVisH = Math.round(PAPER_H * ratio * 0.60);
-  var maxVisH    = Math.round(window.innerHeight * 0.65);
-  var maxStageH  = Math.min(padT + targetVisH + padB, maxVisH);
+  // Hauteur visible : quasi toute la page sur PC, fenêtre courte sur mobile
+  var visibleRatio = isMobile ? 0.72 : 0.92;
+  var targetVisH   = Math.round(PAPER_H * ratio * visibleRatio);
+  var maxVisH      = isMobile
+    ? Math.round(window.innerHeight * 0.58)
+    : Math.round(window.innerHeight * 0.82);
+  var maxStageH = Math.min(padT + targetVisH + padB, maxVisH);
 
   scaler.style.zoom            = '';
   scaler.style.display         = 'inline-block';
