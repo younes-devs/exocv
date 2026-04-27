@@ -1337,8 +1337,8 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Scaler : zoom géré par JS, pas de transform */
-  .preview-scaler { zoom: 1; transform: none; }
+  /* Scaler : transform géré exclusivement par JS (inline style).
+     Pas de zoom ni transform dans le CSS — ça interfère sur iOS Safari. */
 
   /* Toolbar mobile : masquer le texte des gros boutons pour gagner de la place */
   .btn-toolbar-share span,

@@ -629,17 +629,21 @@ function renderCV() {
 }
 
 /* ── Mise à l'échelle du preview ─────────────────────────────
-   MOBILE  : CSS zoom (propriété WebKit native).
-             zoom réduit layout ET visuel → le scaler tient
-             dans sa boîte, aucun trick margin-bottom, aucun
-             dépassement, aucun conflit iOS Safari.
-             window.visualViewport.width donne la vraie largeur
-             de l'écran (fiable même quand stage.offsetWidth
-             est faux au premier rendu).
+   Même logique PC et mobile : transform:scale sur le scaler.
 
-   DESKTOP : transform:scale + margin-bottom négatif.
-             stage.offsetWidth est fiable sur desktop.
-             Fonctionne parfaitement, on ne touche pas.
+   POURQUOI ça marche maintenant (alors que ça plantait avant) :
+   • stage = display:block  (était display:flex)
+     Le bug iOS Safari est SPÉCIFIQUE aux flex containers :
+     overflow:hidden + flex + transform:scale enfant → mauvais
+     clip. Avec display:block ce bug n'existe pas.
+   • Pas de filter sur le scaler (était drop-shadow).
+
+   MOBILE : on lit window.visualViewport.width (précis sur iOS)
+     au lieu de stage.offsetWidth (peut être faux au 1er rendu
+     si le .cv-paper 794px est encore en normal-flow).
+
+   margin-bottom = -(PAPER_H - scaledH - padding)
+     efface l'excès de hauteur layout laissé par le transform.
 ────────────────────────────────────────────────────────────── */
 function fitPreview() {
   var scaler = document.getElementById('cvPreviewScaler');
@@ -649,82 +653,67 @@ function fitPreview() {
   var PAPER_W  = 794;
   var PAPER_H  = 1122;
   var isMobile = window.innerWidth <= 768;
-  var padding  = 12;
+  var padding  = isMobile ? 12 : 20;
 
-  if (isMobile) {
-    /* ── MOBILE ───────────────────────────────────────────── */
-    /* Vraie largeur viewport (visualViewport est précis sur iOS Safari) */
-    var vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    /* Enlever le padding horizontal du .step (1rem × 2 = 32px) */
-    var availW = vw - 32;
-
-    var autoRatio = availW / PAPER_W;
-    if (autoRatio > 0.90) autoRatio = 0.90;
-    if (autoRatio < 0.20) autoRatio = 0.20;
-
-    var ratio = autoRatio + _previewUserZoom * 0.08;
-    if (ratio > 0.95) ratio = 0.95;
-    if (ratio < 0.20) ratio = 0.20;
-
-    /* CSS zoom : réduit layout + visuel simultanément */
-    scaler.style.zoom            = String(ratio);
-    scaler.style.transform       = 'none';
-    scaler.style.transformOrigin = '';
-    scaler.style.display         = 'block';
-    scaler.style.marginLeft      = padding + 'px';
-    scaler.style.marginTop       = padding + 'px';
-    scaler.style.marginBottom    = '0';
-    scaler.style.marginRight     = '0';
-
-    var scaledH  = Math.round(PAPER_H * ratio);
-    var maxH     = Math.round(window.innerHeight * 0.65);
-    var finalH   = Math.min(scaledH + padding * 2, maxH);
-
-    stage.style.height                   = finalH + 'px';
-    stage.style.overflowY                = scaledH + padding * 2 > maxH ? 'scroll' : 'hidden';
-    stage.style.webkitOverflowScrolling  = 'touch';
-
+  /* Largeur disponible — plusieurs fallbacks pour iOS Safari.
+     visualViewport.width est plus fiable que offsetWidth au 1er
+     rendu car la mise en page peut ne pas être encore calculée. */
+  var vw;
+  if (window.visualViewport && window.visualViewport.width > 50) {
+    vw = window.visualViewport.width;
   } else {
-    /* ── DESKTOP ──────────────────────────────────────────── */
-    var stageW = stage.offsetWidth;
-    if (stageW <= 0) return;
-
-    var desktopPad = 20;
-    var autoRatioD = (stageW - desktopPad * 2) / PAPER_W;
-    if (autoRatioD > 1.0)  autoRatioD = 1.0;
-    if (autoRatioD < 0.20) autoRatioD = 0.20;
-
-    var ratioD = autoRatioD + _previewUserZoom * 0.08;
-    if (ratioD > 1.0)  ratioD = 1.0;
-    if (ratioD < 0.20) ratioD = 0.20;
-
-    var scaledWD = Math.round(PAPER_W * ratioD);
-    var scaledHD = Math.round(PAPER_H * ratioD);
-    var offsetLD = Math.round((stageW - scaledWD) / 2);
-    if (offsetLD < 0) offsetLD = 0;
-
-    scaler.style.zoom            = '';
-    scaler.style.display         = 'inline-block';
-    scaler.style.transform       = 'scale(' + ratioD + ')';
-    scaler.style.transformOrigin = 'top left';
-    scaler.style.marginLeft      = offsetLD + 'px';
-    scaler.style.marginTop       = desktopPad + 'px';
-    scaler.style.marginBottom    = '-' + (PAPER_H - scaledHD - desktopPad) + 'px';
-    scaler.style.marginRight     = '0';
-
-    var stageContentD = scaledHD + desktopPad * 2;
-    var maxHD = Math.round(window.innerHeight * 0.72);
-    stage.style.height                   = Math.min(stageContentD, maxHD) + 'px';
-    stage.style.overflowY                = stageContentD > maxHD ? 'auto' : 'hidden';
-    stage.style.webkitOverflowScrolling  = '';
+    vw = document.documentElement.clientWidth || window.innerWidth;
   }
 
+  var availW = isMobile
+    ? (vw - 32)                          /* 32 = padding step mobile 1rem×2 */
+    : (stage.offsetWidth - padding * 2);
+
+  /* Si le layout n'est pas encore calculé, réessayer dans 150 ms */
+  if (availW <= 50) {
+    setTimeout(fitPreview, 150);
+    return;
+  }
+
+  /* Ratio auto + ajustement boutons */
+  var maxR = isMobile ? 0.90 : 1.00;
+  var ratio = Math.min(availW / PAPER_W, maxR);
+  ratio     = Math.max(ratio, 0.20);
+  ratio    += _previewUserZoom * 0.08;
+  ratio     = Math.min(ratio, maxR);
+  ratio     = Math.max(ratio, 0.20);
+
+  var scaledW = Math.round(PAPER_W * ratio);
+  var scaledH = Math.round(PAPER_H * ratio);
+
+  /* Centrage horizontal */
+  var stageW  = isMobile ? vw - 32 : stage.offsetWidth;
+  var offsetL = Math.round((stageW - scaledW) / 2);
+  if (offsetL < 0) offsetL = 0;
+
+  /* Appliquer — transform:scale uniquement.
+     On ne touche JAMAIS à scaler.style.zoom : la propriété zoom
+     est non-standard, peut lancer une exception silencieuse sur
+     iOS Safari et, combinée à transform, crée un bug de rendu. */
+  scaler.style.display         = 'inline-block';
+  scaler.style.transform       = 'scale(' + ratio + ')';
+  scaler.style.transformOrigin = 'top left';
+  scaler.style.marginLeft      = offsetL + 'px';
+  scaler.style.marginTop       = padding + 'px';
+  scaler.style.marginBottom    = '-' + (PAPER_H - scaledH - padding) + 'px';
+  scaler.style.marginRight     = '0';
+
+  /* Hauteur du stage */
+  var stageContent = scaledH + padding * 2;
+  var maxH = isMobile
+    ? Math.round(window.innerHeight * 0.65)
+    : Math.round(window.innerHeight * 0.72);
+  stage.style.height    = Math.min(stageContent, maxH) + 'px';
+  stage.style.overflowY = stageContent > maxH ? 'scroll' : 'hidden';
+
   /* Indicateur zoom */
-  var displayRatio = isMobile
-    ? parseFloat(scaler.style.zoom) || 0.44
-    : parseFloat((scaler.style.transform || '').replace('scale(', '')) || 0.72;
   var pctEl = document.getElementById('previewZoomPct');
-  if (pctEl) pctEl.textContent = Math.round(displayRatio * 100) + '%';
+  if (pctEl) pctEl.textContent = Math.round(ratio * 100) + '%';
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────

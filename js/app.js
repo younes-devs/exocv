@@ -994,12 +994,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Recalculer l'échelle du preview au redimensionnement (mobile/landscape rotation)
   var _fitPreviewTimer = null;
-  window.addEventListener('resize', function() {
+  function _debouncedFitPreview() {
     clearTimeout(_fitPreviewTimer);
     _fitPreviewTimer = setTimeout(function() {
       if (typeof fitPreview === 'function') fitPreview();
     }, 120);
-  });
+  }
+  window.addEventListener('resize', _debouncedFitPreview);
+  // iOS Safari : visualViewport change quand le clavier apparaît / disparaît
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', _debouncedFitPreview);
+  }
 
   console.log('%cExoCV loaded ✓', 'color:#c8922a;font-weight:bold;font-size:13px;');
 });
