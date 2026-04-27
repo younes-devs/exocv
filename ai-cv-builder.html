@@ -778,8 +778,17 @@
 
       <div class="preview-shell">
         <div class="preview-toolbar">
-          <span class="preview-title" id="i18n-previewTitle">📄 Aperçu</span>
+          <span class="preview-title" id="i18n-previewTitle">Aperçu en direct</span>
           <div class="preview-toolbar-actions">
+            <div class="preview-zoom-group">
+              <button class="btn-toolbar-zoom" id="btnZoomOut" type="button" aria-label="Dézoomer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <span class="preview-zoom-pct" id="previewZoomPct">--</span>
+              <button class="btn-toolbar-zoom" id="btnZoomIn" type="button" aria-label="Zoomer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
             <button class="btn-toolbar-share" id="btnShareToolbar">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               <span id="i18n-shareBtn">Partager</span>
@@ -790,10 +799,8 @@
             </button>
           </div>
         </div>
-        <div class="preview-stage">
-          <div class="preview-scaler" id="cvPreviewScaler">
-            <!-- CV rendu ici -->
-          </div>
+        <div class="preview-stage" id="previewStage">
+          <iframe id="cvPreviewFrame" title="Aperçu de votre CV" scrolling="no"></iframe>
         </div>
       </div>
 

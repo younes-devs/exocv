@@ -893,19 +893,59 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 }
 .btn-toolbar-pdf:hover { background: var(--gold-lt); }
 .preview-stage {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: hidden;
   background: #1a1a1a;
   background-image:
     linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
   background-size: 20px 20px;
-  padding: 2.5rem; overflow-x: hidden;
-  display: flex; justify-content: center; min-height: 340px;
   width: 100%; max-width: 900px; box-sizing: border-box;
+  min-height: 200px;
+  /* height set dynamically by JS */
 }
-.preview-scaler {
-  transform: scale(0.72); transform-origin: top center;
-  display: inline-block; margin-bottom: -28%;
-  filter: drop-shadow(0 8px 32px rgba(0,0,0,.5));
+
+/* ── Iframe de prévisualisation ──────────────────────────────
+   Élément remplacé (comme une image) — transform:scale dessus
+   est fiable sur tous les navigateurs et tous les templates.
+   Le CSS du CV est isolé dans l'iframe, zéro conflit possible.
+────────────────────────────────────────────────────────────── */
+#cvPreviewFrame {
+  display: block;
+  border: none;
+  width: 794px;
+  height: 1122px;
+  background: #fff;
+  box-shadow: 0 8px 48px rgba(0,0,0,.52);
+  border-radius: 2px;
+  transform-origin: top left;
+  /* transform, marginLeft, marginTop, marginBottom : JS */
+}
+
+/* ── Contrôles zoom dans la toolbar ── */
+.preview-zoom-group {
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  padding: 2px 8px;
+  margin-right: 4px;
+}
+.btn-toolbar-zoom {
+  background: none; border: none;
+  color: var(--muted); cursor: pointer;
+  width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 4px; transition: background .15s, color .15s;
+  flex-shrink: 0;
+}
+.btn-toolbar-zoom:hover { background: rgba(255,255,255,.1); color: var(--white); }
+.preview-zoom-pct {
+  font-size: .68rem; color: var(--muted-2);
+  min-width: 34px; text-align: center;
+  font-weight: 600; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ═══════════════════════════════════════
@@ -1286,33 +1326,19 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   .btn-pdf-cta, .btn-share-cta, .btn-ai-cta,
   .btn-letter-cta, .btn-score-cta { width: 100%; justify-content: center; }
   .cta-group { flex-direction: column; gap: .6rem; }
-  /* preview-scaler — JS gère tout, CSS ne scale plus, filter désactivé */
-  .preview-scaler {
-    transform: none;
-    transform-origin: top left;
-    margin-bottom: 0;
-    filter: none;
-  }
+  /* ── Preview mobile : JS gère tout le scaling/hauteur ── */
 
-  /* ── Containment : empêche le cv-paper 794px d'élargir toute la page ── */
+  /* Containment : empêche l'iframe 794px d'élargir toute la page */
   body, .main-content, .step, #step6, #step6Content {
     overflow-x: hidden;
     max-width: 100%;
   }
 
-  /* preview-shell conserve overflow:hidden (clip le cv-paper si zoom pas encore appliqué) */
+  /* preview-shell clipe l'iframe avant que JS ait calculé le ratio */
   .preview-shell { overflow: hidden; border-radius: var(--r2); }
 
-  /* preview-stage mobile : JS gère overflow/maxHeight */
-  .preview-stage {
-    overflow-x: hidden;
-    overflow-y: auto;
-    justify-content: center;
-    align-items: flex-start;
-    padding: .25rem 0;
-    min-height: 180px;
-    max-height: 60vh;
-  }
+  /* preview-stage : padding réduit sur mobile, JS gère la hauteur */
+  .preview-stage { padding: 0; }
 
 
   /* Boutons CTA : forcer display:flex (pas inline-flex) pour que width:100% fonctionne */

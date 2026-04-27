@@ -582,10 +582,72 @@ function renderSplit(d) {
   return '<div class="cv-paper cv-split-layout' + rtl + '">' + main + sidebar + '</div>';
 }
 
+// ── PREVIEW : état de l'iframe ────────────────────────────────
+var _previewFrameReady    = false;
+var _previewPendingRender = false;
+var _previewUserZoom      = 0;  // paliers ±1 ajoutés au ratio auto (×0.08)
+
+/* Initialise l'iframe avec le shell HTML + lien main.css.
+   Appelé la première fois que renderCV() est exécuté. */
+function initPreviewFrame() {
+  var frame = document.getElementById('cvPreviewFrame');
+  if (!frame || _previewFrameReady) return;
+
+  // Trouver l'URL versionnée de main.css (ex: main.css?v=...)
+  var cssHref = window.location.origin + '/main.css';
+  try {
+    Array.from(document.styleSheets).forEach(function(s) {
+      if (s.href && s.href.indexOf('main.css') !== -1) cssHref = s.href;
+    });
+  } catch(e) {}
+
+  frame.srcdoc =
+    '<!DOCTYPE html><html lang="fr"><head>' +
+    '<meta charset="UTF-8">' +
+    '<link rel="stylesheet" href="' + cssHref + '">' +
+    '<style>html,body{margin:0;padding:0;overflow:hidden;background:#fff;width:794px}</style>' +
+    '</head><body></body></html>';
+
+  frame.addEventListener('load', function onFrameLoad() {
+    _previewFrameReady = true;
+    initPreviewZoomBtns();
+    if (_previewPendingRender) {
+      _previewPendingRender = false;
+      renderCV();
+    }
+  });
+}
+
+/* Câble les boutons +/− de zoom (appelé une seule fois après le chargement de l'iframe). */
+function initPreviewZoomBtns() {
+  var btnIn  = document.getElementById('btnZoomIn');
+  var btnOut = document.getElementById('btnZoomOut');
+  if (btnIn) {
+    btnIn.addEventListener('click', function() {
+      _previewUserZoom = Math.min(_previewUserZoom + 1, 5);
+      fitPreview();
+    });
+  }
+  if (btnOut) {
+    btnOut.addEventListener('click', function() {
+      _previewUserZoom = Math.max(_previewUserZoom - 1, -5);
+      fitPreview();
+    });
+  }
+}
+
 // ── RENDER TO PREVIEW ─────────────────────────────────────────
 function renderCV() {
-  var container = document.getElementById('cvPreviewScaler');
-  if (!container) return;
+  var frame = document.getElementById('cvPreviewFrame');
+  if (!frame) return;
+
+  /* Iframe pas encore prête → init + mise en attente */
+  if (!_previewFrameReady) {
+    _previewPendingRender = true;
+    initPreviewFrame();
+    return;
+  }
+
   var d = collectCVData();
   var html = '';
   switch (currentTemplate) {
@@ -601,140 +663,91 @@ function renderCV() {
     case 'classic':
     default:          html = renderClassic(d);   break;
   }
-  container.innerHTML = html;
+
+  var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+  if (doc && doc.body) {
+    doc.body.innerHTML = html;
+
+    /* Injecter les styles de personnalisation (couleurs, police)
+       afin que le preview reflète les choix de l'utilisateur. */
+    var customStyle = document.getElementById('cv-custom-style');
+    if (customStyle && doc.head) {
+      var iframeStyle = doc.getElementById('cv-iframe-custom');
+      if (!iframeStyle) {
+        iframeStyle = doc.createElement('style');
+        iframeStyle.id = 'cv-iframe-custom';
+        doc.head.appendChild(iframeStyle);
+      }
+      iframeStyle.textContent = customStyle.textContent;
+    }
+  }
   fitPreview();
 }
 
-/* ── Pinch-to-zoom mobile ────────────────────────────────────
-   Utilise zoom (même prop que fitPreview mobile) → cohérent
-───────────────────────────────────────────────────────────── */
-function initPinchZoom(stage, scaler) {
-  if (stage.dataset.pinch === '1') return;
-  stage.dataset.pinch = '1';
+/* ── Mise à l'échelle du preview (iframe) ───────────────────────
+   Principe : l'iframe est un élément "remplacé" (comme une image).
+   transform:scale() sur l'élément iframe scale proprement sa
+   représentation visuelle, sans aucun conflit CSS interne.
 
-  var MIN_R = 0.25;
-  var MAX_R = 1.0;
-  var startDist  = 0;
-  var startRatio = 0.44;
+   La formule margin-bottom = -(PAPER_H - scaledH - padding)
+   efface la hauteur de layout excédentaire produite par le
+   transform (layout box de l'iframe reste 1122px), de sorte
+   que la hauteur effective du stage = scaledH + 2×padding.
 
-  function getDist(t) {
-    var dx = t[0].clientX - t[1].clientX;
-    var dy = t[0].clientY - t[1].clientY;
-    return Math.sqrt(dx * dx + dy * dy);
-  }
-
-  stage.addEventListener('touchstart', function(e) {
-    if (e.touches.length !== 2) return;
-    e.preventDefault();
-    startDist  = getDist(e.touches);
-    startRatio = parseFloat(scaler.style.zoom) || 0.44;
-  }, { passive: false });
-
-  stage.addEventListener('touchmove', function(e) {
-    if (e.touches.length !== 2) return;
-    e.preventDefault();
-    var ratio = startRatio * (getDist(e.touches) / startDist);
-    ratio = Math.max(MIN_R, Math.min(MAX_R, ratio));
-    scaler.style.zoom = String(ratio);
-  }, { passive: false });
-}
-
-/* ── Mise à l'échelle du preview ─────────────────────────────
-   DESKTOP : transform:scale sur le scaler (layout box 794px,
-             débordement géré par overflow:hidden sur le stage).
-   MOBILE  : CSS zoom sur le scaler.
-             zoom réduit layout ET visuel → scaler tient dans
-             le stage sans aucun débordement, pas de trick
-             position/marginBottom. Natif iOS Safari (WebKit).
-───────────────────────────────────────────────────────────── */
+   Même logique sur PC et mobile — aucun cas particulier.
+────────────────────────────────────────────────────────────── */
 function fitPreview() {
-  var scaler = document.getElementById('cvPreviewScaler');
-  if (!scaler) return;
-  var stage  = document.querySelector('.preview-stage');
-  if (!stage) return;
+  var frame = document.getElementById('cvPreviewFrame');
+  var stage = document.getElementById('previewStage');
+  if (!frame || !stage) return;
 
   var PAPER_W  = 794;
   var PAPER_H  = 1122;
   var isMobile = window.innerWidth <= 768;
+  var padding  = isMobile ? 12 : 20;
 
-  /* ── Reset complet des styles inline ── */
-  stage.style.maxHeight      = '';
-  stage.style.overflowX      = '';
-  stage.style.overflowY      = '';
-  stage.style.display        = '';
-  stage.style.justifyContent = '';
-  stage.style.alignItems     = '';
-  stage.style.padding        = '';
+  /* Largeur disponible dans le stage */
+  var stageW = stage.offsetWidth;
+  if (stageW <= 0) return;
 
-  scaler.style.zoom            = '';
-  scaler.style.transform       = '';
-  scaler.style.transformOrigin = '';
-  scaler.style.marginBottom    = '';
-  scaler.style.display         = '';
-  scaler.style.filter          = '';
-  scaler.style.position        = '';
-  scaler.style.width           = '';
-  scaler.style.height          = '';
+  /* Ratio de base : CV remplit la largeur disponible */
+  var autoRatio = (stageW - padding * 2) / PAPER_W;
+  if (autoRatio > 1.0)  autoRatio = 1.0;
+  if (autoRatio < 0.20) autoRatio = 0.20;
 
-  /* Nettoyer les styles injectés par d'anciens passes sur .cv-paper */
-  var paper = scaler.querySelector('.cv-paper');
-  if (paper) {
-    paper.style.position        = '';
-    paper.style.top             = '';
-    paper.style.left            = '';
-    paper.style.transform       = '';
-    paper.style.transformOrigin = '';
-    paper.style.zoom            = '';
-  }
+  /* Ajustement utilisateur (boutons + / −) */
+  var ratio = autoRatio + _previewUserZoom * 0.08;
+  if (ratio > 1.0)  ratio = 1.0;
+  if (ratio < 0.20) ratio = 0.20;
 
-  /* ── MOBILE (≤ 768px) ──────────────────────────────────────── */
-  if (isMobile) {
-    var vw    = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    var ratio = (vw - 32) / PAPER_W;   /* 32px = padding .step mobile (1rem × 2) */
-    if (ratio > 0.90) ratio = 0.90;
-    if (ratio < 0.25) ratio = 0.25;
+  var scaledW = Math.round(PAPER_W * ratio);
+  var scaledH = Math.round(PAPER_H * ratio);
 
-    /* zoom : réduit layout + visuel → scaler réellement petit,
-       aucun débordement, aucun clip nécessaire.
-       Propriété native WebKit → fiable sur iOS Safari & Chrome mobile. */
-    scaler.style.zoom         = String(ratio);
-    scaler.style.display      = 'block';
-    scaler.style.transform    = 'none';
-    scaler.style.marginBottom = '0';
-    scaler.style.filter       = 'none';
+  /* Centrage horizontal */
+  var offsetL = Math.round((stageW - scaledW) / 2);
+  if (offsetL < 0) offsetL = 0;
 
-    stage.style.maxHeight      = '60vh';
-    stage.style.overflowY      = 'auto';
-    stage.style.overflowX      = 'hidden';
-    stage.style.display        = 'flex';
-    stage.style.justifyContent = 'center';
-    stage.style.alignItems     = 'flex-start';
-    stage.style.padding        = '8px 0';
+  /* Appliquer la transformation sur l'élément iframe */
+  frame.style.transform       = 'scale(' + ratio + ')';
+  frame.style.transformOrigin = 'top left';
+  frame.style.marginLeft      = offsetL + 'px';
+  frame.style.marginTop       = padding + 'px';
+  frame.style.marginBottom    = '-' + (PAPER_H - scaledH - padding) + 'px';
+  frame.style.marginRight     = '0';
 
-    initPinchZoom(stage, scaler);
-    return;
-  }
+  /* Hauteur du stage = CV mis à l'échelle + padding haut + bas */
+  var stageContent = scaledH + padding * 2;
+  var maxH = isMobile
+    ? Math.round(window.innerHeight * 0.62)
+    : Math.round(window.innerHeight * 0.72);
+  var finalH = Math.min(stageContent, maxH);
 
-  /* ── DESKTOP (> 768px) ─────────────────────────────────────── */
-  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)  || 40;
-  var padR   = parseFloat(getComputedStyle(stage).paddingRight) || 40;
-  var availW = stage.offsetWidth - padL - padR;
-  if (availW <= 0) return;
+  stage.style.height    = finalH + 'px';
+  stage.style.overflowY = stageContent > maxH ? 'auto' : 'hidden';
 
-  var ratio = availW / PAPER_W;
-  if (ratio > 1.00) ratio = 1.00;
-  if (ratio < 0.45) ratio = 0.45;
-
-  var hideH = Math.round(PAPER_H * (1 - ratio));
-
-  scaler.style.display         = 'inline-block';
-  scaler.style.transform       = 'scale(' + ratio + ')';
-  scaler.style.transformOrigin = 'top center';
-  scaler.style.marginBottom    = '-' + hideH + 'px';
-
-  stage.style.maxHeight = 'calc(100vh - 220px)';
-  stage.style.overflowY = 'auto';
-  stage.style.overflowX = 'hidden';
+  /* Indicateur de zoom dans la toolbar */
+  var pctEl = document.getElementById('previewZoomPct');
+  if (pctEl) pctEl.textContent = Math.round(ratio * 100) + '%';
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
@@ -748,9 +761,10 @@ function exportPDF() {
   var d    = collectCVData();
   var name = [(d.firstName || ''), (d.lastName || '')].filter(Boolean).join('_') || 'mon_cv';
 
-  // Récupérer le HTML du CV paper
-  var scaler = document.getElementById('cvPreviewScaler');
-  var cvEl   = scaler ? scaler.querySelector('.cv-paper') : null;
+  // Récupérer le HTML du CV paper depuis l'iframe
+  var _pf  = document.getElementById('cvPreviewFrame');
+  var _doc = _pf && (_pf.contentDocument || (_pf.contentWindow && _pf.contentWindow.document));
+  var cvEl = _doc ? _doc.querySelector('.cv-paper') : null;
   if (!cvEl) {
     showToast(t('msgPdfError'), 'err');
     return;
