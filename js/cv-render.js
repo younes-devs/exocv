@@ -619,40 +619,53 @@ function fitPreview() {
   var stage = document.querySelector('.preview-stage');
   if (!stage) return;
 
-  // Réinitialiser tout style inline des passes précédentes
-  stage.style.width   = '';
-  stage.style.height  = '';
-  stage.style.padding = '';
-  stage.style.margin  = '';
-  stage.style.display = '';
+  // Réinitialiser les styles inline des passes précédentes
+  stage.style.width     = '';
+  stage.style.height    = '';
+  stage.style.padding   = '';
+  stage.style.margin    = '';
+  stage.style.display   = '';
+  stage.style.maxHeight = '';
+  stage.style.overflow  = '';
+  stage.style.overflowX = '';
+  stage.style.overflowY = '';
 
-  var PAPER_W = 794;
-  var PAPER_H = 1122;
-
-  var stageW = stage.offsetWidth;
-  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)   || 16;
-  var padR   = parseFloat(getComputedStyle(stage).paddingRight)  || 16;
-  var padT   = parseFloat(getComputedStyle(stage).paddingTop)    || 40;
-  var padB   = parseFloat(getComputedStyle(stage).paddingBottom) || 40;
-  var availW = stageW - padL - padR;
-  if (availW <= 0) return;
-
+  var PAPER_W  = 794;
+  var PAPER_H  = 1122;
   var isMobile = window.innerWidth <= 768;
+
+  /* ── MOBILE (≤ 768px) ──────────────────────────────────────── */
+  if (isMobile) {
+    var mobileAvailW = stage.clientWidth - 8;   // presque toute la largeur, 4px chaque côté
+    var ratio = mobileAvailW / PAPER_W;
+    if (ratio < 0.43) ratio = 0.43;             // plancher : CV lisible
+    if (ratio > 0.62) ratio = 0.62;             // plafond : évite rendu bizarre
+
+    var hideH = Math.round(PAPER_H * (1 - ratio));
+
+    scaler.style.zoom            = '';
+    scaler.style.display         = 'inline-block';
+    scaler.style.transform       = 'scale(' + ratio + ')';
+    scaler.style.transformOrigin = 'top center';
+    scaler.style.marginBottom    = '-' + hideH + 'px';
+    scaler.style.width           = '';
+
+    stage.style.maxHeight = '58vh';
+    stage.style.overflow  = 'hidden';
+    return;
+  }
+
+  /* ── DESKTOP (> 768px) ─────────────────────────────────────── */
+  var padL   = parseFloat(getComputedStyle(stage).paddingLeft)  || 40;
+  var padR   = parseFloat(getComputedStyle(stage).paddingRight) || 40;
+  var availW = stage.offsetWidth - padL - padR;
+  if (availW <= 0) return;
 
   var ratio = availW / PAPER_W;
   if (ratio > 1.00) ratio = 1.00;
-  if (isMobile && ratio < 0.33) ratio = 0.33;
-  if (!isMobile && ratio < 0.45) ratio = 0.45;
+  if (ratio < 0.45) ratio = 0.45;
 
   var hideH = Math.round(PAPER_H * (1 - ratio));
-
-  // Hauteur visible : quasi toute la page sur PC, fenêtre courte sur mobile
-  var visibleRatio = isMobile ? 0.72 : 0.92;
-  var targetVisH   = Math.round(PAPER_H * ratio * visibleRatio);
-  var maxVisH      = isMobile
-    ? Math.round(window.innerHeight * 0.58)
-    : Math.round(window.innerHeight * 0.82);
-  var maxStageH = Math.min(padT + targetVisH + padB, maxVisH);
 
   scaler.style.zoom            = '';
   scaler.style.display         = 'inline-block';
@@ -661,8 +674,10 @@ function fitPreview() {
   scaler.style.marginBottom    = '-' + hideH + 'px';
   scaler.style.width           = '';
 
-  stage.style.maxHeight = maxStageH + 'px';
-  stage.style.overflow  = 'hidden';
+  // Desktop : scroll vertical interne — pas de clipping, on voit tout
+  stage.style.maxHeight = 'calc(100vh - 220px)';
+  stage.style.overflowY = 'auto';
+  stage.style.overflowX = 'hidden';
 }
 
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
