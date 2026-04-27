@@ -606,18 +606,17 @@ function renderCV() {
 }
 
 /* ── Pinch-to-zoom sur le preview mobile ─────────────────────
-   Deux doigts → zoom entre 0.3× et 1.0×
-   Listeners attachés une seule fois sur le stage via data-pinch
+   Deux doigts → zoom entre 0.30× et 1.0×
+   Listeners sur le stage, paper résolu dynamiquement à chaque geste
 ───────────────────────────────────────────────────────────── */
-function initPinchZoom(stage, scaler, paper) {
-  if (stage.dataset.pinch === '1') return; // déjà initialisé
+function initPinchZoom(stage, scaler) {
+  if (stage.dataset.pinch === '1') return;
   stage.dataset.pinch = '1';
 
   var PAPER_W = 794;
   var PAPER_H = 1122;
   var MIN_R   = 0.30;
   var MAX_R   = 1.0;
-
   var startDist  = 0;
   var startRatio = 0.45;
 
@@ -627,27 +626,25 @@ function initPinchZoom(stage, scaler, paper) {
     return Math.sqrt(dx * dx + dy * dy);
   }
 
-  function getCurrentRatio() {
-    var m = (paper.style.transform || '').match(/scale\(([^)]+)\)/);
-    return m ? parseFloat(m[1]) : 0.45;
-  }
-
   stage.addEventListener('touchstart', function(e) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
-    startDist  = getDist(e.touches);
-    startRatio = getCurrentRatio();
+    startDist = getDist(e.touches);
+    var p = scaler.querySelector('.cv-paper');
+    var m = p ? (p.style.transform || '').match(/scale\(([^)]+)\)/) : null;
+    startRatio = m ? parseFloat(m[1]) : 0.45;
   }, { passive: false });
 
   stage.addEventListener('touchmove', function(e) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
+    var p = scaler.querySelector('.cv-paper');
+    if (!p) return;
     var ratio = startRatio * (getDist(e.touches) / startDist);
     ratio = Math.max(MIN_R, Math.min(MAX_R, ratio));
-
     scaler.style.width    = Math.round(PAPER_W * ratio) + 'px';
     scaler.style.height   = Math.round(PAPER_H * ratio) + 'px';
-    paper.style.transform = 'scale(' + ratio + ')';
+    p.style.transform     = 'scale(' + ratio + ')';
   }, { passive: false });
 }
 
@@ -703,7 +700,30 @@ function fitPreview() {
     var paper = scaler.querySelector('.cv-paper');
     if (!paper) return;
 
-    var mobileAvailW = stage.clientWidth - 16;
+    // Sortir le paper du flux AVANT de mesurer — évite que le scaler
+    // se force à 794px et fausse clientWidth sur iOS Safari
+    paper.style.position        = 'absolute';
+    paper.style.top             = '0';
+    paper.style.left            = '0';
+    paper.style.transform       = 'none';
+    paper.style.transformOrigin = 'top left';
+
+    // Scaler : relatif, taille nulle le temps du calcul
+    scaler.style.zoom            = '';
+    scaler.style.transform       = 'none';
+    scaler.style.transformOrigin = 'top left';
+    scaler.style.display         = 'block';
+    scaler.style.position        = 'relative';
+    scaler.style.filter          = 'none';
+    scaler.style.width           = '0';
+    scaler.style.height          = '0';
+    scaler.style.marginBottom    = '0';
+
+    // Utiliser window.innerWidth (ou visualViewport) : plus fiable que
+    // stage.clientWidth qui peut être pollué par le paper avant le layout
+    var vw = (window.visualViewport ? window.visualViewport.width : window.innerWidth);
+    var stepPad = 32;   // padding horizontal du .step sur mobile (1rem × 2)
+    var mobileAvailW = vw - stepPad - 8;
     var ratio = mobileAvailW / PAPER_W;
     if (ratio > 1.0)  ratio = 1.0;
     if (ratio < 0.30) ratio = 0.30;
@@ -711,32 +731,19 @@ function fitPreview() {
     var scaledW = Math.round(PAPER_W * ratio);
     var scaledH = Math.round(PAPER_H * ratio);
 
-    // Scaler = wrapper à la vraie taille réduite — jamais scalé lui-même
-    scaler.style.zoom            = '';
-    scaler.style.transform       = 'none';
-    scaler.style.transformOrigin = 'top left';
-    scaler.style.display         = 'block';
-    scaler.style.position        = 'relative';
-    scaler.style.width           = scaledW + 'px';
-    scaler.style.height          = scaledH + 'px';
-    scaler.style.marginBottom    = '0';
+    // Appliquer les tailles finales
+    scaler.style.width  = scaledW + 'px';
+    scaler.style.height = scaledH + 'px';
+    paper.style.transform = 'scale(' + ratio + ')';
 
-    // .cv-paper sort du flux → position:absolute + scale
-    // Safari iPhone ne déforme plus le layout flex/bicolonne
-    paper.style.position         = 'absolute';
-    paper.style.top              = '0';
-    paper.style.left             = '0';
-    paper.style.transform        = 'scale(' + ratio + ')';
-    paper.style.transformOrigin  = 'top left';
+    stage.style.maxHeight      = '70vh';
+    stage.style.overflowY      = 'auto';
+    stage.style.overflowX      = 'auto';
+    stage.style.display        = 'flex';
+    stage.style.justifyContent = 'center';
+    stage.style.alignItems     = 'flex-start';
 
-    stage.style.maxHeight        = '70vh';
-    stage.style.overflowY        = 'auto';
-    stage.style.overflowX        = 'auto';
-    stage.style.display          = 'flex';
-    stage.style.justifyContent   = 'center';
-    stage.style.alignItems       = 'flex-start';
-
-    initPinchZoom(stage, scaler, paper);
+    initPinchZoom(stage, scaler);
     return;
   }
 

@@ -1286,11 +1286,12 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   .btn-pdf-cta, .btn-share-cta, .btn-ai-cta,
   .btn-letter-cta, .btn-score-cta { width: 100%; justify-content: center; }
   .cta-group { flex-direction: column; gap: .6rem; }
-  /* preview-scaler — JS gère tout, CSS ne scale plus */
+  /* preview-scaler — JS gère tout, CSS ne scale plus, filter désactivé */
   .preview-scaler {
     transform: none;
     transform-origin: top left;
     margin-bottom: 0;
+    filter: none;
   }
 
   /* ── Containment : empêche le cv-paper 794px d'élargir toute la page ── */
