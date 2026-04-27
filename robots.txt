@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 
-# Pages privées (pas d'indexation)
+# Pages privées / app (pas d'indexation)
+Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /reset-password.html
