@@ -916,17 +916,12 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 
 /* ── Scaler du preview ───────────────────────────────────────
    • will-change:transform → couche de composition dédiée iOS
-   • opacity:0 → invisible jusqu'à ce que fitPreview() applique
-     le transform correct (évite le flash pleine taille)
-   • transition opacity → apparition fluide
    • transform:scale + margin* : tout géré par JS
 ────────────────────────────────────────────────────────────── */
 .preview-scaler {
   display: inline-block;
   transform-origin: top left;
   will-change: transform;
-  opacity: 0;
-  transition: opacity .25s ease;
 }
 
 /* ── Contrôles zoom dans la toolbar ── */
