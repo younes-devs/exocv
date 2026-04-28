@@ -1348,11 +1348,9 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   /* Scaler : transform géré exclusivement par JS (inline style).
      Pas de zoom ni transform dans le CSS — ça interfère sur iOS Safari. */
 
-  /* Toolbar mobile : masquer le texte des gros boutons pour gagner de la place */
-  .btn-toolbar-share span,
-  .btn-toolbar-share #i18n-shareBtn { display: none; }
-  .preview-zoom-group { margin-right: 6px; }
-  .btn-toolbar-zoom { width: 32px; height: 32px; } /* plus grand pour les doigts */
+  /* Toolbar mobile : seul le groupe zoom reste — agrandir les boutons pour les doigts */
+  .preview-zoom-group { margin-right: 0; }
+  .btn-toolbar-zoom { width: 32px; height: 32px; }
 
 
   /* Boutons CTA : forcer display:flex (pas inline-flex) pour que width:100% fonctionne */

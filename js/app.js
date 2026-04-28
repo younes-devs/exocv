@@ -411,11 +411,11 @@ function wireEvents() {
   // ── PDF buttons ──
   document.getElementById('btnPdfCta').addEventListener('click', exportPDF);
   document.getElementById('btnAiCta').addEventListener('click', launchAI);
-  document.getElementById('btnPdfToolbar').addEventListener('click', exportPDF);
+  // btnPdfToolbar supprimé du toolbar (gardé uniquement en bas)
 
   // ── Share buttons ──
   document.getElementById('btnShareCta').addEventListener('click', openShareModal);
-  document.getElementById('btnShareToolbar').addEventListener('click', openShareModal);
+  // btnShareToolbar supprimé du toolbar (gardé uniquement en bas)
   document.getElementById('btnCloseShare').addEventListener('click', closeShareModal);
   document.getElementById('modalShare').addEventListener('click', function(e) {
     if (e.target === this) closeShareModal();

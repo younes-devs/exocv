@@ -653,48 +653,56 @@ function fitPreview() {
   var PAPER_W  = 794;
   var PAPER_H  = 1122;
   var isMobile = window.innerWidth <= 768;
-  var padding  = isMobile ? 12 : 20;
+  var padding  = isMobile ? 8 : 20;
 
-  /* Largeur disponible — plusieurs fallbacks pour iOS Safari.
-     visualViewport.width est plus fiable que offsetWidth au 1er
-     rendu car la mise en page peut ne pas être encore calculée. */
-  var vw;
-  if (window.visualViewport && window.visualViewport.width > 50) {
-    vw = window.visualViewport.width;
-  } else {
-    vw = document.documentElement.clientWidth || window.innerWidth;
-  }
-
+  /* ── Largeur disponible ──────────────────────────────────────
+     Mobile  : stage.clientWidth - 16
+       • clientWidth = largeur RÉELLE du stage après tous les
+         paddings, safe-areas, recalculs Safari toolbar/clavier
+       • -16 = breathing room (8px de chaque côté)
+       • NE PAS utiliser visualViewport.width - 32 :
+         visualViewport ignore le padding réel du bloc preview
+         et surestime la place disponible → ratio trop grand.
+     Desktop : stage.offsetWidth - padding*2
+  ─────────────────────────────────────────────────────────────── */
   var availW = isMobile
-    ? (vw - 32)                          /* 32 = padding step mobile 1rem×2 */
+    ? (stage.clientWidth - 16)
     : (stage.offsetWidth - padding * 2);
 
-  /* Si le layout n'est pas encore calculé, réessayer dans 150 ms */
+  /* Layout pas encore calculé (ex: step6Content venait d'être
+     mis en display:block) → réessayer dans 150 ms */
   if (availW <= 50) {
     setTimeout(fitPreview, 150);
     return;
   }
 
-  /* Ratio auto + ajustement boutons */
-  var maxR = isMobile ? 0.90 : 1.00;
+  /* ── Ratio ──────────────────────────────────────────────────
+     Mobile  maxR = 0.40
+       794 × 0.40 = 317 px — bien proportionné dans un iPhone
+       (≈ 87 % de la largeur utile ~360 px). 0.90 était énorme.
+     Desktop maxR = 1.00 (pleine largeur du stage)
+  ─────────────────────────────────────────────────────────────── */
+  var maxR  = isMobile ? 0.40 : 1.00;
   var ratio = Math.min(availW / PAPER_W, maxR);
   ratio     = Math.max(ratio, 0.20);
-  ratio    += _previewUserZoom * 0.08;
-  ratio     = Math.min(ratio, maxR);
-  ratio     = Math.max(ratio, 0.20);
+
+  /* Zoom utilisateur : actif seulement sur desktop.
+     Sur mobile le maxR est déjà serré ; cumuler un zoom manuel
+     au-dessus pousse facilement hors des limites. */
+  if (!isMobile) {
+    ratio += _previewUserZoom * 0.08;
+    ratio  = Math.min(ratio, maxR);
+    ratio  = Math.max(ratio, 0.20);
+  }
 
   var scaledW = Math.round(PAPER_W * ratio);
   var scaledH = Math.round(PAPER_H * ratio);
 
-  /* Centrage horizontal */
-  var stageW  = isMobile ? vw - 32 : stage.offsetWidth;
+  /* Centrage horizontal — basé sur la vraie largeur du stage */
+  var stageW  = isMobile ? stage.clientWidth : stage.offsetWidth;
   var offsetL = Math.round((stageW - scaledW) / 2);
   if (offsetL < 0) offsetL = 0;
 
-  /* Appliquer — transform:scale uniquement.
-     On ne touche JAMAIS à scaler.style.zoom : la propriété zoom
-     est non-standard, peut lancer une exception silencieuse sur
-     iOS Safari et, combinée à transform, crée un bug de rendu. */
   scaler.style.display         = 'inline-block';
   scaler.style.transform       = 'scale(' + ratio + ')';
   scaler.style.transformOrigin = 'top left';
@@ -706,7 +714,7 @@ function fitPreview() {
   /* Hauteur du stage */
   var stageContent = scaledH + padding * 2;
   var maxH = isMobile
-    ? Math.round(window.innerHeight * 0.65)
+    ? Math.round(window.innerHeight * 0.62)
     : Math.round(window.innerHeight * 0.72);
   stage.style.height    = Math.min(stageContent, maxH) + 'px';
   stage.style.overflowY = stageContent > maxH ? 'scroll' : 'hidden';
