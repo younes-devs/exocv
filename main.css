@@ -1226,6 +1226,40 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-split-layout .cv-lang-item { font-size: 8.5pt; color: rgba(255,255,255,.82); padding: 2px 0; }
 .cv-split-layout .cv-lang-level { color: #c8922a; }
 
+/* ════════════════════════════════════════════════════════════════
+   PREVIEW MOBILE — miniature optimisée pour Modern & Split
+   ────────────────────────────────────────────────────────────────
+   La classe .preview-mobile est ajoutée par fitPreview() sur le
+   #cvPreviewScaler uniquement quand isMobile === true.
+
+   POURQUOI : à ratio 0.40 (iPhone), un sidebar de 255 px (modern)
+   ou 238 px (split) occupe trop d'espace et rend la miniature
+   difficile à lire. On réduit la largeur et les paddings pour
+   retrouver des proportions visuellement agréables.
+
+   SÉCURITÉ PDF : cette classe est sur le wrapper scaler, JAMAIS
+   sur .cv-paper lui-même → le backend Puppeteer ne la voit pas
+   et le PDF reste identique à la version bureau.
+════════════════════════════════════════════════════════════════ */
+
+/* ── Modern preview mobile ── */
+.preview-mobile .cv-modern-layout .cv-sidebar {
+  width: 175px !important;
+  padding: 20px 14px !important;
+}
+.preview-mobile .cv-modern-layout .cv-main {
+  padding: 20px 16px !important;
+}
+
+/* ── Split (bicolonne) preview mobile ── */
+.preview-mobile .cv-split-layout .cv-split-sidebar {
+  width: 165px !important;
+  padding: 20px 13px !important;
+}
+.preview-mobile .cv-split-layout .cv-split-main {
+  padding: 20px 16px !important;
+}
+
 /* Thumbnail shapes — new templates */
 .tpl-elegant { padding: 5px 6px; display: flex; flex-direction: column; }
 .tp-elegant-center { text-align: center; margin-bottom: 2px; }

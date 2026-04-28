@@ -655,6 +655,17 @@ function fitPreview() {
   var isMobile = window.innerWidth <= 768;
   var padding  = isMobile ? 8 : 20;
 
+  /* ── Classe preview-mobile : active les CSS de miniature ────────
+     Ciblée par main.css pour réduire sidebar/padding de modern
+     et split uniquement dans le preview, sans toucher le PDF.
+     (La classe est sur le scaler, pas sur .cv-paper — Puppeteer
+      ne la voit donc jamais lors du rendu PDF côté serveur.) */
+  if (isMobile) {
+    scaler.classList.add('preview-mobile');
+  } else {
+    scaler.classList.remove('preview-mobile');
+  }
+
   /* ── Largeur disponible ──────────────────────────────────────
      Mobile  : stage.clientWidth - 16
        • clientWidth = largeur RÉELLE du stage après tous les
