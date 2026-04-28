@@ -958,7 +958,7 @@
       </svg>
     </button>
     <div class="faq-answer" data-i18n="faq.a3">
-      100%. Les paiements sont traités par Paddle — prestataire de paiement certifié PCI-DSS. </div>
+      100%. Les paiements sont traités par Lemon Squeezy — prestataire de paiement certifié PCI-DSS.</div>
   </div>
 
   <div class="faq-item">
@@ -1011,12 +1011,12 @@
   var billingMode = 'monthly';
   var PRICES = {
     pro: {
-      monthly: { amount: '7',    periodKey: 'plan.period.nocommit', noteKey: '',                  priceId: 'STRIPE_PRICE_PRO_MONTHLY' },
-      yearly:  { amount: '4.97', periodKey: 'plan.period.mo',       noteKey: 'plan.note.pro.yr',  priceId: 'STRIPE_PRICE_PRO_ANNUAL'  }
+      monthly: { amount: '7',    periodKey: 'plan.period.nocommit', noteKey: '',                  priceId: 'LS_VARIANT_PRO_MONTHLY'  },
+      yearly:  { amount: '4.97', periodKey: 'plan.period.mo',       noteKey: 'plan.note.pro.yr',  priceId: 'LS_VARIANT_PRO_ANNUAL'   }
     },
     max: {
-      monthly: { amount: '12',   periodKey: 'plan.period.nocommit', noteKey: '',                  priceId: 'STRIPE_PRICE_MAX_MONTHLY' },
-      yearly:  { amount: '8.52', periodKey: 'plan.period.mo',       noteKey: 'plan.note.max.yr',  priceId: 'STRIPE_PRICE_MAX_ANNUAL'  }
+      monthly: { amount: '12',   periodKey: 'plan.period.nocommit', noteKey: '',                  priceId: 'LS_VARIANT_MAX_MONTHLY'  },
+      yearly:  { amount: '8.52', periodKey: 'plan.period.mo',       noteKey: 'plan.note.max.yr',  priceId: 'LS_VARIANT_MAX_ANNUAL'   }
     }
   };
 
@@ -1088,7 +1088,7 @@
   }
 
   /* ─────────────────────────────────────────────────────────
-     CHECKOUT STRIPE — ABONNEMENT (pro ou max)
+     CHECKOUT LEMON SQUEEZY — ABONNEMENT (pro ou max)
   ───────────────────────────────────────────────────────── */
   async function startCheckout(btn, planType) {
     if (!Auth.isLoggedIn() || !Auth.isVerified()) {
@@ -1103,7 +1103,7 @@
     btn.classList.add('loading');
 
     try {
-      var response = await fetch(API_BASE + '/paddle/checkout', {
+      var response = await fetch(API_BASE + '/lemonsqueezy/checkout', {
         method:  'POST',
         headers: {
           'Content-Type':    'application/json',
@@ -1146,7 +1146,7 @@
     btn.classList.add('loading');
 
     try {
-      var response = await fetch(API_BASE + '/paddle/checkout', {
+      var response = await fetch(API_BASE + '/lemonsqueezy/checkout', {
         method:  'POST',
         headers: {
           'Content-Type':    'application/json',
@@ -1154,7 +1154,7 @@
           'X-Requested-With': 'XMLHttpRequest'
         },
         body: JSON.stringify({
-          priceId:    'STRIPE_PRICE_AI_CREDIT',
+          priceId:    'LS_VARIANT_AI_CREDIT',
           successUrl: window.location.origin + '/ai-cv-builder.html',
           cancelUrl:  window.location.href
         })
@@ -1176,14 +1176,14 @@
   }
 
   /* ─────────────────────────────────────────────────────────
-     PORTAIL STRIPE — GESTION ABONNEMENT
+     PORTAIL LEMON SQUEEZY — GESTION ABONNEMENT
   ───────────────────────────────────────────────────────── */
   async function openPortal(btn) {
     btn.disabled = true;
     btn.classList.add('loading');
 
     try {
-      var response = await fetch(API_BASE + '/paddle/portal', {
+      var response = await fetch(API_BASE + '/lemonsqueezy/portal', {
         headers: { 'Authorization': 'Bearer ' + Auth.getToken() }
       });
       var data = await response.json();

@@ -195,7 +195,7 @@
     },
     {
       q: 'Comment annuler mon abonnement Premium ?',
-      a: 'Depuis votre tableau de bord → "Gérer mon abonnement" → portail Paddle → Annuler. L\'annulation prend effet à la fin de la période payée.'
+      a: 'Depuis votre tableau de bord → "Gérer mon abonnement" → portail Lemon Squeezy → Annuler. L\'annulation prend effet à la fin de la période payée.'
     },
     {
       q: 'Le serveur PDF doit-il être démarré ?',
