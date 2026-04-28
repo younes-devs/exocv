@@ -711,6 +711,11 @@ function fitPreview() {
   stage.style.height    = Math.min(stageContent, maxH) + 'px';
   stage.style.overflowY = stageContent > maxH ? 'scroll' : 'hidden';
 
+  /* Rendre le scaler visible APRÈS que le transform est appliqué.
+     Le CSS démarre avec opacity:0 pour éviter le flash pleine taille
+     pendant les 480ms que prend l'animation stepIn. */
+  scaler.style.opacity = '1';
+
   /* Indicateur zoom */
   var pctEl = document.getElementById('previewZoomPct');
   if (pctEl) pctEl.textContent = Math.round(ratio * 100) + '%';

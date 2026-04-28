@@ -75,7 +75,32 @@ function showStep6Lock() {
   });
 }
 
+/* ── iOS Safari : forcer le reset du zoom auto ───────────────
+   Safari zoome la page quand l'utilisateur tape dans un input
+   (font-size < 16px). Ce zoom UI-level persiste après blur.
+   Technique : mettre maximum-scale=1 force Safari à revenir
+   à 1× ; on retire la contrainte après 300ms pour permettre
+   le pinch-zoom de l'utilisateur.
+   La règle @supports CSS (font-size:16px) PRÉVIENT le zoom ;
+   cette fonction le RÉINITIALISE si l'utilisateur a une version
+   ancienne de Safari ou si le zoom s'est quand même déclenché.
+─────────────────────────────────────────────────────────────── */
+function _resetSafariZoom() {
+  var meta = document.querySelector('meta[name=viewport]');
+  if (!meta) return;
+  var orig = meta.getAttribute('content');
+  if (!orig) return;
+  meta.setAttribute('content',
+    'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1');
+  setTimeout(function() {
+    meta.setAttribute('content', orig);
+  }, 300);
+}
+
 function showStep6Unlocked() {
+  // Reset tout zoom Safari résiduel AVANT d'afficher le preview
+  _resetSafariZoom();
+
   var lockEl    = document.getElementById('step6Lock');
   var contentEl = document.getElementById('step6Content');
   if (lockEl)    lockEl.style.display = 'none';

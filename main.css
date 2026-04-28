@@ -904,17 +904,29 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   width: 100%; max-width: 900px; box-sizing: border-box;
   min-height: 200px;
   /* height set dynamically by JS */
+
+  /* ── iOS Safari fix : overflow:hidden + transform:scale enfant ──
+     Sans cette ligne, iOS Safari applique le clip AVANT le transform
+     et le contenu déborde visuellement même avec overflow:hidden.
+     translateZ(0) force une couche de composition GPU → le clip
+     et le transform sont appliqués dans le bon ordre. */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 /* ── Scaler du preview ───────────────────────────────────────
-   display:block sur le stage (pas flex) + pas de filter sur le
-   scaler → les deux causes des bugs iOS Safari sont supprimées.
-   transform:scale + margin-bottom trick géré par JS.
+   • will-change:transform → couche de composition dédiée iOS
+   • opacity:0 → invisible jusqu'à ce que fitPreview() applique
+     le transform correct (évite le flash pleine taille)
+   • transition opacity → apparition fluide
+   • transform:scale + margin* : tout géré par JS
 ────────────────────────────────────────────────────────────── */
 .preview-scaler {
   display: inline-block;
   transform-origin: top left;
-  /* transform, margin* : JS */
+  will-change: transform;
+  opacity: 0;
+  transition: opacity .25s ease;
 }
 
 /* ── Contrôles zoom dans la toolbar ── */
@@ -1331,10 +1343,11 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   /* Shell : clip le scaler avant que JS calcule le ratio */
   .preview-shell { overflow: hidden; border-radius: var(--r2); }
 
-  /* Stage : JS gère la hauteur ; scroll iOS avec momentum */
+  /* Stage : JS gère la hauteur. -webkit-overflow-scrolling:touch
+     est déprécié et peut créer des couches UIScrollView qui
+     interfèrent avec le transform de l'enfant → supprimé. */
   .preview-stage {
     padding: 0;
-    -webkit-overflow-scrolling: touch;
   }
 
   /* Scaler : transform géré exclusivement par JS (inline style).
@@ -3156,3 +3169,23 @@ html[data-theme="light"] .site-footer {
   background: #fff; border-top-color: rgba(15,23,42,.07);
 }
 html[data-theme="light"] .site-footer p { color: rgba(15,23,42,.3); }
+
+/* ════════════════════════════════════════════════════════
+   iOS Safari : prévenir le zoom automatique sur focus
+   ─────────────────────────────────────────────────────
+   Safari zoome automatiquement quand font-size < 16px sur
+   un input focusé. Ce zoom UI-level persiste même après
+   blur et rend le preview trop grand.
+   @supports(-webkit-touch-callout:none) cible uniquement
+   iOS (Safari + Chrome iOS + Firefox iOS utilisent tous
+   WKWebView et supportent cette propriété).
+════════════════════════════════════════════════════════ */
+@supports (-webkit-touch-callout: none) {
+  .field-input,
+  .field-textarea,
+  .field-select,
+  .tags-input,
+  .share-url-input {
+    font-size: 16px;
+  }
+}
