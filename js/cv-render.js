@@ -686,14 +686,14 @@ function fitPreview() {
   var ratio = Math.min(availW / PAPER_W, maxR);
   ratio     = Math.max(ratio, 0.20);
 
-  /* Zoom utilisateur : actif seulement sur desktop.
-     Sur mobile le maxR est déjà serré ; cumuler un zoom manuel
-     au-dessus pousse facilement hors des limites. */
-  if (!isMobile) {
-    ratio += _previewUserZoom * 0.08;
-    ratio  = Math.min(ratio, maxR);
-    ratio  = Math.max(ratio, 0.20);
-  }
+  /* Zoom utilisateur (réactivé sur mobile avec pas réduit)
+     Mobile  : 0.04/pas, plafond 0.52 (reste lisible même avec +)
+     Desktop : 0.08/pas, plafond maxR (1.00) */
+  var _zStep = isMobile ? 0.04 : 0.08;
+  var _zCap  = isMobile ? 0.52 : maxR;
+  ratio += _previewUserZoom * _zStep;
+  ratio  = Math.min(ratio, _zCap);
+  ratio  = Math.max(ratio, 0.20);
 
   var scaledW = Math.round(PAPER_W * ratio);
   var scaledH = Math.round(PAPER_H * ratio);

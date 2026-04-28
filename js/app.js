@@ -411,11 +411,15 @@ function wireEvents() {
   // ── PDF buttons ──
   document.getElementById('btnPdfCta').addEventListener('click', exportPDF);
   document.getElementById('btnAiCta').addEventListener('click', launchAI);
-  // btnPdfToolbar supprimé du toolbar (gardé uniquement en bas)
+  // btnPdfToolbar supprimé du HTML toolbar — garde null-check pour cache iOS Safari
+  var _pdfTb = document.getElementById('btnPdfToolbar');
+  if (_pdfTb) _pdfTb.addEventListener('click', exportPDF);
 
   // ── Share buttons ──
   document.getElementById('btnShareCta').addEventListener('click', openShareModal);
-  // btnShareToolbar supprimé du toolbar (gardé uniquement en bas)
+  // btnShareToolbar supprimé du HTML toolbar — garde null-check pour cache iOS Safari
+  var _shareTb = document.getElementById('btnShareToolbar');
+  if (_shareTb) _shareTb.addEventListener('click', openShareModal);
   document.getElementById('btnCloseShare').addEventListener('click', closeShareModal);
   document.getElementById('modalShare').addEventListener('click', function(e) {
     if (e.target === this) closeShareModal();
