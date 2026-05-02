@@ -2033,6 +2033,8 @@
     }
     // Re-render header auth menu with translated strings
     if (typeof initHeaderAuth === 'function') initHeaderAuth();
+    // Notifier le widget support du changement de langue
+    window.dispatchEvent(new CustomEvent('exocv-lang-change', { detail: { lang: lang } }));
   }
 
   /* ─── DOM APPLICATION ───────────────────────────────── */

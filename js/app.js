@@ -333,6 +333,8 @@ function wireEvents() {
       if (typeof renderColorPalette === 'function') { renderColorPalette(); renderFontPicker(); }
       if (uiLang === 'ar') { document.body.classList.add('rtl'); document.documentElement.dir = 'rtl'; }
       else                  { document.body.classList.remove('rtl'); document.documentElement.dir = 'ltr'; }
+      // Notifier le widget support du changement de langue
+      window.dispatchEvent(new CustomEvent('exocv-lang-change', { detail: { lang: uiLang } }));
       scheduleSave();
     });
   });

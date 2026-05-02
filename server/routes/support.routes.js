@@ -7,7 +7,14 @@ const { sendMail } = require('../services/email');
 
 const router = express.Router();
 
-/* ── Rate limiter strict anti-spam ── */
+/* ── Rate limiter : 1 message toutes les 5 min (anti-flood) ── */
+const supportCooldown = rateLimit({
+  windowMs: 5 * 60 * 1000,   // 5 min
+  max:      1,
+  message:  { error: 'Veuillez attendre 5 minutes avant d\'envoyer un nouveau message.' }
+});
+
+/* ── Rate limiter : 5 messages par heure (anti-spam) ── */
 const supportLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,  // 1h
   max:      5,
@@ -19,7 +26,7 @@ const supportLimiter = rateLimit({
    Body : { email, subject, message }
    Public — pas besoin d'être connecté
 ══════════════════════════════════════════════════════════ */
-router.post('/contact', supportLimiter, async (req, res) => {
+router.post('/contact', supportCooldown, supportLimiter, async (req, res) => {
   try {
     const { email, subject, message } = req.body;
 
