@@ -41,15 +41,47 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "ExoCV — Préparation Entretien IA",
-    "url": "https://exocv.com/interview-prep.html",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-    "description": "Générez des questions d'entretien personnalisées avec l'IA selon votre poste et secteur. Suivi de candidatures intégré.",
-    "featureList": ["Questions d'entretien IA", "Conseils de réponse", "Suivi de candidatures", "Analyse de l'offre d'emploi"],
-    "creator": { "@type": "Organization", "name": "ExoCV", "url": "https://exocv.com" }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://exocv.com/interview-prep.html#app",
+        "name": "ExoCV — Préparation Entretien IA",
+        "url": "https://exocv.com/interview-prep.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "description": "Générez des questions d'entretien personnalisées avec l'IA selon votre poste et secteur. Suivi de candidatures intégré.",
+        "featureList": ["Questions d'entretien IA", "Conseils de réponse", "Suivi de candidatures", "Analyse de l'offre d'emploi"],
+        "creator": { "@type": "Organization", "name": "ExoCV", "url": "https://exocv.com" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Comment préparer un entretien d'embauche avec l'IA ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ExoCV génère 10 questions d'entretien personnalisées basées sur votre poste visé et votre secteur, avec des conseils de réponse pour chaque question." }
+          },
+          {
+            "@type": "Question",
+            "name": "Les questions d'entretien sont-elles personnalisées ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui, l'IA analyse le poste, le secteur et le niveau d'expérience pour générer des questions spécifiques à votre situation, pas des questions génériques." }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je suivre mes candidatures sur ExoCV ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui, ExoCV inclut un tracker de candidatures pour suivre l'état de vos postulations (envoyé, entretien, relance, refus, accepté)." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://exocv.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Préparation Entretien", "item": "https://exocv.com/interview-prep.html" }
+        ]
+      }
+    ]
   }
   </script>
   <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>

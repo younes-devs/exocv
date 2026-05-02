@@ -40,37 +40,48 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Plans ExoCV",
-    "description": "Plans tarifaires pour le générateur de CV IA ExoCV",
-    "url": "https://exocv.com/pricing.html",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem", "position": 1,
-        "item": {
-          "@type": "Offer",
-          "name": "Plan Gratuit",
-          "price": "0", "priceCurrency": "EUR",
-          "description": "1 CV, 3 templates, export PDF, score ATS"
-        }
+        "@type": "ItemList",
+        "name": "Plans ExoCV",
+        "description": "Plans tarifaires pour le générateur de CV IA ExoCV",
+        "url": "https://exocv.com/pricing.html",
+        "itemListElement": [
+          {
+            "@type": "ListItem", "position": 1,
+            "item": {
+              "@type": "Offer",
+              "name": "Plan Gratuit",
+              "price": "0", "priceCurrency": "EUR",
+              "description": "1 CV, 3 templates, export PDF, score ATS"
+            }
+          },
+          {
+            "@type": "ListItem", "position": 2,
+            "item": {
+              "@type": "Offer",
+              "name": "Plan Pro",
+              "price": "7", "priceCurrency": "USD",
+              "description": "CVs illimités, 10 templates, lettres IA, sauvegarde cloud"
+            }
+          },
+          {
+            "@type": "ListItem", "position": 3,
+            "item": {
+              "@type": "Offer",
+              "name": "Plan Max",
+              "price": "12", "priceCurrency": "USD",
+              "description": "Tout Pro + entretien IA illimité, support prioritaire"
+            }
+          }
+        ]
       },
       {
-        "@type": "ListItem", "position": 2,
-        "item": {
-          "@type": "Offer",
-          "name": "Plan Pro",
-          "price": "7", "priceCurrency": "USD",
-          "description": "CVs illimités, 10 templates, lettres IA, sauvegarde cloud"
-        }
-      },
-      {
-        "@type": "ListItem", "position": 3,
-        "item": {
-          "@type": "Offer",
-          "name": "Plan Max",
-          "price": "12", "priceCurrency": "USD",
-          "description": "Tout Pro + entretien IA illimité, support prioritaire"
-        }
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://exocv.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tarifs", "item": "https://exocv.com/pricing.html" }
+        ]
       }
     ]
   }

@@ -31,15 +31,44 @@
   <meta property="og:title"       content="À propos d'ExoCV — L'IA au Service de Votre Carrière"/>
   <meta property="og:description" content="Découvrez la mission d'ExoCV : rendre la recherche d'emploi plus juste et efficace grâce à l'IA."/>
   <meta property="og:image"       content="https://exocv.com/og-image.png"/>
+  <meta name="twitter:card"        content="summary_large_image"/>
+  <meta name="twitter:title"       content="À propos d'ExoCV — L'IA au Service de Votre Carrière"/>
+  <meta name="twitter:description" content="Découvrez la mission d'ExoCV : rendre la recherche d'emploi plus juste grâce à l'IA."/>
+  <meta name="twitter:image"       content="https://exocv.com/og-image.png"/>
   <!-- JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "url": "https://exocv.com/about.html",
-    "name": "À propos d'ExoCV",
-    "description": "ExoCV est une plateforme IA pour créer des CV professionnels optimisés ATS et décrocher les postes qui comptent.",
-    "publisher": { "@type": "Organization", "name": "ExoCV", "url": "https://exocv.com" }
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://exocv.com/about.html",
+        "url": "https://exocv.com/about.html",
+        "name": "À propos d'ExoCV",
+        "description": "ExoCV est une plateforme IA pour créer des CV professionnels optimisés ATS et décrocher les postes qui comptent.",
+        "publisher": { "@id": "https://exocv.com/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://exocv.com/#organization",
+        "name": "ExoCV",
+        "url": "https://exocv.com",
+        "logo": "https://exocv.com/favicon.svg",
+        "sameAs": [
+          "https://www.instagram.com/exocv.ai",
+          "https://www.tiktok.com/@exocv_company",
+          "https://www.linkedin.com/company/exo-cv/",
+          "https://www.facebook.com/share/1JKhrgfYL5/"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://exocv.com/" },
+          { "@type": "ListItem", "position": 2, "name": "À propos", "item": "https://exocv.com/about.html" }
+        ]
+      }
+    ]
   }
   </script>
   <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
