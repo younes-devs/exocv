@@ -1,10 +1,11 @@
 /* ── routes/lemonsqueezy.routes.js ── */
 'use strict';
 
-const express = require('express');
-const crypto  = require('crypto');
+const express  = require('express');
+const crypto   = require('crypto');
+const mongoose = require('mongoose');
 const { verifyToken } = require('../middleware/auth');
-const User    = require('../models/User');
+const User     = require('../models/User');
 
 const router = express.Router();
 
@@ -20,8 +21,6 @@ function lsHeaders() {
 
 /* ════════════════════════════════════════════════════════════════
    Résolution des variant IDs depuis les variables .env
-   Clés côté frontend : LS_VARIANT_PRO_MONTHLY, etc.
-   Valeurs .env        : l'ID numérique Lemon Squeezy du variant
 ════════════════════════════════════════════════════════════════ */
 const VARIANT_MAP = {
   LS_VARIANT_AI_CREDIT:   () => process.env.LS_VARIANT_AI_CREDIT,
@@ -30,6 +29,8 @@ const VARIANT_MAP = {
   LS_VARIANT_MAX_MONTHLY: () => process.env.LS_VARIANT_MAX_MONTHLY,
   LS_VARIANT_MAX_ANNUAL:  () => process.env.LS_VARIANT_MAX_ANNUAL,
 };
+
+const VALID_PLANS = ['free', 'pro', 'max'];
 
 function resolveVariantId(key) {
   const fn = VARIANT_MAP[key];
@@ -43,6 +44,37 @@ function inferPlanFromKey(key) {
   if (key === 'LS_VARIANT_MAX_MONTHLY') return { plan: 'max', period: 'monthly', isCredit: false };
   if (key === 'LS_VARIANT_MAX_ANNUAL')  return { plan: 'max', period: 'annual',  isCredit: false };
   return { plan: null, period: null, isCredit: false };
+}
+
+/* FIX A3 — inférer le plan depuis un variant_id numérique (subscription_updated) */
+function inferPlanFromVariantId(variantId) {
+  if (!variantId) return null;
+  const id = String(variantId);
+  if (process.env.LS_VARIANT_PRO_MONTHLY && id === String(process.env.LS_VARIANT_PRO_MONTHLY))
+    return { plan: 'pro', period: 'monthly' };
+  if (process.env.LS_VARIANT_PRO_ANNUAL  && id === String(process.env.LS_VARIANT_PRO_ANNUAL))
+    return { plan: 'pro', period: 'annual'  };
+  if (process.env.LS_VARIANT_MAX_MONTHLY && id === String(process.env.LS_VARIANT_MAX_MONTHLY))
+    return { plan: 'max', period: 'monthly' };
+  if (process.env.LS_VARIANT_MAX_ANNUAL  && id === String(process.env.LS_VARIANT_MAX_ANNUAL))
+    return { plan: 'max', period: 'annual'  };
+  return null;
+}
+
+/* FIX A6 — valider un ObjectId MongoDB avant findById */
+function isValidObjectId(id) {
+  return typeof id === 'string' && mongoose.Types.ObjectId.isValid(id);
+}
+
+/* FIX E2 — valider le plan avant d'écrire en DB */
+function safeSetPlan(user, plan, period) {
+  if (!VALID_PLANS.includes(plan)) {
+    console.error(`  ✗ Plan invalide refusé : "${plan}"`);
+    return false;
+  }
+  user.plan       = plan;
+  user.planPeriod = period || null;
+  return true;
 }
 
 function isSafeReturnUrl(url) {
@@ -62,9 +94,6 @@ function isSafeReturnUrl(url) {
 
 /* ════════════════════════════════════════════════════════════════
    POST /lemonsqueezy/checkout
-   Body : { priceId, successUrl?, cancelUrl? }
-   → Crée une session de paiement Lemon Squeezy
-   → Renvoie { url } — le frontend redirige vers cette URL
 ════════════════════════════════════════════════════════════════ */
 router.post('/checkout', verifyToken, async (req, res) => {
   try {
@@ -93,10 +122,10 @@ router.post('/checkout', verifyToken, async (req, res) => {
         type: 'checkouts',
         attributes: {
           checkout_options: {
-            embed:              false,
-            media:              false,
-            logo:               true,
-            button_color:       '#c8922a',
+            embed:        false,
+            media:        false,
+            logo:         true,
+            button_color: '#c8922a',
           },
           checkout_data: {
             email:  user.email,
@@ -106,20 +135,16 @@ router.post('/checkout', verifyToken, async (req, res) => {
             },
           },
           product_options: {
-            redirect_url:            safeSuccess,
-            receipt_button_text:     'Accéder à ExoCV',
-            receipt_thank_you_note:  'Merci pour votre confiance — votre plan est actif.',
-            enabled_variants:        [Number(variantId)],
+            redirect_url:           safeSuccess,
+            receipt_button_text:    'Accéder à ExoCV',
+            receipt_thank_you_note: 'Merci pour votre confiance — votre plan est actif.',
+            enabled_variants:       [Number(variantId)],
           },
           expires_at: null,
         },
         relationships: {
-          store: {
-            data: { type: 'stores', id: String(process.env.LS_STORE_ID) }
-          },
-          variant: {
-            data: { type: 'variants', id: String(variantId) }
-          },
+          store:   { data: { type: 'stores',   id: String(process.env.LS_STORE_ID) } },
+          variant: { data: { type: 'variants', id: String(variantId) } },
         },
       },
     };
@@ -153,8 +178,6 @@ router.post('/checkout', verifyToken, async (req, res) => {
 
 /* ════════════════════════════════════════════════════════════════
    GET /lemonsqueezy/portal
-   → Récupère l'URL du portail client depuis l'API LS
-   → Fallback : https://app.lemonsqueezy.com/my-orders
 ════════════════════════════════════════════════════════════════ */
 router.get('/portal', verifyToken, async (req, res) => {
   try {
@@ -164,7 +187,6 @@ router.get('/portal', verifyToken, async (req, res) => {
       return res.status(400).json({ error: 'Aucun abonnement actif.' });
     }
 
-    // Si on a un subscription ID, récupérer le customer_portal URL via l'API
     if (user.lsSubscriptionId) {
       try {
         const response = await fetch(
@@ -174,16 +196,13 @@ router.get('/portal', verifyToken, async (req, res) => {
         if (response.ok) {
           const data = await response.json();
           const portalUrl = data?.data?.attributes?.urls?.customer_portal;
-          if (portalUrl) {
-            return res.json({ ok: true, url: portalUrl });
-          }
+          if (portalUrl) return res.json({ ok: true, url: portalUrl });
         }
       } catch (err) {
         console.warn('  ⚠ LS subscription fetch failed:', err.message);
       }
     }
 
-    // Fallback : portail général LS
     return res.json({ ok: true, url: 'https://app.lemonsqueezy.com/my-orders' });
 
   } catch (err) {
@@ -194,35 +213,33 @@ router.get('/portal', verifyToken, async (req, res) => {
 
 /* ════════════════════════════════════════════════════════════════
    POST /lemonsqueezy/webhook
-   Header : X-Signature  (HMAC-SHA256 du raw body)
-   Events gérés :
-     subscription_created  → activer pro/max
-     subscription_updated  → renouvellement / changement statut
-     subscription_cancelled / subscription_expired → passer à free
-     order_created         → crédit IA $2 (one-time)
+   Note : express.raw() est déjà enregistré globalement dans server.js
+   AVANT express.json() — ne pas le re-déclarer ici (D4).
 ════════════════════════════════════════════════════════════════ */
-router.post('/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+router.post('/webhook', async (req, res) => {
   const secret    = process.env.LS_WEBHOOK_SECRET;
   const signature = req.headers['x-signature'];
 
+  // FIX A1 : retourner 500 si secret manquant → LS retentera le webhook
   if (!secret) {
-    console.warn('  ⚠ LS_WEBHOOK_SECRET non configuré — webhook ignoré');
-    return res.json({ received: true });
+    console.error('  ✗ LS_WEBHOOK_SECRET non configuré — webhook refusé (500)');
+    return res.status(500).json({ error: 'Webhook secret manquant côté serveur.' });
   }
 
-  // Vérification HMAC-SHA256
   if (!signature) {
     return res.status(400).json({ error: 'Signature manquante.' });
   }
+
+  // FIX A2 : vérification robuste (timingSafeEqual lève si longueurs différentes)
   const expected = crypto
     .createHmac('sha256', secret)
     .update(req.body)
     .digest('hex');
   try {
-    if (!crypto.timingSafeEqual(
-      Buffer.from(signature,  'hex'),
-      Buffer.from(expected,   'hex')
-    )) {
+    const sigBuf = Buffer.from(signature, 'hex');
+    const expBuf = Buffer.from(expected,   'hex');
+    if (sigBuf.length !== expBuf.length ||
+        !crypto.timingSafeEqual(sigBuf, expBuf)) {
       console.error('  ✗ LS webhook signature invalide');
       return res.status(400).json({ error: 'Signature invalide.' });
     }
@@ -243,20 +260,34 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
 
   console.log(`  → LS event : ${eventName} | user: ${userId || '?'} | key: ${priceKey || '?'}`);
 
+  /* FIX A6 : helper pour trouver l'utilisateur de façon sécurisée */
+  async function findUser(sub) {
+    // Priorité 1 : par customer_id LS (plus fiable)
+    if (sub?.customer_id) {
+      const u = await User.findOne({ lsCustomerId: String(sub.customer_id) });
+      if (u) return u;
+    }
+    // Priorité 2 : par userId custom_data (valider ObjectId avant)
+    if (userId && isValidObjectId(userId)) {
+      return await User.findById(userId).select('+lsProcessedOrderIds');
+    }
+    return null;
+  }
+
   try {
     switch (eventName) {
 
       /* ── subscription_created ──────────────────────────────── */
       case 'subscription_created': {
-        const sub  = event.data?.attributes;
-        const user = userId ? await User.findById(userId) : null;
+        const sub = event.data?.attributes;
+        if (!isValidObjectId(userId)) { console.warn('  ⚠ userId invalide:', userId); break; }
+
+        const user = await User.findById(userId);
         if (!user) { console.warn('  ⚠ User introuvable:', userId); break; }
 
         const { plan, period } = inferPlanFromKey(priceKey || '');
-        if (!plan) break;
+        if (!plan || !safeSetPlan(user, plan, period || 'monthly')) break;
 
-        user.plan             = plan;
-        user.planPeriod       = period || 'monthly';
         user.lsSubscriptionId = String(event.data?.id || '');
         user.lsCustomerId     = sub?.customer_id ? String(sub.customer_id) : user.lsCustomerId;
         user.planExpiresAt    = sub?.renews_at ? new Date(sub.renews_at) : null;
@@ -268,21 +299,31 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
       /* ── subscription_updated ──────────────────────────────── */
       case 'subscription_updated': {
         const sub  = event.data?.attributes;
-        // Chercher l'utilisateur par lsCustomerId OU userId custom_data
-        let user = sub?.customer_id
-          ? await User.findOne({ lsCustomerId: String(sub.customer_id) })
-          : null;
-        if (!user && userId) user = await User.findById(userId);
-        if (!user) break;
+        const user = await findUser(sub);
+        if (!user) { console.warn('  ⚠ User introuvable pour subscription_updated'); break; }
 
         const status = sub?.status;
         if (status === 'active') {
           user.planExpiresAt = sub.renews_at ? new Date(sub.renews_at) : null;
+
+          // FIX A3 : réactivation — restaurer le plan si l'user est repassé à free
+          if (user.plan === 'free') {
+            const variantId = sub?.variant_id || sub?.first_subscription_item?.variant_id;
+            const inferred  = inferPlanFromVariantId(variantId);
+            if (inferred && safeSetPlan(user, inferred.plan, inferred.period)) {
+              console.log(`  ✓ Plan réactivé ${inferred.plan}/${inferred.period} : ${user.email}`);
+            }
+          }
+          // Mettre à jour le subscription ID si absent (après réactivation)
+          if (!user.lsSubscriptionId && event.data?.id) {
+            user.lsSubscriptionId = String(event.data.id);
+          }
+
           await user.save({ validateBeforeSave: false });
-          console.log(`  ✓ Abonnement renouvelé : ${user.email} (expire ${user.planExpiresAt})`);
+          console.log(`  ✓ Abonnement renouvelé : ${user.email} (plan: ${user.plan}, expire: ${user.planExpiresAt})`);
+
         } else if (status === 'expired' || status === 'cancelled' || status === 'unpaid') {
-          user.plan             = 'free';
-          user.planPeriod       = null;
+          if (!safeSetPlan(user, 'free', null)) break;
           user.planExpiresAt    = null;
           user.lsSubscriptionId = null;
           await user.save({ validateBeforeSave: false });
@@ -295,14 +336,10 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
       case 'subscription_cancelled':
       case 'subscription_expired': {
         const sub  = event.data?.attributes;
-        let user = sub?.customer_id
-          ? await User.findOne({ lsCustomerId: String(sub.customer_id) })
-          : null;
-        if (!user && userId) user = await User.findById(userId);
+        const user = await findUser(sub);
         if (!user) break;
 
-        user.plan             = 'free';
-        user.planPeriod       = null;
+        if (!safeSetPlan(user, 'free', null)) break;
         user.planExpiresAt    = null;
         user.lsSubscriptionId = null;
         await user.save({ validateBeforeSave: false });
@@ -310,28 +347,44 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
         break;
       }
 
-      /* ── order_created  (crédit IA $2, paiement unique) ─────── */
+      /* ── order_created (crédit IA $2, paiement unique) ──────── */
       case 'order_created': {
         const order = event.data?.attributes;
-        if (order?.status !== 'paid') break; // ignorer pending, failed
+        if (order?.status !== 'paid') break;
 
         const { isCredit } = inferPlanFromKey(priceKey || '');
-        if (!isCredit) break; // ce webhook ne concerne pas un crédit IA
+        if (!isCredit) break;
 
-        const user = userId ? await User.findById(userId) : null;
+        if (!isValidObjectId(userId)) { console.warn('  ⚠ userId invalide pour order_created'); break; }
+        const user = await User.findById(userId).select('+lsProcessedOrderIds');
         if (!user) break;
+
+        // FIX A5 : idempotency — ignorer si ordre déjà traité
+        const orderId = String(event.data?.id || '');
+        if (orderId && (user.lsProcessedOrderIds || []).includes(orderId)) {
+          console.log(`  ℹ Ordre LS ${orderId} déjà traité — ignoré (idempotency)`);
+          break;
+        }
 
         user.aiCredits    = (user.aiCredits || 0) + 1;
         user.lsCustomerId = order?.customer_id
           ? String(order.customer_id)
           : user.lsCustomerId;
+
+        // Mémoriser l'ordre (garder les 20 derniers)
+        if (orderId) {
+          const processed = user.lsProcessedOrderIds || [];
+          processed.push(orderId);
+          if (processed.length > 20) processed.splice(0, processed.length - 20);
+          user.lsProcessedOrderIds = processed;
+        }
+
         await user.save({ validateBeforeSave: false });
         console.log(`  ✓ Crédit IA +1 : ${user.email} (total: ${user.aiCredits})`);
         break;
       }
 
       default:
-        // Événement non géré — OK, on répond 200 quand même
         break;
     }
   } catch (err) {
@@ -344,14 +397,14 @@ router.post('/webhook', express.raw({ type: 'application/json' }), async (req, r
 
 /* ════════════════════════════════════════════════════════════════
    GET /lemonsqueezy/status
-   Même structure que /paddle/status pour compatibilité frontend
 ════════════════════════════════════════════════════════════════ */
 router.get('/status', verifyToken, async (req, res) => {
   const user = req.user;
 
+  // FIX B3 : cooldown PDF = 10 min, free seulement (aligné avec User.js et planGate)
   let pdfCooldownSec = 0;
   if (user.plan === 'free' && user.lastPdfAt) {
-    const diff      = Date.now() - new Date(user.lastPdfAt).getTime();
+    const diff     = Date.now() - new Date(user.lastPdfAt).getTime();
     const remaining = (10 * 60 * 1000) - diff;
     pdfCooldownSec  = remaining > 0 ? Math.ceil(remaining / 1000) : 0;
   }
@@ -369,6 +422,11 @@ router.get('/status', verifyToken, async (req, res) => {
     aiUsedToday = 0;
   }
 
+  // FIX A7 : canUseAI basé sur la logique réelle (firstAiUsed est maintenant set)
+  const freeStillHasAccess = !user.firstAiUsed ||
+    user.aiCredits > 0 ||
+    (user.lastImproveAt === null && user.lastCoverLetterAt === null && user.lastScoreAt === null);
+
   res.json({
     plan:            user.plan,
     planPeriod:      user.planPeriod,
@@ -378,7 +436,7 @@ router.get('/status', verifyToken, async (req, res) => {
     firstAiUsed:     user.firstAiUsed,
     aiUsedToday,
     aiDayLimit:      15,
-    canUseAI:        !user.firstAiUsed || user.aiCredits > 0 || user.plan !== 'free',
+    canUseAI:        user.plan !== 'free' || freeStillHasAccess,
     canUseInterview: user.plan === 'max',
     canUseTracking:  user.plan === 'max',
     pdfCooldownSec,

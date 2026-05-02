@@ -47,7 +47,7 @@ const UserSchema = new mongoose.Schema({
   planExpiresAt: { type: Date, default: null },
 
   // ── Crédits IA unitaires ($2 chacun) ───────────────────────
-  aiCredits:   { type: Number, default: 0 },
+  aiCredits:   { type: Number, default: 0, min: 0 },
   firstAiUsed: { type: Boolean, default: false }, // 1 IA gratuite utilisée
 
   // ── Limites pro (15/jour, 3 min entre requêtes) ────────────
@@ -77,8 +77,10 @@ const UserSchema = new mongoose.Schema({
   paddleSubscriptionId: { type: String, default: null },
 
   // ── Lemon Squeezy ─────────────────────────────────────────
-  lsCustomerId:     { type: String, default: null },
-  lsSubscriptionId: { type: String, default: null },
+  lsCustomerId:       { type: String, default: null },
+  lsSubscriptionId:   { type: String, default: null },
+  // Idempotency : IDs des commandes déjà traitées (évite double crédit sur retry webhook)
+  lsProcessedOrderIds: { type: [String], default: [], select: false },
 
   // ── Compatibilité legacy ───────────────────────────────────
   cvGenerated: { type: Number, default: 0 },
