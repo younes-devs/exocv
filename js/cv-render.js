@@ -844,14 +844,14 @@ function exportPDF() {
       var downloadUrl = _API_BASE + '/download-pdf/' + data.token;
 
       if (isIOS) {
-        // iOS Safari : naviguer l'onglet pré-ouvert vers la vraie URL serveur
-        // → déclenche le popup natif "Télécharger ?" de Safari
-        if (iosWin && !iosWin.closed) {
-          iosWin.location.href = downloadUrl;
-        } else {
-          window.location.href = downloadUrl;
-        }
-        showToast('📥 PDF prêt — Safari va vous proposer de le télécharger', '', 7000);
+        // Fermer l'onglet pré-ouvert — on n'en a plus besoin
+        if (iosWin && !iosWin.closed) { try { iosWin.close(); } catch(e) {} }
+
+        // iOS Safari : naviguer la fenêtre principale vers la vraie URL serveur.
+        // Content-Disposition: attachment intercepte la navigation → popup natif
+        // "Voulez-vous télécharger ?" SANS quitter la page (iOS 13+).
+        window.location.href = downloadUrl;
+        showToast('📥 PDF prêt — acceptez le téléchargement', '', 7000);
         if (btnCta) btnCta.disabled = false;
         if (btnTb)  btnTb.disabled  = false;
         return;
