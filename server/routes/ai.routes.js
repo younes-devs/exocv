@@ -423,36 +423,74 @@ router.post('/score', aiLimiter, verifyToken, requireVerified, checkAiAccess('sc
     const outputLang  = resolveOutputLang(lang, sanitizedCV);
     const cvText      = cvToText(sanitizedCV);
 
-    const systemPrompt = `You are a senior ATS expert and recruiter with 15+ years of experience.
-Analyze CVs objectively and return ONLY valid JSON — no text before or after.
-All comments and suggestions MUST be written in ${outputLang}.`;
+    const systemPrompt = `You are a senior ATS specialist and technical recruiter with 20+ years of experience at top companies.
+Your CV analysis must be brutally honest, specific, and actionable — not generic.
+LANGUAGE RULE: Write ALL comments and suggestions in ${outputLang}. No exceptions.
+Return ONLY valid JSON — no markdown, no text outside the JSON object.`;
 
-    const userPrompt = `Analyze this CV and return EXACTLY this JSON structure:
+    const userPrompt = `Analyze this CV rigorously and return EXACTLY this JSON (no other text):
 {
-  "score": <number 0-100>,
-  "badge": "<badge>",
+  "score": <integer 0-100>,
   "breakdown": {
-    "completude":  { "score": <0-100>, "comment": "<1 sentence in ${outputLang}>" },
-    "experience":  { "score": <0-100>, "comment": "<1 sentence in ${outputLang}>" },
-    "competences": { "score": <0-100>, "comment": "<1 sentence in ${outputLang}>" },
-    "lisibilite":  { "score": <0-100>, "comment": "<1 sentence in ${outputLang}>" },
-    "impact":      { "score": <0-100>, "comment": "<1 sentence in ${outputLang}>" },
-    "mots_cles":   { "score": <0-100>, "comment": "<1 sentence in ${outputLang}>" }
+    "completude":  { "score": <0-100>, "comment": "<1 precise sentence in ${outputLang}>" },
+    "experience":  { "score": <0-100>, "comment": "<1 precise sentence in ${outputLang}>" },
+    "competences": { "score": <0-100>, "comment": "<1 precise sentence in ${outputLang}>" },
+    "lisibilite":  { "score": <0-100>, "comment": "<1 precise sentence in ${outputLang}>" },
+    "impact":      { "score": <0-100>, "comment": "<1 precise sentence in ${outputLang}>" },
+    "mots_cles":   { "score": <0-100>, "comment": "<1 precise sentence in ${outputLang}>" }
   },
-  "suggestions": ["<tip1 in ${outputLang}>","<tip2 in ${outputLang}>","<tip3 in ${outputLang}>"]
+  "suggestions": [
+    "<most impactful improvement in ${outputLang}, concrete and actionable>",
+    "<second tip in ${outputLang}>",
+    "<third tip in ${outputLang}>"
+  ]
 }
 
-Badge rule: "Excellent" if score ≥ 85, "Bon" if ≥ 70, "Moyen" if ≥ 55, "À améliorer" otherwise.
-Score = weighted average of breakdown scores.
-Be honest — a basic CV should score 40-60, a strong one 75-90.
+SCORE CALCULATION: score = round(0.20×completude + 0.25×experience + 0.20×competences + 0.10×lisibilite + 0.15×impact + 0.10×mots_cles)
 
-CV:
+SCORING RUBRIC (be strict — inflate only when clearly deserved):
+┌─ completude (20%):
+│  · 90-100: all sections filled — name/contact/summary/2+exp/edu/10+skills/photo
+│  · 70-89: most sections present, 1-2 minor gaps
+│  · 40-69: missing summary OR skills OR multiple empty descriptions
+│  · 0-39: very incomplete, major sections missing
+├─ experience (25%):
+│  · 90-100: 3+ rich entries with action verbs + specific results + dates
+│  · 70-89: good entries but a few are thin or vague
+│  · 40-69: experience exists but descriptions are generic or very short
+│  · 0-39: no experience, or descriptions are just job titles with no content
+├─ competences (20%):
+│  · 90-100: 10+ specific technical skills + 5+ distinct soft skills
+│  · 70-89: solid skills list, minor gaps
+│  · 40-69: few skills or very generic terms
+│  · 0-39: less than 3 skills total
+├─ lisibilite (10%):
+│  · 90-100: clean structure, appropriate length, no repetition, professional tone
+│  · 60-89: mostly clear with minor issues
+│  · 0-59: too short, too verbose, or chaotic structure
+├─ impact (15%):
+│  · 90-100: every experience has numbers, percentages, or measurable outcomes
+│  · 70-89: some quantification present
+│  · 40-69: rare or no numbers
+│  · 0-39: zero quantification anywhere
+└─ mots_cles (10%):
+   · 90-100: rich ATS vocabulary, industry-specific terms, role-relevant keywords
+   · 60-89: decent keywords, some gaps
+   · 0-59: generic language, no industry terminology
+
+COMMENT QUALITY RULES:
+- Be specific, not vague: "2 experience entries lack measurable results" ✓ | "improve descriptions" ✗
+- Reference actual content from the CV when possible
+- Each comment = 1 sentence max, max 15 words
+- Suggestions = the 3 highest-ROI changes, ordered by impact
+
+CV TO ANALYZE:
 ${cvText}`;
 
     const raw = await callAI([
       { role: 'system', content: systemPrompt },
       { role: 'user',   content: userPrompt }
-    ], 700, { temperature: 0.3 });
+    ], 900, { temperature: 0.2 });
 
     let parsed;
     try {
@@ -472,10 +510,20 @@ ${cvText}`;
       return res.status(500).json({ error: 'Score IA invalide. Réessayez.' });
     }
 
-    await commitAiUsage(req.user, 'score');
-    console.log(`  ✓ IA score : ${req.user.email} (plan: ${req.user.plan}, lang: ${outputLang})`);
+    // badgeKey calculé côté serveur (stable, pas dépendant de l'IA)
+    const score = Math.min(100, Math.max(0, Math.round(parsed.score)));
+    const badgeKey = score >= 85 ? 'excellent' : score >= 70 ? 'good' : score >= 55 ? 'average' : 'poor';
 
-    res.json({ ...parsed, plan: req.user.plan });
+    await commitAiUsage(req.user, 'score');
+    console.log(`  ✓ IA score : ${req.user.email} (score: ${score}, badge: ${badgeKey}, lang: ${outputLang})`);
+
+    res.json({
+      score,
+      badgeKey,
+      breakdown:   parsed.breakdown   || {},
+      suggestions: parsed.suggestions || [],
+      plan:        req.user.plan
+    });
 
   } catch (err) {
     console.error('AI score error:', err.message);

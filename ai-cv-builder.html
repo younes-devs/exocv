@@ -1337,52 +1337,79 @@ function showScoreResult(d) {
   document.getElementById('scoreLoading').style.display = 'none';
   document.getElementById('scoreResult').style.display  = 'block';
 
-  var score = Math.min(100, Math.max(0, d.score || 0));
+  var _t = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k,fb){return fb||k;};
+
+  var score = Math.min(100, Math.max(0, Math.round(d.score || 0)));
   var circ  = 2 * Math.PI * 50;
   var arc   = document.getElementById('scoreGaugeArc');
   arc.setAttribute('stroke-dasharray', circ.toFixed(1));
   arc.setAttribute('stroke-dashoffset', (circ * (1 - score / 100)).toFixed(1));
 
-  var color = score >= 85 ? '#4ade80' : score >= 70 ? '#9b6dff' : score >= 55 ? '#fbbf24' : '#f87171';
-  arc.setAttribute('stroke', color);
+  var gaugeColor = score >= 85 ? '#4ade80' : score >= 70 ? '#9b6dff' : score >= 55 ? '#fbbf24' : '#f87171';
+  arc.setAttribute('stroke', gaugeColor);
 
-  document.getElementById('scoreNum').textContent = score;
+  // Animate score number
+  var numEl = document.getElementById('scoreNum');
+  var current = parseInt(numEl.textContent) || 0;
+  var step = score > current ? 1 : -1;
+  var anim = setInterval(function() {
+    current += step;
+    numEl.textContent = current;
+    if (current === score) clearInterval(anim);
+  }, 12);
 
+  // Badge — badgeKey toujours en anglais, texte traduit via i18n
+  var badgeKey = d.badgeKey || (score >= 85 ? 'excellent' : score >= 70 ? 'good' : score >= 55 ? 'average' : 'poor');
+  var badgeStyles = {
+    excellent: 'background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.3)',
+    good:      'background:rgba(108,63,197,.15);color:#9b6dff;border:1px solid rgba(108,63,197,.3)',
+    average:   'background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3)',
+    poor:      'background:rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.3)'
+  };
   var badgeEl = document.getElementById('scoreBadge');
-  var badgeColors = { 'Excellent': 'rgba(74,222,128,.15);color:#4ade80;border:1px solid rgba(74,222,128,.3)', 'Bon': 'rgba(108,63,197,.15);color:#9b6dff;border:1px solid rgba(108,63,197,.3)', 'Moyen': 'rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3)', 'À améliorer': 'rgba(248,113,113,.12);color:#f87171;border:1px solid rgba(248,113,113,.3)' };
-  var bc = badgeColors[d.badge] || badgeColors['Moyen'];
-  badgeEl.style.cssText = 'display:inline-block;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .7rem;border-radius:20px;margin-bottom:.6rem;background:' + bc;
-  badgeEl.textContent = d.badge || '';
+  badgeEl.style.cssText = 'display:inline-block;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .7rem;border-radius:20px;margin-bottom:.6rem;' + (badgeStyles[badgeKey] || badgeStyles.average);
+  badgeEl.textContent = _t('app.score.badge.' + badgeKey, badgeKey);
 
-  if (d.suggestions && d.suggestions.length) {
-    document.getElementById('scoreSuggestions').innerHTML = d.suggestions.map(function(s) {
-      return '<div style="display:flex;gap:.4rem;margin-bottom:.3rem"><span style="color:#6d28d9;flex-shrink:0">›</span><span>' + escS(s) + '</span></div>';
-    }).join('');
+  // Suggestions
+  var sugg = d.suggestions || [];
+  if (sugg.length) {
+    var tipsLabel = _t('app.score.tips', 'Conseils');
+    document.getElementById('scoreSuggestions').innerHTML =
+      '<div style="font-size:.68rem;font-weight:700;color:#9b6dff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.45rem">' + escS(tipsLabel) + '</div>' +
+      sugg.map(function(s, i) {
+        return '<div style="display:flex;gap:.45rem;align-items:flex-start;margin-bottom:.35rem;padding:.4rem .5rem;background:rgba(155,109,255,.05);border-left:2px solid rgba(155,109,255,.35);border-radius:0 6px 6px 0">' +
+          '<span style="flex-shrink:0;font-size:.7rem;font-weight:800;color:#9b6dff;margin-top:1px">' + (i+1) + '.</span>' +
+          '<span style="font-size:.74rem;color:#c8d0e0;line-height:1.55">' + escS(s) + '</span>' +
+        '</div>';
+      }).join('');
   }
 
-  var brkLabels = { completude: 'Complétude', experience: 'Expériences', competences: 'Compétences', lisibilite: 'Lisibilité', impact: 'Impact & chiffres', mots_cles: 'Mots-clés ATS' };
+  // Breakdown bars — labels traduits
+  var catKeys = ['completude','experience','competences','lisibilite','impact','mots_cles'];
+  var catFallbacks = { completude:'Complétude', experience:'Expériences', competences:'Compétences', lisibilite:'Lisibilité', impact:'Impact & chiffres', mots_cles:'Mots-clés ATS' };
   var brk = d.breakdown || {};
   var brkHtml = '';
-  Object.keys(brkLabels).forEach(function(k) {
+  catKeys.forEach(function(k) {
     var item = brk[k] || {};
-    var s = Math.min(100, Math.max(0, item.score || 0));
-    var c = s >= 75 ? '#4ade80' : s >= 55 ? '#9b6dff' : '#f87171';
+    var s = Math.min(100, Math.max(0, Math.round(item.score || 0)));
+    var c = s >= 75 ? '#4ade80' : s >= 55 ? '#9b6dff' : s >= 35 ? '#fbbf24' : '#f87171';
+    var label = _t('app.score.cat.' + k, catFallbacks[k]);
     brkHtml +=
-      '<div>' +
-        '<div style="display:flex;justify-content:space-between;margin-bottom:.28rem">' +
-          '<span style="font-size:.72rem;font-weight:700;color:#c8d0e0">' + brkLabels[k] + '</span>' +
-          '<span style="font-size:.72rem;font-weight:800;color:' + c + '">' + s + '</span>' +
+      '<div style="margin-bottom:.15rem">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.22rem">' +
+          '<span style="font-size:.72rem;font-weight:700;color:#c8d0e0">' + label + '</span>' +
+          '<span style="font-size:.72rem;font-weight:800;min-width:28px;text-align:right;color:' + c + '">' + s + '</span>' +
         '</div>' +
         '<div style="height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden">' +
-          '<div style="height:100%;width:' + s + '%;background:' + c + ';border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)"></div>' +
+          '<div style="height:100%;width:' + s + '%;background:' + c + ';border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1)"></div>' +
         '</div>' +
-        (item.comment ? '<div style="font-size:.67rem;color:#8892b0;margin-top:.2rem">' + escS(item.comment) + '</div>' : '') +
+        (item.comment ? '<div style="font-size:.67rem;color:#8892b0;margin-top:.25rem;line-height:1.45">' + escS(item.comment) + '</div>' : '') +
       '</div>';
   });
   document.getElementById('scoreBreakdown').innerHTML = brkHtml;
 }
 
-function escS(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escS(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 </script>
 </body>
 </html>
