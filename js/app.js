@@ -597,6 +597,27 @@ var aiOldData    = null;   // données CV avant amélioration (pour comparaison)
 var aiLetter     = null;
 
 /* Ouvre la modal et lance les appels IA */
+/* ── Traduit un message d'erreur IA quota depuis la réponse serveur ── */
+function buildAiQuotaMsg(d) {
+  var _t = typeof t === 'function' ? t : function(k, fb) { return fb || k; };
+  if (d.cooldown && d.remainSec) {
+    var s = d.remainSec;
+    var mins = Math.floor(s / 60), secs = s % 60;
+    var ts = mins > 0 ? mins + ' min' + (secs > 0 ? ' ' + secs + ' s' : '') : s + ' s';
+    return (_t('msgAiCooldown') || '⏱ Attendez encore {s}.').replace('{s}', ts);
+  }
+  if (d.dailyLimit) return _t('msgAiDailyLimit') || 'Limite journalière atteinte.';
+  if (d.noCredits) {
+    if (d.remainSec) {
+      var s = d.remainSec, h = Math.floor(s / 3600), m = Math.ceil((s % 3600) / 60);
+      var ts = h > 0 ? h + 'h' + (m > 0 ? m + 'min' : '') : m + ' min';
+      return (_t('msgAiNoCredits') || 'Quota gratuit atteint. Revenez dans {s}.').replace('{s}', ts);
+    }
+    return _t('msgAiNoCredits') || 'Quota gratuit atteint.';
+  }
+  return d.error || _t('msgAiGenericError') || 'Erreur IA.';
+}
+
 function launchAI() {
   aiOldData = collectCVData();
   showAiModal('loading');
@@ -616,11 +637,8 @@ function launchAI() {
   .then(function(r) { return r.json(); })
   .then(function(data) {
     if (data.error) {
-      if (data.upgrade) {
-        showAiError(data.message || data.error, true);
-      } else {
-        showAiError(data.error);
-      }
+      var isUpgrade = !!(data.upgrade || data.cooldown || data.dailyLimit || data.noCredits);
+      showAiError(buildAiQuotaMsg(data), isUpgrade);
       return;
     }
     aiImproved = data.improved;

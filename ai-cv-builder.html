@@ -1062,6 +1062,25 @@
 </style>
 
 <script>
+/* ── Traduit un message d'erreur IA quota (lettre + score) ── */
+function buildAiQuotaMsgHtml(d, _t) {
+  if (d.cooldown && d.remainSec) {
+    var s = d.remainSec, mins = Math.floor(s / 60), secs = s % 60;
+    var ts = mins > 0 ? mins + ' min' + (secs > 0 ? ' ' + secs + ' s' : '') : s + ' s';
+    return (_t('msgAiCooldown', '⏱ Attendez encore {s}.') || '').replace('{s}', ts);
+  }
+  if (d.dailyLimit) return _t('msgAiDailyLimit', 'Limite journalière atteinte.');
+  if (d.noCredits) {
+    if (d.remainSec) {
+      var s = d.remainSec, h = Math.floor(s / 3600), m = Math.ceil((s % 3600) / 60);
+      var ts = h > 0 ? h + 'h' + (m > 0 ? m + 'min' : '') : m + ' min';
+      return (_t('msgAiNoCredits', 'Quota gratuit atteint. Revenez dans {s}.') || '').replace('{s}', ts);
+    }
+    return _t('msgAiNoCredits', 'Quota gratuit atteint.');
+  }
+  return d.error || _t('msgAiGenericError', 'Erreur IA.');
+}
+
 function openLetterModal() {
   document.getElementById('modalLetter').style.display = 'flex';
   document.getElementById('ltJobDescApp').focus();
@@ -1101,16 +1120,16 @@ async function generateLetterApp() {
     });
     var d = await r.json();
     if (!r.ok) {
-      if (d.upgrade || d.cooldown || d.noCredits) {
+      var _tl = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k,fb){return fb||k;};
+      if (d.upgrade || d.cooldown || d.noCredits || d.dailyLimit) {
         var ltUp = document.getElementById('ltUpApp');
         ltUp.innerHTML =
-          '<div style="font-weight:700;color:#e8b84b;margin-bottom:.35rem">⏳ Quota atteint</div>' +
-          '<div style="color:#c8d0e0;font-size:.78rem">' + (d.error || 'Quota gratuit atteint.') + '</div>' +
-          (d.noCredits ? '<div style="margin-top:.5rem"><a href="pricing.html" style="color:#e8b84b;font-size:.78rem;font-weight:700">→ Acheter des crédits ($2)</a></div>' : '');
+          '<div style="font-weight:700;color:#e8b84b;margin-bottom:.35rem">' + _tl('msgAiQuotaTitle','⏳ Quota atteint') + '</div>' +
+          '<div style="color:#c8d0e0;font-size:.78rem">' + buildAiQuotaMsgHtml(d, _tl) + '</div>' +
+          (d.noCredits ? '<div style="margin-top:.5rem"><a href="pricing.html" style="color:#e8b84b;font-size:.78rem;font-weight:700">' + _tl('msgAiBuyCredits','→ Acheter des crédits ($2)') + '</a></div>' : '');
         ltUp.style.display = 'block';
       } else {
-        var _te = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){return k;};
-        document.getElementById('ltErrApp').textContent = d.error || _te('app.letter.err.server');
+        document.getElementById('ltErrApp').textContent = d.error || _tl('app.letter.err.server','Erreur serveur.');
         document.getElementById('ltErrApp').style.display = 'block';
       }
       return;
@@ -1310,8 +1329,8 @@ async function fetchScore(isRescore) {
       body: JSON.stringify({ cv: cv, lang: (typeof cvLang !== 'undefined' ? cvLang : 'fr') })
     });
     var d = await r.json();
-    var _tsc = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){return k;};
-    if (!r.ok) throw new Error(d.error || _tsc('app.letter.err.ai'));
+    var _tsc = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k,fb){return fb||k;};
+    if (!r.ok) throw new Error(buildAiQuotaMsgHtml(d, _tsc));
 
     if (!scoreData.before || !isRescore) {
       scoreData.before = d;
