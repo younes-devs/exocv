@@ -27,6 +27,7 @@ ExoCV uses artificial intelligence (GPT-4o-mini) to help job seekers create prof
 
 - [Homepage](https://exocv.com/): CV builder landing page
 - [AI CV Builder App](https://exocv.com/app): The main application
+- [Cover Letter Generator](https://exocv.com/cover-letter.html): AI cover letter generation based on active CV
 - [Pricing](https://exocv.com/pricing.html): Plans and pricing details
 - [Interview Prep](https://exocv.com/interview-prep.html): AI interview preparation tool
 - [About](https://exocv.com/about.html): Company mission and story

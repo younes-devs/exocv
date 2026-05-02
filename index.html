@@ -283,6 +283,20 @@
     border-color:rgba(108,63,197,.7);color:#ddd6fe;
     transform:translateY(-3px);box-shadow:0 8px 32px rgba(108,63,197,.35);
   }
+  .btn-letter-hero{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:15px 28px;
+    background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(6,182,212,.1));
+    color:#67e8f9;border:1px solid rgba(6,182,212,.38);
+    border-radius:var(--r2);font-family:'Epilogue',sans-serif;
+    font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;
+    box-shadow:0 4px 24px rgba(6,182,212,.12);
+  }
+  .btn-letter-hero:hover{
+    background:linear-gradient(135deg,rgba(6,182,212,.32),rgba(6,182,212,.2));
+    border-color:rgba(6,182,212,.6);color:#a5f3fc;
+    transform:translateY(-3px);box-shadow:0 8px 32px rgba(6,182,212,.28);
+  }
   .hero-actions-sub{
     display:flex;justify-content:center;margin-top:20px;margin-bottom:48px;
     animation:fadeSlideUp .7s .35s ease both;
@@ -1235,6 +1249,14 @@
     background:linear-gradient(135deg,rgba(108,63,197,.18),rgba(108,63,197,.1));
     border-color:rgba(108,63,197,.5);color:#4c1d95;
   }
+  html[data-theme="light"] .btn-letter-hero{
+    background:linear-gradient(135deg,rgba(6,182,212,.1),rgba(6,182,212,.05));
+    color:#0891b2;border-color:rgba(6,182,212,.28);
+  }
+  html[data-theme="light"] .btn-letter-hero:hover{
+    background:linear-gradient(135deg,rgba(6,182,212,.18),rgba(6,182,212,.1));
+    border-color:rgba(6,182,212,.48);color:#0e7490;
+  }
   html[data-theme="light"] .hero-models-link{color:rgba(15,23,42,.35)}
   html[data-theme="light"] .hero-models-link:hover{color:rgba(15,23,42,.65)}
 
@@ -1392,6 +1414,10 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
       <span data-i18n="hero.cta.interview">Préparer mon entretien</span>
     </button>
+    <a class="btn-letter-hero" href="cover-letter.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span data-i18n="hero.cta.letter">Lettre de motivation</span>
+    </a>
   </div>
   <div class="hero-actions-sub">
     <a class="hero-models-link" href="#templates">
@@ -1810,7 +1836,7 @@
         <ul class="footer-col-links">
           <li><a href="ai-cv-builder.html" data-i18n="footer.link.create">Créer un CV</a></li>
           <li><a href="ai-cv-builder.html" data-i18n="footer.link.score">Score CV IA</a></li>
-          <li><a href="ai-cv-builder.html" data-i18n="footer.link.cover">Lettre de motivation</a></li>
+          <li><a href="cover-letter.html" data-i18n="footer.link.cover">Lettre de motivation</a></li>
           <li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li>
           <li><a href="interview-prep.html" data-i18n="footer.link.tracking">Suivi des candidatures</a></li>
           <li><a href="dashboard.html" data-i18n="nav.dashboard">Mon tableau de bord</a></li>
