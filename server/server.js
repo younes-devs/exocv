@@ -173,6 +173,16 @@ const pdfLimiter = rateLimit({
   message: { error: 'Quota PDF atteint (20/heure). Réessayez plus tard.' }
 });
 
+/* Stockage temporaire des PDF générés (token → buffer) */
+const pdfStore = new Map();
+// Nettoyage toutes les 5 min des tokens expirés
+setInterval(() => {
+  const now = Date.now();
+  for (const [token, entry] of pdfStore.entries()) {
+    if (entry.expiresAt < now) pdfStore.delete(token);
+  }
+}, 5 * 60 * 1000);
+
 app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req, res) => {
   const { html, css, filename, fontUrl } = req.body;
   if (!html) return res.status(400).json({ error: 'Champ html manquant.' });
@@ -261,23 +271,53 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     await browser.close();
 
     const safeName = (filename || 'mon_cv').replace(/[^a-zA-Z0-9_\-]/g, '_');
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="${safeName}_CV.pdf"`);
-    res.setHeader('Content-Length', pdfBuffer.length);
-    res.setHeader('Cache-Control', 'no-store');
     // Mettre à jour lastPdfAt pour le cooldown free
     if (req.user && req.user.plan === 'free') {
       req.user.lastPdfAt = new Date();
       await req.user.save({ validateBeforeSave: false }).catch(() => {});
     }
-    res.end(pdfBuffer);
-    console.log(`  ✓ PDF : ${safeName}_CV.pdf (${Math.round(pdfBuffer.length / 1024)} Ko)`);
+
+    // Stocker le PDF et retourner un token (pour iOS Safari native download popup)
+    const { randomBytes } = require('crypto');
+    const token = randomBytes(32).toString('hex');
+    pdfStore.set(token, {
+      buffer:    pdfBuffer,
+      filename:  safeName,
+      expiresAt: Date.now() + 10 * 60 * 1000 // 10 min
+    });
+    console.log(`  ✓ PDF : ${safeName}_CV.pdf (${Math.round(pdfBuffer.length / 1024)} Ko) — token émis`);
+    res.json({ ok: true, token, filename: safeName });
 
   } catch (err) {
     if (browser) await browser.close().catch(() => {});
     console.error('  ✗ PDF :', err.message);
     res.status(500).json({ error: 'Échec génération PDF. Réessayez.' });
   }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   ROUTE : GET /download-pdf/:token
+   → Sert le PDF stocké en mémoire (token one-time, 10 min)
+   → Déclenche le popup natif "Télécharger ?" sur iOS Safari
+══════════════════════════════════════════════════════════════ */
+app.get('/download-pdf/:token', (req, res) => {
+  const entry = pdfStore.get(req.params.token);
+  if (!entry) {
+    return res.status(404).json({ error: 'Lien expiré ou invalide. Régénérez le PDF.' });
+  }
+  if (entry.expiresAt < Date.now()) {
+    pdfStore.delete(req.params.token);
+    return res.status(410).json({ error: 'Lien expiré. Régénérez le PDF.' });
+  }
+  // One-time use
+  pdfStore.delete(req.params.token);
+
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `attachment; filename="${entry.filename}_CV.pdf"`);
+  res.setHeader('Content-Length', entry.buffer.length);
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(entry.buffer);
+  console.log(`  ✓ PDF téléchargé : ${entry.filename}_CV.pdf`);
 });
 
 /* ══════════════════════════════════════════════════════════════

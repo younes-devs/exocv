@@ -836,35 +836,29 @@ function exportPDF() {
           throw new Error(err.error || t('msgServerError'));
         });
       }
-      return response.blob();
+      return response.json();
     })
-    .then(function(blob) {
-      var url = URL.createObjectURL(blob);
+    .then(function(data) {
+      if (!data.ok || !data.token) throw new Error(t('msgPdfError'));
+
+      var downloadUrl = _API_BASE + '/download-pdf/' + data.token;
 
       if (isIOS) {
-        // iOS : naviguer l'onglet pré-ouvert vers le blob
-        // (window.open était appelé AVANT le fetch pendant le geste utilisateur actif)
+        // iOS Safari : naviguer l'onglet pré-ouvert vers la vraie URL serveur
+        // → déclenche le popup natif "Télécharger ?" de Safari
         if (iosWin && !iosWin.closed) {
-          iosWin.location.href = url;
+          iosWin.location.href = downloadUrl;
         } else {
-          // Onglet bloqué ou fermé → naviguer la page courante
-          window.location.href = url;
+          window.location.href = downloadUrl;
         }
-        showToast('📥 PDF ouvert — appuyez sur ⬆ → "Enregistrer dans Fichiers"', '', 9000);
-        setTimeout(function() { URL.revokeObjectURL(url); }, 20000);
+        showToast('📥 PDF prêt — Safari va vous proposer de le télécharger', '', 7000);
         if (btnCta) btnCta.disabled = false;
         if (btnTb)  btnTb.disabled  = false;
         return;
       }
 
-      // Android / desktop : téléchargement direct via a.download
-      var link = document.createElement('a');
-      link.href     = url;
-      link.download = name + '_CV.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      // Android / desktop : ouvrir dans un nouvel onglet (déclenche le téléchargement)
+      window.open(downloadUrl, '_blank');
 
       showToast(t('msgPdfDone'), 'ok');
       if (btnCta) btnCta.disabled = false;
