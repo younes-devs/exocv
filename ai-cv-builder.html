@@ -1064,6 +1064,9 @@
 <script>
 /* ── Traduit un message d'erreur IA quota (lettre + score) ── */
 function buildAiQuotaMsgHtml(d, _t) {
+  // Priorité : t() global de js/i18n.js (qui contient les clés msg*)
+  var translate = (typeof t === 'function') ? t : _t;
+  _t = translate;
   if (d.cooldown && d.remainSec) {
     var s = d.remainSec, mins = Math.floor(s / 60), secs = s % 60;
     var ts = mins > 0 ? mins + ' min' + (secs > 0 ? ' ' + secs + ' s' : '') : s + ' s';
