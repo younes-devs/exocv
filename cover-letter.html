@@ -243,7 +243,21 @@
   textarea.finput{resize:vertical;min-height:130px;line-height:1.65}
   select.finput{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892b0' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.2rem}
   html[data-theme="light"] select.finput{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")}
-  .form-row-2{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:flex-end}
+  /* ── LANG PICKER ── */
+  .lang-grid{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.1rem}
+  .lang-opt{
+    padding:.42rem .95rem;border-radius:8px;font-size:.78rem;font-weight:600;
+    background:var(--surface);border:1.5px solid var(--border);
+    color:var(--muted);cursor:pointer;transition:all .18s;font-family:'Epilogue',sans-serif;
+  }
+  .lang-opt:hover{background:var(--surface-2);color:var(--text);border-color:rgba(108,63,197,.3)}
+  .lang-opt.active{
+    background:rgba(108,63,197,.15);border-color:rgba(108,63,197,.5);
+    color:var(--purple-lt);
+  }
+  html[data-theme="light"] .lang-opt{background:#f8f9fb;border-color:rgba(15,23,42,.12);color:#64748b}
+  html[data-theme="light"] .lang-opt:hover{background:#f0f1f5;color:#0d1117}
+  html[data-theme="light"] .lang-opt.active{background:rgba(108,63,197,.08);border-color:rgba(108,63,197,.35);color:#6d28d9}
 
   .btn-gen{
     display:flex;align-items:center;gap:.5rem;flex-shrink:0;
@@ -496,7 +510,7 @@
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span data-i18n="cover.eyebrow">IA · Lettre de motivation</span>
       </div>
-      <h1 class="h1" data-i18n="cover.h1.html">Votre <em>lettre de motivation</em><br/>rédigée par l'IA</h1>
+      <h1 class="h1" data-i18n-html="cover.h1.html">Votre <em>lettre de motivation</em><br/>rédigée par l'IA</h1>
       <p class="sub" data-i18n="cover.sub">L'IA analyse votre CV actif et l'offre d'emploi pour rédiger une lettre courte, percutante et personnalisée en quelques secondes.</p>
     </div>
 
@@ -544,27 +558,26 @@
           <div class="char-count"><span id="charCount">0</span>/4000</div>
         </div>
 
-        <div class="form-row-2">
-          <div class="fg" style="margin-bottom:0">
-            <label class="flabel" for="letterLang" data-i18n="cover.lang.label">Langue de la lettre</label>
-            <select id="letterLang" class="finput">
-              <option value="fr">🇫🇷 Français</option>
-              <option value="en">🇬🇧 English</option>
-              <option value="ar">🇸🇦 العربية</option>
-              <option value="es">🇪🇸 Español</option>
-              <option value="de">🇩🇪 Deutsch</option>
-            </select>
+        <div class="fg">
+          <label class="flabel" for="letterLang" data-i18n="cover.lang.label">Langue de la lettre</label>
+          <div class="lang-grid">
+            <button type="button" class="lang-opt active" data-val="fr" onclick="setLang(this)">Français</button>
+            <button type="button" class="lang-opt" data-val="en" onclick="setLang(this)">English</button>
+            <button type="button" class="lang-opt" data-val="ar" onclick="setLang(this)">العربية</button>
+            <button type="button" class="lang-opt" data-val="es" onclick="setLang(this)">Español</button>
+            <button type="button" class="lang-opt" data-val="de" onclick="setLang(this)">Deutsch</button>
           </div>
-          <div class="fg" style="margin-bottom:0">
-            <label class="flabel">&nbsp;</label>
-            <button class="btn-gen" id="btnGenerate" onclick="generateLetter()">
-              <span class="genicon">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              </span>
-              <div class="spin"></div>
-              <span data-i18n="cover.btn.gen">Générer la lettre</span>
-            </button>
-          </div>
+          <input type="hidden" id="letterLang" value="fr"/>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:.4rem">
+          <button class="btn-gen" id="btnGenerate" onclick="generateLetter()">
+            <span class="genicon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <div class="spin"></div>
+            <span data-i18n="cover.btn.gen">Générer la lettre</span>
+          </button>
         </div>
 
       </div>
@@ -745,6 +758,33 @@ function _t(k, fb) {
   return fb || k;
 }
 
+/* ══ Format remaining seconds into Xh Ymin Zs ══ */
+function formatDuration(sec) {
+  var h = Math.floor(sec / 3600);
+  var m = Math.floor((sec % 3600) / 60);
+  var s = sec % 60;
+  var parts = [];
+  if (h > 0) parts.push(h + 'h');
+  if (m > 0) parts.push(m + 'min');
+  if (s > 0 || parts.length === 0) parts.push(s + 's');
+  return parts.join(' ');
+}
+
+/* ══ Build quota/cooldown message with reset time ══ */
+function buildQuotaMsg(d) {
+  if (d.cooldown && d.remainSec) {
+    return (_t('msgAiCooldown', '⏱ Attendez encore {s}.') || '').replace('{s}', formatDuration(d.remainSec));
+  }
+  if (d.dailyLimit) return _t('msgAiDailyLimit', 'Limite journalière atteinte.');
+  if (d.noCredits) {
+    if (d.remainSec) {
+      return (_t('msgAiNoCredits', 'Quota gratuit atteint. Revenez dans {s}.') || '').replace('{s}', formatDuration(d.remainSec));
+    }
+    return _t('msgAiNoCredits', 'Quota gratuit atteint.');
+  }
+  return d.error || _t('msgAiGenericError', 'Erreur IA.');
+}
+
 /* ══ Theme toggle ══ */
 (function() {
   var btn = document.getElementById('btnTheme');
@@ -762,6 +802,13 @@ function _t(k, fb) {
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 })();
+
+/* ══ Language picker ══ */
+function setLang(btn) {
+  document.querySelectorAll('.lang-opt').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.getElementById('letterLang').value = btn.getAttribute('data-val');
+}
 
 /* ══ Char counter ══ */
 document.getElementById('jobDesc').addEventListener('input', function() {
@@ -860,8 +907,12 @@ async function generateLetter() {
     if (!r.ok) {
       if (d.upgrade || d.cooldown || d.noCredits || d.dailyLimit) {
         document.getElementById('upgradeTitle').textContent = _t('msgAiQuotaTitle', '⏳ Quota atteint');
+        var quotaDetail = buildQuotaMsg(d);
         document.getElementById('upgradeMsg').innerHTML =
-          _t('app.letter.quota.msg', 'Passez à <a href="pricing.html" style="color:#e8b84b">Premium</a> pour générer des lettres en illimité.');
+          quotaDetail + '<br/><span style="font-size:.75rem;opacity:.7">' +
+          _t('app.letter.quota.msg', 'Passez à <a href="pricing.html" style="color:#e8b84b">Premium</a> pour des lettres illimitées.') +
+          '</span>' +
+          (d.noCredits ? ' <a href="pricing.html" style="color:#e8b84b;font-weight:700;font-size:.75rem">' + _t('msgAiBuyCredits','→ Acheter des crédits ($2)') + '</a>' : '');
         upEl.classList.add('show');
       } else {
         errMsg.textContent = d.error || _t('cover.err.server', 'Erreur serveur inattendue.');
