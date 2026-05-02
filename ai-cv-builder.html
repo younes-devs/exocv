@@ -1248,10 +1248,18 @@ var scoreView = 'before';
   try {
     var b = localStorage.getItem('cvScore_before');
     var a = localStorage.getItem('cvScore_after');
-    if (b) scoreData.before = JSON.parse(b);
-    if (a) scoreData.after  = JSON.parse(a);
+    var pb = b ? JSON.parse(b) : null;
+    var pa = a ? JSON.parse(a) : null;
+    // Valider : ignorer les données sans score numérique valide (cache corrompu)
+    if (pb && typeof pb.score === 'number' && pb.score > 0) scoreData.before = pb;
+    else if (b) localStorage.removeItem('cvScore_before'); // purge données invalides
+    if (pa && typeof pa.score === 'number' && pa.score > 0) scoreData.after = pa;
+    else if (a) localStorage.removeItem('cvScore_after');
     updateSidebarBadge();
-  } catch(e) {}
+  } catch(e) {
+    localStorage.removeItem('cvScore_before');
+    localStorage.removeItem('cvScore_after');
+  }
 })();
 
 function updateSidebarBadge() {
@@ -1339,7 +1347,11 @@ function showScoreResult(d) {
 
   var _t = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k,fb){return fb||k;};
 
-  var score = Math.min(100, Math.max(0, Math.round(d.score || 0)));
+  // Sécurité : si d.score est invalide, afficher quand même avec 0
+  var score = (typeof d.score === 'number' && isFinite(d.score))
+    ? Math.min(100, Math.max(0, Math.round(d.score)))
+    : 0;
+
   var circ  = 2 * Math.PI * 50;
   var arc   = document.getElementById('scoreGaugeArc');
   arc.setAttribute('stroke-dasharray', circ.toFixed(1));
@@ -1348,15 +1360,26 @@ function showScoreResult(d) {
   var gaugeColor = score >= 85 ? '#4ade80' : score >= 70 ? '#9b6dff' : score >= 55 ? '#fbbf24' : '#f87171';
   arc.setAttribute('stroke', gaugeColor);
 
-  // Animate score number
+  // Animation du score — toujours part de 0, jamais de bug si appelé 2 fois
+  if (window._scoreAnimId) { clearInterval(window._scoreAnimId); window._scoreAnimId = null; }
   var numEl = document.getElementById('scoreNum');
-  var current = parseInt(numEl.textContent) || 0;
-  var step = score > current ? 1 : -1;
-  var anim = setInterval(function() {
-    current += step;
-    numEl.textContent = current;
-    if (current === score) clearInterval(anim);
-  }, 12);
+  numEl.textContent = '0';
+  if (score === 0) {
+    // Rien à animer
+  } else {
+    var _tick = 0, _totalTicks = 40;
+    window._scoreAnimId = setInterval(function() {
+      _tick++;
+      // Ease-out : avance vite au début, ralentit à la fin
+      var progress = 1 - Math.pow(1 - _tick / _totalTicks, 2);
+      numEl.textContent = Math.round(score * Math.min(progress, 1));
+      if (_tick >= _totalTicks) {
+        clearInterval(window._scoreAnimId);
+        window._scoreAnimId = null;
+        numEl.textContent = score; // valeur exacte garantie
+      }
+    }, 15); // 40 × 15ms = 600ms
+  }
 
   // Badge — badgeKey toujours en anglais, texte traduit via i18n
   var badgeKey = d.badgeKey || (score >= 85 ? 'excellent' : score >= 70 ? 'good' : score >= 55 ? 'average' : 'poor');
