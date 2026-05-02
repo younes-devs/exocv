@@ -639,16 +639,20 @@ function buildComparisonView(old, improved) {
   if (!container) return;
   var html = '';
 
+  var lblBefore = t('ai.compare.before') || 'Avant';
+  var lblAfter  = t('ai.compare.after')  || 'Après ✨';
+  var lblEmpty  = t('ai.compare.empty')  || '(vide)';
+
   function section(label, oldText, newText) {
     return '<div style="margin-bottom:1.3rem">' +
       '<div class="ai-compare-section-title">' + label + '</div>' +
       '<div class="ai-compare-grid">' +
         '<div class="ai-compare-col ai-compare-old">' +
-          '<div class="ai-compare-col-head">Avant</div>' +
-          '<div class="ai-compare-col-body">' + escHtml(oldText || '(vide)') + '</div>' +
+          '<div class="ai-compare-col-head">' + lblBefore + '</div>' +
+          '<div class="ai-compare-col-body">' + escHtml(oldText || lblEmpty) + '</div>' +
         '</div>' +
         '<div class="ai-compare-col ai-compare-new">' +
-          '<div class="ai-compare-col-head">Après ✨</div>' +
+          '<div class="ai-compare-col-head">' + lblAfter + '</div>' +
           '<div class="ai-compare-col-body">' + escHtml(newText || '') + '</div>' +
         '</div>' +
       '</div></div>';
@@ -656,12 +660,12 @@ function buildComparisonView(old, improved) {
 
   // Titre du poste
   if (improved.jobTitle) {
-    html += section('Titre du poste', old.jobTitle, improved.jobTitle);
+    html += section(t('ai.compare.jobTitle') || 'Titre du poste', old.jobTitle, improved.jobTitle);
   }
 
   // Résumé
   if (improved.summary) {
-    html += section('Résumé professionnel', old.summary, improved.summary);
+    html += section(t('ai.compare.summary') || 'Résumé professionnel', old.summary, improved.summary);
   }
 
   // Expériences
@@ -669,7 +673,8 @@ function buildComparisonView(old, improved) {
     var oldExps = old.exps || [];
     improved.exps.forEach(function(e) {
       var oe = oldExps[e.index] || {};
-      var label = 'Expérience' + (oe.pos ? ' — ' + oe.pos : oe.company ? ' — ' + oe.company : ' ' + (e.index + 1));
+      var base = t('ai.compare.exp') || 'Expérience';
+      var label = base + (oe.pos ? ' — ' + oe.pos : oe.company ? ' — ' + oe.company : ' ' + (e.index + 1));
       html += section(label, oe.desc, e.desc);
     });
   }
@@ -679,14 +684,15 @@ function buildComparisonView(old, improved) {
     var oldEdus = old.edus || [];
     improved.edus.forEach(function(e) {
       var oe = oldEdus[e.index] || {};
-      var label = 'Formation' + (oe.degree ? ' — ' + oe.degree : oe.school ? ' — ' + oe.school : ' ' + (e.index + 1));
+      var base = t('ai.compare.edu') || 'Formation';
+      var label = base + (oe.degree ? ' — ' + oe.degree : oe.school ? ' — ' + oe.school : ' ' + (e.index + 1));
       html += section(label, oe.desc, e.desc);
     });
   }
 
-  // Compétences techniques (si offre fournie)
+  // Compétences techniques
   if (improved.skills && improved.skills.length) {
-    html += section('Compétences techniques',
+    html += section(t('ai.compare.skills') || 'Compétences techniques',
       (old.skills || []).join(', '),
       improved.skills.join(', ')
     );
@@ -694,7 +700,7 @@ function buildComparisonView(old, improved) {
 
   // Compétences comportementales
   if (improved.soft && improved.soft.length) {
-    html += section('Compétences comportementales',
+    html += section(t('ai.compare.soft') || 'Compétences comportementales',
       (old.soft || []).join(', '),
       improved.soft.join(', ')
     );
@@ -705,14 +711,16 @@ function buildComparisonView(old, improved) {
     var oldProjs = old.projs || [];
     improved.projs.forEach(function(e) {
       var op = oldProjs[e.index] || {};
-      var label = 'Projet' + (op.name ? ' — ' + op.name : ' ' + (e.index + 1));
+      var base = t('ai.compare.proj') || 'Projet';
+      var label = base + (op.name ? ' — ' + op.name : ' ' + (e.index + 1));
       html += section(label, op.desc, e.desc);
     });
   }
 
   // Liste des améliorations
   if (improved.improvements && improved.improvements.length) {
-    html += '<div style="margin-bottom:.4rem"><div class="ai-compare-section-title">Points améliorés</div>' +
+    var lblImprovements = t('ai.compare.improvements') || 'Points améliorés';
+    html += '<div style="margin-bottom:.4rem"><div class="ai-compare-section-title">' + lblImprovements + '</div>' +
       '<div style="display:flex;flex-direction:column;gap:.35rem">';
     improved.improvements.forEach(function(item) {
       html += '<div style="display:flex;gap:.5rem;align-items:flex-start;font-size:.81rem;color:#c8d0e0;padding:.4rem .7rem;background:rgba(155,109,255,.06);border:1px solid rgba(155,109,255,.18);border-radius:7px">' +

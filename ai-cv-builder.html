@@ -1299,7 +1299,7 @@ async function fetchScore(isRescore) {
     var r = await fetch(AI_BASE + '/ai/score', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ cv: cv })
+      body: JSON.stringify({ cv: cv, lang: (typeof cvLang !== 'undefined' ? cvLang : 'fr') })
     });
     var d = await r.json();
     var _tsc = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){return k;};
