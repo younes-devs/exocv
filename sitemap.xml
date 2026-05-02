@@ -5,60 +5,72 @@
   <!-- Homepage -->
   <url>
     <loc>https://exocv.com/</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://exocv.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://exocv.com/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://exocv.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/"/>
   </url>
 
   <!-- Pricing -->
   <url>
     <loc>https://exocv.com/pricing.html</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://exocv.com/pricing.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://exocv.com/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/pricing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/pricing.html"/>
   </url>
 
-  <!-- Interview Prep (anciennement interview.html) -->
+  <!-- Interview Prep -->
   <url>
     <loc>https://exocv.com/interview-prep.html</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://exocv.com/interview-prep.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://exocv.com/interview-prep.html"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://exocv.com/interview-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/interview-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/interview-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/interview-prep.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/interview-prep.html"/>
   </url>
 
   <!-- About -->
   <url>
     <loc>https://exocv.com/about.html</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/about.html"/>
   </url>
 
   <!-- Support / FAQ -->
   <url>
     <loc>https://exocv.com/support.html</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/support.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/support.html"/>
   </url>
 
   <!-- Legal -->
   <url>
     <loc>https://exocv.com/legal.html</loc>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/legal.html"/>
   </url>
 
 </urlset>
