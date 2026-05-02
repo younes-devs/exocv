@@ -24,6 +24,7 @@ const path       = require('path');
 const authRoutes             = require('./routes/auth.routes');
 const aiRoutes               = require('./routes/ai.routes');
 const paddleRoutes           = require('./routes/paddle.routes');
+const lsRoutes               = require('./routes/lemonsqueezy.routes');
 const supportRoutes          = require('./routes/support.routes');
 const cvRoutes               = require('./routes/cv.routes');
 const applicationsRoutes     = require('./routes/applications.routes');
@@ -45,7 +46,9 @@ const PORT = process.env.PORT || 3000;
 // Vérifications variables d'environnement
 if (!process.env.JWT_SECRET)          console.warn('  ⚠ JWT_SECRET non défini dans .env');
 if (!process.env.OPENAI_API_KEY)      console.warn('  ⚠ OPENAI_API_KEY non défini — IA désactivée');
-if (!process.env.STRIPE_SECRET_KEY)   console.warn('  ⚠ STRIPE_SECRET_KEY non défini — Stripe désactivé');
+if (!process.env.LS_API_KEY)          console.warn('  ⚠ LS_API_KEY non défini — Lemon Squeezy désactivé');
+if (!process.env.LS_STORE_ID)         console.warn('  ⚠ LS_STORE_ID non défini — Lemon Squeezy désactivé');
+if (!process.env.LS_WEBHOOK_SECRET)   console.warn('  ⚠ LS_WEBHOOK_SECRET non défini — webhooks LS non vérifiés');
 if (!process.env.SUPPORT_EMAIL)       console.warn('  ⚠ SUPPORT_EMAIL non défini — utilise FROM_EMAIL');
 
 mongoose.connect(process.env.MONGODB_URI)
@@ -125,8 +128,9 @@ app.use(checkOrigin);
 // Cookie parser — pour l'état CSRF de Google OAuth
 app.use(cookieParser());
 
-// Webhook Stripe — raw body AVANT express.json (ordre critique)
-app.use('/paddle/webhook', express.raw({ type: 'application/json' }));
+// Webhooks — raw body AVANT express.json (ordre critique pour vérif signature)
+app.use('/paddle/webhook',       express.raw({ type: 'application/json' }));
+app.use('/lemonsqueezy/webhook', express.raw({ type: 'application/json' }));
 
 // Body parser — 10mb pour les photos base64
 app.use(express.json({ limit: '10mb' }));
@@ -150,10 +154,11 @@ app.use(express.static(path.join(__dirname, '..')));  // sert les fichiers HTML/
 /* ══════════════════════════════════════════════════════════════
    ROUTES AUTH
 ══════════════════════════════════════════════════════════════ */
-app.use('/auth', authRoutes);
-app.use('/ai',     aiRoutes);
-app.use('/paddle',  paddleRoutes);
-app.use('/support', supportRoutes);
+app.use('/auth',          authRoutes);
+app.use('/ai',            aiRoutes);
+app.use('/paddle',        paddleRoutes);
+app.use('/lemonsqueezy',  lsRoutes);
+app.use('/support',       supportRoutes);
 app.use('/cv',           cvRoutes);
 app.use('/applications', applicationsRoutes);
 app.use('/notifications', notifRouter);
@@ -347,10 +352,10 @@ app.listen(PORT, () => {
   → POST /auth/reset        — Réinitialisation MDP
   → GET  /auth/me           — Profil (protégée)
   → POST /auth/refresh      — Renouveler token
-  → POST /stripe/checkout   — Créer session paiement
-  → POST /stripe/webhook    — Événements Stripe
-  → GET  /stripe/portal     — Portail gestion abonnement
-  → GET  /stripe/status     — Statut plan utilisateur
+  → POST /lemonsqueezy/checkout — Créer session paiement LS
+  → POST /lemonsqueezy/webhook  — Événements Lemon Squeezy
+  → GET  /lemonsqueezy/portal   — Portail gestion abonnement LS
+  → GET  /lemonsqueezy/status   — Statut plan utilisateur
   → POST /ai/improve        — Amélioration CV par IA
   → POST /ai/cover-letter   — Lettre de motivation IA
   → POST /generate-pdf      — Export PDF

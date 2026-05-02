@@ -72,9 +72,13 @@ const UserSchema = new mongoose.Schema({
   // ── Limite free (1 PDF toutes les 10 min) ─────────────────
   lastPdfAt: { type: Date, default: null },
 
-  // ── Paddle ────────────────────────────────────────────────
+  // ── Paddle (legacy — conservé pour les anciens abonnements) ──
   paddleCustomerId:     { type: String, default: null },
   paddleSubscriptionId: { type: String, default: null },
+
+  // ── Lemon Squeezy ─────────────────────────────────────────
+  lsCustomerId:     { type: String, default: null },
+  lsSubscriptionId: { type: String, default: null },
 
   // ── Compatibilité legacy ───────────────────────────────────
   cvGenerated: { type: Number, default: 0 },
