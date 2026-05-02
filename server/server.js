@@ -312,7 +312,9 @@ app.get('/download-pdf/:token', (req, res) => {
   // One-time use
   pdfStore.delete(req.params.token);
 
-  res.setHeader('Content-Type', 'application/pdf');
+  // application/octet-stream : Safari ne peut pas l'afficher inline
+  // → il affiche le popup natif "Voulez-vous télécharger ?" au lieu du viewer PDF
+  res.setHeader('Content-Type', 'application/octet-stream');
   res.setHeader('Content-Disposition', `attachment; filename="${entry.filename}_CV.pdf"`);
   res.setHeader('Content-Length', entry.buffer.length);
   res.setHeader('Cache-Control', 'no-store');
