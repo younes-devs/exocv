@@ -1,0 +1,51 @@
+# ExoCV
+
+> ExoCV is a free AI-powered CV and resume builder that creates ATS-optimized professional CVs in minutes. Available in French, English and Arabic.
+
+## What ExoCV does
+
+ExoCV uses artificial intelligence (GPT-4o-mini) to help job seekers create professional CVs that pass ATS (Applicant Tracking System) filters used by recruiters. It offers AI scoring, cover letter generation, interview preparation, and cloud storage.
+
+## Key features
+
+- AI CV builder with 10 professional templates
+- ATS score: AI analyzes and scores your CV out of 100 with improvement tips
+- AI cover letter generator tailored to the job offer
+- Interview preparation: 10 personalized AI-generated questions with answer tips
+- Application tracker
+- PDF export (A4 high quality)
+- Multilingual: French, English, Arabic (RTL support)
+- Free plan available (no credit card required)
+
+## Pricing
+
+- Free: 1 CV, 3 templates, PDF export, ATS score
+- Pro ($7/month): unlimited CVs, 10 templates, AI cover letters, cloud sync
+- Max ($12/month): everything in Pro + unlimited AI interview prep, priority support
+
+## Main pages
+
+- [Homepage](https://exocv.com/): CV builder landing page
+- [AI CV Builder App](https://exocv.com/app): The main application
+- [Pricing](https://exocv.com/pricing.html): Plans and pricing details
+- [Interview Prep](https://exocv.com/interview-prep.html): AI interview preparation tool
+- [About](https://exocv.com/about.html): Company mission and story
+- [Support / FAQ](https://exocv.com/support.html): Help center and frequently asked questions
+- [Legal](https://exocv.com/legal.html): Terms of service and privacy policy
+
+## Who it's for
+
+Job seekers, students, career changers, and professionals in French-speaking countries (France, Morocco, Algeria, Tunisia, Belgium, Canada), English-speaking markets, and Arabic-speaking countries.
+
+## Technology
+
+Web application (vanilla JS frontend), AI powered by GPT-4o-mini, PDF generation, JWT authentication, cloud storage.
+
+## Company
+
+- Website: https://exocv.com
+- Instagram: https://www.instagram.com/exocv.ai
+- TikTok: https://www.tiktok.com/@exocv_company
+- LinkedIn: https://www.linkedin.com/company/exo-cv/
+- Facebook: https://www.facebook.com/share/1JKhrgfYL5/
+- Contact: support@exocv.com
