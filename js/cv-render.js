@@ -833,6 +833,10 @@ function exportPDF() {
     .then(function(response) {
       if (!response.ok) {
         return response.json().then(function(err) {
+          // Cooldown PDF : encoder remainSec dans le message pour le catch
+          if (err.cooldown && err.remainSec) {
+            throw new Error('COOLDOWN:' + err.remainSec);
+          }
           throw new Error(err.error || t('msgServerError'));
         });
       }
@@ -873,8 +877,15 @@ function exportPDF() {
       if (err.message.includes('fetch') || err.message.includes('Failed') || err.message.includes('NetworkError')) {
         showToast(t('msgPdfServerDown'), 'err', 5000);
         exportPDFFallback(cvEl, name, scaler, btnCta, btnTb);
-      } else if (err.message.toLowerCase().includes('attendez') || err.message.toLowerCase().includes('cooldown') || err.message.includes('10 min')) {
-        showToast('⏱ ' + err.message + ' — ' + t('aiUpgrade'), 'err', 6000);
+      } else if (err.message.startsWith('COOLDOWN:')) {
+        var remainSec = parseInt(err.message.split(':')[1], 10) || 0;
+        var mins = Math.floor(remainSec / 60);
+        var secs = remainSec % 60;
+        var timeStr = mins > 0
+          ? mins + ' min' + (secs > 0 ? ' ' + secs + ' s' : '')
+          : remainSec + ' s';
+        var cooldownMsg = (t('msgPdfCooldown') || '⏱ Attendez encore {s}.').replace('{s}', timeStr);
+        showToast(cooldownMsg, 'err', 6000);
         if (btnCta) btnCta.disabled = false;
         if (btnTb)  btnTb.disabled  = false;
       } else {
