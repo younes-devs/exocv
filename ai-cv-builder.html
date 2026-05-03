@@ -1414,10 +1414,17 @@ function showScoreResult(d) {
 
   var _t = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k,fb){return fb||k;};
 
-  // Sécurité : si d.score est invalide, afficher quand même avec 0
-  var score = (typeof d.score === 'number' && isFinite(d.score))
-    ? Math.min(100, Math.max(0, Math.round(d.score)))
-    : 0;
+  // Lire le score — supporte number, string, ou calcul depuis breakdown
+  var score = 0;
+  var _raw = parseFloat(d.score);
+  if (!isNaN(_raw) && isFinite(_raw) && _raw >= 0) {
+    score = Math.min(100, Math.max(0, Math.round(_raw)));
+  } else {
+    // Calculer la moyenne depuis breakdown si d.score absent/invalide
+    var _brk = d.breakdown || {};
+    var _vals = Object.keys(_brk).map(function(k){ return parseFloat(_brk[k].score) || 0; });
+    if (_vals.length) score = Math.min(100, Math.round(_vals.reduce(function(a,b){return a+b;},0) / _vals.length));
+  }
 
   var circ  = 2 * Math.PI * 50;
   var arc   = document.getElementById('scoreGaugeArc');
