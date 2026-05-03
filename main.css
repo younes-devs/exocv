@@ -801,10 +801,11 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
    TEMPLATE PICKER
 ═══════════════════════════════════════ */
 .template-picker { display: flex; gap: .85rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.step-header-6 { display: flex; align-items: flex-end; justify-content: space-between; }
 .scroll-preview-hint {
-  display: flex; align-items: center; justify-content: flex-end; gap: .45rem;
-  margin-bottom: 1.4rem;
-  font-size: .78rem; font-weight: 600; color: #a78bfa;
+  display: flex; align-items: center; gap: .5rem;
+  margin-bottom: .35rem;
+  font-size: .88rem; font-weight: 600; color: #a78bfa;
   letter-spacing: .02em;
   animation: hint-fade-in .6s ease both;
 }
