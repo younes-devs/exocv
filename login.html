@@ -769,12 +769,12 @@
       <span data-i18n="auth.left.tag">Gratuit pour commencer</span>
     </div>
 
-    <h1 class="left-title">
+    <h1 class="left-title" data-i18n-html="auth.left.title">
       Votre carrière mérite<br/>
       un CV qui <em>performe</em>
     </h1>
 
-    <p class="left-sub">
+    <p class="left-sub" data-i18n="auth.left.sub">
       Rejoignez ExoCV et créez un CV optimisé ATS en quelques minutes.
       Premier CV avec amélioration IA offert.
     </p>
@@ -787,10 +787,7 @@
             <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
         </div>
-        <span>
-          <strong style="color:var(--text)">ATS optimisé</strong>
-          — passe les filtres automatiques
-        </span>
+        <span data-i18n-html="auth.perk1"><strong>ATS optimisé</strong> — passe les filtres automatiques</span>
       </div>
 
       <div class="left-perk">
@@ -799,10 +796,7 @@
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
         </div>
-        <span>
-          <strong style="color:var(--text)">IA GPT-4o</strong>
-          — améliore votre CV pour chaque offre
-        </span>
+        <span data-i18n-html="auth.perk2"><strong>IA GPT-4o</strong> — améliore votre CV pour chaque offre</span>
       </div>
 
       <div class="left-perk">
@@ -811,10 +805,7 @@
             <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
           </svg>
         </div>
-        <span>
-          <strong style="color:var(--text)">Sync cloud</strong>
-          — vos CV sur tous vos appareils
-        </span>
+        <span data-i18n-html="auth.perk3"><strong>Sync cloud</strong> — vos CV sur tous vos appareils</span>
       </div>
 
       <div class="left-perk">
@@ -825,19 +816,16 @@
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
         </div>
-        <span>
-          <strong style="color:var(--text)">PDF haute qualité</strong>
-          — 6 templates professionnels
-        </span>
+        <span data-i18n-html="auth.perk4"><strong>PDF haute qualité</strong> — 6 templates professionnels</span>
       </div>
 
     </div>
   </div>
 
   <div class="left-bottom">
-    Connexion sécurisée SSL ·
-    <a href="legal.html">CGU</a> ·
-    <a href="legal.html#privacy">Confidentialité</a>
+    <span data-i18n="auth.ssl">Connexion sécurisée SSL</span> ·
+    <a href="legal.html" data-i18n="footer.link.tos">CGU</a> ·
+    <a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a>
   </div>
 </div>
 
@@ -845,7 +833,7 @@
 <div class="right">
 
   <div class="right-header">
-    <span class="right-header-title" id="rightHeaderTitle">Connexion</span>
+    <span class="right-header-title" id="rightHeaderTitle" data-i18n="auth.title.login">Connexion</span>
     <div style="display:flex;align-items:center;gap:10px">
       <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Mode clair" aria-label="Mode clair">
         <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -862,7 +850,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="15 18 9 12 15 6"/>
         </svg>
-        Retour au générateur
+        <span data-i18n="auth.back.builder">Retour au générateur</span>
       </a>
     </div>
   </div>
@@ -879,18 +867,18 @@
       </div>
       <h2 data-i18n="auth.verify.title">Vérifiez votre email</h2>
       <p>
-        Un lien de confirmation a été envoyé à<br/>
+        <span data-i18n="auth.verify.sent">Un lien de confirmation a été envoyé à</span><br/>
         <span class="verify-email-hl" id="verifyEmailDisplay"></span>
       </p>
-      <p style="font-size:.75rem; margin-bottom:20px; color:rgba(136,146,176,.6)">
+      <p style="font-size:.75rem; margin-bottom:20px; color:rgba(136,146,176,.6)" data-i18n="auth.verify.spam">
         Vérifiez vos spams si vous ne le trouvez pas.
       </p>
-      <button class="btn-resend" id="btnResend" onclick="resendVerification()">
+      <button class="btn-resend" id="btnResend" onclick="resendVerification()" data-i18n="auth.resend">
         Renvoyer l'email
       </button>
       <div style="margin-top:16px">
         <a href="#" onclick="switchTab('login'); return false;"
-           style="font-size:.78rem; color:var(--muted); text-decoration:none;">
+           style="font-size:.78rem; color:var(--muted); text-decoration:none;" data-i18n="auth.back.login">
           ← Retour à la connexion
         </a>
       </div>
@@ -949,7 +937,7 @@
 
       <label class="form-check">
         <input type="checkbox" id="stayLogged" checked/>
-        <span>Rester connecté <strong>30 jours</strong> — sinon 24h</span>
+        <span data-i18n-html="auth.stay30">Rester connecté <strong>30 jours</strong> — sinon 24h</span>
       </label>
 
       <button type="submit" class="btn-auth" id="btnLogin">
@@ -957,7 +945,7 @@
         <span class="btn-text" data-i18n="auth.btn.login">Se connecter</span>
       </button>
 
-      <div class="divider">ou</div>
+      <div class="divider" data-i18n="auth.or">ou</div>
 
       <a class="btn-google" id="btnGoogleLogin" href="#">
         <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -985,7 +973,7 @@
       <div class="auth-alert" id="registerAlert"></div>
 
       <div class="form-group">
-        <label class="form-label" for="regEmail">Adresse email</label>
+        <label class="form-label" for="regEmail" data-i18n="auth.label.email">Adresse email</label>
         <input
           class="form-input"
           type="email"
@@ -997,13 +985,14 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="regPwd">Mot de passe</label>
+        <label class="form-label" for="regPwd" data-i18n="auth.label.password">Mot de passe</label>
         <div class="input-wrap">
           <input
             class="form-input"
             type="password"
             id="regPwd"
             placeholder="8 caractères minimum"
+            data-i18n-placeholder="auth.pwd.min8"
             autocomplete="new-password"
             required
             oninput="checkPwdStrength(this.value)"
@@ -1047,10 +1036,7 @@
 
       <label class="form-check">
         <input type="checkbox" id="regTerms" required/>
-        <span>
-          J'accepte les <a href="legal.html">CGU</a> et la
-          <a href="legal.html#privacy">politique de confidentialité</a>
-        </span>
+        <span data-i18n-html="auth.tos.full">J'accepte les <a href="legal.html">CGU</a> et la <a href="legal.html#privacy">politique de confidentialité</a></span>
       </label>
 
       <button type="submit" class="btn-auth" id="btnRegister">
@@ -1058,7 +1044,7 @@
         <span class="btn-text" data-i18n="auth.btn.register">Créer mon compte gratuit</span>
       </button>
 
-      <div class="divider">ou</div>
+      <div class="divider" data-i18n="auth.or">ou</div>
 
       <a class="btn-google" id="btnGoogleRegister" href="#">
         <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
@@ -1141,11 +1127,11 @@
             history.replaceState(null, '', window.location.pathname + window.location.search.replace(/[?&]google_ok=1/, '').replace(/[?&]return=[^&]+/, '') || window.location.pathname);
             window.location.href = decodeURIComponent(returnParam);
           } else {
-            showAlert('loginAlert', 'Erreur d\'authentification Google. Réessayez.', 'error');
+            showAlert('loginAlert', 'err', t('auth.error.google'));
           }
         })
         .catch(function() {
-          showAlert('loginAlert', 'Erreur réseau. Réessayez.', 'error');
+          showAlert('loginAlert', 'err', t('auth.error.network'));
         });
         return; // Ne pas continuer init pendant la vérification
       }
@@ -1155,12 +1141,12 @@
     var googleError = params.get('error');
     if (googleError) {
       var msgs = {
-        google_denied:   'Connexion Google annulée.',
-        google_state:    'Session expirée. Réessayez.',
-        google_no_email: 'Impossible de récupérer votre email Google.',
-        google_failed:   'Erreur lors de la connexion Google. Réessayez.'
+        google_denied:   t('auth.google.denied'),
+        google_state:    t('auth.google.state'),
+        google_no_email: t('auth.google.noemail'),
+        google_failed:   t('auth.google.failed')
       };
-      showAlert('loginAlert', msgs[googleError] || 'Erreur Google OAuth.', 'error');
+      showAlert('loginAlert', msgs[googleError] || t('auth.error.google'), 'error');
     }
 
     // Afficher le lien dashboard si déjà connecté (non vérifié)
@@ -1190,8 +1176,8 @@
 
     // Mettre à jour le titre de l'en-tête
     document.getElementById('rightHeaderTitle').textContent = isLogin
-      ? 'Connexion'
-      : 'Créer un compte';
+      ? t('auth.title.login')
+      : t('auth.title.register');
 
     clearAlerts();
   }
@@ -1235,7 +1221,7 @@
     if (/[0-9]/.test(value) || /[^A-Za-z0-9]/.test(value)) score++;
 
     var classes = ['', 'weak', 'medium', 'strong'];
-    var labels  = ['', 'Faible', 'Moyen', 'Fort'];
+    var labels  = ['', t('auth.strength.weak'), t('auth.strength.medium'), t('auth.strength.strong')];
     var colors  = ['', '#e05c5c', '#e8a84b', '#5cb85c'];
 
     bar1.className = 'pwd-bar' + (score >= 1 ? ' ' + classes[score] : '');
@@ -1311,7 +1297,7 @@
 
       // Erreur d'authentification
       if (data.error || !data.token) {
-        showAlert('loginAlert', 'err', data.error || 'Identifiants incorrects.');
+        showAlert('loginAlert', 'err', data.error || t('auth.error.credentials'));
         return;
       }
 
@@ -1327,13 +1313,13 @@
 
       // Connexion réussie
       Auth.saveSession(data.token, data.user);
-      showToast('✓ Connexion réussie !', 'ok');
+      showToast(t('auth.toast.login'), 'ok');
       setTimeout(function() {
         window.location.href = Auth.getReturnUrl();
       }, 700);
 
     } catch (err) {
-      showAlert('loginAlert', 'err', 'Impossible de joindre le serveur. Vérifiez votre connexion.');
+      showAlert('loginAlert', 'err', t('auth.error.server'));
     } finally {
       setLoading('btnLogin', false);
     }
@@ -1352,11 +1338,11 @@
 
     // Validation côté client
     if (password !== confirm) {
-      showAlert('registerAlert', 'err', 'Les mots de passe ne correspondent pas.');
+      showAlert('registerAlert', 'err', t('auth.error.pwd.match'));
       return;
     }
     if (password.length < 8) {
-      showAlert('registerAlert', 'err', 'Le mot de passe doit faire au moins 8 caractères.');
+      showAlert('registerAlert', 'err', t('auth.error.pwd.short'));
       return;
     }
 
@@ -1378,7 +1364,7 @@
       document.getElementById('verifyState').classList.add('visible');
 
     } catch (err) {
-      showAlert('registerAlert', 'err', 'Impossible de joindre le serveur. Vérifiez votre connexion.');
+      showAlert('registerAlert', 'err', t('auth.error.server'));
     } finally {
       setLoading('btnRegister', false);
     }
@@ -1393,15 +1379,15 @@
 
       if (data.token && data.user) {
         Auth.saveSession(data.token, data.user);
-        showToast('✓ Email vérifié ! Bienvenue sur ExoCV.', 'ok');
+        showToast(t('auth.toast.verified'), 'ok');
         setTimeout(function() {
           window.location.href = Auth.getReturnUrl();
         }, 900);
       } else {
-        showAlert('loginAlert', 'err', data.error || 'Lien invalide ou expiré.');
+        showAlert('loginAlert', 'err', data.error || t('auth.error.verify'));
       }
     } catch (err) {
-      showAlert('loginAlert', 'err', 'Erreur lors de la vérification.');
+      showAlert('loginAlert', 'err', t('auth.error.verify.fail'));
     }
   }
 
@@ -1413,35 +1399,35 @@
 
     var btn = document.getElementById('btnResend');
     btn.disabled    = true;
-    btn.textContent = 'Envoi en cours...';
+    btn.textContent = t('auth.sending');
 
     try {
       var data = await Auth.resendVerification(pendingEmail);
 
       if (data.ok) {
-        showToast('✓ Email renvoyé !', 'ok');
+        showToast('✓ ' + t('auth.resend') + ' !', 'ok');
 
         // Cooldown de 60 secondes avant de pouvoir renvoyer
         var seconds  = 60;
         var interval = setInterval(function() {
           seconds--;
-          btn.textContent = 'Renvoyer dans ' + seconds + 's';
+          btn.textContent = t('auth.resend.countdown').replace('{s}', seconds);
           if (seconds <= 0) {
             clearInterval(interval);
             btn.disabled    = false;
-            btn.textContent = "Renvoyer l'email";
+            btn.textContent = t('auth.resend');
           }
         }, 1000);
 
       } else {
-        showToast(data.error || 'Erreur lors du renvoi.', 'err');
+        showToast(data.error || t('auth.error.resend'), 'err');
         btn.disabled    = false;
-        btn.textContent = "Renvoyer l'email";
+        btn.textContent = t('auth.resend');
       }
     } catch (err) {
-      showToast('Erreur réseau.', 'err');
+      showToast(t('auth.error.network'), 'err');
       btn.disabled    = false;
-      btn.textContent = "Renvoyer l'email";
+      btn.textContent = t('auth.resend');
     }
   }
 </script>
@@ -1494,7 +1480,7 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
         <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
         <span>Exo<b>CV</b></span>
       </a>
-      <p class="footer-tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
+      <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
       <div class="footer-social">
         <a href="https://www.tiktok.com/@exocv_company" class="social-btn tiktok" target="_blank" rel="noopener" title="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.82a4.85 4.85 0 01-1.07-.13z"/></svg></a>
         <a href="https://www.instagram.com/exocv.ai" class="social-btn instagram" target="_blank" rel="noopener" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg></a>
@@ -1504,42 +1490,42 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
     </div>
     <div class="footer-cols">
       <div class="footer-col">
-        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">Produit<svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.product">Produit</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
         <ul class="footer-col-links">
-          <li><a href="ai-cv-builder.html">Créer un CV</a></li>
-          <li><a href="ai-cv-builder.html">Score CV IA</a></li>
-          <li><a href="ai-cv-builder.html">Lettre de motivation</a></li>
-          <li><a href="interview-prep.html">Préparer mon entretien</a></li>
-          <li><a href="interview-prep.html">Suivi des candidatures</a></li>
-          <li><a href="dashboard.html">Mon tableau de bord</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.create">Créer un CV</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.score">Score CV IA</a></li>
+          <li><a href="cover-letter.html" data-i18n="footer.link.cover">Lettre de motivation</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.tracker">Suivi des candidatures</a></li>
+          <li><a href="dashboard.html" data-i18n="footer.link.dashboard">Mon tableau de bord</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">Abonnement<svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.pricing">Abonnement</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
         <ul class="footer-col-links">
-          <li><a href="pricing.html">Gratuit</a></li>
-          <li><a href="pricing.html">Crédit IA — $2</a></li>
-          <li><a href="pricing.html">Pro — $7/mois</a></li>
-          <li><a href="pricing.html">Max — $12/mois</a></li>
-          <li><a href="pricing.html">Comparer les plans</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.free">Gratuit</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.credit">Crédit IA — $2</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.pro">Pro — $7/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.max">Max — $12/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.compare">Comparer les plans</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">Aide<svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.help">Aide</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
         <ul class="footer-col-links">
-          <li><a href="support.html">Support</a></li>
-          <li><a href="legal.html">CGU</a></li>
-          <li><a href="legal.html#privacy">Confidentialité</a></li>
+          <li><a href="support.html" data-i18n="footer.link.support">Support</a></li>
+          <li><a href="legal.html" data-i18n="footer.link.tos">CGU</a></li>
+          <li><a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a></li>
         </ul>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 ExoCV. Tous droits réservés.</span>
+    <span class="footer-copy" data-i18n="footer.copy">© 2026 ExoCV. Tous droits réservés.</span>
     <div class="footer-bottom-links">
-      <a href="legal.html#privacy">Confidentialité</a>
+      <a href="legal.html#privacy" data-i18n="footer.link.privacy">Confidentialité</a>
       <span>·</span>
-      <a href="legal.html">CGU</a>
+      <a href="legal.html" data-i18n="footer.link.tos">CGU</a>
     </div>
   </div>
 </footer>
