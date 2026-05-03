@@ -34,6 +34,14 @@ ExoCV uses artificial intelligence (GPT-4o-mini) to help job seekers create prof
 - [Support / FAQ](https://exocv.com/support.html): Help center and frequently asked questions
 - [Legal](https://exocv.com/legal.html): Terms of service and privacy policy
 
+## SEO guides & resources
+
+- [Guide CV professionnel 2026](https://exocv.com/guide-cv-professionnel.html): Complete guide on how to write a professional CV — 6 essential sections, format, photo, length
+- [CV ATS pour recruteurs](https://exocv.com/cv-ats-recruteurs.html): How to write an ATS-optimized CV that passes recruiter filters — keywords, format, layout
+- [Erreurs CV à éviter](https://exocv.com/erreurs-cv.html): 10 common CV mistakes that cost interviews and how to fix them
+- [Score CV IA](https://exocv.com/score-cv-ia.html): How AI scores a CV — ATS analysis, keyword density, structure evaluation
+- [Modèles CV gratuits](https://exocv.com/modeles-cv-gratuits.html): Free professional CV templates optimized for ATS and recruiter readability
+
 ## Who it's for
 
 Job seekers, students, career changers, and professionals in French-speaking countries (France, Morocco, Algeria, Tunisia, Belgium, Canada), English-speaking markets, and Arabic-speaking countries.

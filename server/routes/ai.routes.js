@@ -531,6 +531,26 @@ ${cvText}`;
   }
 });
 
+/* ── Détection de langue robuste pour l'entretien ── */
+function detectInterviewLang(title, description) {
+  const sample = (title + ' ' + (description || '')).trim();
+
+  // 1. Arabe — priorité absolue si caractères arabes présents
+  if (/[؀-ۿݐ-ݿ]{4,}/.test(sample)) return 'Arabic';
+
+  // 2. Score FR vs EN sur listes larges
+  const FR_WORDS = /\b(je|nous|vous|avec|dans|pour|est|sont|des|les|une|que|qui|par|sur|au|du|ce|cette|il|elle|mon|mes|ses|leur|notre|votre|mais|aussi|donc|alors|quand|comme|très|bien|plus|tout|tous|avoir|être|faire|poste|entreprise|expérience|développeur|responsable|chef|ingénieur|stage|candidat|recrutement|emploi|travail|équipe|projet|mission|compétences|formation|diplôme|secteur|domaine|réussir|gérer|assurer|piloter|garantir|mettre|place|connaissance|maîtrise|bonne|niveau|ainsi|leur|lors|selon|afin|notamment|permettre|plusieurs|contribuer|participer)\b/gi;
+  const EN_WORDS = /\b(the|and|with|for|was|were|have|been|this|that|from|their|our|you|by|at|engineer|developer|manager|lead|senior|junior|specialist|analyst|team|project|experience|skills|work|company|role|position|responsible|ensure|manage|build|design|develop|deliver|collaborate|implement|support|achieve|improve|drive|strong|ability|knowledge|proficiency|background|proven|seeking|looking|opportunity|join|growth|environment|communicate|coordinate|stakeholder|deadline|agile|scrum|cross-functional)\b/gi;
+
+  const frScore = (sample.match(FR_WORDS) || []).length;
+  const enScore = (sample.match(EN_WORDS) || []).length;
+
+  // 3. Trancher avec marge (défaut → French, audience principale)
+  if (enScore > frScore * 1.5) return 'English';
+  if (frScore > enScore * 0.8) return 'French';
+  return 'French'; // défaut
+}
+
 /* ══════════════════════════════════════════════════════════════
    POST /ai/interview
    Réservé au plan Max
@@ -579,29 +599,56 @@ router.post('/interview', aiLimiter, verifyToken, requireVerified, requirePlan([
     const safeCompany = sanitizeForPrompt(company, 200);
     const safeDesc    = sanitizeForPrompt(description, 3000);
 
-    // Détection langue depuis le titre/offre
-    const detectSample = safeTitle + ' ' + safeDesc;
-    const arHits = /[؀-ۿ]{3,}/.test(detectSample);
-    const frHits = (detectSample.match(/\b(poste|entreprise|expérience|développeur|responsable|chef|ingénieur|stage)\b/gi) || []).length;
-    const enHits = (detectSample.match(/\b(engineer|developer|manager|lead|senior|junior|specialist|analyst)\b/gi) || []).length;
-    const interviewLang = arHits ? 'Arabic' : (frHits > enHits ? 'French' : 'English');
+    // ── Détection langue robuste depuis le titre + description ──
+    const interviewLang = detectInterviewLang(safeTitle, safeDesc);
 
-    const systemPrompt = `You are an expert HR coach and senior interviewer.
-LANGUAGE RULE: All questions AND answers MUST be written in ${interviewLang}. No exceptions.
-Generate exactly 10 interview questions for the given position.
-Mix: 4 behavioral, 3 technical/role-specific, 2 situational, 1 motivation/culture fit.
-For each question, provide a model answer (3-5 sentences, structured, impactful).
-Respond ONLY with valid JSON.`;
+    // ── Résumé des compétences clés extraites de l'offre ──
+    const hasDesc = safeDesc && safeDesc.trim().length > 30;
 
-    const userPrompt = `Position: "${safeTitle}"${safeCompany ? ` at ${safeCompany}` : ''}
-${safeDesc ? `\nJob description:\n${safeDesc}\n` : ''}
-Return this JSON:
-{"questions":[{"q":"<question>","a":"<detailed model answer 3-5 sentences>","type":"behavioral|technical|situational|motivation"}]}`;
+    const systemPrompt = `You are a world-class HR director and senior interviewer with 20+ years hiring for top companies across tech, finance, consulting, and beyond.
+
+═══ LANGUAGE RULE — ABSOLUTE PRIORITY ═══
+Every single word — questions, answers, tips — MUST be written in ${interviewLang}.
+This rule overrides everything. Even if the CV or job description is in another language, you MUST respond entirely in ${interviewLang}.
+
+═══ YOUR MISSION ═══
+Generate exactly 10 highly targeted, realistic interview questions for the given position.
+These must feel like questions from a real, experienced interviewer — not generic templates.
+
+═══ QUESTION MIX (strict) ═══
+• 3 behavioral questions   — "Tell me about a time when…" / STAR-method prompts
+• 3 technical/role-specific — directly tied to skills and responsibilities in the job description
+• 2 situational questions   — "What would you do if…" / problem-solving scenarios
+• 1 motivation question     — why this role, this company, this career path
+• 1 difficult/stress question — handling failure, conflict, or pressure
+
+═══ ANSWER QUALITY STANDARDS ═══
+Each model answer must be:
+• 4-6 sentences, structured and natural
+• For behavioral: use implicit STAR structure (Situation → Task → Action → Result)
+• For technical: demonstrate real expertise, mention relevant tools/methods
+• For situational: show clear decision-making process and priorities
+• For motivation: authentic, specific to the role — not generic
+• Include concrete examples, numbers, or outcomes wherever possible
+• Sound like a confident, experienced professional — not a textbook
+
+═══ OUTPUT RULES ═══
+• Respond ONLY with valid JSON — no markdown, no text outside JSON
+• Exactly 10 questions — no more, no less
+• type field must be exactly one of: behavioral | technical | situational | motivation | stress`;
+
+    const userPrompt = `POSITION: "${safeTitle}"${safeCompany ? ` at "${safeCompany}"` : ''}
+${hasDesc ? `\nJOB DESCRIPTION:\n${safeDesc.slice(0, 2800)}\n` : '\n(No job description provided — generate questions relevant to the role title and industry.)\n'}
+Generate 10 interview questions tailored specifically to this role.
+${hasDesc ? 'Use the job description to make questions highly specific — reference required skills, responsibilities, and context from the offer.' : ''}
+
+Return EXACTLY this JSON structure:
+{"questions":[{"q":"<interview question in ${interviewLang}>","a":"<model answer 4-6 sentences in ${interviewLang}>","type":"behavioral|technical|situational|motivation|stress"}]}`;
 
     const raw = await callAI(
       [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
-      3500,
-      { temperature: 0.5 }
+      4000,
+      { temperature: 0.55, timeout: 55_000 }
     );
 
     let result;
@@ -618,8 +665,20 @@ Return this JSON:
       }
     }
 
-    if (!result.questions || !Array.isArray(result.questions)) {
+    if (!result.questions || !Array.isArray(result.questions) || result.questions.length === 0) {
       return res.status(500).json({ error: 'Format de réponse IA invalide.' });
+    }
+
+    // Normaliser les types pour rétrocompatibilité frontend
+    const TYPE_MAP = { motivation: 'motivation', behavioral: 'behavioral', technical: 'technical', situational: 'situational', stress: 'situational' };
+    result.questions = result.questions.slice(0, 10).map(q => ({
+      q:    (q.q || '').trim(),
+      a:    (q.a || '').trim(),
+      type: TYPE_MAP[(q.type || '').toLowerCase()] || 'technical'
+    })).filter(q => q.q && q.a);
+
+    if (result.questions.length === 0) {
+      return res.status(500).json({ error: 'Réponse IA vide. Réessayez.' });
     }
 
     user.lastInterviewAt    = now;
@@ -637,7 +696,7 @@ Return this JSON:
     await user.save({ validateBeforeSave: false });
 
     const session = user.interviewSessions[0];
-    console.log(`  ✓ IA interview : ${req.user.email} (${result.questions.length} questions, lang: ${interviewLang})`);
+    console.log(`  ✓ IA interview : ${req.user.email} (${result.questions.length} questions, lang: ${interviewLang}, hasDesc: ${hasDesc})`);
     return res.json({ ok: true, questions: result.questions, sessionId: session._id, interviewUsedToday: user.interviewUsedToday, itvDayLimit: ITV_DAY_LIMIT });
 
   } catch (err) {

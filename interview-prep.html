@@ -1172,12 +1172,24 @@ async function generate() {
 }
 
 function buildQsHtml(qs) {
-  var tMap = { technique: 'Technique', comportemental: 'Comportemental', experience: 'Expérience' };
+  var _t = (window.ExoCVI18n && window.ExoCVI18n.t) ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){ return k; };
+  // Support new API types (behavioral/technical/situational/motivation) + legacy FR types
+  var tMap = {
+    behavioral:     _t('itv.type.behavioral'),
+    technical:      _t('itv.type.technical'),
+    situational:    _t('itv.type.situational'),
+    motivation:     _t('itv.type.motivation'),
+    // legacy fallbacks
+    technique:      _t('itv.type.technical'),
+    comportemental: _t('itv.type.behavioral'),
+    experience:     _t('itv.type.behavioral')
+  };
   return qs.map(function(q, i) {
-    var t = (q.type || 'technique').toLowerCase();
+    var t = (q.type || 'technical').toLowerCase();
+    var num = (i + 1) < 10 ? '0' + (i + 1) : '' + (i + 1);
     return '<div class="qc" data-t="' + esc(t) + '" data-i="' + i + '">' +
       '<div class="qc-strip"></div>' +
-      '<div class="qc-top"><div class="qc-num">0' + (i+1) + '</div><div class="qc-badge">' + esc(tMap[t] || t) + '</div></div>' +
+      '<div class="qc-top"><div class="qc-num">' + num + '</div><div class="qc-badge">' + esc(tMap[t] || t) + '</div></div>' +
       '<div class="qc-q">' + esc(q.q || '') + '</div>' +
       '<div class="qc-toggle">' +
         '<span class="qc-toggle-lbl">' +
