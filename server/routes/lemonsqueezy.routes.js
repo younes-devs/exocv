@@ -30,6 +30,29 @@ const VARIANT_MAP = {
   LS_VARIANT_MAX_ANNUAL:  () => process.env.LS_VARIANT_MAX_ANNUAL,
 };
 
+/* Buy links permanents (Apple Pay garanti) — optionnels, fallback sur API checkout */
+const BUY_LINK_MAP = {
+  LS_VARIANT_AI_CREDIT:   () => process.env.LS_BUY_LINK_AI_CREDIT,
+  LS_VARIANT_PRO_MONTHLY: () => process.env.LS_BUY_LINK_PRO_MONTHLY,
+  LS_VARIANT_PRO_ANNUAL:  () => process.env.LS_BUY_LINK_PRO_ANNUAL,
+  LS_VARIANT_MAX_MONTHLY: () => process.env.LS_BUY_LINK_MAX_MONTHLY,
+  LS_VARIANT_MAX_ANNUAL:  () => process.env.LS_BUY_LINK_MAX_ANNUAL,
+};
+
+function resolveBuyLink(key, email, userId, priceKey, successUrl) {
+  const fn = BUY_LINK_MAP[key];
+  const base = fn ? fn() : null;
+  if (!base) return null;
+  try {
+    const url = new URL(base);
+    if (email)      url.searchParams.set('checkout[email]',             email);
+    if (userId)     url.searchParams.set('checkout[custom][user_id]',   userId);
+    if (priceKey)   url.searchParams.set('checkout[custom][price_key]', priceKey);
+    if (successUrl) url.searchParams.set('checkout[redirect_url]',      successUrl);
+    return url.toString();
+  } catch { return null; }
+}
+
 const VALID_PLANS = ['free', 'pro', 'max'];
 
 function resolveVariantId(key) {
@@ -117,13 +140,20 @@ router.post('/checkout', verifyToken, async (req, res) => {
       ? cancelUrl
       : `${process.env.FRONTEND_URL || ''}/pricing.html`;
 
+    // ── Priorité 1 : buy link permanent (Apple Pay garanti sur Safari/iPhone) ──
+    const buyLinkUrl = resolveBuyLink(priceId, user.email, user._id.toString(), priceId, safeSuccess);
+    if (buyLinkUrl) {
+      console.log(`  ✓ LS buy link pour ${user.email} (${priceId}) [Apple Pay compatible]`);
+      return res.json({ ok: true, url: buyLinkUrl });
+    }
+
+    // ── Fallback : checkout session via API ───────────────────────────────────
     const payload = {
       data: {
         type: 'checkouts',
         attributes: {
           checkout_options: {
             embed:        false,
-            media:        false,
             logo:         true,
             button_color: '#c8922a',
           },
@@ -167,7 +197,7 @@ router.post('/checkout', verifyToken, async (req, res) => {
       return res.status(500).json({ error: 'URL de paiement introuvable.' });
     }
 
-    console.log(`  ✓ LS checkout créé pour ${user.email} (${priceId})`);
+    console.log(`  ✓ LS checkout créé pour ${user.email} (${priceId}) [session API]`);
     return res.json({ ok: true, url: checkoutUrl });
 
   } catch (err) {
