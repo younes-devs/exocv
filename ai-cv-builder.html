@@ -522,55 +522,6 @@
       <!-- ══ LOCK SCREEN ══ -->
       <div id="step6Lock" style="display:none">
         <div class="lock-screen">
-          <!-- Animated lock icon -->
-          <div class="lock-visual">
-            <div class="lock-rings">
-              <div class="lock-ring r1"></div>
-              <div class="lock-ring r2"></div>
-              <div class="lock-ring r3"></div>
-            </div>
-            <div class="lock-icon-wrap">
-              <svg class="lock-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0110 0v4"/>
-              </svg>
-            </div>
-          </div>
-
-          <div class="lock-body">
-            <h2 class="lock-title"><span id="i18n-lockTitle">Votre CV est</span> <em id="i18n-lockTitleEm">prêt</em></h2>
-            <p class="lock-sub" id="i18n-lockSub">Créez un compte gratuit pour débloquer l'aperçu, choisir votre modèle et télécharger votre CV en PDF.</p>
-
-            <div class="lock-perks">
-              <div class="lock-perk">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="i18n-lockPerk1">Aperçu complet du CV</span>
-              </div>
-              <div class="lock-perk">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="i18n-lockPerk2">Export PDF haute qualité</span>
-              </div>
-              <div class="lock-perk">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="i18n-lockPerk3">Premier CV gratuit avec IA</span>
-              </div>
-              <div class="lock-perk">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="i18n-lockPerk4">6 templates ATS professionnels</span>
-              </div>
-            </div>
-
-            <div class="lock-actions">
-              <button class="btn-unlock" onclick="unlockStep6()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                <span id="i18n-lockCta">Débloquer mon CV — C'est gratuit</span>
-              </button>
-              <p class="lock-login-hint">
-                <span id="i18n-lockAlready">Déjà un compte ?</span>
-                <a href="login.html" id="i18n-lockSignin">Se connecter</a>
-              </p>
-            </div>
-          </div>
 
           <!-- Mock blurred CV preview behind -->
           <div class="lock-mock" aria-hidden="true">
@@ -587,6 +538,81 @@
               <div class="lm-line"></div><div class="lm-line short"></div>
             </div>
           </div>
+
+          <!-- Card -->
+          <div class="lock-card">
+
+            <!-- Animated lock icon -->
+            <div class="lock-visual">
+              <div class="lock-rings">
+                <div class="lock-ring r1"></div>
+                <div class="lock-ring r2"></div>
+                <div class="lock-ring r3"></div>
+              </div>
+              <div class="lock-icon-wrap">
+                <svg class="lock-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0110 0v4"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="lock-body">
+              <!-- Badge -->
+              <div class="lock-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span id="i18n-lockBadge">100% Gratuit · Inscription en 30 sec</span>
+              </div>
+
+              <h2 class="lock-title"><span id="i18n-lockTitle">Votre CV est</span> <em id="i18n-lockTitleEm">prêt</em></h2>
+              <p class="lock-sub" id="i18n-lockSub">Créez un compte gratuit pour débloquer l'aperçu, choisir votre modèle et télécharger votre CV en PDF.</p>
+
+              <div class="lock-perks">
+                <div class="lock-perk">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="i18n-lockPerk1">Aperçu complet du CV</span>
+                </div>
+                <div class="lock-perk">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="i18n-lockPerk2">Export PDF haute qualité</span>
+                </div>
+                <div class="lock-perk">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="i18n-lockPerk3">1 amélioration IA offerte</span>
+                </div>
+                <div class="lock-perk">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="i18n-lockPerk4">10 templates ATS professionnels</span>
+                </div>
+                <div class="lock-perk">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="i18n-lockPerk5">Score ATS IA instantané</span>
+                </div>
+                <div class="lock-perk">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span id="i18n-lockPerk6">Lettre de motivation IA</span>
+                </div>
+              </div>
+
+              <div class="lock-actions">
+                <button class="btn-unlock" onclick="unlockStep6()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  <span id="i18n-lockCta">Débloquer mon CV — C'est gratuit</span>
+                </button>
+                <p class="lock-login-hint">
+                  <span id="i18n-lockAlready">Déjà un compte ?</span>
+                  <a href="login.html" id="i18n-lockSignin">Se connecter</a>
+                </p>
+              </div>
+
+              <!-- Social proof -->
+              <div class="lock-trust">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                <span id="i18n-lockTrust">Rejoint par +15 000 professionnels</span>
+              </div>
+            </div>
+
+          </div><!-- /lock-card -->
         </div>
       </div>
 

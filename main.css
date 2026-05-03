@@ -1694,13 +1694,29 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .lock-screen {
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 580px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0;
   z-index: 1;
+}
+
+/* ── Card wrapper ────────────────────────────────────────────── */
+.lock-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: linear-gradient(160deg, var(--ink-3) 0%, var(--ink-2) 100%);
+  border: 1px solid rgba(200,146,42,.22);
+  border-radius: 20px;
+  padding: 36px 40px 32px;
+  box-shadow: 0 8px 48px rgba(0,0,0,.45), 0 0 0 1px rgba(200,146,42,.08) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
 }
 
 /* ── Animated rings ─────────────────────────────────────────── */
@@ -1758,6 +1774,24 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   50%       { transform: translateY(-4px); }
 }
 
+/* ── Badge ───────────────────────────────────────────────────── */
+.lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(200,146,42,.18), rgba(200,146,42,.08));
+  border: 1px solid rgba(200,146,42,.3);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--gold-lt);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.lock-badge svg { color: var(--gold); flex-shrink: 0; }
+
 /* ── Body text ──────────────────────────────────────────────── */
 .lock-body {
   text-align: center;
@@ -1789,19 +1823,23 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 /* ── Perks list ─────────────────────────────────────────────── */
 .lock-perks {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 20px;
-  max-width: 380px;
-  margin: 0 auto 32px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 16px;
+  max-width: 480px;
+  margin: 0 auto 28px;
   text-align: left;
 }
 
 .lock-perk {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: .82rem;
+  gap: 7px;
+  font-size: .8rem;
   color: var(--muted);
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px;
+  padding: 7px 10px;
 }
 .lock-perk svg {
   color: var(--gold);
@@ -1854,15 +1892,28 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   text-decoration: underline;
 }
 
+/* ── Social proof ────────────────────────────────────────────── */
+.lock-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: .75rem;
+  color: var(--muted);
+  opacity: .7;
+}
+.lock-trust svg { flex-shrink: 0; }
+
 /* ── Blurred mock CV behind ─────────────────────────────────── */
 .lock-mock {
   position: absolute;
-  top: -20px;
+  top: -10px;
   left: 50%;
   transform: translateX(-50%);
   width: 340px;
-  z-index: -1;
-  filter: blur(8px) brightness(.35);
+  z-index: 1;
+  filter: blur(10px) brightness(.25);
   pointer-events: none;
   user-select: none;
 }
@@ -1935,13 +1986,14 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 600px) {
-  .lock-perks {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
+  .lock-card  { padding: 28px 20px 24px; }
+  .lock-perks { grid-template-columns: 1fr 1fr; gap: 8px; }
   .lock-title { font-size: 1.6rem; }
   .lock-mock  { display: none; }
   .btn-unlock { width: 100%; justify-content: center; }
+}
+@media (max-width: 400px) {
+  .lock-perks { grid-template-columns: 1fr; }
 }
 
 /* ── JOB DESC FIELD + AI BADGE ──────────────────────────────── */
@@ -2785,8 +2837,23 @@ html[data-theme="light"] .mbn-item.done .mbn-label { color: rgba(15,23,42,.38); 
 html[data-theme="light"] .lock-overlay {
   background: rgba(240,243,250,.88);
 }
+html[data-theme="light"] .lock-card {
+  background: linear-gradient(160deg, #ffffff 0%, #f4f6fc 100%);
+  border-color: rgba(200,146,42,.2);
+  box-shadow: 0 8px 48px rgba(15,23,42,.1), 0 0 0 1px rgba(200,146,42,.06) inset;
+}
 html[data-theme="light"] .lock-title,
 html[data-theme="light"] .lock-sub { color: #0d1117; }
+html[data-theme="light"] .lock-perk {
+  background: rgba(15,23,42,.03);
+  border-color: rgba(15,23,42,.07);
+  color: rgba(15,23,42,.65);
+}
+html[data-theme="light"] .lock-trust { color: rgba(15,23,42,.45); }
+html[data-theme="light"] .lock-badge {
+  background: linear-gradient(135deg, rgba(200,146,42,.12), rgba(200,146,42,.05));
+  border-color: rgba(200,146,42,.25);
+}
 
 /* ── Scrollbar ── */
 html[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(15,23,42,.12); }
