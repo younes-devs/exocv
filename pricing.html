@@ -613,8 +613,9 @@
       box-shadow: 0 8px 24px rgba(0,0,0,.5);
       animation: fadeUp .3s ease;
     }
-    .toast.ok  { background: #1a3a1e; border: 1px solid #2d5a2d; color: #80c880; }
-    .toast.err { background: #3a1a1e; border: 1px solid #5a2d2d; color: #f08080; }
+    .toast.ok   { background: #1a3a1e; border: 1px solid #2d5a2d; color: #80c880; }
+    .toast.err  { background: #3a1a1e; border: 1px solid #5a2d2d; color: #f08080; }
+    .toast.warn { background: #2d2a14; border: 1px solid #5a4d1a; color: #d4a847; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(-5px); }
       to   { opacity: 1; transform: none; }
@@ -706,8 +707,9 @@
     html[data-theme="light"] .faq-item { border-bottom-color: rgba(15,23,42,.08); }
     html[data-theme="light"] .faq-title { color: #0d1117; }
     html[data-theme="light"] .trust-item { color: rgba(15,23,42,.4); }
-    html[data-theme="light"] .toast.ok  { background: #f0faf0; border-color: #b7dfb7; color: #2e7d32; }
-    html[data-theme="light"] .toast.err { background: #fdf0f0; border-color: #dfb7b7; color: #c62828; }
+    html[data-theme="light"] .toast.ok   { background: #f0faf0; border-color: #b7dfb7; color: #2e7d32; }
+    html[data-theme="light"] .toast.err  { background: #fdf0f0; border-color: #dfb7b7; color: #c62828; }
+    html[data-theme="light"] .toast.warn { background: #fdf8ec; border-color: #e8cc85; color: #92650a; }
   </style>
   <script src="theme.js"></script>
   <script src="i18n.js"></script>
@@ -1030,6 +1032,25 @@
       yearly:  { amount: '8.52', periodKey: 'plan.period.mo',       noteKey: 'plan.note.max.yr',  priceId: 'LS_VARIANT_MAX_ANNUAL'   }
     }
   };
+
+  /* ─────────────────────────────────────────────────────────
+     RETOUR DEPUIS LEMON SQUEEZY (succès / annulation)
+  ───────────────────────────────────────────────────────── */
+  (function handleCheckoutReturn() {
+    var params = new URLSearchParams(window.location.search);
+    var status = params.get('checkout');
+    if (!status) return;
+
+    // Nettoyer l'URL sans recharger la page
+    var cleanUrl = window.location.pathname;
+    window.history.replaceState({}, '', cleanUrl);
+
+    if (status === 'cancelled') {
+      showToast('Paiement annulé — aucun montant débité.', 'warn');
+    } else if (status === 'ok') {
+      showToast('✓ Paiement effectué — votre plan est activé !', 'ok');
+    }
+  })();
 
   /* ─────────────────────────────────────────────────────────
      INITIALISATION

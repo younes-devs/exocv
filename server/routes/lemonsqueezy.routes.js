@@ -136,9 +136,8 @@ router.post('/checkout', verifyToken, async (req, res) => {
       ? successUrl + (successUrl.includes('?') ? '&' : '?') + 'checkout=ok'
       : `${process.env.FRONTEND_URL || ''}/ai-cv-builder.html?checkout=ok`;
 
-    const safeCancel = isSafeReturnUrl(cancelUrl)
-      ? cancelUrl
-      : `${process.env.FRONTEND_URL || ''}/pricing.html`;
+    const rawCancel = isSafeReturnUrl(cancelUrl) ? cancelUrl : `${process.env.FRONTEND_URL || ''}/pricing.html`;
+    const safeCancel = rawCancel + (rawCancel.includes('?') ? '&' : '?') + 'checkout=cancelled';
 
     // ── Priorité 1 : buy link permanent (Apple Pay garanti sur Safari/iPhone) ──
     const buyLinkUrl = resolveBuyLink(priceId, user.email, user._id.toString(), priceId, safeSuccess);
