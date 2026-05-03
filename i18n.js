@@ -131,6 +131,7 @@
       'tpl.title':       '10 templates ATS<br/><em>conçus par des designers</em>',
       'tpl.sub':         'Chaque template est validé ATS, typographié par des designers, et optimisé pour passer les filtres des recruteurs automatiques.',
       'tpl.cta':         'Voir tous les templates',
+      'step6.scroll.hint': 'Prévisualisation en bas',
 
       /* INTERVIEW SECTION */
       'interview.kicker':      'Outils de recherche d\'emploi',
@@ -880,6 +881,7 @@
       'tpl.title':       '10 ATS templates<br/><em>designed by designers</em>',
       'tpl.sub':         'Every template is ATS-validated, professionally typeset, and optimized to pass automated recruiter filters.',
       'tpl.cta':         'View all templates',
+      'step6.scroll.hint': 'Preview below',
 
       /* INTERVIEW SECTION */
       'interview.kicker':      'Job search tools',
@@ -1629,6 +1631,7 @@
       'tpl.title':       '10 قوالب ATS<br/><em>صُمِّمت بعناية</em>',
       'tpl.sub':         'كل قالب معتمد لـ ATS، مصمم بشكل احترافي، ومحسّن لاجتياز مرشّحات التوظيف الآلية.',
       'tpl.cta':         'استعراض جميع القوالب',
+      'step6.scroll.hint': 'المعاينة في الأسفل',
 
       /* INTERVIEW SECTION */
       'interview.kicker':      'أدوات البحث عن عمل',

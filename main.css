@@ -800,7 +800,27 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 /* ═══════════════════════════════════════
    TEMPLATE PICKER
 ═══════════════════════════════════════ */
-.template-picker { display: flex; gap: .85rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.template-picker { display: flex; gap: .85rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.scroll-preview-hint {
+  display: flex; align-items: center; justify-content: flex-end; gap: .45rem;
+  margin-bottom: 1.4rem;
+  font-size: .78rem; font-weight: 600; color: #a78bfa;
+  letter-spacing: .02em;
+  animation: hint-fade-in .6s ease both;
+}
+.scroll-preview-hint .hint-arrow {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  animation: hint-bounce .9s ease-in-out infinite;
+}
+.scroll-preview-hint .hint-arrow svg { display: block; }
+@keyframes hint-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}
+@keyframes hint-fade-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .template-card { display: flex; flex-direction: column; align-items: center; gap: .45rem; cursor: pointer; transition: transform .2s var(--ease); }
 .template-card:hover { transform: translateY(-4px); }
 .tpl-preview {
