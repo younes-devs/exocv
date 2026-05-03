@@ -74,6 +74,62 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/support.html"/>
   </url>
 
+  <!-- SEO Articles -->
+  <url>
+    <loc>https://exocv.com/guide-cv-professionnel.html</loc>
+    <lastmod>2026-05-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/guide-cv-professionnel.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/guide-cv-professionnel.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/guide-cv-professionnel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/guide-cv-professionnel.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/cv-ats-recruteurs.html</loc>
+    <lastmod>2026-05-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cv-ats-recruteurs.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/cv-ats-recruteurs.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/cv-ats-recruteurs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/cv-ats-recruteurs.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/erreurs-cv.html</loc>
+    <lastmod>2026-05-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/erreurs-cv.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/erreurs-cv.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/erreurs-cv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/erreurs-cv.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/score-cv-ia.html</loc>
+    <lastmod>2026-05-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/score-cv-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/score-cv-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/score-cv-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/score-cv-ia.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/modeles-cv-gratuits.html</loc>
+    <lastmod>2026-05-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.78</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/modeles-cv-gratuits.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/modeles-cv-gratuits.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/modeles-cv-gratuits.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/modeles-cv-gratuits.html"/>
+  </url>
+
   <!-- Legal -->
   <url>
     <loc>https://exocv.com/legal.html</loc>
