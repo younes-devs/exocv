@@ -1087,7 +1087,7 @@
   ───────────────────────────────────────────────────────── */
   // ── Boutons Google OAuth : pointer vers le backend Railway ──
   (function setGoogleLinks() {
-    var return_ = new URLSearchParams(window.location.search).get('return') || 'ai-cv-builder.html';
+    var return_ = new URLSearchParams(window.location.search).get('return') || 'index.html';
     var url = EXOCV_API + '/auth/google?return=' + encodeURIComponent(return_);
     var btnLogin    = document.getElementById('btnGoogleLogin');
     var btnRegister = document.getElementById('btnGoogleRegister');
@@ -1115,7 +1115,7 @@
     var hash = window.location.hash;
     if (hash && hash.includes('google_token=')) {
       var googleToken = hash.replace(/.*google_token=/, '').split('&')[0];
-      var returnParam = params.get('return') || 'ai-cv-builder.html';
+      var returnParam = params.get('return') || 'index.html';
       if (googleToken) {
         // Vérifier le token en appelant /auth/me
         fetch(API_BASE + '/auth/me', {
