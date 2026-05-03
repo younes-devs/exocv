@@ -1120,7 +1120,26 @@ async function generateLetterApp() {
 
   var lang = document.getElementById('ltLangApp').value;
   var cv = {};
-  try { var raw = localStorage.getItem('exocv_v4'); cv = raw ? JSON.parse(raw) : {}; } catch(e) {}
+  if (typeof collectCVData === 'function') {
+    try { cv = collectCVData(); } catch(e) {}
+  }
+  if (!cv || !cv.firstName) {
+    try {
+      var _aid2 = localStorage.getItem('exocv_active');
+      if (_aid2) {
+        var _raw2 = localStorage.getItem('exocv_profile_' + _aid2);
+        if (_raw2) {
+          var _pd2 = JSON.parse(_raw2);
+          cv = Object.assign({}, _pd2.fields || {}, {
+            exps: _pd2.exps || [], edus: _pd2.edus || [],
+            skills: _pd2.skills || [], soft: _pd2.soft || [],
+            langs: _pd2.langs || [], projs: _pd2.projs || [],
+            certs: _pd2.certs || [], hobbies: _pd2.hobbies || []
+          });
+        }
+      }
+    } catch(e) { cv = {}; }
+  }
 
   try {
     var r = await fetch(AI_BASE + '/ai/cover-letter', {
@@ -1323,9 +1342,28 @@ document.getElementById('modalScore').addEventListener('click', function(e) {
 });
 
 async function fetchScore(isRescore) {
-  var cv = typeof Storage !== 'undefined' && window.loadCV ? window.loadCV() : null;
-  if (!cv) {
-    try { var raw = localStorage.getItem('exocv_v4'); cv = raw ? JSON.parse(raw) : {}; } catch(e) { cv = {}; }
+  /* 1) Lire depuis le formulaire live (le plus à jour) */
+  var cv = {};
+  if (typeof collectCVData === 'function') {
+    try { cv = collectCVData(); } catch(e) {}
+  }
+  /* 2) Fallback : profil actif dans localStorage */
+  if (!cv || !cv.firstName) {
+    try {
+      var _aid = localStorage.getItem('exocv_active');
+      if (_aid) {
+        var _raw = localStorage.getItem('exocv_profile_' + _aid);
+        if (_raw) {
+          var _pd = JSON.parse(_raw);
+          cv = Object.assign({}, _pd.fields || {}, {
+            exps: _pd.exps || [], edus: _pd.edus || [],
+            skills: _pd.skills || [], soft: _pd.soft || [],
+            langs: _pd.langs || [], projs: _pd.projs || [],
+            certs: _pd.certs || [], hobbies: _pd.hobbies || []
+          });
+        }
+      }
+    } catch(e) { cv = {}; }
   }
 
   document.getElementById('scoreLoading').style.display = 'block';
