@@ -124,7 +124,7 @@ router.post('/sync', syncLimiter, verifyToken, requireVerified, async (req, res)
       }
 
       // Template : whitelist
-      const VALID_TPLS = ['classic','modern','minimal','bold','elegant','compact','creative','executive','clean','pro'];
+      const VALID_TPLS = ['classic','modern','minimal','bold','elegant','compact','executive','tech','timeline','split','noir','terra','grid'];
       const safeTpl = VALID_TPLS.includes(meta.tpl) ? meta.tpl : 'classic';
 
       const update = {

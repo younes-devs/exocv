@@ -582,6 +582,103 @@ function renderSplit(d) {
   return '<div class="cv-paper cv-split-layout' + rtl + '">' + main + sidebar + '</div>';
 }
 
+// ── TEMPLATE: NOIR ────────────────────────────────────────────
+function renderNoir(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  return '<div class="cv-paper cv-noir-layout' + rtl + '">' +
+    '<div class="cv-header">' +
+      '<div class="cv-noir-header-inner">' +
+        (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '<div class="cv-noir-header-text">' +
+          '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+          (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+      (contacts.length ? '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' : '') +
+    '</div>' +
+    '<div class="cv-body">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-noir', present) +
+      renderEduSection(d, 'cv-noir') +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: TERRA ────────────────────────────────────────────
+function renderTerra(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  return '<div class="cv-paper cv-terra-layout' + rtl + '">' +
+    '<div class="cv-header">' +
+      '<div class="cv-terra-header-row">' +
+        (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '<div class="cv-terra-header-text">' +
+          '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+          (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+          (contacts.length ? '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="cv-terra-rule"></div>' +
+    '</div>' +
+    '<div class="cv-body">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-terra', present) +
+      renderEduSection(d, 'cv-terra') +
+      renderSkillSection(d) +
+      renderLangSection(d) +
+      renderProjSection(d) +
+      renderCertSection(d) +
+      renderHobbiesSection(d) +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: GRID ─────────────────────────────────────────────
+function renderGrid(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  var leftHTML =
+    renderSkillSection(d) +
+    renderLangSection(d) +
+    renderHobbiesSection(d);
+
+  var rightHTML =
+    (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+    renderExpSection(d, 'cv-grid', present) +
+    renderEduSection(d, 'cv-grid') +
+    renderProjSection(d) +
+    renderCertSection(d);
+
+  return '<div class="cv-paper cv-grid-layout' + rtl + '">' +
+    '<div class="cv-header">' +
+      '<div class="cv-header-inner">' +
+        (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '<div class="cv-header-text">' +
+          '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+          (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+          (contacts.length ? '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cv-grid-body">' +
+      '<div class="cv-grid-left">' + leftHTML + '</div>' +
+      '<div class="cv-grid-right">' + rightHTML + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
 // ── PREVIEW : zoom utilisateur ───────────────────────────────
 var _previewUserZoom = 0;  // paliers ±1, chacun = ±0.08 du ratio auto
 
@@ -621,6 +718,9 @@ function renderCV() {
     case 'bold':      html = renderBold(d);      break;
     case 'compact':   html = renderCompact(d);   break;
     case 'split':     html = renderSplit(d);     break;
+    case 'noir':      html = renderNoir(d);      break;
+    case 'terra':     html = renderTerra(d);     break;
+    case 'grid':      html = renderGrid(d);      break;
     case 'classic':
     default:          html = renderClassic(d);   break;
   }

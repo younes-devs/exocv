@@ -139,6 +139,34 @@ function applyCustomStyles() {
     '.cv-split-layout .cv-sb-title { color: var(--cv-accent) !important; border-bottom-color: ' + hexToRgba(cvAccentColor,.3) + ' !important; }',
     '.cv-split-layout .cv-lang-level { color: var(--cv-accent) !important; }',
 
+    /* ─ Noir ─ */
+    '.cv-noir-layout .cv-header { border-bottom-color: var(--cv-accent) !important; }',
+    '.cv-noir-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-noir-layout .cv-section-title { color: var(--cv-accent) !important; border-bottom-color: ' + hexToRgba(cvAccentColor,.22) + ' !important; }',
+    '.cv-noir-layout .cv-entry-date { background: ' + hexToRgba(cvAccentColor,.2) + ' !important; color: var(--cv-accent) !important; }',
+    '.cv-noir-layout .cv-entry-org { color: var(--cv-accent) !important; }',
+    '.cv-noir-layout .cv-tag { background: ' + hexToRgba(cvAccentColor,.18) + ' !important; color: var(--cv-accent) !important; border-color: ' + hexToRgba(cvAccentColor,.38) + ' !important; }',
+    '.cv-noir-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+    '.cv-noir-layout .cv-photo { border-color: var(--cv-accent) !important; }',
+
+    /* ─ Terra ─ */
+    '.cv-terra-layout .cv-terra-rule { background: var(--cv-accent) !important; }',
+    '.cv-terra-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-terra-layout .cv-section-title { border-left-color: var(--cv-accent) !important; color: var(--cv-dark) !important; }',
+    '.cv-terra-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-terra-layout .cv-entry-org { color: var(--cv-accent) !important; }',
+    '.cv-terra-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+
+    /* ─ Grid ─ */
+    '.cv-grid-layout .cv-header { background: var(--cv-dark) !important; }',
+    '.cv-grid-layout .cv-jobtitle { color: var(--cv-accent) !important; }',
+    '.cv-grid-layout .cv-section-title { color: var(--cv-accent) !important; }',
+    '.cv-grid-layout .cv-grid-left .cv-section-title { color: var(--cv-dark) !important; }',
+    '.cv-grid-layout .cv-entry-title { color: var(--cv-dark) !important; }',
+    '.cv-grid-layout .cv-entry-org { color: var(--cv-accent) !important; }',
+    '.cv-grid-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+    '.cv-grid-layout .cv-tag { background: ' + hexToRgba(cvAccentColor,.08) + ' !important; color: var(--cv-dark) !important; }',
+
     /* ─ FONT applied to all cv-paper ─ */
     '.cv-paper, .cv-paper * { font-family: ' + cvFontFamily + ' !important; }',
     /* Keep display/heading font for names */

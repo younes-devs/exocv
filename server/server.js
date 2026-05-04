@@ -222,6 +222,7 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-bold-layout,
     .cv-compact-layout,
     .cv-classic,
+    .cv-grid-layout,
     .cv-executive { width: 100%; }
     .cv-split-main,
     .cv-elegant-main,
@@ -235,6 +236,13 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-split-main               { flex: 0 0 556px !important; width: 556px !important; max-width: 556px !important; min-width: 0 !important; }
     .cv-modern-layout .cv-sidebar{ flex: 0 0 255px !important; width: 255px !important; max-width: 255px !important; min-width: 255px !important; }
     .cv-modern-layout .cv-main   { flex: 0 0 539px !important; width: 539px !important; max-width: 539px !important; min-width: 0 !important; }
+    /* Grid columns */
+    .cv-grid-layout .cv-grid-body { display: flex !important; }
+    .cv-grid-layout .cv-grid-left { flex: 0 0 230px !important; width: 230px !important; max-width: 230px !important; min-width: 230px !important; background: #f4f4f6 !important; }
+    .cv-grid-layout .cv-grid-right { flex: 1 !important; min-width: 0 !important; }
+    /* Dark/colored template backgrounds (override the html,body,.cv-paper #fff rule below) */
+    .cv-paper.cv-noir-layout { background: #13151f !important; color: #e8e8e8 !important; }
+    .cv-paper.cv-terra-layout { background: #faf6f0 !important; }
     /* text-align justify → left dans le PDF (pre-line + justify = vide à droite sur dernières lignes) */
     .cv-paper .cv-entry-desc,
     .cv-paper .cv-summary        { text-align: left !important; }
