@@ -861,8 +861,10 @@ function exportPDF() {
         return;
       }
 
-      // Android / desktop : ouvrir dans un nouvel onglet (déclenche le téléchargement)
-      window.open(downloadUrl, '_blank');
+      // Android / desktop : rediriger la page courante vers le token PDF.
+      // Content-Disposition: attachment → le browser télécharge sans quitter la page.
+      // window.open() serait bloqué par popup-blocker (appelé après un fetch async).
+      window.location.href = downloadUrl;
 
       showToast(t('msgPdfDone'), 'ok');
       if (btnCta) btnCta.disabled = false;
