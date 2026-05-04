@@ -158,7 +158,7 @@
 
 /* ── LIST → GRID CONTAINER ── */
 #profilesList {
-  flex: 1; overflow-y: auto;
+  flex: 1; min-height: 0; overflow-y: auto;
   padding: .9rem 1rem 1rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
