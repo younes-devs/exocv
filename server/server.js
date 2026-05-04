@@ -274,6 +274,30 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
       new Promise(resolve => setTimeout(resolve, 5000))
     ]);
 
+    // Force backgrounds for dark/colored templates via JS (bypasses all CSS cascade issues)
+    await page.evaluate(() => {
+      const noir  = document.querySelector('.cv-noir-layout');
+      const terra = document.querySelector('.cv-terra-layout');
+      if (noir) {
+        noir.style.setProperty('background',       '#13151f', 'important');
+        noir.style.setProperty('background-color', '#13151f', 'important');
+        noir.style.setProperty('color',            '#e8e8e8', 'important');
+        document.body.style.setProperty('background',       '#13151f', 'important');
+        document.body.style.setProperty('background-color', '#13151f', 'important');
+        const header = noir.querySelector('.cv-header');
+        if (header) {
+          header.style.setProperty('background',       '#1e2136', 'important');
+          header.style.setProperty('background-color', '#1e2136', 'important');
+        }
+      }
+      if (terra) {
+        terra.style.setProperty('background',       '#faf6f0', 'important');
+        terra.style.setProperty('background-color', '#faf6f0', 'important');
+        document.body.style.setProperty('background',       '#faf6f0', 'important');
+        document.body.style.setProperty('background-color', '#faf6f0', 'important');
+      }
+    });
+
     const pdfBuffer = await page.pdf({
       format: 'A4', printBackground: true,
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
