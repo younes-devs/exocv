@@ -117,7 +117,9 @@ function applyCustomStyles() {
     '.cv-bold-layout .cv-section-title { color: var(--cv-dark) !important; border-left-color: var(--cv-accent) !important; }',
     '.cv-bold-layout .cv-entry-title { color: var(--cv-dark) !important; }',
     '.cv-bold-layout .cv-entry-date { color: var(--cv-accent) !important; }',
-    '.cv-bold-layout .cv-tag { background: var(--cv-dark) !important; }',
+    '.cv-bold-layout .cv-tags-wrap { gap: 4px 5px !important; }',
+    '.cv-bold-layout .cv-tag { background: var(--cv-dark) !important; color: #fff !important; padding: 2px 8px !important; border-radius: 3px !important; font-weight: 500 !important; }',
+    '.cv-bold-layout .cv-tag::after { display: none !important; }',
     '.cv-bold-layout .cv-lang-level { color: var(--cv-accent) !important; }',
 
     /* ─ Compact ─ */
