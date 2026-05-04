@@ -1393,6 +1393,49 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 
   /* CV lang buttons */
   .cv-lang-buttons { flex-wrap: wrap; }
+
+  /* ── Modern & Split (Bicolore) — preview mobile ───────────────
+     Ces deux templates ont un layout flex 2-colonnes.
+     Sur mobile le BFC créé par overflow-x:hidden peut fausser le
+     calcul des flex-basis → colonnes égales au lieu de sidebar/main.
+     On force les mêmes largeurs que le PDF (Puppeteer) utilise déjà,
+     scopé à #cvPreviewScaler pour ne pas toucher d'autres contextes.
+  ──────────────────────────────────────────────────────────────── */
+  #cvPreviewScaler .cv-modern-layout {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 794px !important;
+  }
+  #cvPreviewScaler .cv-modern-layout .cv-sidebar {
+    flex: 0 0 255px !important;
+    width: 255px !important;
+    min-width: 255px !important;
+    max-width: 255px !important;
+  }
+  #cvPreviewScaler .cv-modern-layout .cv-main {
+    flex: 0 0 539px !important;
+    width: 539px !important;
+    min-width: 0 !important;
+    max-width: 539px !important;
+  }
+
+  #cvPreviewScaler .cv-split-layout {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 794px !important;
+  }
+  #cvPreviewScaler .cv-split-sidebar {
+    flex: 0 0 238px !important;
+    width: 238px !important;
+    min-width: 238px !important;
+    max-width: 238px !important;
+  }
+  #cvPreviewScaler .cv-split-main {
+    flex: 0 0 556px !important;
+    width: 556px !important;
+    min-width: 0 !important;
+    max-width: 556px !important;
+  }
 }
 
 /* ── Bottom nav bar (cachée sur desktop) ─────────────────── */
