@@ -213,7 +213,7 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
       print-color-adjust: exact;
     }
     /* PDF context — base neutre, avant le CSS du template */
-    .cv-paper { min-height: 0 !important; width: 794px !important; background: #ffffff !important; }
+    .cv-paper { min-height: 0 !important; width: 794px !important; }
     /* Layouts flex : s'assurer qu'ils occupent bien les 794px */
     .cv-split-layout,
     .cv-modern-layout,
@@ -229,8 +229,8 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-modern-main { min-width: 0; }
     ${css || ''}
     /* ── Overrides PDF garantis — placés APRÈS main.css pour toujours gagner ── */
-    /* Fond blanc */
-    html, body, .cv-paper { background: #ffffff !important; color: #111 !important; }
+    /* Fond blanc — NE PAS forcer sur .cv-paper (casserait les templates sombres Noir/Terra) */
+    html, body { background: #ffffff !important; }
     /* Colonnes bicolore/modern : largeurs explicites pour Puppeteer */
     .cv-split-sidebar            { flex: 0 0 238px !important; width: 238px !important; max-width: 238px !important; min-width: 238px !important; }
     .cv-split-main               { flex: 0 0 556px !important; width: 556px !important; max-width: 556px !important; min-width: 0 !important; }
@@ -240,9 +240,12 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-grid-layout .cv-grid-body { display: flex !important; }
     .cv-grid-layout .cv-grid-left { flex: 0 0 230px !important; width: 230px !important; max-width: 230px !important; min-width: 230px !important; background: #f4f4f6 !important; }
     .cv-grid-layout .cv-grid-right { flex: 1 !important; min-width: 0 !important; }
-    /* Dark/colored template backgrounds (override the html,body,.cv-paper #fff rule below) */
-    .cv-paper.cv-noir-layout { background: #13151f !important; color: #e8e8e8 !important; }
+    /* Fonds explicites par template */
+    .cv-paper.cv-noir-layout  { background: #13151f !important; color: #e8e8e8 !important; }
+    .cv-paper.cv-noir-layout .cv-header { background: #1e2136 !important; }
     .cv-paper.cv-terra-layout { background: #faf6f0 !important; }
+    /* Templates clairs : fond blanc explicite */
+    .cv-paper:not(.cv-noir-layout):not(.cv-terra-layout) { background: #ffffff !important; color: #111 !important; }
     /* text-align justify → left dans le PDF (pre-line + justify = vide à droite sur dernières lignes) */
     .cv-paper .cv-entry-desc,
     .cv-paper .cv-summary        { text-align: left !important; }
