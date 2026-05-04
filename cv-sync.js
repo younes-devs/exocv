@@ -12,7 +12,7 @@ var CVSync = (function() {
     : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
         ? 'http://localhost:3000' : window.location.origin);
 
-  var SYNC_INTERVAL_MS = 30 * 1000;   // sync auto toutes les 30s si actif
+  var SYNC_INTERVAL_MS = 2 * 60 * 1000;   // sync auto toutes les 2 min si actif
   var LAST_SYNC_KEY    = 'exocv_last_sync';
   var syncTimer        = null;
   var isSyncing        = false;

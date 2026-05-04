@@ -38,6 +38,7 @@ const { verifyToken }        = require('./middleware/auth');
 const { checkPdfCooldown }   = require('./middleware/planGate');
 
 const app  = express();
+app.set('trust proxy', 1);   // Railway / Vercel reverse proxy — requis pour express-rate-limit
 const PORT = process.env.PORT || 3000;
 
 /* ══════════════════════════════════════════════════════════════

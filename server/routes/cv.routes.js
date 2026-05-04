@@ -11,7 +11,7 @@ const router = express.Router();
 /* ── Rate limiter sync ── */
 const syncLimiter = rateLimit({
   windowMs: 60 * 1000,   // 1 min
-  max:      30,           // 30 syncs/min max
+  max:      10,           // 10 syncs/min max (auto-sync est toutes les 2 min)
   message:  { error: 'Trop de syncs. Ralentissez.' }
 });
 

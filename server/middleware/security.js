@@ -182,8 +182,10 @@ function suspicionDetector(req, res, next) {
  * Sur toutes les mutations : X-Requested-With requis (defense-in-depth CSRF).
  */
 function checkOrigin(req, res, next) {
-  // Le webhook Stripe a sa propre vérification de signature — skip tout
-  if (req.path.startsWith('/stripe/webhook')) return next();
+  // Webhooks externes — ont leur propre vérification de signature, skip checkOrigin
+  if (req.path.startsWith('/stripe/webhook'))       return next();
+  if (req.path.startsWith('/lemonsqueezy/webhook')) return next();
+  if (req.path.startsWith('/paddle/webhook'))       return next();
 
   // GET / HEAD / OPTIONS sont sans effet de bord
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
