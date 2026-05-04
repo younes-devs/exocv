@@ -15,6 +15,8 @@ const xss         = require('xss');
  * - Échappe le HTML dans les strings (anti-XSS)
  */
 function deepSanitize(obj) {
+  // Ne pas toucher aux Buffers (body raw des webhooks — vérification signature HMAC)
+  if (Buffer.isBuffer(obj) || ArrayBuffer.isView(obj)) return obj;
   if (typeof obj === 'string') {
     // Supprimer les caractères de contrôle dangereux
     return xss(obj.trim(), {
@@ -45,6 +47,8 @@ function deepSanitize(obj) {
  */
 function sanitizeInputs(req, res, next) {
   if (req.body) {
+    // Webhook routes — body est un Buffer raw pour vérification HMAC, ne pas toucher
+    if (Buffer.isBuffer(req.body)) return next();
     if (req.path === '/generate-pdf') {
       // Préserver le HTML du CV — sanitiser uniquement les autres champs
       const { html, css, fontUrl, filename, ...rest } = req.body;
