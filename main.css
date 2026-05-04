@@ -1533,10 +1533,11 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
     max-width: 556px !important;
   }
 
-  /* Grid — colonnes fixes pour le preview mobile */
+  /* Grid — colonnes fixes pour le preview mobile (même cause que Modern/Split) */
   #cvPreviewScaler .cv-grid-layout .cv-grid-body {
     display: flex !important;
     flex-wrap: nowrap !important;
+    width: 794px !important;
   }
   #cvPreviewScaler .cv-grid-layout .cv-grid-left {
     flex: 0 0 230px !important;
@@ -1545,8 +1546,10 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
     max-width: 230px !important;
   }
   #cvPreviewScaler .cv-grid-layout .cv-grid-right {
-    flex: 1 1 auto !important;
+    flex: 0 0 564px !important;
+    width: 564px !important;
     min-width: 0 !important;
+    max-width: 564px !important;
   }
 }
 
