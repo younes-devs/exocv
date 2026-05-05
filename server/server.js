@@ -388,7 +388,16 @@ app.use((req, res) => {
    ERROR HANDLER GLOBAL
 ══════════════════════════════════════════════════════════════ */
 app.use((err, req, res, next) => {
+  // Connexion coupée par le client (fermeture onglet, réseau) — pas une erreur serveur
+  if (err.code === 'ECONNABORTED' || err.type === 'request.aborted' || err.status === 400 && err.type === 'request.aborted') {
+    return; // ignorer silencieusement
+  }
+  // Payload trop grand côté body-parser
+  if (err.status === 413 || err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Payload trop volumineux.' });
+  }
   console.error('  ✗ Erreur non gérée :', err);
+  if (res.headersSent) return;
   res.status(500).json({ error: 'Erreur serveur interne.' });
 });
 
