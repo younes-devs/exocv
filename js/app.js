@@ -34,6 +34,7 @@ function goToStep(n) {
   document.getElementById('progressFill').style.width = (n / TOTAL_STEPS * 100) + '%';
 
   currentStep = n;
+  localStorage.setItem('exocv_current_step', n);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
   // Synchroniser la bottom nav mobile
@@ -1031,6 +1032,18 @@ document.addEventListener('DOMContentLoaded', function() {
   if (window.location.hash === '#step6' && Auth.isLoggedIn() && Auth.isVerified()) {
     history.replaceState(null, '', window.location.pathname);
     setTimeout(function() { goToStep(6); }, 150);
+  } else {
+    // ── Restaurer la dernière étape après actualisation ──
+    var savedStep = parseInt(localStorage.getItem('exocv_current_step') || '1', 10);
+    if (savedStep > 1 && savedStep <= TOTAL_STEPS) {
+      setTimeout(function() {
+        if (savedStep === 6) {
+          goToStep6WithAuth(); // gère le lock si non connecté
+        } else {
+          goToStep(savedStep);
+        }
+      }, 200);
+    }
   }
 
   // ── Checkout success : refresh user plan from server ──
