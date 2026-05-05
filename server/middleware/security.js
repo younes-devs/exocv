@@ -149,12 +149,17 @@ const aiStrictLimiter = rateLimit({
 function suspicionDetector(req, res, next) {
   const start = Date.now();
 
-  // Payload trop grand (hors photos base64)
+  // Payload trop grand (hors routes avec photos base64)
   const contentLength = parseInt(req.headers['content-length'] || '0');
-  const isPhotoRoute  = req.path === '/generate-pdf';
-  if (!isPhotoRoute && contentLength > 100_000) {  // 100 Ko max hors PDF
+  const LARGE_PAYLOAD_ROUTES = ['/generate-pdf', '/cv/sync'];
+  const isLargePayloadRoute  = LARGE_PAYLOAD_ROUTES.some(r => req.path.startsWith(r));
+  if (!isLargePayloadRoute && contentLength > 100_000) {  // 100 Ko max ailleurs
     console.warn(`  ⚠ Payload suspect : ${contentLength} bytes sur ${req.path} depuis ${req.ip}`);
     return res.status(413).json({ error: 'Payload trop volumineux.' });
+  }
+  // Log quand même les gros syncs pour monitoring (sans bloquer)
+  if (req.path.startsWith('/cv/sync') && contentLength > 2_000_000) {
+    console.warn(`  ⚠ Sync volumineux : ${contentLength} bytes depuis ${req.ip}`);
   }
 
   // User-agent vide ou suspect (bots basiques)
