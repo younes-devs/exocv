@@ -1104,9 +1104,7 @@
 
   // ── Boutons Google OAuth : pointer vers le backend Railway ──
   (function setGoogleLinks() {
-    var return_ = new URLSearchParams(window.location.search).get('return')
-                  || localStorage.getItem('exocv_return')
-                  || 'index.html';
+    var return_ = new URLSearchParams(window.location.search).get('return') || 'index.html';
     var url = EXOCV_API + '/auth/google?return=' + encodeURIComponent(return_);
     var btnLogin    = document.getElementById('btnGoogleLogin');
     var btnRegister = document.getElementById('btnGoogleRegister');

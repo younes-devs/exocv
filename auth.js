@@ -102,8 +102,9 @@ var Auth = {
   requireAuth: function() {
     // Call this on protected pages — redirects to auth if not logged in
     if (!Auth.isLoggedIn()) {
-      localStorage.setItem(AUTH_RETURN_KEY, window.location.href);
-      window.location.href = 'login.html';
+      var here = window.location.href;
+      localStorage.setItem(AUTH_RETURN_KEY, here);
+      window.location.href = 'login.html?return=' + encodeURIComponent(here);
       return false;
     }
     return true;

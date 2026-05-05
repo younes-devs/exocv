@@ -121,8 +121,9 @@ function updateStep6UserBadge() {
 function unlockStep6() {
   // Store return URL with #step6 hash so DOMContentLoaded can detect it
   var base = window.location.origin + window.location.pathname;
-  localStorage.setItem('exocv_return', base + '#step6');
-  window.location.href = 'login.html';
+  var returnUrl = base + '#step6';
+  localStorage.setItem('exocv_return', returnUrl);
+  window.location.href = 'login.html?return=' + encodeURIComponent(returnUrl);
 }
 
 function logoutFromStep6() {
