@@ -1086,9 +1086,27 @@
   /* ─────────────────────────────────────────────────────────
      INITIALISATION
   ───────────────────────────────────────────────────────── */
+  // ── Sauvegarder la page d'origine pour redirection post-login ──
+  (function saveReturnUrl() {
+    if (localStorage.getItem('exocv_return')) return; // déjà défini (ex: step6 lock)
+    try {
+      var ref = document.referrer;
+      if (!ref) return;
+      var refUrl = new URL(ref);
+      var here   = new URL(window.location.href);
+      if (refUrl.origin !== here.origin) return;           // pas le même site
+      if (refUrl.pathname.indexOf('login.html') !== -1) return; // boucle
+      // Construire une URL relative propre (sans origin)
+      var rel = refUrl.pathname.replace(/^\//, '') + refUrl.search + refUrl.hash;
+      if (rel) localStorage.setItem('exocv_return', rel);
+    } catch(e) {}
+  })();
+
   // ── Boutons Google OAuth : pointer vers le backend Railway ──
   (function setGoogleLinks() {
-    var return_ = new URLSearchParams(window.location.search).get('return') || 'index.html';
+    var return_ = new URLSearchParams(window.location.search).get('return')
+                  || localStorage.getItem('exocv_return')
+                  || 'index.html';
     var url = EXOCV_API + '/auth/google?return=' + encodeURIComponent(return_);
     var btnLogin    = document.getElementById('btnGoogleLogin');
     var btnRegister = document.getElementById('btnGoogleRegister');

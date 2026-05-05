@@ -110,7 +110,8 @@ var Auth = {
   },
 
   getReturnUrl: function() {
+    var url = localStorage.getItem(AUTH_RETURN_KEY);
     localStorage.removeItem(AUTH_RETURN_KEY);
-    return 'index.html';
+    return url || 'index.html';
   }
 };
