@@ -5,14 +5,30 @@
    TRANSPORT — Resend (prioritaire) ou SMTP
 ══════════════════════════════════════════════ */
 
-async function sendMail({ to, subject, html, text }) {
-  const from = `"${process.env.FROM_NAME || 'ExoCV'}" <${process.env.FROM_EMAIL || 'noreply@exocv.com'}>`;
+async function sendMail({ to, subject, html, text, headers = {} }) {
+  const from     = `"${process.env.FROM_NAME || 'ExoCV'}" <${process.env.FROM_EMAIL || 'noreply@exocv.com'}>`;
+  const frontend = process.env.FRONTEND_URL || 'https://exocv.com';
+
+  // ── Headers anti-spam universels ─────────────────
+  // List-Unsubscribe : Gmail/Outlook affichent un bouton "Se désabonner"
+  // réduit drastiquement les signalements spam
+  const unsubUrl  = `${frontend}/dashboard.html#notifications`;
+  const unsubMail = `mailto:unsubscribe@${(process.env.FROM_EMAIL || 'noreply@exocv.com').split('@')[1]}?subject=unsubscribe`;
+  const baseHeaders = {
+    'List-Unsubscribe':      `<${unsubUrl}>, <${unsubMail}>`,
+    'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',   // requis Gmail 2024
+    'X-Mailer':              'ExoCV Mailer 2.0',
+    ...headers
+  };
 
   // ── Option A : Resend ─────────────────────────
   if (process.env.RESEND_API_KEY) {
     const { Resend } = require('resend');
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const { data, error } = await resend.emails.send({ from, to, subject, html, text });
+    const { data, error } = await resend.emails.send({
+      from, to, subject, html, text,
+      headers: baseHeaders
+    });
     if (error) {
       console.error('  ✗ Resend erreur :', error.message);
       throw new Error(error.message);
@@ -30,7 +46,7 @@ async function sendMail({ to, subject, html, text }) {
       secure: process.env.SMTP_PORT === '465',
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
     });
-    const info = await transport.sendMail({ from, to, subject, html, text });
+    const info = await transport.sendMail({ from, to, subject, html, text, headers: baseHeaders });
     console.log(`  ✓ Email SMTP envoyé à ${to} (${info.messageId})`);
     return { ok: true, messageId: info.messageId };
   }
@@ -92,7 +108,7 @@ function baseTemplate({ title, content, footerNote }) {
    EMAIL DE VÉRIFICATION
 ══════════════════════════════════════════════ */
 async function sendVerificationEmail({ to, verifyUrl }) {
-  const subject = 'ExoCV — Vérifiez votre adresse email';
+  const subject = 'Confirmez votre adresse email — ExoCV';
 
   const html = baseTemplate({
     title: 'Vérifiez votre adresse email',
@@ -113,7 +129,7 @@ async function sendVerificationEmail({ to, verifyUrl }) {
    EMAIL DE RÉINITIALISATION MOT DE PASSE
 ══════════════════════════════════════════════ */
 async function sendResetEmail({ to, resetUrl }) {
-  const subject = 'ExoCV — Réinitialisation de votre mot de passe';
+  const subject = 'Réinitialisation de votre mot de passe ExoCV';
 
   const html = baseTemplate({
     title: 'Réinitialisation de mot de passe',

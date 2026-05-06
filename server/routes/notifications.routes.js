@@ -72,21 +72,40 @@ router.post('/activity', verifyToken, async (req, res) => {
 ══════════════════════════════════════════════════════════ */
 
 function emailBase(content, preheader) {
+  const fe = process.env.FRONTEND_URL || 'https://exocv.com';
   return `<!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/></head>
-<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#0c0f1a;margin:0;padding:40px 20px">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="light dark"/>
+  <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
+</head>
+<body style="font-family:'Helvetica Neue',Arial,sans-serif;background:#f4f4f5;margin:0;padding:40px 20px">
   <!-- Preheader invisible -->
-  <span style="display:none;max-height:0;overflow:hidden">${preheader || ''}</span>
-  <div style="max-width:520px;margin:0 auto;background:#141826;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)">
-    <div style="background:linear-gradient(135deg,#141826,#1c2237);padding:28px 32px;border-bottom:1px solid rgba(200,146,42,.2);text-align:center">
-      <span style="font-family:Georgia,serif;font-size:1.4rem;color:#e8eaf0">CV<strong style="color:#c8922a">Pro</strong></span>
+  <span style="display:none;max-height:0;overflow:hidden;mso-hide:all">${preheader || ''}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</span>
+  <div style="max-width:520px;margin:0 auto">
+    <!-- Logo -->
+    <div style="text-align:center;padding:20px 0 12px">
+      <span style="font-family:Georgia,serif;font-size:1.5rem;color:#111;letter-spacing:-.02em">Exo<strong style="color:#c8922a">CV</strong></span>
     </div>
-    <div style="padding:32px;color:#8892b0;font-size:.9rem;line-height:1.7">${content}</div>
-    <div style="padding:16px 32px;text-align:center;font-size:.75rem;color:rgba(136,146,176,.4);border-top:1px solid rgba(255,255,255,.05)">
-      ExoCV · <a href="{{FRONTEND_URL}}/dashboard.html#notifications" style="color:rgba(136,146,176,.5)">Gérer mes notifications</a> · 
-      <a href="{{FRONTEND_URL}}/legal.html" style="color:rgba(136,146,176,.5)">Confidentialité</a>
+    <!-- Card -->
+    <div style="background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e4e4e7;box-shadow:0 1px 4px rgba(0,0,0,.06)">
+      <div style="background:linear-gradient(135deg,#1a1f35,#252c45);padding:24px 32px;text-align:center">
+        <span style="font-size:.75rem;font-weight:700;letter-spacing:.08em;color:rgba(200,146,42,.9);text-transform:uppercase">ExoCV</span>
+      </div>
+      <div style="padding:32px;color:#444;font-size:.93rem;line-height:1.7">${content}</div>
+      <!-- Footer -->
+      <div style="padding:16px 32px 20px;text-align:center;font-size:.75rem;color:#999;border-top:1px solid #f0f0f0">
+        <p style="margin:0 0 6px">Vous recevez cet email car vous avez un compte ExoCV.</p>
+        <p style="margin:0">
+          <a href="${fe}/dashboard.html#notifications" style="color:#c8922a;text-decoration:none">Gérer mes notifications</a>
+          &nbsp;·&nbsp;
+          <a href="${fe}/legal.html" style="color:#999;text-decoration:none">Confidentialité</a>
+        </p>
+      </div>
     </div>
+    <p style="text-align:center;font-size:.7rem;color:#bbb;margin:16px 0 0">© 2026 ExoCV · exocv.com</p>
   </div>
 </body>
 </html>`;
@@ -116,11 +135,12 @@ async function sendCvReminderEmail(user) {
     </div>
     <p style="font-size:.82rem">💡 <strong style="color:#e8eaf0">Astuce :</strong> Ajoutez une description de poste à l'étape 1 pour que l'IA optimise votre CV pour cette offre spécifique.</p>`;
 
+  const fe = process.env.FRONTEND_URL || 'https://exocv.com';
   await sendMail({
     to:      user.email,
-    subject: 'ExoCV — Votre CV vous attend 📄',
-    html:    emailBase(content, 'Finalisez votre CV en quelques minutes'),
-    text:    `Votre CV ExoCV attend d'être finalisé. Connectez-vous sur ${process.env.FRONTEND_URL}/app.html`
+    subject: 'Votre CV ExoCV attend une dernière touche',
+    html:    emailBase(content, 'Quelques minutes suffisent pour finaliser votre CV'),
+    text:    `Votre CV ExoCV n'est pas encore terminé.\n\nReprenez-le ici : ${fe}/ai-cv-builder.html\n\nCe rappel vous a été envoyé car vous avez activé les notifications de rappel dans vos préférences ExoCV.\nPour vous désabonner : ${fe}/dashboard.html#notifications`
   });
 }
 
@@ -155,11 +175,12 @@ async function sendWeeklyTipEmail(user) {
       </a>
     </div>`;
 
+  const fe = process.env.FRONTEND_URL || 'https://exocv.com';
   await sendMail({
     to:      user.email,
-    subject: `ExoCV — 💡 ${tip.title}`,
+    subject: `Conseil CV de la semaine : ${tip.title}`,
     html:    emailBase(content, tip.title),
-    text:    `${tip.title}\n\n${tip.body}\n\nVoir sur ${process.env.FRONTEND_URL}/app.html`
+    text:    `Conseil CV de la semaine\n\n${tip.title}\n\n${tip.body}\n\nAppliquer ce conseil : ${fe}/ai-cv-builder.html\n\nPour vous désabonner des conseils hebdomadaires : ${fe}/dashboard.html#notifications`
   });
 }
 
