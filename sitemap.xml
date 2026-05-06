@@ -5,7 +5,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://exocv.com/</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/"/>
@@ -17,7 +17,7 @@
   <!-- Pricing -->
   <url>
     <loc>https://exocv.com/pricing.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/pricing.html"/>
@@ -53,7 +53,7 @@
   <!-- About -->
   <url>
     <loc>https://exocv.com/about.html</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/about.html"/>
@@ -77,7 +77,7 @@
   <!-- SEO Articles -->
   <url>
     <loc>https://exocv.com/guide-cv-professionnel.html</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/guide-cv-professionnel.html"/>
@@ -121,7 +121,7 @@
 
   <url>
     <loc>https://exocv.com/modeles-cv-gratuits.html</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.78</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/modeles-cv-gratuits.html"/>
