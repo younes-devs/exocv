@@ -5,21 +5,22 @@
    TRANSPORT — Resend (prioritaire) ou SMTP
 ══════════════════════════════════════════════ */
 
-async function sendMail({ to, subject, html, text, headers = {} }) {
+async function sendMail({ to, subject, html, text, headers = {}, transactional = false }) {
   const from     = `"${process.env.FROM_NAME || 'ExoCV'}" <${process.env.FROM_EMAIL || 'noreply@exocv.com'}>`;
   const frontend = process.env.FRONTEND_URL || 'https://exocv.com';
 
-  // ── Headers anti-spam universels ─────────────────
-  // List-Unsubscribe : Gmail/Outlook affichent un bouton "Se désabonner"
-  // réduit drastiquement les signalements spam
-  const unsubUrl  = `${frontend}/dashboard.html#notifications`;
-  const unsubMail = `mailto:unsubscribe@${(process.env.FROM_EMAIL || 'noreply@exocv.com').split('@')[1]}?subject=unsubscribe`;
-  const baseHeaders = {
-    'List-Unsubscribe':      `<${unsubUrl}>, <${unsubMail}>`,
-    'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',   // requis Gmail 2024
-    'X-Mailer':              'ExoCV Mailer 2.0',
-    ...headers
-  };
+  // ── Headers selon le type d'email ─────────────────
+  // Transactionnel (vérif, reset mdp) : PAS de List-Unsubscribe
+  // → Gmail les classe en inbox principale
+  // Marketing (rappel, tips) : List-Unsubscribe obligatoire
+  // → Gmail peut les classer en Promotions, c'est normal
+  const baseHeaders = { 'X-Mailer': 'ExoCV Mailer 2.0', ...headers };
+  if (!transactional) {
+    const unsubUrl  = `${frontend}/dashboard.html#notifications`;
+    const unsubMail = `mailto:unsubscribe@${(process.env.FROM_EMAIL || 'noreply@exocv.com').split('@')[1]}?subject=unsubscribe`;
+    baseHeaders['List-Unsubscribe']      = `<${unsubUrl}>, <${unsubMail}>`;
+    baseHeaders['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click';
+  }
 
   // ── Option A : Resend ─────────────────────────
   if (process.env.RESEND_API_KEY) {
@@ -122,7 +123,7 @@ async function sendVerificationEmail({ to, verifyUrl }) {
   });
 
   const text = `ExoCV — Vérifiez votre email\n\nActivez votre compte :\n${verifyUrl}\n\nExpire dans 24 heures.`;
-  return sendMail({ to, subject, html, text });
+  return sendMail({ to, subject, html, text, transactional: true });
 }
 
 /* ══════════════════════════════════════════════
@@ -142,7 +143,7 @@ async function sendResetEmail({ to, resetUrl }) {
   });
 
   const text = `ExoCV — Réinitialisation de mot de passe\n\n${resetUrl}\n\nExpire dans 1 heure.`;
-  return sendMail({ to, subject, html, text });
+  return sendMail({ to, subject, html, text, transactional: true });
 }
 
 module.exports = { sendMail, sendVerificationEmail, sendResetEmail };
