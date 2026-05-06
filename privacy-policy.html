@@ -74,12 +74,44 @@
     .header-back{font-size:.8rem;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s}
     .header-back:hover{color:var(--gold)}
 
-    /* LANG SWITCHER */
-    .lang-bar{display:flex;gap:0;border-bottom:1px solid var(--border);background:var(--ink-2);position:sticky;top:0;z-index:10;align-items:center;padding:0 20px}
-    .lang-btn{padding:14px 20px;font-size:.82rem;font-weight:600;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s}
-    .lang-btn:hover{color:var(--text)}
-    .lang-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
-    .lang-bar-right{margin-left:auto;font-size:.75rem;color:var(--muted);padding:0 8px}
+    /* FOOTER */
+    .footer{background:var(--ink-2);border-top:1px solid var(--border-2)}
+    .footer-inner{max-width:1200px;margin:0 auto;padding:64px 2.5rem 48px;display:grid;grid-template-columns:280px 1fr;gap:48px}
+    .footer-brand{display:flex;flex-direction:column;gap:16px}
+    .footer-tagline{font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.6;max-width:220px}
+    .footer-social{display:flex;align-items:center;gap:.5rem;margin-top:4px}
+    .footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+    .footer-col-title{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);cursor:default;font-family:inherit}
+    .ft-chevron{display:none;transition:transform .25s}
+    .footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    .footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
+    .footer-col-links a:hover{color:var(--gold)}
+    .footer-bottom{border-top:1px solid var(--border-2);max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
+    .footer-bottom-links{display:flex;align-items:center;gap:10px}
+    .footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
+    .footer-bottom-links a:hover{color:var(--gold)}
+    .footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
+    .social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
+    .social-btn:hover{transform:translateY(-3px);color:#fff}
+    .social-btn.tiktok:hover{background:#010101;border-color:rgba(255,255,255,.2)}
+    .social-btn.instagram:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-color:transparent}
+    .social-btn.facebook:hover{background:#1877f2;border-color:transparent}
+    .social-btn.linkedin:hover{background:#0a66c2;border-color:transparent}
+    @media(max-width:900px){.footer-inner{grid-template-columns:1fr;gap:32px;padding:48px 2rem 32px}.footer-cols{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:600px){.footer-inner{padding:40px 1.4rem 24px}.footer-cols{grid-template-columns:1fr}.footer-col-title{cursor:pointer;border-top:1px solid var(--border-2);padding:14px 0}.ft-chevron{display:block}.footer-col-title[aria-expanded="true"] .ft-chevron{transform:rotate(180deg)}.footer-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease}.footer-col-title[aria-expanded="true"]+.footer-col-links{max-height:200px}.footer-bottom{padding:16px 1.4rem;flex-direction:column;align-items:flex-start;gap:6px}}
+    html[data-theme="light"] .footer{background:#eef1f8;border-top-color:rgba(15,23,42,.07)}
+    html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
+    html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
+    html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
+    html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
+    html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+    html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
+    html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
+    html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+    html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
+    html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
+    html[data-theme="light"] .social-btn:hover{color:#0f172a}
 
     /* CONTENT */
     .legal-wrap{max-width:760px;margin:0 auto;padding:48px 20px 80px}
@@ -158,13 +190,6 @@
   </div>
 </header>
 
-<!-- Language switcher -->
-<nav class="lang-bar" aria-label="Language">
-  <button class="lang-btn active" id="btn-fr" onclick="switchLang('fr')">Français</button>
-  <button class="lang-btn" id="btn-en" onclick="switchLang('en')">English</button>
-  <button class="lang-btn" id="btn-ar" onclick="switchLang('ar')">العربية</button>
-  <span class="lang-bar-right">Privacy Policy</span>
-</nav>
 
 <div class="legal-wrap">
 
@@ -237,7 +262,7 @@
       <li><strong>Droit d'opposition</strong> — vous opposer aux traitements fondés sur l'intérêt légitime</li>
       <li><strong>Droit à la limitation</strong> — limiter certains traitements</li>
     </ul>
-    <p>Pour exercer ces droits : <a href="mailto:privacy@exocv.com">privacy@exocv.com</a>. Nous répondons sous 30 jours. Vous pouvez également saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+    <p>Pour exercer ces droits : <a href="mailto:exocv@hotmail.com">exocv@hotmail.com</a>. Nous répondons sous 30 jours. Vous pouvez également saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
     <h2>7. Sécurité</h2>
     <p>Nous appliquons les mesures de sécurité suivantes :</p>
     <ul>
@@ -252,7 +277,7 @@
     <p>ExoCV utilise des cookies fonctionnels ainsi que des cookies tiers à des fins d'analyse (Google Analytics) et de publicité (Google AdSense). Voir notre <a href="legal.html#cookies">politique cookies</a> pour les détails.</p>
     <h2>9. Mineurs</h2>
     <p>ExoCV est destiné aux personnes de 16 ans et plus. Nous ne collectons pas sciemment de données sur des mineurs de moins de 16 ans.</p>
-    <div class="legal-footer">Contact DPO : <a href="mailto:privacy@exocv.com">privacy@exocv.com</a></div>
+    <div class="legal-footer">Contact DPO : <a href="mailto:exocv@hotmail.com">exocv@hotmail.com</a></div>
   </div>
 
   <!-- ══ ENGLISH ══ -->
@@ -324,7 +349,7 @@
       <li><strong>Right to object</strong> — object to processing based on legitimate interest</li>
       <li><strong>Right to restriction</strong> — restrict certain processing</li>
     </ul>
-    <p>To exercise these rights: <a href="mailto:privacy@exocv.com">privacy@exocv.com</a>. We respond within 30 days. You may also lodge a complaint with your local data protection authority.</p>
+    <p>To exercise these rights: <a href="mailto:exocv@hotmail.com">exocv@hotmail.com</a>. We respond within 30 days. You may also lodge a complaint with your local data protection authority.</p>
     <h2>7. Security</h2>
     <p>We apply the following security measures:</p>
     <ul>
@@ -339,7 +364,7 @@
     <p>ExoCV uses functional cookies as well as third-party cookies for analytics (Google Analytics) and advertising (Google AdSense). See our <a href="legal.html#cookies">cookie policy</a> for details.</p>
     <h2>9. Minors</h2>
     <p>ExoCV is intended for users aged 16 and over. We do not knowingly collect data from children under 16.</p>
-    <div class="legal-footer">DPO contact: <a href="mailto:privacy@exocv.com">privacy@exocv.com</a></div>
+    <div class="legal-footer">DPO contact: <a href="mailto:exocv@hotmail.com">exocv@hotmail.com</a></div>
   </div>
 
   <!-- ══ ARABIC ══ -->
@@ -411,7 +436,7 @@
       <li><strong>حق الاعتراض</strong> — الاعتراض على المعالجة القائمة على المصلحة المشروعة</li>
       <li><strong>حق التقييد</strong> — تقييد بعض أوجه المعالجة</li>
     </ul>
-    <p>لممارسة هذه الحقوق: <a href="mailto:privacy@exocv.com">privacy@exocv.com</a>. نردّ خلال 30 يوماً. يمكنك أيضاً تقديم شكوى لدى هيئة حماية البيانات في بلدك.</p>
+    <p>لممارسة هذه الحقوق: <a href="mailto:exocv@hotmail.com">exocv@hotmail.com</a>. نردّ خلال 30 يوماً. يمكنك أيضاً تقديم شكوى لدى هيئة حماية البيانات في بلدك.</p>
     <h2>7. الأمان</h2>
     <p>نطبّق الإجراءات الأمنية التالية:</p>
     <ul>
@@ -426,13 +451,68 @@
     <p>يستخدم ExoCV ملفات تعريف ارتباط وظيفية وكذلك ملفات من جهات خارجية للتحليل (Google Analytics) والإعلان (Google AdSense). راجع <a href="legal.html#cookies">سياسة الكوكيز</a> لمزيد من التفاصيل.</p>
     <h2>9. القاصرون</h2>
     <p>ExoCV مخصص للأشخاص الذين تبلغ أعمارهم 16 عاماً أو أكثر. لا نجمع بياناتهم عن علم من هم أقل من 16 عاماً.</p>
-    <div class="legal-footer">تواصل مع مسؤول حماية البيانات: <a href="mailto:privacy@exocv.com">privacy@exocv.com</a></div>
+    <div class="legal-footer">تواصل مع مسؤول حماية البيانات: <a href="mailto:exocv@hotmail.com">exocv@hotmail.com</a></div>
   </div>
 
 </div>
 
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
+        <span style="color:var(--gold);font-size:1.1rem">◈</span>
+        <span>Exo<strong>CV</strong></span>
+      </a>
+      <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
+      <div class="footer-social">
+        <a href="https://www.tiktok.com/@exocv_company" class="social-btn tiktok" target="_blank" rel="noopener" title="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.82a4.85 4.85 0 01-1.07-.13z"/></svg></a>
+        <a href="https://www.instagram.com/exocv.ai" class="social-btn instagram" target="_blank" rel="noopener" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/share/1JKhrgfYL5/?mibextid=wwXIfr" class="social-btn facebook" target="_blank" rel="noopener" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="https://www.linkedin.com/company/exo-cv/" class="social-btn linkedin" target="_blank" rel="noopener" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.product">Produit</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.create">Créer un CV</a></li>
+          <li><a href="ai-cv-builder.html" data-i18n="footer.link.score">Score CV IA</a></li>
+          <li><a href="cover-letter.html" data-i18n="footer.link.cover">Lettre de motivation</a></li>
+          <li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li>
+          <li><a href="dashboard.html" data-i18n="footer.link.dashboard">Mon tableau de bord</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.pricing">Abonnement</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="pricing.html" data-i18n="footer.link.free">Gratuit</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.pro">Pro — $7/mois</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.max">Max — $12/mois</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.help">Aide</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="support.html" data-i18n="footer.link.support">Support</a></li>
+          <li><a href="legal.html" data-i18n="footer.link.tos">CGU</a></li>
+          <li><a href="privacy-policy.html" data-i18n="footer.link.privacy">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy" data-i18n="footer.copy">© 2026 ExoCV. Tous droits réservés.</span>
+    <div class="footer-bottom-links">
+      <a href="privacy-policy.html" data-i18n="footer.link.privacy">Confidentialité</a>
+      <span>·</span>
+      <a href="legal.html" data-i18n="footer.link.tos">CGU</a>
+    </div>
+  </div>
+</footer>
+
 <script src="security-frontend.js"></script>
 <script>
+function ftToggle(btn){if(window.innerWidth>600)return;var e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',!e)}
 function switchLang(lang) {
   document.querySelectorAll('.lang-section').forEach(function(s){ s.classList.remove('active'); });
   document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
