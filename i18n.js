@@ -32,9 +32,9 @@
       'nav.about':       'À propos',
 
       /* HERO — index */
-      'hero.badge':      'Optimisé ATS · IA intégrée · 100% gratuit pour commencer',
+      'hero.badge':      '100% Gratuit · Optimisé ATS · IA intégrée',
       'hero.title':      'Votre CV professionnel,<br/><em>prêt en 5 minutes</em>',
-      'hero.sub':        'ExoCV génère des CV optimisés ATS avec l\'IA. Score instantané, lettre de motivation personnalisée, suivi de candidatures, préparation entretien. Premier CV entièrement gratuit.',
+      'hero.sub':        'Créez un CV professionnel optimisé ATS avec l\'IA. Score ATS instantané, lettre de motivation personnalisée, 13 templates gratuits, export PDF. Sans inscription requise.',
       'hero.cta.primary':   'Créer mon CV gratuitement',
       'hero.cta.interview': 'Préparer mon entretien',
       'hero.cta.letter':    'Lettre de motivation',
@@ -52,7 +52,7 @@
       'ai.item1':        'Résumé professionnel optimisé avec les mots-clés de l\'offre',
       'ai.item2':        'Descriptions d\'expériences reformulées avec verbes d\'action',
       'ai.item3':        'Lettre de motivation personnalisée générée automatiquement',
-      'ai.item4':        'Premier CV amélioré par IA offert gratuitement',
+      'ai.item4':        '1 amélioration IA gratuite toutes les 24h — CV + lettre',
       'ai.demo.title':   '⚡ ExoCV IA — Amélioration en cours...',
       'ai.label.before': 'Avant',
       'ai.label.after':  'Après — optimisé pour l\'offre',
@@ -78,7 +78,7 @@
       'idx.pricing.tag':    'Tarifs simples',
       'idx.pricing.title':  'Commencez <em>gratuitement</em>,<br/>upgradez quand vous voulez',
       'idx.free.name':      'Gratuit',
-      'idx.free.sub':       'Pour débuter',
+      'idx.free.sub':       '100% gratuit, pour toujours',
       'idx.free.period':    'pour toujours',
       'idx.free.f1':        '13 templates ATS',
       'idx.free.f2':        'Export PDF (1/4 min)',
@@ -113,7 +113,7 @@
 
       /* INDEX — CTA SECTION */
       'idx.cta.title':  'Prêt à créer un CV<br/>qui <em>fait la différence</em> ?',
-      'idx.cta.sub':    'Gratuit pour commencer. Premier CV avec IA offert. Aucune carte bancaire requise.',
+      'idx.cta.sub':    '100% gratuit. 1 amélioration IA toutes les 24h. Aucune carte bancaire requise.',
       'idx.cta.btn':    'Créer mon CV maintenant — C\'est gratuit',
 
       /* HOW IT WORKS */
@@ -786,9 +786,9 @@
       'nav.about':       'About',
 
       /* HERO */
-      'hero.badge':      'ATS-Optimized · Built-in AI · 100% free to start',
+      'hero.badge':      '100% Free · ATS-Optimized · Built-in AI',
       'hero.title':      'Your professional CV,<br/><em>ready in 5 minutes</em>',
-      'hero.sub':        'ExoCV generates ATS-optimized CVs with AI. Instant score, personalized cover letter, application tracking, interview prep. First CV completely free.',
+      'hero.sub':        'Build a professional ATS-optimized CV with AI. Instant ATS score, personalized cover letter, 13 free templates, PDF export. No sign-up required.',
       'hero.cta.primary':   'Create my CV for free',
       'hero.cta.interview': 'Prepare my interview',
       'hero.cta.letter':    'Cover Letter',
@@ -806,7 +806,7 @@
       'ai.item1':        'Professional summary optimized with job keywords',
       'ai.item2':        'Experience descriptions rewritten with action verbs',
       'ai.item3':        'Personalized cover letter generated automatically',
-      'ai.item4':        'First AI-improved CV offered free',
+      'ai.item4':        '1 free AI improvement every 24h — CV + cover letter',
       'ai.demo.title':   '⚡ ExoCV AI — Improving your CV...',
       'ai.label.before': 'Before',
       'ai.label.after':  'After — optimized for the job offer',
@@ -832,7 +832,7 @@
       'idx.pricing.tag':    'Simple pricing',
       'idx.pricing.title':  'Start <em>for free</em>,<br/>upgrade when you want',
       'idx.free.name':      'Free',
-      'idx.free.sub':       'To get started',
+      'idx.free.sub':       '100% free, forever',
       'idx.free.period':    'forever',
       'idx.free.f1':        '13 ATS templates',
       'idx.free.f2':        'PDF export (1/4 min)',
@@ -867,7 +867,7 @@
 
       /* INDEX — CTA SECTION */
       'idx.cta.title':  'Ready to create a CV<br/>that <em>makes a difference</em>?',
-      'idx.cta.sub':    'Free to start. First AI CV included. No credit card required.',
+      'idx.cta.sub':    '100% free. 1 AI improvement every 24h. No credit card required.',
       'idx.cta.btn':    'Create my CV now — It\'s free',
 
       /* HOW IT WORKS */
@@ -1540,9 +1540,9 @@
       'nav.about':       'عن ExoCV',
 
       /* HERO */
-      'hero.badge':      'محسّن لـ ATS · ذكاء اصطناعي مدمج · مجاني تماماً للبدء',
+      'hero.badge':      'مجاني 100% · محسّن لـ ATS · ذكاء اصطناعي مدمج',
       'hero.title':      'سيرتك الذاتية الاحترافية،<br/><em>جاهزة في 5 دقائق</em>',
-      'hero.sub':        'ExoCV يُنشئ سيرة ذاتية محسّنة لـ ATS بالذكاء الاصطناعي. نقاط فورية، خطاب تغطية مخصص، تتبع طلبات التوظيف، تحضير المقابلة. أول سيرة ذاتية مجانية تماماً.',
+      'hero.sub':        'أنشئ سيرة ذاتية احترافية محسّنة لـ ATS بالذكاء الاصطناعي. نقاط ATS فورية، خطاب تغطية مخصص، 13 قالبًا مجانيًا، تصدير PDF. دون تسجيل مسبق.',
       'hero.cta.primary':   'إنشاء سيرتي الذاتية مجاناً',
       'hero.cta.interview': 'التحضير للمقابلة',
       'hero.cta.letter':    'خطاب التحفيز',
@@ -1560,7 +1560,7 @@
       'ai.item1':        'ملخص مهني محسّن بكلمات مفتاحية من الوظيفة',
       'ai.item2':        'أوصاف الخبرات معاد صياغتها بأفعال نشطة',
       'ai.item3':        'خطاب تغطية مخصص يُنشأ تلقائياً',
-      'ai.item4':        'أول تحسين بالذكاء الاصطناعي مجاناً',
+      'ai.item4':        'تحسين ذكاء اصطناعي مجاني كل 24 ساعة — سيرة + رسالة',
       'ai.demo.title':   '⚡ ExoCV AI — جارٍ التحسين...',
       'ai.label.before': 'قبل',
       'ai.label.after':  'بعد — محسّن للوظيفة',
@@ -1586,7 +1586,7 @@
       'idx.pricing.tag':    'أسعار بسيطة',
       'idx.pricing.title':  'ابدأ <em>مجاناً</em>،<br/>طوّر حين تشاء',
       'idx.free.name':      'مجاني',
-      'idx.free.sub':       'للبدء',
+      'idx.free.sub':       'مجاني 100%، للأبد',
       'idx.free.period':    'للأبد',
       'idx.free.f1':        '13 قالبًا ATS',
       'idx.free.f2':        'تصدير PDF (1/4 دق)',
@@ -1621,7 +1621,7 @@
 
       /* INDEX — CTA SECTION */
       'idx.cta.title':  'هل أنت مستعد لإنشاء سيرة ذاتية<br/><em>تُحدث الفرق</em>؟',
-      'idx.cta.sub':    'مجاني للبدء. أول سيرة ذاتية بالذكاء الاصطناعي مشمولة. لا يلزم بطاقة ائتمان.',
+      'idx.cta.sub':    'مجاني 100%. تحسين ذكاء اصطناعي كل 24 ساعة. لا يلزم بطاقة ائتمان.',
       'idx.cta.btn':    'أنشئ سيرتي الآن — مجاناً',
 
       /* HOW IT WORKS */
