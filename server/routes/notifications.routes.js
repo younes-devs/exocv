@@ -244,6 +244,86 @@ async function runWeeklyTipJob() {
   }
 }
 
+/* ══════════════════════════════════════════════════════════
+   ADMIN — Routes de test (protégées par ADMIN_SECRET)
+   Usage :
+     POST /notifications/admin/test-reminder  → envoie le reminder à TON email
+     POST /notifications/admin/test-tip       → envoie le weekly tip à TON email
+     POST /notifications/admin/run-reminder   → déclenche le vrai job maintenant
+     POST /notifications/admin/run-tip        → déclenche le vrai tip job maintenant
+   Header requis : x-admin-secret: <ADMIN_SECRET>
+══════════════════════════════════════════════════════════ */
+function adminAuth(req, res, next) {
+  const secret = process.env.ADMIN_SECRET;
+  if (!secret || req.headers['x-admin-secret'] !== secret) {
+    return res.status(403).json({ error: 'Accès refusé.' });
+  }
+  next();
+}
+
+// Aperçu HTML de l'email de rappel (dans le navigateur)
+router.get('/admin/preview-reminder', adminAuth, (req, res) => {
+  const fakeUser = { email: process.env.FROM_EMAIL || 'test@exocv.com' };
+  const fe = process.env.FRONTEND_URL || 'https://exocv.com';
+  const content = `
+    <h2 style="color:#1a1f35;font-size:1.1rem;margin:0 0 12px">Votre CV vous attend !</h2>
+    <p>Vous avez commencé à créer votre CV sur ExoCV il y a quelques jours. Prenez 5 minutes pour le finaliser — votre prochain employeur pourrait vous attendre.</p>
+    <div style="text-align:center;margin:28px 0">
+      <a href="${fe}/ai-cv-builder.html" style="background:linear-gradient(135deg,#c8922a,#e8b84b);color:#0c0f1a;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem;display:inline-block">
+        Terminer mon CV →
+      </a>
+    </div>
+    <p style="font-size:.82rem">Astuce : ajoutez une description de poste à l'étape 1 pour que l'IA optimise votre CV pour cette offre.</p>`;
+  res.send(emailBase(content, 'Finalisez votre CV en quelques minutes'));
+});
+
+// Aperçu HTML du weekly tip (dans le navigateur)
+router.get('/admin/preview-tip', adminAuth, (req, res) => {
+  const fe = process.env.FRONTEND_URL || 'https://exocv.com';
+  const content = `
+    <h2 style="color:#1a1f35;font-size:1.1rem;margin:0 0 12px">Conseil de la semaine</h2>
+    <h3 style="color:#c8922a;margin:0 0 12px">Quantifiez vos réalisations</h3>
+    <p>"Augmenté les ventes de 35%" est 10x plus percutant que "Augmenté les ventes". Ajoutez des chiffres partout où c'est possible.</p>
+    <div style="text-align:center;margin:28px 0">
+      <a href="${fe}/ai-cv-builder.html" style="background:linear-gradient(135deg,#c8922a,#e8b84b);color:#0c0f1a;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem;display:inline-block">
+        Mettre à jour mon CV →
+      </a>
+    </div>`;
+  res.send(emailBase(content, 'Conseil CV de la semaine'));
+});
+
+// Envoyer un email de test à l'adresse admin
+router.post('/admin/test-reminder', adminAuth, async (req, res) => {
+  try {
+    const email = req.body.email || process.env.FROM_EMAIL;
+    await sendCvReminderEmail({ email });
+    res.json({ ok: true, sent_to: email });
+  } catch(e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+router.post('/admin/test-tip', adminAuth, async (req, res) => {
+  try {
+    const email = req.body.email || process.env.FROM_EMAIL;
+    await sendWeeklyTipEmail({ email });
+    res.json({ ok: true, sent_to: email });
+  } catch(e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Déclencher le vrai job (envoie à tous les users éligibles)
+router.post('/admin/run-reminder', adminAuth, async (req, res) => {
+  res.json({ ok: true, message: 'Job lancé en arrière-plan' });
+  runCvReminderJob();
+});
+
+router.post('/admin/run-tip', adminAuth, async (req, res) => {
+  res.json({ ok: true, message: 'Job lancé en arrière-plan' });
+  runWeeklyTipJob();
+});
+
 module.exports = {
   router,
   runCvReminderJob,
