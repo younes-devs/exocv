@@ -201,16 +201,16 @@
     #exocv-support-fab {
       position: fixed !important; bottom: 52px; right: 28px; z-index: 9999;
       width: 62px; height: 62px; border-radius: 50%;
-      background: linear-gradient(135deg, #6c3fc5, #9b6dff);
+      background: linear-gradient(135deg, #0071e3, #0a84ff);
       border: none; cursor: pointer;
-      box-shadow: 0 6px 24px rgba(108,63,197,.55);
+      box-shadow: 0 6px 24px rgba(10,132,255,.45);
       display: flex; align-items: center; justify-content: center;
       color: #fff; transition: transform .2s, box-shadow .2s;
-      font-family: 'Epilogue', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
     }
     #exocv-support-fab:hover {
       transform: scale(1.08);
-      box-shadow: 0 8px 32px rgba(108,63,197,.7);
+      box-shadow: 0 8px 32px rgba(10,132,255,.6);
     }
     #exocv-support-fab .fab-icon-help  { display: block; }
     #exocv-support-fab .fab-icon-close { display: none; }
@@ -220,7 +220,7 @@
     /* ── Support Panel ── */
     #exocv-support-panel {
       position: fixed; bottom: 126px; right: 28px; z-index: 9998;
-      width: 340px; background: #141826;
+      width: 340px; background: #1c1c1e;
       border: 1px solid rgba(255,255,255,.1);
       border-radius: 16px;
       box-shadow: 0 8px 40px rgba(0,0,0,.6);
@@ -228,7 +228,7 @@
       transform: scale(.92) translateY(12px);
       opacity: 0; pointer-events: none;
       transition: transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s;
-      font-family: 'Epilogue', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
     }
     #exocv-support-panel.open {
       transform: scale(1) translateY(0);
@@ -240,14 +240,14 @@
     body.rtl #exocv-support-panel { right: auto; left: 28px; }
 
     .sp-head {
-      background: linear-gradient(135deg, #1c2237, #252d47);
+      background: linear-gradient(135deg, #2c2c2e, #3a3a3c);
       padding: 20px 20px 16px;
       border-bottom: 1px solid rgba(255,255,255,.07);
     }
     .sp-head-top { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
     .sp-avatar {
       width: 36px; height: 36px; border-radius: 50%;
-      background: linear-gradient(135deg, #6c3fc5, #9b6dff);
+      background: linear-gradient(135deg, #0071e3, #0a84ff);
       display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;
     }
     .sp-head-name { font-size: .88rem; font-weight: 700; color: #e8eaf0; }
@@ -263,14 +263,14 @@
     .sp-tab {
       flex: 1; padding: 12px; text-align: center;
       background: none; border: none; cursor: pointer;
-      font-family: 'Epilogue', sans-serif; font-size: .75rem; font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: .75rem; font-weight: 600;
       color: #8892b0; transition: all .2s; position: relative;
     }
     .sp-tab:hover { color: #e8eaf0; }
-    .sp-tab.active { color: #9b6dff; }
+    .sp-tab.active { color: #409cff; }
     .sp-tab.active::after {
       content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
-      height: 2px; background: #9b6dff;
+      height: 2px; background: #409cff;
     }
 
     /* Tab contents */
@@ -281,19 +281,19 @@
     /* FAQ items */
     .sp-faq-item { margin-bottom: 8px; border-radius: 8px; overflow: hidden; }
     .sp-faq-q {
-      width: 100%; background: #1c2237; border: none; text-align: left;
-      padding: 11px 14px; font-family: 'Epilogue', sans-serif; font-size: .8rem;
+      width: 100%; background: #2c2c2e; border: none; text-align: left;
+      padding: 11px 14px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: .8rem;
       font-weight: 600; color: #e8eaf0; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
       transition: background .2s;
     }
     .sp-rtl .sp-faq-q { text-align: right; }
-    .sp-faq-q:hover { background: #252d47; }
+    .sp-faq-q:hover { background: #3a3a3c; }
     .sp-faq-icon { transition: transform .25s; color: #8892b0; flex-shrink: 0; }
     .sp-faq-item.open .sp-faq-icon { transform: rotate(45deg); }
     .sp-faq-a {
       font-size: .78rem; color: #8892b0; line-height: 1.6;
-      max-height: 0; overflow: hidden; background: #141826;
+      max-height: 0; overflow: hidden; background: #1c1c1e;
       padding: 0 14px; transition: max-height .3s ease, padding .3s;
     }
     .sp-faq-item.open .sp-faq-a { max-height: 200px; padding: 10px 14px 12px; }
@@ -302,21 +302,21 @@
     .sp-form-group { margin-bottom: 12px; }
     .sp-label { font-size: .72rem; font-weight: 600; color: #8892b0; letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 5px; }
     .sp-input, .sp-select, .sp-textarea {
-      width: 100%; background: #1c2237; border: 1px solid rgba(255,255,255,.1);
+      width: 100%; background: #2c2c2e; border: 1px solid rgba(255,255,255,.1);
       border-radius: 7px; padding: 9px 12px; color: #e8eaf0;
-      font-family: 'Epilogue', sans-serif; font-size: .82rem; outline: none;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: .82rem; outline: none;
       transition: border-color .2s;
     }
     .sp-rtl .sp-input, .sp-rtl .sp-select, .sp-rtl .sp-textarea { text-align: right; direction: rtl; }
-    .sp-input:focus, .sp-select:focus, .sp-textarea:focus { border-color: #9b6dff; }
+    .sp-input:focus, .sp-select:focus, .sp-textarea:focus { border-color: #409cff; }
     .sp-select { cursor: pointer; }
-    .sp-select option { background: #1c2237; }
+    .sp-select option { background: #2c2c2e; }
     .sp-textarea { resize: none; min-height: 80px; line-height: 1.5; }
     .sp-send {
       width: 100%; padding: 11px;
-      background: linear-gradient(135deg, #6c3fc5, #9b6dff);
+      background: linear-gradient(135deg, #0071e3, #0a84ff);
       color: #fff; border: none; border-radius: 8px;
-      font-family: 'Epilogue', sans-serif; font-size: .85rem; font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: .85rem; font-weight: 700;
       cursor: pointer; transition: opacity .2s;
       display: flex; align-items: center; justify-content: center; gap: 7px;
     }
