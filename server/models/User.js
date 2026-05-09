@@ -69,7 +69,7 @@ const UserSchema = new mongoose.Schema({
   loginAttempts: { type: Number, default: 0 },
   lockUntil:     { type: Date,   default: null },
 
-  // ── Limite free (1 PDF toutes les 10 min) ─────────────────
+  // ── Cooldown export (PDF/JPG/PNG — 4 min, free + pro) ─────
   lastPdfAt: { type: Date, default: null },
 
   // ── Paddle (legacy — conservé pour les anciens abonnements) ──
