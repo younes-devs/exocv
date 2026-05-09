@@ -130,6 +130,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/modeles-cv-gratuits.html"/>
   </url>
 
+  <!-- New SEO Articles -->
+  <url>
+    <loc>https://exocv.com/cv-sans-experience.html</loc>
+    <lastmod>2026-05-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cv-sans-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/cv-sans-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/cv-sans-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/cv-sans-experience.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/lettre-de-motivation-exemple.html</loc>
+    <lastmod>2026-05-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/lettre-de-motivation-exemple.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/lettre-de-motivation-exemple.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/lettre-de-motivation-exemple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/lettre-de-motivation-exemple.html"/>
+  </url>
+
   <!-- Legal -->
   <url>
     <loc>https://exocv.com/legal.html</loc>
