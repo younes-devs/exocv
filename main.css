@@ -1507,11 +1507,15 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   border-top: 1px solid var(--border-2);
   background: var(--ink-2);
   padding: 1.1rem 1.5rem;
+  margin-left: 220px; /* matches sidebar width */
 }
 .footer-inner {
   max-width: 840px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; flex-wrap: wrap;
+}
+.footer-inner .logo-text {
+  display: flex; align-items: center; gap: .4rem;
 }
 .site-footer p { font-size: .74rem; color: var(--muted-2); }
 .btn-clear-data {
@@ -1563,6 +1567,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 
   /* ── Main content ── */
   .main-content { margin-left: 0; }
+  .site-footer { margin-left: 0; }
   .main-content > .step {
     padding: 1.4rem 1rem 100px;   /* 100px pour la bottom nav */
   }
