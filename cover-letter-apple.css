@@ -267,6 +267,13 @@ html[data-theme="light"] .letter-note {
   color: #0071e3 !important;
 }
 
+html[data-theme="light"] .footer {
+  background: #eef1f8 !important;
+  border-top-color: rgba(0,0,0,.07) !important;
+}
+html[data-theme="light"] .footer::before {
+  background: linear-gradient(90deg, transparent, rgba(0,113,227,.18), transparent) !important;
+}
 html[data-theme="light"] .footer-col-links a:hover { color: #0071e3 !important; }
 html[data-theme="light"] .footer-bottom-links a:hover { color: #0071e3 !important; }
 html[data-theme="light"] .footer-brand a { color: #1d1d1f !important; }
