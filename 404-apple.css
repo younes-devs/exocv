@@ -1,0 +1,122 @@
+/* ══════════════════════════════════════════════════════════════
+   404-apple.css  —  Apple-inspired design for 404.html
+   Gold/purple → Apple blue  |  System font
+══════════════════════════════════════════════════════════════ */
+
+/* ── POLICE SYSTÈME ── */
+html, body, .logo, .btn-home, .btn-back, .title, .sub {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+               'Helvetica Neue', 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* ── CSS VARIABLES ── */
+:root {
+  --gold:     #0a84ff;
+  --gold-lt:  #409cff;
+  --gold-dim: rgba(10,132,255,.18);
+  --gold-pale:rgba(10,132,255,.07);
+  --ink:      #000000;
+  --ink-2:    #1c1c1e;
+  --text:     #f5f5f7;
+  --muted:    rgba(235,235,245,.55);
+  --border:   rgba(255,255,255,.12);
+}
+
+/* ── BODY / HTML ── */
+html { background: #000 !important; color: #f5f5f7 !important; }
+body { background: #000 !important; }
+
+/* ── ORBS → bleu ── */
+.orb-1 { background: rgba(10,132,255,.07) !important; }
+.orb-2 { background: rgba(10,132,255,.05) !important; }
+
+/* ── LOGO — blanc en dark, jamais bleu ── */
+.logo { color: #fff !important; }
+.logo strong { color: #fff !important; }
+.logo b { color: #fff !important; }
+
+/* ── GEM décoratif ── */
+.gem { color: #409cff !important; }
+
+/* ── 404 NUMBER — gradient bleu ── */
+.num {
+  background: linear-gradient(135deg, rgba(10,132,255,.5), rgba(64,156,255,.25)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+/* ── BOUTONS ── */
+.btn-home {
+  background: #0a84ff !important;
+  color: #fff !important;
+  border-radius: 980px !important;
+  box-shadow: 0 4px 18px rgba(10,132,255,.35) !important;
+}
+.btn-home:hover {
+  background: #409cff !important;
+  opacity: 1 !important;
+  box-shadow: 0 8px 26px rgba(10,132,255,.5) !important;
+}
+
+.btn-back {
+  border-color: rgba(255,255,255,.15) !important;
+  color: rgba(235,235,245,.6) !important;
+  border-radius: 980px !important;
+}
+.btn-back:hover {
+  border-color: #409cff !important;
+  color: #409cff !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT MODE
+══════════════════════════════════════════════════════════════ */
+html[data-theme="light"] {
+  --gold:      #0071e3;
+  --gold-lt:   #0077ed;
+  --gold-dim:  rgba(0,113,227,.18);
+  --gold-pale: rgba(0,113,227,.07);
+  --text:      #1d1d1f;
+  --muted:     rgba(0,0,0,.5);
+  --border:    rgba(0,0,0,.1);
+}
+
+html[data-theme="light"] html { background: #f5f5f7 !important; color: #1d1d1f !important; }
+html[data-theme="light"] body { background: #f5f5f7 !important; }
+
+html[data-theme="light"] .orb-1 { background: rgba(0,113,227,.05) !important; }
+html[data-theme="light"] .orb-2 { background: rgba(0,113,227,.04) !important; }
+
+html[data-theme="light"] .logo { color: #1d1d1f !important; }
+html[data-theme="light"] .logo strong { color: #1d1d1f !important; }
+html[data-theme="light"] .logo b { color: #1d1d1f !important; }
+
+html[data-theme="light"] .gem { color: #0071e3 !important; }
+
+html[data-theme="light"] .num {
+  background: linear-gradient(135deg, rgba(0,113,227,.4), rgba(0,119,237,.2)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+html[data-theme="light"] .title { color: #1d1d1f !important; }
+html[data-theme="light"] .sub { color: rgba(0,0,0,.5) !important; }
+
+html[data-theme="light"] .btn-home {
+  background: #0071e3 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 18px rgba(0,113,227,.25) !important;
+}
+html[data-theme="light"] .btn-home:hover {
+  background: #0077ed !important;
+  box-shadow: 0 8px 26px rgba(0,113,227,.38) !important;
+}
+
+html[data-theme="light"] .btn-back {
+  border-color: rgba(0,0,0,.14) !important;
+  color: rgba(0,0,0,.5) !important;
+}
+html[data-theme="light"] .btn-back:hover {
+  border-color: #0071e3 !important;
+  color: #0071e3 !important;
+}
