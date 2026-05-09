@@ -425,6 +425,8 @@ body::before { opacity: 0 !important; } /* supprime la noise texture */
   font-size: 1rem !important;
   font-weight: 700 !important;
   padding: 15px 28px !important;
+  min-width: 220px !important;
+  justify-content: center !important;
 }
 .btn-primary-hero:hover,
 .btn-interview-hero:hover,
