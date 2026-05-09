@@ -51,6 +51,47 @@ html, body, button, input, select, textarea,
   margin-top: auto !important;
 }
 
+/* ── RESPONSIVE MOBILE ── */
+@media (max-width: 900px) {
+  /* 2 colonnes sur tablette */
+  .plans {
+    grid-template-columns: 1fr 1fr !important;
+    max-width: 700px !important;
+    gap: 14px !important;
+    padding: 0 1.5rem 60px !important;
+  }
+  /* Featured prend toute la largeur en haut */
+  .plan.featured {
+    grid-column: 1 / -1 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  /* 1 colonne pleine largeur sur mobile */
+  .plans {
+    grid-template-columns: 1fr !important;
+    max-width: 100% !important;
+    gap: 12px !important;
+    padding: 0 1rem 48px !important;
+  }
+  .plan.featured {
+    grid-column: auto !important;
+  }
+  /* Padding plus compact sur petits écrans */
+  .plan {
+    padding: 28px 20px 24px !important;
+  }
+  .plan.featured {
+    padding: 28px 20px 24px !important;
+  }
+  /* Montant prix un peu plus petit */
+  .plan.featured .plan-amount {
+    font-size: 2.8rem !important;
+  }
+}
+
 /* ── BODY / HTML ── */
 html {
   background: #000 !important;
