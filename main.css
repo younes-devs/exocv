@@ -181,6 +181,133 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
 .btn-social.email:hover { background: var(--ink-4); color: var(--white); }
 
 /* ═══════════════════════════════════════
+   MODAL TÉLÉCHARGEMENT
+═══════════════════════════════════════ */
+.dl-modal-box {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.6rem 1.6rem 1.8rem;
+  width: 100%; max-width: 480px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 0 1px var(--border-2);
+  animation: mIn .28s var(--ease);
+}
+
+/* Header */
+.dl-modal-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+.dl-modal-title-wrap { display: flex; align-items: center; gap: .75rem; }
+.dl-modal-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(124,58,237,.18);
+  border: 1px solid rgba(124,58,237,.3);
+  display: flex; align-items: center; justify-content: center;
+  color: #a78bfa; flex-shrink: 0;
+}
+.dl-modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--white); margin: 0 0 2px;
+}
+.dl-modal-sub { font-size: .75rem; color: var(--muted); margin: 0; }
+.dl-modal-close {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: none; border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: .15s; flex-shrink: 0;
+}
+.dl-modal-close:hover { background: var(--muted-3); color: var(--white); }
+
+/* Warning multi-page */
+.dl-multipage-warn {
+  display: flex; align-items: center; gap: .5rem;
+  background: rgba(251,191,36,.07);
+  border: 1px solid rgba(251,191,36,.2);
+  border-radius: 8px; padding: .6rem .9rem;
+  font-size: .75rem; color: #fbbf24;
+  margin-bottom: 1rem;
+}
+.dl-multipage-warn[hidden] { display: none; }
+
+/* Format grid — 3 colonnes */
+.dl-format-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .65rem;
+}
+
+/* Format card */
+.dl-format-card {
+  position: relative;
+  background: var(--ink-3);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem .9rem 1rem;
+  cursor: pointer; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+}
+.dl-format-card:hover {
+  background: var(--ink-4);
+  border-color: rgba(124,58,237,.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.dl-format-card:active { transform: translateY(0); }
+
+/* PDF card — mise en avant */
+.dl-format-pdf {
+  border-color: rgba(124,58,237,.35);
+  background: rgba(124,58,237,.07);
+}
+.dl-format-pdf:hover {
+  border-color: #7c3aed;
+  background: rgba(124,58,237,.12);
+  box-shadow: 0 8px 28px rgba(124,58,237,.2);
+}
+
+/* Badge "Recommandé" */
+.dl-format-badge {
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  background: #7c3aed; color: #fff;
+  font-size: .58rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 20px; white-space: nowrap;
+}
+
+/* Icon format */
+.dl-format-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: .1rem;
+}
+.dl-icon-pdf { background: rgba(124,58,237,.14); color: #a78bfa; }
+.dl-icon-img { background: var(--muted-3); color: rgba(255,255,255,.6); }
+.dl-format-card:hover .dl-icon-img { color: var(--white); }
+
+.dl-format-name {
+  font-size: .95rem; font-weight: 700; color: var(--white); line-height: 1;
+}
+.dl-format-desc {
+  font-size: .67rem; color: var(--muted); line-height: 1.35; text-align: center;
+}
+.dl-format-pdf .dl-format-name { color: #c4b5fd; }
+.dl-format-pdf .dl-format-desc { color: rgba(167,139,250,.75); }
+
+/* Loading state sur card */
+.dl-format-card.loading {
+  pointer-events: none; opacity: .65;
+}
+.dl-format-card.loading .dl-format-icon { animation: pulse .8s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: .5; } to { opacity: 1; } }
+
+/* Responsive */
+@media (max-width: 400px) {
+  .dl-format-grid { grid-template-columns: 1fr; }
+  .dl-modal-box { padding: 1.2rem; }
+}
+
+/* ═══════════════════════════════════════
    HEADER
 ═══════════════════════════════════════ */
 /* ══════════════════════════════════════════════════════════════
@@ -3417,6 +3544,23 @@ html[data-theme="light"] .site-footer {
   background: #fff; border-top-color: rgba(15,23,42,.07);
 }
 html[data-theme="light"] .site-footer p { color: rgba(15,23,42,.3); }
+
+/* ── Modal téléchargement (light mode) ── */
+html[data-theme="light"] .dl-modal-box {
+  box-shadow: 0 24px 80px rgba(15,23,42,.13), 0 0 0 1px rgba(15,23,42,.06);
+}
+html[data-theme="light"] .dl-format-card:hover {
+  box-shadow: 0 8px 20px rgba(15,23,42,.1);
+}
+html[data-theme="light"] .dl-format-pdf:hover {
+  box-shadow: 0 8px 28px rgba(124,58,237,.16);
+}
+html[data-theme="light"] .dl-icon-img {
+  color: rgba(15,23,42,.45);
+}
+html[data-theme="light"] .dl-format-card:hover .dl-icon-img {
+  color: rgba(15,23,42,.8);
+}
 
 /* ════════════════════════════════════════════════════════
    iOS Safari : prévenir le zoom automatique sur focus

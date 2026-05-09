@@ -824,6 +824,157 @@ function fitPreview() {
   if (pctEl) pctEl.textContent = Math.round(ratio * 100) + '%';
 }
 
+// ── DOWNLOAD MODAL ────────────────────────────────────────────
+function openDownloadModal() {
+  var modal = document.getElementById('modalDownload');
+  if (!modal) { exportPDF(); return; }
+
+  // Détecter si le CV dépasse une page A4 (1122px)
+  var scaler = document.getElementById('cvPreviewScaler');
+  var cvEl   = scaler ? scaler.querySelector('.cv-paper') : null;
+  var warn   = document.getElementById('dlMultipageWarn');
+  if (warn && cvEl) {
+    warn.hidden = cvEl.scrollHeight <= 1150;
+  }
+
+  modal.hidden = false;
+  modal.removeAttribute('hidden');
+}
+
+function closeDownloadModal() {
+  var modal = document.getElementById('modalDownload');
+  if (modal) modal.hidden = true;
+}
+
+// ── IMAGE EXPORT (JPG / PNG) via Puppeteer backend ───────────
+function exportImage(format) {
+  renderCV();
+
+  var scaler = document.getElementById('cvPreviewScaler');
+  var cvEl   = scaler ? scaler.querySelector('.cv-paper') : null;
+  if (!cvEl) { showToast(t('msgImgError'), 'err'); return; }
+
+  var d    = collectCVData();
+  var name = [(d.firstName || ''), (d.lastName || '')].filter(Boolean).join('_') || 'mon_cv';
+
+  // UI feedback
+  var btn = document.getElementById(format === 'jpg' ? 'dlBtnJpg' : 'dlBtnPng');
+  if (btn) btn.classList.add('loading');
+  showToast(t('msgImgStart'), '', 8000);
+  closeDownloadModal();
+
+  // iOS : ouvrir l'onglet ICI, pendant le geste utilisateur
+  var isIOS  = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  var iosWin = null;
+  if (isIOS) {
+    iosWin = window.open('', '_blank');
+    if (iosWin) {
+      iosWin.document.write(
+        '<html><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/>' +
+        '<style>body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;' +
+        'height:100vh;margin:0;background:#0c0f1a;color:#fff;flex-direction:column;gap:12px;}' +
+        'p{font-size:1rem;opacity:.8;}</style></head>' +
+        '<body><p>⏳ Génération de l\'image…</p><p style="font-size:.8rem;opacity:.5">Ne fermez pas cet onglet</p></body></html>'
+      );
+    }
+  }
+
+  // Police personnalisée
+  var fontUrl = '';
+  if (typeof CV_FONTS !== 'undefined' && typeof cvFontId !== 'undefined') {
+    var selectedFont = CV_FONTS.find(function(f) { return f.id === cvFontId; });
+    if (selectedFont && selectedFont.url) fontUrl = selectedFont.url;
+  }
+
+  // URL de main.css (versionnée)
+  var cssUrl = '/main.css';
+  try {
+    Array.from(document.styleSheets).forEach(function(sheet) {
+      if (sheet.href && sheet.href.indexOf('main.css') !== -1) { cssUrl = sheet.href; }
+    });
+  } catch(e) {}
+
+  function finishBtn() { if (btn) btn.classList.remove('loading'); }
+  function handleImgError(err) {
+    console.error('Image error:', err);
+    if (iosWin && !iosWin.closed) { try { iosWin.close(); } catch(e) {} }
+    finishBtn();
+    showToast(t('msgImgError'), 'err');
+  }
+
+  fetch(cssUrl)
+    .then(function(r) { return r.ok ? r.text() : Promise.resolve(''); })
+    .catch(function() { return ''; })
+    .then(function(cssText) {
+      // Ajouter les styles de personnalisation
+      try {
+        var customStyle = document.getElementById('cv-custom-style');
+        if (customStyle) cssText += '\n' + customStyle.textContent;
+      } catch(e) {}
+
+      var payload = {
+        html:     cvEl.outerHTML,
+        css:      cssText,
+        fontUrl:  fontUrl,
+        filename: name,
+        format:   format   // 'jpg' ou 'png'
+      };
+
+      var imgHeaders = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
+      if (typeof Auth !== 'undefined' && Auth.getToken()) {
+        imgHeaders['Authorization'] = 'Bearer ' + Auth.getToken();
+      }
+      return fetch(_API_BASE + '/generate-image', {
+        method: 'POST',
+        headers: imgHeaders,
+        body: JSON.stringify(payload)
+      });
+    })
+    .then(function(response) {
+      if (!response.ok) {
+        return response.json().then(function(err) {
+          if (err.cooldown && err.remainSec) {
+            throw new Error('COOLDOWN:' + err.remainSec);
+          }
+          throw new Error(err.error || t('msgImgError'));
+        });
+      }
+      return response.json();
+    })
+    .then(function(data) {
+      if (!data.ok || !data.token) throw new Error(t('msgImgError'));
+
+      var downloadUrl = _API_BASE + '/download-image/' + data.token;
+
+      if (isIOS) {
+        if (iosWin && !iosWin.closed) { try { iosWin.close(); } catch(e) {} }
+        window.location.href = downloadUrl;
+        showToast('📥 Image prête — acceptez le téléchargement', '', 7000);
+        finishBtn();
+        return;
+      }
+
+      window.location.href = downloadUrl;
+      showToast(t('msgImgDone'), 'ok');
+      finishBtn();
+    })
+    .catch(function(err) {
+      if (iosWin && !iosWin.closed) { try { iosWin.close(); } catch(e) {} }
+      finishBtn();
+      if (err.message && err.message.startsWith('COOLDOWN:')) {
+        var remainSec = parseInt(err.message.split(':')[1], 10) || 0;
+        var mins = Math.floor(remainSec / 60);
+        var secs = remainSec % 60;
+        var label = mins > 0
+          ? mins + ' min' + (secs > 0 ? ' ' + secs + ' s' : '')
+          : remainSec + ' s';
+        showToast('⏳ Attendez encore ' + label + ' avant le prochain export.', 'err', 6000);
+      } else {
+        showToast(t('msgImgError'), 'err');
+      }
+    });
+}
+
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
 var _API_BASE   = EXOCV_API;
 var PDF_SERVER = _API_BASE + '/generate-pdf';

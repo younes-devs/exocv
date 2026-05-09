@@ -29,12 +29,17 @@ function requirePlan(plans) {
 }
 
 /* ══════════════════════════════════════════════
-   checkPdfCooldown
-   → Tous les plans : 1 PDF toutes les 4 min
+   checkExportCooldown
+   → Plans free + pro : 1 export toutes les 4 min
+     (PDF, JPG ou PNG — cooldown partagé via lastPdfAt)
+   → Plan max : aucune restriction
 ══════════════════════════════════════════════ */
-async function checkPdfCooldown(req, res, next) {
+async function checkExportCooldown(req, res, next) {
   const user = req.user;
   if (!user) return res.status(401).json({ error: 'Non authentifié.' });
+
+  // Max : pas de cooldown export
+  if (user.plan === 'max') return next();
 
   const now      = Date.now();
   const last     = user.lastPdfAt ? new Date(user.lastPdfAt).getTime() : 0;
@@ -43,7 +48,7 @@ async function checkPdfCooldown(req, res, next) {
   if (diff < PDF_COOLDOWN_MS) {
     const remainSec = Math.ceil((PDF_COOLDOWN_MS - diff) / 1000);
     return res.status(429).json({
-      error:     `Export PDF : attendez encore ${remainSec} seconde${remainSec > 1 ? 's' : ''} avant le prochain export.`,
+      error:     `Attendez encore ${remainSec} seconde${remainSec > 1 ? 's' : ''} avant le prochain export.`,
       cooldown:  true,
       remainSec: remainSec
     });
@@ -51,6 +56,9 @@ async function checkPdfCooldown(req, res, next) {
 
   next();
 }
+
+// Alias pour rétrocompatibilité
+const checkPdfCooldown = checkExportCooldown;
 
 /* ══════════════════════════════════════════════
    checkAiAccess(action)
@@ -181,4 +189,4 @@ async function commitAiUsage(user, action) {
   await user.save({ validateBeforeSave: false });
 }
 
-module.exports = { requirePlan, checkPdfCooldown, checkAiAccess, commitAiUsage };
+module.exports = { requirePlan, checkPdfCooldown, checkExportCooldown, checkAiAccess, commitAiUsage };

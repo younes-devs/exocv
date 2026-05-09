@@ -412,12 +412,31 @@ function wireEvents() {
     });
   });
 
-  // ── PDF buttons ──
-  document.getElementById('btnPdfCta').addEventListener('click', exportPDF);
+  // ── Download button → ouvre le modal de format ──
+  document.getElementById('btnPdfCta').addEventListener('click', openDownloadModal);
   document.getElementById('btnAiCta').addEventListener('click', launchAI);
-  // btnPdfToolbar supprimé du HTML toolbar — garde null-check pour cache iOS Safari
+  // btnPdfToolbar — garde null-check pour cache iOS Safari
   var _pdfTb = document.getElementById('btnPdfToolbar');
-  if (_pdfTb) _pdfTb.addEventListener('click', exportPDF);
+  if (_pdfTb) _pdfTb.addEventListener('click', openDownloadModal);
+
+  // ── Listeners modal téléchargement ──
+  var _dlClose = document.getElementById('btnCloseDownload');
+  if (_dlClose) _dlClose.addEventListener('click', closeDownloadModal);
+
+  var _dlPdf = document.getElementById('dlBtnPdf');
+  if (_dlPdf) _dlPdf.addEventListener('click', function() { closeDownloadModal(); exportPDF(); });
+
+  var _dlJpg = document.getElementById('dlBtnJpg');
+  if (_dlJpg) _dlJpg.addEventListener('click', function() { exportImage('jpg'); });
+
+  var _dlPng = document.getElementById('dlBtnPng');
+  if (_dlPng) _dlPng.addEventListener('click', function() { exportImage('png'); });
+
+  // Fermer en cliquant l'overlay
+  var _dlModal = document.getElementById('modalDownload');
+  if (_dlModal) _dlModal.addEventListener('click', function(e) {
+    if (e.target === _dlModal) closeDownloadModal();
+  });
 
   // ── Share buttons ──
   document.getElementById('btnShareCta').addEventListener('click', openShareModal);

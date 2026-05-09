@@ -35,7 +35,7 @@ const {
   checkOrigin
 } = require('./middleware/security');
 const { verifyToken }        = require('./middleware/auth');
-const { checkPdfCooldown }   = require('./middleware/planGate');
+const { checkPdfCooldown, checkExportCooldown } = require('./middleware/planGate');
 
 const app  = express();
 app.set('trust proxy', 1);   // Railway / Vercel reverse proxy — requis pour express-rate-limit
@@ -307,8 +307,8 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     await browser.close();
 
     const safeName = (filename || 'mon_cv').replace(/[^a-zA-Z0-9_\-]/g, '_');
-    // Mettre à jour lastPdfAt pour le cooldown free
-    if (req.user && req.user.plan === 'free') {
+    // Mettre à jour lastPdfAt (cooldown partagé free + pro)
+    if (req.user && req.user.plan !== 'max') {
       req.user.lastPdfAt = new Date();
       await req.user.save({ validateBeforeSave: false }).catch(() => {});
     }
@@ -329,6 +329,159 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     console.error('  ✗ PDF :', err.message);
     res.status(500).json({ error: 'Échec génération PDF. Réessayez.' });
   }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   ROUTE : POST /generate-image
+   Body : { html, css, filename, fontUrl, format }
+   → Puppeteer screenshot → JPG ou PNG haute résolution
+══════════════════════════════════════════════════════════════ */
+const imgLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, max: 30,
+  message: { error: 'Quota image atteint (30/heure). Réessayez plus tard.' }
+});
+
+const imageStore = new Map();
+setInterval(() => {
+  const now = Date.now();
+  for (const [token, entry] of imageStore.entries()) {
+    if (entry.expiresAt < now) imageStore.delete(token);
+  }
+}, 5 * 60 * 1000);
+
+app.post('/generate-image', imgLimiter, verifyToken, checkExportCooldown, async (req, res) => {
+  const { html, css, filename, fontUrl, format } = req.body;
+  if (!html) return res.status(400).json({ error: 'Champ html manquant.' });
+
+  const imgFormat  = format === 'png' ? 'png' : 'jpeg';
+  const mimeType   = imgFormat === 'png' ? 'image/png' : 'image/jpeg';
+  const fileExt    = imgFormat === 'png' ? '.png' : '.jpg';
+
+  const baseFontsUrl = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500;600;700;800&family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Merriweather:wght@300;400;700&display=swap';
+  const extraFontLink = (fontUrl && /^https:\/\/fonts\.googleapis\.com\//.test(fontUrl))
+    ? `<link href="${fontUrl}" rel="stylesheet"/>` : '';
+
+  const fullHtml = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=794, initial-scale=1.0"/>
+  <link href="${baseFontsUrl}" rel="stylesheet"/>
+  ${extraFontLink}
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 794px; margin: 0; padding: 0;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cv-paper { width: 794px !important; }
+    .cv-split-layout, .cv-modern-layout, .cv-elegant-body,
+    .cv-timeline-layout, .cv-bold-layout, .cv-compact-layout,
+    .cv-classic, .cv-grid-layout, .cv-executive { width: 100%; }
+    .cv-split-main, .cv-elegant-main, .cv-modern-main { min-width: 0; }
+    ${css || ''}
+    html, body { background: #ffffff !important; }
+    .cv-split-sidebar             { flex: 0 0 238px !important; width: 238px !important; }
+    .cv-split-main                { flex: 0 0 556px !important; width: 556px !important; }
+    .cv-modern-layout .cv-sidebar { flex: 0 0 255px !important; width: 255px !important; }
+    .cv-modern-layout .cv-main    { flex: 0 0 539px !important; width: 539px !important; }
+    .cv-grid-layout .cv-grid-body { display: flex !important; }
+    .cv-grid-layout .cv-grid-left { flex: 0 0 230px !important; width: 230px !important; background: #f4f4f6 !important; }
+    .cv-grid-layout .cv-grid-right { flex: 1 !important; min-width: 0 !important; }
+    .cv-paper.cv-noir-layout  { background: #13151f !important; color: #e8e8e8 !important; }
+    .cv-paper.cv-noir-layout .cv-header { background: #1e2136 !important; }
+    .cv-paper.cv-terra-layout { background: #faf6f0 !important; }
+    .cv-paper:not(.cv-noir-layout):not(.cv-terra-layout) { background: #ffffff !important; color: #111 !important; }
+    .cv-paper .cv-entry-head { flex-wrap: wrap !important; align-items: baseline !important; gap: 2px 8px !important; }
+    .cv-paper .cv-entry-title { flex: 1 1 55% !important; min-width: 0 !important; overflow-wrap: break-word !important; }
+    .cv-paper .cv-entry-date, .cv-paper .cv-proj-link { flex: 0 0 auto !important; white-space: nowrap !important; }
+  </style>
+</head>
+<body>${html}</body>
+</html>`;
+
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      headless: 'new',
+      args: ['--no-sandbox','--disable-setuid-sandbox','--disable-dev-shm-usage','--disable-gpu']
+    });
+    const page = await browser.newPage();
+    await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 2 });
+    await page.setContent(fullHtml, { waitUntil: 'networkidle0', timeout: 30000 });
+    await Promise.race([
+      page.evaluateHandle('document.fonts.ready'),
+      new Promise(resolve => setTimeout(resolve, 5000))
+    ]);
+
+    // Force backgrounds (même logique que le PDF)
+    await page.evaluate(() => {
+      const noir  = document.querySelector('.cv-noir-layout');
+      const terra = document.querySelector('.cv-terra-layout');
+      if (noir) {
+        noir.style.setProperty('background', '#13151f', 'important');
+        noir.style.setProperty('color', '#e8e8e8', 'important');
+        document.body.style.setProperty('background', '#13151f', 'important');
+        const header = noir.querySelector('.cv-header');
+        if (header) header.style.setProperty('background', '#1e2136', 'important');
+      }
+      if (terra) {
+        terra.style.setProperty('background', '#faf6f0', 'important');
+        document.body.style.setProperty('background', '#faf6f0', 'important');
+      }
+    });
+
+    const imgBuffer = await page.screenshot({
+      type:            imgFormat,
+      fullPage:        true,
+      omitBackground:  false,
+      ...(imgFormat === 'jpeg' ? { quality: 95 } : {})
+    });
+    await browser.close();
+
+    const safeName = (filename || 'mon_cv').replace(/[^a-zA-Z0-9_\-]/g, '_');
+    const { randomBytes } = require('crypto');
+    const token = randomBytes(32).toString('hex');
+    imageStore.set(token, {
+      buffer:    imgBuffer,
+      filename:  safeName,
+      mimeType,
+      fileExt,
+      expiresAt: Date.now() + 10 * 60 * 1000
+    });
+    // Mettre à jour lastPdfAt (cooldown partagé free + pro)
+    if (req.user && req.user.plan !== 'max') {
+      req.user.lastPdfAt = new Date();
+      await req.user.save({ validateBeforeSave: false }).catch(() => {});
+    }
+    console.log(`  ✓ Image ${imgFormat.toUpperCase()} : ${safeName}_CV${fileExt} (${Math.round(imgBuffer.length / 1024)} Ko)`);
+    res.json({ ok: true, token, filename: safeName });
+
+  } catch (err) {
+    if (browser) await browser.close().catch(() => {});
+    console.error('  ✗ Image :', err.message);
+    res.status(500).json({ error: 'Échec génération image. Réessayez.' });
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   ROUTE : GET /download-image/:token
+══════════════════════════════════════════════════════════════ */
+app.get('/download-image/:token', (req, res) => {
+  const entry = imageStore.get(req.params.token);
+  if (!entry || entry.expiresAt < Date.now()) {
+    imageStore.delete(req.params.token);
+    return res.status(404).json({ error: 'Lien expiré. Régénérez l\'image.' });
+  }
+  imageStore.delete(req.params.token);
+  res.setHeader('Content-Type', entry.mimeType);
+  res.setHeader('Content-Disposition', `attachment; filename="${entry.filename}_CV${entry.fileExt}"`);
+  res.setHeader('Content-Length', entry.buffer.length);
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(entry.buffer);
+  console.log(`  ✓ Image téléchargée : ${entry.filename}_CV${entry.fileExt}`);
 });
 
 /* ══════════════════════════════════════════════════════════════

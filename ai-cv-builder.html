@@ -914,7 +914,7 @@
           </button>
           <button class="btn-pdf-cta" id="btnPdfCta">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="i18n-pdfCta">Télécharger mon CV PDF</span>
+            <span id="i18n-pdfCta">Télécharger</span>
           </button>
         </div>
       </div>
@@ -1043,6 +1043,66 @@
     </div>
   </footer>
   <div class="footer-bottom" style="max-width:100%;padding:8px 2rem;display:flex;justify-content:center;background:var(--surface,rgba(255,255,255,.03));border-top:1px solid var(--border,rgba(255,255,255,.07))"></div>
+
+<!-- ══ MODAL TÉLÉCHARGEMENT ══ -->
+<div id="modalDownload" class="modal-overlay" hidden>
+  <div class="dl-modal-box">
+    <!-- Header -->
+    <div class="dl-modal-head">
+      <div class="dl-modal-title-wrap">
+        <div class="dl-modal-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div>
+          <h3 class="dl-modal-title" id="i18n-dlTitle">Télécharger mon CV</h3>
+          <p class="dl-modal-sub" id="i18n-dlSub">Choisissez le format d'export</p>
+        </div>
+      </div>
+      <button class="dl-modal-close" id="btnCloseDownload" aria-label="Fermer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Warning multi-page -->
+    <div class="dl-multipage-warn" id="dlMultipageWarn" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span id="i18n-dlWarn">Votre CV dépasse une page — l'image exportée sera longue</span>
+    </div>
+
+    <!-- Format cards -->
+    <div class="dl-format-grid">
+
+      <!-- PDF -->
+      <button class="dl-format-card dl-format-pdf" id="dlBtnPdf">
+        <div class="dl-format-badge" id="i18n-dlPdfBadge">Recommandé</div>
+        <div class="dl-format-icon dl-icon-pdf">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+        </div>
+        <span class="dl-format-name">PDF</span>
+        <span class="dl-format-desc" id="i18n-dlPdfDesc">Qualité pro · idéal pour postuler</span>
+      </button>
+
+      <!-- JPG -->
+      <button class="dl-format-card" id="dlBtnJpg">
+        <div class="dl-format-icon dl-icon-img">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <span class="dl-format-name">JPG</span>
+        <span class="dl-format-desc" id="i18n-dlJpgDesc">Partage rapide · WhatsApp, LinkedIn</span>
+      </button>
+
+      <!-- PNG -->
+      <button class="dl-format-card" id="dlBtnPng">
+        <div class="dl-format-icon dl-icon-img">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <span class="dl-format-name">PNG</span>
+        <span class="dl-format-desc" id="i18n-dlPngDesc">Haute définition · fond blanc</span>
+      </button>
+
+    </div><!-- /dl-format-grid -->
+  </div>
+</div>
 
   <!-- Scripts — ordre important -->
   <script src="js/i18n.js?v=20260429"></script>

@@ -49,13 +49,14 @@ function sanitizeInputs(req, res, next) {
   if (req.body) {
     // Webhook routes — body est un Buffer raw pour vérification HMAC, ne pas toucher
     if (Buffer.isBuffer(req.body)) return next();
-    if (req.path === '/generate-pdf') {
+    if (req.path === '/generate-pdf' || req.path === '/generate-image') {
       // Préserver le HTML du CV — sanitiser uniquement les autres champs
-      const { html, css, fontUrl, filename, ...rest } = req.body;
+      const { html, css, fontUrl, filename, format, ...rest } = req.body;
       req.body = {
         html,
         css,
         fontUrl,
+        format,
         filename: filename ? String(filename).replace(/[^a-zA-Z0-9_\- ]/g, '') : filename,
         ...deepSanitize(rest)
       };
@@ -151,7 +152,7 @@ function suspicionDetector(req, res, next) {
 
   // Payload trop grand (hors routes avec photos base64)
   const contentLength = parseInt(req.headers['content-length'] || '0');
-  const LARGE_PAYLOAD_ROUTES = ['/generate-pdf', '/cv/sync'];
+  const LARGE_PAYLOAD_ROUTES = ['/generate-pdf', '/generate-image', '/cv/sync'];
   const isLargePayloadRoute  = LARGE_PAYLOAD_ROUTES.some(r => req.path.startsWith(r));
   if (!isLargePayloadRoute && contentLength > 100_000) {  // 100 Ko max ailleurs
     console.warn(`  ⚠ Payload suspect : ${contentLength} bytes sur ${req.path} depuis ${req.ip}`);
