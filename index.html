@@ -45,29 +45,83 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
+        "@type": "SoftwareApplication",
         "@id": "https://exocv.com/#webapp",
-        "name": "ExoCV",
+        "name": "ExoCV — Créateur de CV IA Gratuit",
+        "alternateName": ["ExoCV", "ExoCV AI CV Builder", "Générateur CV IA"],
         "url": "https://exocv.com/",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "EUR",
-          "description": "Créateur de CV gratuit avec IA"
+        "applicationSubCategory": "Resume Builder",
+        "operatingSystem": "Web, iOS, Android",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["fr", "en", "ar"],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Gratuit",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Créateur de CV gratuit — 13 templates ATS, export PDF, score IA, lettre de motivation. 100% gratuit, sans carte bancaire."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7",
+            "priceCurrency": "USD",
+            "description": "Améliorations IA illimitées, sauvegarde cloud, templates premium"
+          }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "200",
+          "bestRating": "5",
+          "worstRating": "1"
         },
-        "description": "Créez un CV professionnel optimisé ATS avec l'intelligence artificielle. Score CV, lettre de motivation, 13 templates.",
-        "featureList": ["Générateur de CV IA", "Score ATS", "13 modèles professionnels", "Lettre de motivation IA", "Export PDF", "Sauvegarde cloud"],
+        "description": "ExoCV est un générateur de CV professionnel gratuit propulsé par l'IA. Créez un CV optimisé ATS en 5 minutes avec 13 templates gratuits, obtenez un score ATS instantané, générez une lettre de motivation IA personnalisée et exportez en PDF. 100% gratuit, sans inscription requise.",
+        "featureList": [
+          "13 templates CV ATS professionnels gratuits",
+          "Score ATS instantané par IA",
+          "Lettre de motivation IA personnalisée",
+          "Export PDF haute qualité gratuit",
+          "Sauvegarde cloud des CV",
+          "Préparation entretien IA",
+          "Suivi des candidatures",
+          "Support multilingue FR/EN/AR",
+          "Sans inscription pour commencer",
+          "Connexion Google OAuth"
+        ],
         "screenshot": "https://exocv.com/og-image.png",
-        "creator": { "@type": "Organization", "name": "ExoCV", "url": "https://exocv.com" }
+        "softwareVersion": "2.0",
+        "datePublished": "2024-01-01",
+        "dateModified": "2026-05-08",
+        "creator": {
+          "@type": "Organization",
+          "@id": "https://exocv.com/#organization"
+        }
       },
       {
         "@type": "Organization",
         "@id": "https://exocv.com/#organization",
         "name": "ExoCV",
+        "legalName": "ExoCV",
         "url": "https://exocv.com",
-        "logo": "https://exocv.com/favicon.svg",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://exocv.com/favicon.svg",
+          "width": 512,
+          "height": 512
+        },
+        "description": "ExoCV est une plateforme de création de CV professionnels gratuits avec intelligence artificielle, optimisés pour les systèmes ATS des recruteurs.",
+        "foundingDate": "2024",
+        "areaServed": "Worldwide",
+        "serviceType": "CV Builder, Resume Builder, AI Career Tools",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "exocv@hotmail.com",
+          "contactType": "customer support",
+          "availableLanguage": ["French", "English", "Arabic"]
+        },
         "sameAs": [
           "https://www.instagram.com/exocv.ai",
           "https://www.tiktok.com/@exocv_company",
@@ -80,13 +134,58 @@
         "@id": "https://exocv.com/#website",
         "url": "https://exocv.com/",
         "name": "ExoCV",
-        "description": "Créateur de CV professionnel avec IA",
+        "description": "Créateur de CV professionnel gratuit avec IA — 13 templates ATS, score instantané, lettre de motivation, export PDF",
         "publisher": { "@id": "https://exocv.com/#organization" },
         "potentialAction": {
           "@type": "SearchAction",
           "target": "https://exocv.com/?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ExoCV est-il vraiment gratuit ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, ExoCV est 100% gratuit pour créer et télécharger un CV en PDF. 13 templates ATS sont disponibles gratuitement, sans carte bancaire ni inscription obligatoire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qu'est-ce qu'un CV optimisé ATS ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un CV ATS (Applicant Tracking System) est formaté pour être lu et analysé par les logiciels de recrutement automatiques utilisés par les entreprises. ExoCV génère des CV avec la structure, les mots-clés et le format idéaux pour passer ces filtres."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment créer un CV professionnel avec ExoCV ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rendez-vous sur exocv.com, remplissez vos informations en quelques minutes, choisissez parmi 13 templates professionnels, obtenez votre score ATS et téléchargez votre CV en PDF. Aucune inscription requise pour commencer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ExoCV génère-t-il aussi des lettres de motivation ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, ExoCV intègre un générateur de lettre de motivation IA qui crée une lettre personnalisée basée sur votre CV et l'offre d'emploi ciblée. Une amélioration IA est offerte gratuitement toutes les 24h."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quel est le meilleur générateur de CV gratuit en ligne ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ExoCV est l'un des meilleurs générateurs de CV gratuits en ligne grâce à ses 13 templates ATS professionnels, son score IA instantané, sa lettre de motivation IA et son export PDF gratuit — le tout sans inscription obligatoire."
+            }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
