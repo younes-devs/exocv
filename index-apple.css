@@ -419,6 +419,7 @@ body::before { opacity: 0 !important; } /* supprime la noise texture */
 /* ── Conteneur — les 3 boutons s'étendent également ── */
 .hero-actions {
   align-items: stretch !important;
+  margin-bottom: 48px !important;
 }
 
 .btn-primary-hero,
