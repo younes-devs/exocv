@@ -1,0 +1,217 @@
+/* ══════════════════════════════════════════════════════════════
+   dashboard-apple.css  —  Apple-inspired design for dashboard.html
+   Gold/purple → Apple blue  |  Serif → System font
+══════════════════════════════════════════════════════════════ */
+
+/* ── POLICE SYSTÈME ── */
+html, body, button, input, textarea, select,
+.btn-primary, .btn-purple, .btn-manage,
+.logo, .topbar-link, .page-head-kicker,
+.section-title, .card-label, .card-value,
+.plan-badge, .usage-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+               'Helvetica Neue', 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* ── CSS VARIABLES ── */
+:root {
+  --gold:        #0a84ff;
+  --gold-lt:     #409cff;
+  --gold-dim:    rgba(10,132,255,.2);
+  --gold-pale:   rgba(10,132,255,.07);
+  --purple:      #0a84ff;
+  --purple-lt:   #409cff;
+  --purple-dim:  rgba(10,132,255,.2);
+  --purple-pale: rgba(10,132,255,.07);
+  --ink:         #000000;
+  --ink-2:       #1c1c1e;
+  --ink-3:       #2c2c2e;
+  --ink-4:       #3a3a3c;
+  --muted:       rgba(235,235,245,.55);
+  --text:        #f5f5f7;
+  --border:      rgba(255,255,255,.12);
+  --border-2:    rgba(255,255,255,.07);
+}
+
+/* ── BODY / HTML ── */
+html { background: #000 !important; color: #f5f5f7 !important; }
+body { background: #000 !important; }
+
+/* ── SCROLL PROGRESS BAR ── */
+#dash-progress {
+  background: linear-gradient(90deg, #0a84ff, #409cff) !important;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: rgba(0,0,0,.72) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom-color: rgba(255,255,255,.1) !important;
+}
+.logo { color: #fff !important; }
+.logo strong { color: #fff !important; }
+.logo b { color: #fff !important; }
+
+/* ── PAGE HEAD KICKER ── */
+.page-head-kicker { color: #409cff !important; }
+.page-head-kicker::before {
+  background: linear-gradient(90deg, #0a84ff, #409cff) !important;
+}
+
+/* ── SECTION TITLE LINE ── */
+.section-title::after {
+  background: rgba(10,132,255,.25) !important;
+}
+
+/* ── STAT CARDS ── */
+.card-icon.gold,
+.card-icon.purple {
+  background: rgba(10,132,255,.1) !important;
+  border-color: rgba(10,132,255,.25) !important;
+  color: #409cff !important;
+}
+.card-value.gold,
+.card-value.purple {
+  color: #409cff !important;
+}
+
+/* ── PLAN BADGE ── */
+.plan-badge.premium {
+  background: linear-gradient(135deg, #0a84ff, #409cff) !important;
+  border-color: transparent !important;
+}
+
+/* ── USAGE BAR ── */
+.usage-fill {
+  background: linear-gradient(90deg, #0a84ff, #409cff) !important;
+}
+
+/* ── TOGGLE (checked state) ── */
+.toggle input:checked + .toggle-track {
+  background: #0a84ff !important;
+  border-color: #0a84ff !important;
+}
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: #0a84ff !important;
+  border-color: transparent !important;
+  border-radius: 980px !important;
+  box-shadow: 0 4px 18px rgba(10,132,255,.3) !important;
+  color: #fff !important;
+}
+.btn-primary:hover {
+  background: #409cff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 24px rgba(10,132,255,.45) !important;
+}
+
+.btn-purple {
+  background: #0a84ff !important;
+  border-color: transparent !important;
+  border-radius: 980px !important;
+  box-shadow: 0 4px 18px rgba(10,132,255,.3) !important;
+  color: #fff !important;
+}
+.btn-purple:hover {
+  background: #409cff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 24px rgba(10,132,255,.45) !important;
+}
+
+.btn-manage:hover {
+  border-color: rgba(10,132,255,.5) !important;
+  color: #409cff !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT MODE
+══════════════════════════════════════════════════════════════ */
+html[data-theme="light"] {
+  --gold:        #0071e3;
+  --gold-lt:     #0077ed;
+  --gold-dim:    rgba(0,113,227,.18);
+  --gold-pale:   rgba(0,113,227,.07);
+  --purple:      #0071e3;
+  --purple-lt:   #0077ed;
+  --purple-dim:  rgba(0,113,227,.15);
+  --purple-pale: rgba(0,113,227,.06);
+  --muted:       rgba(0,0,0,.5);
+  --text:        #1d1d1f;
+  --border:      rgba(0,0,0,.1);
+  --border-2:    rgba(0,0,0,.06);
+}
+
+html[data-theme="light"] html { background: #f5f5f7 !important; color: #1d1d1f !important; }
+html[data-theme="light"] body { background: #f5f5f7 !important; }
+
+html[data-theme="light"] #dash-progress {
+  background: linear-gradient(90deg, #0071e3, #0077ed) !important;
+}
+
+html[data-theme="light"] .topbar {
+  background: rgba(245,245,247,.88) !important;
+  border-bottom-color: rgba(0,0,0,.1) !important;
+}
+html[data-theme="light"] .logo { color: #1d1d1f !important; }
+html[data-theme="light"] .logo strong { color: #1d1d1f !important; }
+html[data-theme="light"] .logo b { color: #1d1d1f !important; }
+html[data-theme="light"] .topbar-link { color: rgba(0,0,0,.45) !important; }
+html[data-theme="light"] .topbar-link:hover { color: #1d1d1f !important; }
+
+html[data-theme="light"] .page-head-kicker { color: #0071e3 !important; }
+html[data-theme="light"] .page-head-kicker::before {
+  background: linear-gradient(90deg, #0071e3, #0077ed) !important;
+}
+
+html[data-theme="light"] .section-title::after {
+  background: rgba(0,113,227,.18) !important;
+}
+
+html[data-theme="light"] .card-icon.gold,
+html[data-theme="light"] .card-icon.purple {
+  background: rgba(0,113,227,.08) !important;
+  border-color: rgba(0,113,227,.2) !important;
+  color: #0071e3 !important;
+}
+html[data-theme="light"] .card-value.gold,
+html[data-theme="light"] .card-value.purple {
+  color: #0071e3 !important;
+}
+
+html[data-theme="light"] .plan-badge.premium {
+  background: linear-gradient(135deg, #0071e3, #0077ed) !important;
+}
+
+html[data-theme="light"] .usage-fill {
+  background: linear-gradient(90deg, #0071e3, #0077ed) !important;
+}
+
+html[data-theme="light"] .toggle input:checked + .toggle-track {
+  background: #0071e3 !important;
+  border-color: #0071e3 !important;
+}
+
+html[data-theme="light"] .btn-primary {
+  background: #0071e3 !important;
+  box-shadow: 0 4px 18px rgba(0,113,227,.25) !important;
+}
+html[data-theme="light"] .btn-primary:hover {
+  background: #0077ed !important;
+  box-shadow: 0 8px 24px rgba(0,113,227,.38) !important;
+}
+
+html[data-theme="light"] .btn-purple {
+  background: #0071e3 !important;
+  box-shadow: 0 4px 18px rgba(0,113,227,.25) !important;
+}
+html[data-theme="light"] .btn-purple:hover {
+  background: #0077ed !important;
+  box-shadow: 0 8px 24px rgba(0,113,227,.38) !important;
+}
+
+html[data-theme="light"] .btn-manage:hover {
+  border-color: rgba(0,113,227,.4) !important;
+  color: #0071e3 !important;
+}
