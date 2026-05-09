@@ -147,7 +147,7 @@ function applyCustomStyles() {
     '.cv-noir-layout .cv-entry-org { color: var(--cv-accent) !important; }',
     '.cv-noir-layout .cv-tag { background: ' + hexToRgba(cvAccentColor,.18) + ' !important; color: var(--cv-accent) !important; border-color: ' + hexToRgba(cvAccentColor,.38) + ' !important; }',
     '.cv-noir-layout .cv-lang-level { color: var(--cv-accent) !important; }',
-    '.cv-noir-layout .cv-photo { border-color: var(--cv-accent) !important; }',
+    '.cv-noir-layout .cv-photo { box-shadow: 0 0 0 2px var(--cv-accent), 0 4px 16px rgba(0,0,0,.3) !important; }',
 
     /* ─ Terra ─ */
     '.cv-terra-layout .cv-terra-rule { background: var(--cv-accent) !important; }',
