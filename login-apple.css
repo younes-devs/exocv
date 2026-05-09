@@ -1,0 +1,301 @@
+/* ══════════════════════════════════════════════════════════════
+   login-apple.css  —  Apple-inspired design for login.html
+   Remplace or/gold/violet par Apple blue — police système
+══════════════════════════════════════════════════════════════ */
+
+/* ── POLICE SYSTÈME ── */
+html, body, button, input, select, textarea,
+.auth-tab, .btn-auth, .btn-method, .btn-google,
+.form-back, .btn-resend, .switch-hint {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+               'Helvetica Neue', 'Segoe UI', Arial, sans-serif !important;
+}
+.left-title, .left-logo {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+               'Helvetica Neue', 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* ── CSS VARIABLES DARK MODE ── */
+:root {
+  --gold:      #0a84ff;
+  --gold-lt:   #409cff;
+  --gold-dim:  rgba(10,132,255,.22);
+  --gold-pale: rgba(10,132,255,.08);
+  --ink:       #000000;
+  --ink-2:     #1c1c1e;
+  --ink-3:     #2c2c2e;
+  --ink-4:     #3a3a3c;
+  --muted:     rgba(235,235,245,.72);
+  --text:      #f5f5f7;
+  --border:    rgba(255,255,255,.12);
+  --border-2:  rgba(255,255,255,.07);
+}
+
+/* ── TEXTES — lisibilité renforcée dark mode ── */
+.form-label           { color: rgba(235,235,245,.85) !important; }
+.right-header-title   { color: rgba(235,235,245,.8)  !important; }
+.right-header-back    { color: rgba(235,235,245,.7)  !important; }
+.method-sub           { color: rgba(235,235,245,.75) !important; }
+.forgot-link          { color: rgba(235,235,245,.65) !important; }
+.divider              { color: rgba(235,235,245,.45) !important; }
+.switch-hint          { color: rgba(235,235,245,.75) !important; }
+.form-check           { color: rgba(235,235,245,.8)  !important; }
+.pwd-hint             { color: rgba(235,235,245,.65) !important; }
+.form-back            { color: rgba(235,235,245,.65) !important; }
+.form-back:hover      { color: #f5f5f7 !important; }
+.left-sub             { color: rgba(235,235,245,.78) !important; }
+.left-perk            { color: rgba(235,235,245,.78) !important; }
+.auth-tab             { color: rgba(235,235,245,.65) !important; }
+.auth-tab.active      { color: #f5f5f7 !important; }
+.left-bottom          { color: rgba(235,235,245,.35) !important; }
+
+/* ── BODY / HTML ── */
+html {
+  background: #000 !important;
+  color: #f5f5f7 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PANNEAU GAUCHE — Apple dark
+══════════════════════════════════════════════════════════════ */
+.left {
+  background: linear-gradient(160deg, #000 0%, #1c1c1e 100%) !important;
+}
+.left::before {
+  background-image:
+    linear-gradient(rgba(10,132,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,132,255,.03) 1px, transparent 1px) !important;
+}
+.left-orb-1 { background: rgba(10,132,255,.1) !important; }
+.left-orb-2 { background: rgba(10,132,255,.07) !important; }
+
+/* Logo — noir et blanc */
+.left-logo-gem  { color: #fff !important; filter: none !important; }
+.left-logo strong { color: #fff !important; }
+
+/* Badge */
+.left-tag { color: #409cff !important; }
+.left-tag-dot { background: #0a84ff !important; }
+
+/* Titre */
+.left-title em { color: #409cff !important; }
+
+/* Icônes avantages */
+.left-perk-icon { color: #409cff !important; }
+
+/* Lien bas gauche */
+.left-bottom a { color: rgba(64,156,255,.5) !important; }
+.left-bottom a:hover { color: #409cff !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   PANNEAU DROIT — formulaire
+══════════════════════════════════════════════════════════════ */
+.right { background: #1c1c1e !important; border-left-color: rgba(255,255,255,.07) !important; }
+.right-header { border-bottom-color: rgba(255,255,255,.07) !important; }
+.right-header-back:hover { color: #409cff !important; }
+
+/* Onglets login / register */
+.auth-tabs { background: #2c2c2e !important; border-color: rgba(255,255,255,.07) !important; }
+.auth-tab.active {
+  background: #3a3a3c !important;
+  color: #f5f5f7 !important;
+}
+
+/* Champs de saisie */
+.form-input {
+  background: #2c2c2e !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: #f5f5f7 !important;
+  border-radius: 10px !important;
+}
+.form-input:focus {
+  border-color: #0a84ff !important;
+  box-shadow: 0 0 0 3px rgba(10,132,255,.18) !important;
+}
+.form-input::placeholder { color: rgba(235,235,245,.25) !important; }
+
+/* Bouton œil */
+.btn-eye:hover { color: #409cff !important; }
+
+/* Mot de passe oublié */
+.forgot-link:hover { color: #409cff !important; }
+
+/* Checkbox */
+.form-check input[type="checkbox"] { accent-color: #0a84ff !important; }
+.form-check a { color: #409cff !important; }
+
+/* Switch hint */
+.switch-hint a { color: #409cff !important; }
+
+/* Alert info */
+.auth-alert.info {
+  background: rgba(10,132,255,.08) !important;
+  border-color: rgba(10,132,255,.22) !important;
+  color: #409cff !important;
+}
+
+/* ── BOUTON SUBMIT — pill bleu solide ── */
+.btn-auth {
+  background: #0a84ff !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 980px !important;
+  box-shadow: 0 4px 18px rgba(10,132,255,.3) !important;
+  font-weight: 700 !important;
+}
+.btn-auth:hover {
+  background: #409cff !important;
+  opacity: 1 !important;
+  box-shadow: 0 8px 28px rgba(10,132,255,.45) !important;
+  transform: translateY(-1px) !important;
+}
+.btn-auth:disabled { background: #0a84ff !important; opacity: .45 !important; }
+.btn-auth .spinner { border-color: rgba(255,255,255,.3) !important; border-top-color: #fff !important; }
+
+/* ── BOUTON GOOGLE ── */
+.btn-google {
+  background: transparent !important;
+  border-color: rgba(255,255,255,.15) !important;
+  border-radius: 10px !important;
+  color: #f5f5f7 !important;
+}
+.btn-google:hover {
+  background: rgba(255,255,255,.05) !important;
+  border-color: rgba(255,255,255,.25) !important;
+}
+
+/* ── BOUTONS METHOD (email / google choice) ── */
+.btn-method {
+  border-color: rgba(255,255,255,.12) !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  color: #f5f5f7 !important;
+}
+.btn-method:hover {
+  background: #2c2c2e !important;
+  border-color: rgba(255,255,255,.2) !important;
+}
+.btn-method-icon { background: rgba(255,255,255,.06) !important; }
+
+/* ── ÉTAT VÉRIFICATION EMAIL ── */
+.verify-icon { color: #409cff !important; }
+.verify-email-hl { color: #409cff !important; }
+.btn-resend { border-radius: 980px !important; }
+.btn-resend:hover { border-color: #0a84ff !important; color: #409cff !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT MODE — Apple blue remplace le violet #6d28d9
+══════════════════════════════════════════════════════════════ */
+html[data-theme="light"] {
+  --gold:      #0071e3;
+  --gold-lt:   #0077ed;
+  --gold-dim:  rgba(0,113,227,.2);
+  --gold-pale: rgba(0,113,227,.07);
+  --ink:       #f5f5f7;
+  --ink-2:     #ffffff;
+  --ink-3:     #f5f5f7;
+  --ink-4:     #e8e8ed;
+  --muted:     rgba(0,0,0,.6);
+  --text:      #1d1d1f;
+  --border:    rgba(0,0,0,.1);
+  --border-2:  rgba(0,0,0,.06);
+}
+
+/* ── TEXTES light mode ── */
+html[data-theme="light"] .form-label         { color: rgba(0,0,0,.75) !important; }
+html[data-theme="light"] .right-header-title { color: rgba(0,0,0,.7)  !important; }
+html[data-theme="light"] .right-header-back  { color: rgba(0,0,0,.6)  !important; }
+html[data-theme="light"] .method-sub         { color: rgba(0,0,0,.65) !important; }
+html[data-theme="light"] .forgot-link        { color: rgba(0,0,0,.55) !important; }
+html[data-theme="light"] .divider            { color: rgba(0,0,0,.4)  !important; }
+html[data-theme="light"] .switch-hint        { color: rgba(0,0,0,.65) !important; }
+html[data-theme="light"] .form-check         { color: rgba(0,0,0,.7)  !important; }
+html[data-theme="light"] .pwd-hint           { color: rgba(0,0,0,.55) !important; }
+html[data-theme="light"] .form-back          { color: rgba(0,0,0,.55) !important; }
+html[data-theme="light"] .form-back:hover    { color: #1d1d1f !important; }
+html[data-theme="light"] .left-sub           { color: rgba(0,0,0,.65) !important; }
+html[data-theme="light"] .left-perk          { color: rgba(0,0,0,.65) !important; }
+html[data-theme="light"] .auth-tab           { color: rgba(0,0,0,.55) !important; }
+html[data-theme="light"] .auth-tab.active    { color: #1d1d1f !important; }
+
+html[data-theme="light"] html { background: #f5f5f7 !important; color: #1d1d1f !important; }
+
+html[data-theme="light"] .left {
+  background: linear-gradient(160deg, #f0f0f5 0%, #e8e8ed 100%) !important;
+  border-right: 1px solid rgba(0,0,0,.07) !important;
+}
+html[data-theme="light"] .left::before {
+  background-image:
+    linear-gradient(rgba(0,113,227,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,113,227,.03) 1px, transparent 1px) !important;
+}
+html[data-theme="light"] .left-orb-1 { background: rgba(0,113,227,.08) !important; }
+html[data-theme="light"] .left-orb-2 { background: rgba(0,113,227,.05) !important; }
+html[data-theme="light"] .left-logo-gem  { color: #1d1d1f !important; filter: none !important; }
+html[data-theme="light"] .left-logo strong { color: #1d1d1f !important; }
+html[data-theme="light"] .left-title { color: #1d1d1f !important; }
+html[data-theme="light"] .left-title em { color: #0071e3 !important; }
+html[data-theme="light"] .left-tag { color: #0071e3 !important; }
+html[data-theme="light"] .left-perk-icon { color: #0071e3 !important; }
+
+html[data-theme="light"] .right {
+  background: #fff !important;
+  border-left-color: rgba(0,0,0,.07) !important;
+}
+html[data-theme="light"] .right-header { border-bottom-color: rgba(0,0,0,.07) !important; }
+html[data-theme="light"] .right-header-back:hover { color: #0071e3 !important; }
+
+html[data-theme="light"] .auth-tabs { background: #f0f0f5 !important; border-color: rgba(0,0,0,.06) !important; }
+html[data-theme="light"] .auth-tab.active { background: #fff !important; color: #1d1d1f !important; }
+
+html[data-theme="light"] .form-input {
+  background: #f5f5f7 !important;
+  border-color: rgba(0,0,0,.12) !important;
+  color: #1d1d1f !important;
+}
+html[data-theme="light"] .form-input:focus {
+  border-color: #0071e3 !important;
+  box-shadow: 0 0 0 3px rgba(0,113,227,.15) !important;
+}
+html[data-theme="light"] .form-input::placeholder { color: rgba(0,0,0,.25) !important; }
+
+html[data-theme="light"] .btn-auth {
+  background: #0071e3 !important;
+  box-shadow: 0 4px 18px rgba(0,113,227,.25) !important;
+}
+html[data-theme="light"] .btn-auth:hover {
+  background: #0077ed !important;
+  box-shadow: 0 8px 28px rgba(0,113,227,.35) !important;
+}
+
+html[data-theme="light"] .btn-google {
+  border-color: rgba(0,0,0,.15) !important;
+  color: #1d1d1f !important;
+}
+html[data-theme="light"] .btn-google:hover {
+  background: rgba(0,0,0,.04) !important;
+  border-color: rgba(0,0,0,.25) !important;
+}
+
+html[data-theme="light"] .btn-method {
+  border-color: rgba(0,0,0,.1) !important;
+  color: #1d1d1f !important;
+}
+html[data-theme="light"] .btn-method:hover {
+  background: #f5f5f7 !important;
+  border-color: rgba(0,0,0,.18) !important;
+}
+html[data-theme="light"] .btn-method-icon { background: rgba(0,0,0,.05) !important; }
+
+html[data-theme="light"] .switch-hint a { color: #0071e3 !important; }
+html[data-theme="light"] .form-check a  { color: #0071e3 !important; }
+html[data-theme="light"] .form-check input[type="checkbox"] { accent-color: #0071e3 !important; }
+html[data-theme="light"] .forgot-link:hover { color: #0071e3 !important; }
+html[data-theme="light"] .btn-resend:hover { border-color: #0071e3 !important; color: #0071e3 !important; }
+html[data-theme="light"] .verify-icon { color: #0071e3 !important; }
+html[data-theme="light"] .verify-email-hl { color: #0071e3 !important; }
+html[data-theme="light"] .auth-alert.info {
+  background: rgba(0,113,227,.07) !important;
+  border-color: rgba(0,113,227,.2) !important;
+  color: #0071e3 !important;
+}
