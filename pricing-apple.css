@@ -37,6 +37,20 @@ html, body, button, input, select, textarea,
   --border-2:    rgba(255,255,255,.07);
 }
 
+/* ── GRILLE — colonnes égales, hauteur uniforme ── */
+.plans {
+  grid-template-columns: 1fr 1fr 1fr 1fr !important;
+  align-items: stretch !important;
+}
+.plan {
+  display: flex !important;
+  flex-direction: column !important;
+}
+/* Pousser le bouton tout en bas pour aligner les cartes */
+.btn-plan {
+  margin-top: auto !important;
+}
+
 /* ── BODY / HTML ── */
 html {
   background: #000 !important;
