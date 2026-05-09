@@ -1087,18 +1087,40 @@
      INITIALISATION
   ───────────────────────────────────────────────────────── */
   // ── Sauvegarder la page d'origine pour redirection post-login ──
+  // Priorité : 1) ?return= param (posé par requireAuth/unlockStep6)
+  //            2) document.referrer même site (écrase valeur périmée)
+  //            3) ni l'un ni l'autre → effacer la valeur périmée → index.html
   (function saveReturnUrl() {
-    if (localStorage.getItem('exocv_return')) return; // déjà défini (ex: step6 lock)
     try {
+      var origin = window.location.origin;
+
+      // 1. Param ?return= explicite (requireAuth, unlockStep6, lien email)
+      var returnParam = new URLSearchParams(window.location.search).get('return');
+      if (returnParam) {
+        try {
+          var rUrl = new URL(decodeURIComponent(returnParam), origin);
+          if (rUrl.origin === origin) {
+            localStorage.setItem('exocv_return', rUrl.href);
+            return;
+          }
+        } catch(e) {}
+      }
+
+      // 2. Referrer même site (navigation normale vers login)
       var ref = document.referrer;
-      if (!ref) return;
-      var refUrl = new URL(ref);
-      var here   = new URL(window.location.href);
-      if (refUrl.origin !== here.origin) return;           // pas le même site
-      if (refUrl.pathname.indexOf('login.html') !== -1) return; // boucle
-      // Construire une URL relative propre (sans origin)
-      var rel = refUrl.pathname.replace(/^\//, '') + refUrl.search + refUrl.hash;
-      if (rel) localStorage.setItem('exocv_return', rel);
+      if (ref) {
+        var refUrl = new URL(ref);
+        if (refUrl.origin === origin &&
+            refUrl.pathname.indexOf('login.html') === -1 &&
+            refUrl.pathname.indexOf('auth.html')  === -1) {
+          // Inclure le hash si présent (step dans ai-cv-builder, etc.)
+          localStorage.setItem('exocv_return', refUrl.href);
+          return;
+        }
+      }
+
+      // 3. Accès direct à login.html sans contexte → effacer valeur périmée
+      localStorage.removeItem('exocv_return');
     } catch(e) {}
   })();
 

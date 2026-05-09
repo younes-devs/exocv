@@ -113,6 +113,14 @@ var Auth = {
   getReturnUrl: function() {
     var url = localStorage.getItem(AUTH_RETURN_KEY);
     localStorage.removeItem(AUTH_RETURN_KEY);
-    return url || 'index.html';
+    if (!url) return 'index.html';
+    // Sécurité : rejeter toute URL d'un autre domaine (open-redirect protection)
+    try {
+      var parsed = new URL(url, window.location.origin);
+      if (parsed.origin !== window.location.origin) return 'index.html';
+      return parsed.href; // URL complète avec hash inclus
+    } catch(e) {
+      return url; // URL relative → ok telle quelle
+    }
   }
 };
