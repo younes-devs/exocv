@@ -951,12 +951,14 @@ function exportImage(format) {
         window.location.href = downloadUrl;
         showToast('📥 Image prête — acceptez le téléchargement', '', 7000);
         finishBtn();
+        setTimeout(function() { if (typeof showFeedbackPopup === 'function') showFeedbackPopup(format); }, 1500);
         return;
       }
 
       window.location.href = downloadUrl;
       showToast(t('msgImgDone'), 'ok');
       finishBtn();
+      setTimeout(function() { if (typeof showFeedbackPopup === 'function') showFeedbackPopup(format); }, 1500);
     })
     .catch(function(err) {
       if (iosWin && !iosWin.closed) { try { iosWin.close(); } catch(e) {} }
@@ -1109,6 +1111,7 @@ function exportPDF() {
         showToast('📥 PDF prêt — acceptez le téléchargement', '', 7000);
         if (btnCta) btnCta.disabled = false;
         if (btnTb)  btnTb.disabled  = false;
+        setTimeout(function() { if (typeof showFeedbackPopup === 'function') showFeedbackPopup('pdf'); }, 1500);
         return;
       }
 
@@ -1120,6 +1123,7 @@ function exportPDF() {
       showToast(t('msgPdfDone'), 'ok');
       if (btnCta) btnCta.disabled = false;
       if (btnTb)  btnTb.disabled  = false;
+      setTimeout(function() { if (typeof showFeedbackPopup === 'function') showFeedbackPopup('pdf'); }, 1500);
     })
     .catch(function(err) {
       console.error('PDF error:', err);
@@ -1229,4 +1233,292 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
       });
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   FEEDBACK POPUP — affiché après un téléchargement réussi
+   • Étoiles 1-5 (optionnel)
+   • Commentaire libre (optionnel)
+   • Limité à 1 affichage toutes les 24h (localStorage)
+══════════════════════════════════════════════════════════════ */
+(function() {
+
+  var FEEDBACK_KEY = 'exocv_feedback_at';
+  var COOLDOWN_MS  = 24 * 60 * 60 * 1000; // 24h entre deux popups
+
+  /* ── Peut-on afficher le popup ? ─────────────────────── */
+  function canShowFeedback() {
+    try {
+      var last = parseInt(localStorage.getItem(FEEDBACK_KEY) || '0', 10);
+      return Date.now() - last > COOLDOWN_MS;
+    } catch(e) { return true; }
+  }
+
+  function markFeedbackShown() {
+    try { localStorage.setItem(FEEDBACK_KEY, String(Date.now())); } catch(e) {}
+  }
+
+  /* ── Injection CSS ───────────────────────────────────── */
+  function injectStyles() {
+    if (document.getElementById('exocv-fb-style')) return;
+    var s = document.createElement('style');
+    s.id = 'exocv-fb-style';
+    s.textContent = [
+      '.exocv-fb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);',
+        'display:flex;align-items:flex-end;justify-content:center;',
+        'z-index:99999;padding:0 0 24px;',
+        'opacity:0;transition:opacity .25s ease;pointer-events:none;}',
+      '.exocv-fb-overlay.fb-visible{opacity:1;pointer-events:all;}',
+      '.exocv-fb-card{',
+        'background:var(--ink-2,#0f1117);',
+        'border:1px solid rgba(255,255,255,.1);',
+        'border-radius:18px;padding:28px 28px 24px;',
+        'width:100%;max-width:420px;',
+        'transform:translateY(40px);transition:transform .3s cubic-bezier(.34,1.4,.64,1);',
+        'position:relative;}',
+      '[data-theme="light"] .exocv-fb-card{',
+        'background:#fff;border-color:rgba(0,0,0,.1);}',
+      '.exocv-fb-overlay.fb-visible .exocv-fb-card{transform:translateY(0);}',
+      '.exocv-fb-close{',
+        'position:absolute;top:14px;right:14px;',
+        'background:none;border:none;cursor:pointer;',
+        'color:var(--muted,#8892b0);padding:4px;border-radius:6px;',
+        'display:flex;align-items:center;justify-content:center;',
+        'transition:color .15s,background .15s;}',
+      '.exocv-fb-close:hover{color:var(--text,#e8eaf0);background:rgba(255,255,255,.07);}',
+      '[data-theme="light"] .exocv-fb-close:hover{background:rgba(0,0,0,.06);color:#111;}',
+      '.exocv-fb-emoji{font-size:2rem;margin-bottom:10px;}',
+      '.exocv-fb-title{',
+        'font-size:1.05rem;font-weight:700;',
+        'color:var(--text,#e8eaf0);margin-bottom:4px;}',
+      '[data-theme="light"] .exocv-fb-title{color:#111;}',
+      '.exocv-fb-sub{',
+        'font-size:.8rem;color:var(--muted,#8892b0);margin-bottom:18px;}',
+      /* Stars */
+      '.exocv-fb-stars{display:flex;gap:6px;margin-bottom:16px;}',
+      '.exocv-fb-star{',
+        'font-size:1.7rem;cursor:pointer;',
+        'color:rgba(255,255,255,.18);',
+        'transition:color .12s,transform .12s;',
+        'user-select:none;line-height:1;}',
+      '[data-theme="light"] .exocv-fb-star{color:rgba(0,0,0,.15);}',
+      '.exocv-fb-star.active,.exocv-fb-star.hover{color:#f59e0b;transform:scale(1.15);}',
+      /* Textarea */
+      '.exocv-fb-textarea{',
+        'width:100%;min-height:80px;',
+        'background:rgba(255,255,255,.05);',
+        'border:1px solid rgba(255,255,255,.1);',
+        'border-radius:10px;padding:10px 12px;',
+        'color:var(--text,#e8eaf0);font-size:.88rem;',
+        'resize:vertical;font-family:inherit;',
+        'outline:none;transition:border .15s;margin-bottom:16px;}',
+      '[data-theme="light"] .exocv-fb-textarea{',
+        'background:#f4f5f8;border-color:rgba(0,0,0,.1);color:#111;}',
+      '.exocv-fb-textarea:focus{border-color:rgba(124,58,237,.5);}',
+      '.exocv-fb-textarea::placeholder{color:var(--muted,#8892b0);opacity:.7;}',
+      /* Button */
+      '.exocv-fb-btn{',
+        'width:100%;padding:11px;border-radius:10px;border:none;',
+        'background:#7c3aed;color:#fff;font-size:.9rem;font-weight:600;',
+        'cursor:pointer;transition:background .15s,opacity .15s;}',
+      '.exocv-fb-btn:hover{background:#6d28d9;}',
+      '.exocv-fb-btn:disabled{opacity:.6;cursor:not-allowed;}',
+      /* Thank-you state */
+      '.exocv-fb-thanks{',
+        'text-align:center;padding:12px 0 4px;',
+        'color:var(--text,#e8eaf0);font-size:.95rem;}',
+      '[data-theme="light"] .exocv-fb-thanks{color:#111;}',
+      '.exocv-fb-thanks strong{color:#7c3aed;}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  /* ── Construit et insère le DOM ──────────────────────── */
+  function buildPopup() {
+    var overlay = document.createElement('div');
+    overlay.className = 'exocv-fb-overlay';
+    overlay.id = 'exocvFbOverlay';
+
+    var card = document.createElement('div');
+    card.className = 'exocv-fb-card';
+    card.innerHTML = [
+      '<button class="exocv-fb-close" id="exocvFbClose" aria-label="Fermer">',
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">',
+          '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+        '</svg>',
+      '</button>',
+      '<div class="exocv-fb-emoji">🎉</div>',
+      '<div class="exocv-fb-title" id="exocvFbTitle">CV téléchargé !</div>',
+      '<div class="exocv-fb-sub" id="exocvFbSub">Dites-nous ce que vous en pensez — quelques secondes suffisent.</div>',
+      '<div class="exocv-fb-stars" id="exocvFbStars">',
+        '<span class="exocv-fb-star" data-v="1">★</span>',
+        '<span class="exocv-fb-star" data-v="2">★</span>',
+        '<span class="exocv-fb-star" data-v="3">★</span>',
+        '<span class="exocv-fb-star" data-v="4">★</span>',
+        '<span class="exocv-fb-star" data-v="5">★</span>',
+      '</div>',
+      '<textarea class="exocv-fb-textarea" id="exocvFbComment" rows="3" maxlength="1000"></textarea>',
+      '<button class="exocv-fb-btn" id="exocvFbSend">Envoyer</button>'
+    ].join('');
+
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+
+  /* ── Logique étoiles ─────────────────────────────────── */
+  var selectedRating = 0;
+
+  function bindStars(overlay) {
+    var stars = overlay.querySelectorAll('.exocv-fb-star');
+    stars.forEach(function(star) {
+      var v = parseInt(star.dataset.v, 10);
+
+      star.addEventListener('mouseenter', function() {
+        stars.forEach(function(s) {
+          s.classList.toggle('hover', parseInt(s.dataset.v, 10) <= v);
+        });
+      });
+      star.addEventListener('mouseleave', function() {
+        stars.forEach(function(s) { s.classList.remove('hover'); });
+      });
+      star.addEventListener('click', function() {
+        selectedRating = v;
+        stars.forEach(function(s) {
+          s.classList.toggle('active', parseInt(s.dataset.v, 10) <= v);
+        });
+      });
+    });
+  }
+
+  /* ── Traduction rapide (fallback sur FR) ─────────────── */
+  function fbT(key, fb) {
+    return (typeof t === 'function') ? (t(key) || fb) : fb;
+  }
+
+  /* ── Ouvre le popup ──────────────────────────────────── */
+  function openFeedbackPopup(format) {
+    if (!canShowFeedback()) return;
+    markFeedbackShown();
+
+    injectStyles();
+    var overlay = document.getElementById('exocvFbOverlay');
+    if (!overlay) overlay = buildPopup();
+
+    // Reset état
+    selectedRating = 0;
+    var stars    = overlay.querySelectorAll('.exocv-fb-star');
+    stars.forEach(function(s) { s.classList.remove('active','hover'); });
+    var textarea = overlay.querySelector('#exocvFbComment');
+    if (textarea) textarea.value = '';
+    var sendBtn  = overlay.querySelector('#exocvFbSend');
+    if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = fbT('feedback.btn.send', 'Envoyer'); }
+
+    // i18n
+    var titleEl = overlay.querySelector('#exocvFbTitle');
+    var subEl   = overlay.querySelector('#exocvFbSub');
+    var taEl    = overlay.querySelector('#exocvFbComment');
+    if (titleEl) titleEl.textContent = fbT('feedback.title', 'CV téléchargé !');
+    if (subEl)   subEl.textContent   = fbT('feedback.sub',   'Dites-nous ce que vous en pensez — quelques secondes suffisent.');
+    if (taEl)    taEl.placeholder    = fbT('feedback.ph',    'Votre commentaire (optionnel)…');
+
+    // Bind stars (une seule fois)
+    if (!overlay.dataset.starsReady) {
+      bindStars(overlay);
+      overlay.dataset.starsReady = '1';
+    }
+
+    // Bouton fermer
+    var closeBtn = overlay.querySelector('#exocvFbClose');
+    if (closeBtn) {
+      closeBtn.onclick = function() { closeFeedbackPopup(overlay); };
+    }
+
+    // Clic hors carte
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeFeedbackPopup(overlay);
+    });
+
+    // Bouton envoyer
+    if (sendBtn) {
+      sendBtn.onclick = function() { submitFeedback(overlay, format); };
+    }
+
+    // Afficher
+    requestAnimationFrame(function() {
+      overlay.classList.add('fb-visible');
+    });
+  }
+
+  /* ── Ferme le popup ──────────────────────────────────── */
+  function closeFeedbackPopup(overlay) {
+    overlay.classList.remove('fb-visible');
+    setTimeout(function() {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 300);
+  }
+
+  /* ── Envoie le feedback ──────────────────────────────── */
+  function submitFeedback(overlay, format) {
+    var sendBtn  = overlay.querySelector('#exocvFbSend');
+    var textarea = overlay.querySelector('#exocvFbComment');
+    var comment  = textarea ? textarea.value.trim() : '';
+
+    if (!selectedRating && !comment) {
+      // Secousse légère pour indiquer qu'il faut au moins un champ
+      var card = overlay.querySelector('.exocv-fb-card');
+      if (card) {
+        card.style.animation = 'none';
+        card.offsetHeight; // reflow
+        card.style.animation = 'fbShake .35s ease';
+        if (!document.getElementById('exocv-fb-shake')) {
+          var shakeStyle = document.createElement('style');
+          shakeStyle.id  = 'exocv-fb-shake';
+          shakeStyle.textContent = '@keyframes fbShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}';
+          document.head.appendChild(shakeStyle);
+        }
+      }
+      return;
+    }
+
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = fbT('feedback.btn.sending', 'Envoi…'); }
+
+    var payload = { format: format || null };
+    if (selectedRating) payload.rating  = selectedRating;
+    if (comment)        payload.comment = comment;
+
+    var headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
+    if (typeof Auth !== 'undefined' && Auth.getToken()) {
+      headers['Authorization'] = 'Bearer ' + Auth.getToken();
+    }
+
+    fetch((typeof EXOCV_API !== 'undefined' ? EXOCV_API : '') + '/feedback', {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(payload)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function() { showThanks(overlay); })
+    .catch(function() { showThanks(overlay); }); // on remercie quand même
+  }
+
+  /* ── Affiche le remerciement puis ferme ──────────────── */
+  function showThanks(overlay) {
+    var card = overlay.querySelector('.exocv-fb-card');
+    if (!card) { closeFeedbackPopup(overlay); return; }
+    card.innerHTML = [
+      '<div class="exocv-fb-thanks">',
+        '<div style="font-size:2.2rem;margin-bottom:10px;">🙏</div>',
+        '<strong>' + fbT('feedback.thanks.title', 'Merci pour votre retour !') + '</strong>',
+        '<p style="margin-top:6px;font-size:.82rem;color:var(--muted,#8892b0)">' +
+          fbT('feedback.thanks.sub', 'Votre avis nous aide à améliorer ExoCV.') +
+        '</p>',
+      '</div>'
+    ].join('');
+    setTimeout(function() { closeFeedbackPopup(overlay); }, 2200);
+  }
+
+  /* ── Expose la fonction publique ─────────────────────── */
+  window.showFeedbackPopup = openFeedbackPopup;
+
+})();
 

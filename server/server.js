@@ -28,6 +28,7 @@ const lsRoutes               = require('./routes/lemonsqueezy.routes');
 const supportRoutes          = require('./routes/support.routes');
 const cvRoutes               = require('./routes/cv.routes');
 const applicationsRoutes     = require('./routes/applications.routes');
+const feedbackRoutes         = require('./routes/feedback.routes');
 const { router: notifRouter, runCvReminderJob, runWeeklyTipJob } = require('./routes/notifications.routes');
 const {
   sanitizeInputs,
@@ -162,6 +163,7 @@ app.use('/lemonsqueezy',  lsRoutes);
 app.use('/support',       supportRoutes);
 app.use('/cv',           cvRoutes);
 app.use('/applications', applicationsRoutes);
+app.use('/feedback',     feedbackRoutes);
 app.use('/notifications', notifRouter);
 
 /* ══════════════════════════════════════════════════════════════
