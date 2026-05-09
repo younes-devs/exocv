@@ -323,6 +323,70 @@
     }
     .auth-form[hidden] { display: none; }
 
+    /* ══════════════════════════════════════════════════════════
+       METHOD PICKER — Choix Email / Google
+    ══════════════════════════════════════════════════════════ */
+    .method-picker { display: flex; flex-direction: column; gap: 10px; }
+    .method-picker[hidden] { display: none; }
+
+    .method-sub {
+      font-size: .8rem; color: var(--muted);
+      text-align: center; margin-bottom: 4px; line-height: 1.5;
+    }
+
+    .btn-method {
+      display: flex; align-items: center; gap: 14px;
+      padding: 15px 18px; border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--ink-3);
+      color: var(--text);
+      font-family: 'Epilogue', sans-serif;
+      font-size: .93rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+      width: 100%; text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-method:hover {
+      background: var(--ink-4); transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,0,0,.22);
+    }
+    .btn-method:active { transform: translateY(0); box-shadow: none; }
+
+    .btn-method-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .method-email-icon { background: var(--gold-pale); color: var(--gold); }
+    .method-google-icon { background: rgba(255,255,255,.07); }
+
+    .btn-method-label { flex: 1; }
+    .btn-method-chevron { margin-left: auto; opacity: .35; flex-shrink: 0; }
+
+    /* Email — mis en avant */
+    .btn-method-email {
+      border-color: rgba(200,146,42,.3);
+      background: var(--gold-pale);
+    }
+    .btn-method-email:hover {
+      border-color: var(--gold);
+      background: rgba(200,146,42,.1);
+      box-shadow: 0 6px 20px rgba(200,146,42,.12);
+    }
+
+    /* Google — neutre */
+    .btn-method-google:hover { border-color: rgba(255,255,255,.22); }
+
+    /* Bouton retour dans le formulaire */
+    .form-back {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .78rem; color: var(--muted);
+      background: none; border: none; cursor: pointer;
+      font-family: 'Epilogue', sans-serif; padding: 0;
+      transition: color .15s; margin-bottom: 2px;
+    }
+    .form-back:hover { color: var(--gold); }
+
     /* Groupe champ + label */
     .form-group {
       display: flex;
@@ -738,6 +802,23 @@
     html[data-theme="light"] .divider-line { background: rgba(15,23,42,.1); }
     html[data-theme="light"] .forgot-link { color: rgba(15,23,42,.4); }
     html[data-theme="light"] .forgot-link:hover { color: #6d28d9; }
+    html[data-theme="light"] .btn-method {
+      background: #f4f6fb; border-color: rgba(15,23,42,.1); color: #0d1117;
+    }
+    html[data-theme="light"] .btn-method:hover {
+      background: #edf0fa; box-shadow: 0 6px 20px rgba(15,23,42,.1);
+    }
+    html[data-theme="light"] .method-google-icon { background: rgba(15,23,42,.06); }
+    html[data-theme="light"] .btn-method-email {
+      border-color: rgba(108,63,197,.3); background: rgba(108,63,197,.06);
+    }
+    html[data-theme="light"] .btn-method-email:hover {
+      border-color: #6d28d9; background: rgba(108,63,197,.1);
+      box-shadow: 0 6px 20px rgba(108,63,197,.12);
+    }
+    html[data-theme="light"] .form-back { color: rgba(15,23,42,.45); }
+    html[data-theme="light"] .form-back:hover { color: #6d28d9; }
+
     html[data-theme="light"] .auth-error {
       background: rgba(198,40,40,.06);
       border-color: rgba(198,40,40,.2);
@@ -895,22 +976,80 @@
       </button>
     </div>
 
+    <!-- ── Method picker : Connexion ── -->
+    <div class="method-picker" id="methodPickerLogin">
+      <div class="auth-alert" id="methodLoginAlert"></div>
+      <p class="method-sub" data-i18n="auth.method.sub.login">Choisissez votre méthode de connexion</p>
+
+      <button type="button" class="btn-method btn-method-email" onclick="showEmailMethod('login')">
+        <div class="btn-method-icon method-email-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <span class="btn-method-label" data-i18n="auth.method.email.login">Se connecter avec Email</span>
+        <svg class="btn-method-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <a class="btn-method btn-method-google" id="btnGoogleLogin" href="#">
+        <div class="btn-method-icon method-google-icon">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
+        </div>
+        <span class="btn-method-label" data-i18n="auth.google.login">Continuer avec Google</span>
+        <svg class="btn-method-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+
+      <div class="switch-hint">
+        <span data-i18n="auth.switch.register">Pas encore de compte ?</span>
+        <a href="#" onclick="switchTab('register'); return false;" data-i18n="auth.switch.signup">Créer un compte gratuit</a>
+      </div>
+    </div>
+
+    <!-- ── Method picker : Inscription ── -->
+    <div class="method-picker" id="methodPickerRegister" hidden>
+      <div class="auth-alert" id="methodRegisterAlert"></div>
+      <p class="method-sub" data-i18n="auth.method.sub.register">Choisissez votre méthode d'inscription</p>
+
+      <button type="button" class="btn-method btn-method-email" onclick="showEmailMethod('register')">
+        <div class="btn-method-icon method-email-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <span class="btn-method-label" data-i18n="auth.method.email.register">Créer un compte avec Email</span>
+        <svg class="btn-method-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <a class="btn-method btn-method-google" id="btnGoogleRegister" href="#">
+        <div class="btn-method-icon method-google-icon">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
+        </div>
+        <span class="btn-method-label" data-i18n="auth.google.register">S'inscrire avec Google</span>
+        <svg class="btn-method-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+
+      <div class="switch-hint">
+        <span data-i18n="auth.switch.login">Déjà un compte ?</span>
+        <a href="#" onclick="switchTab('login'); return false;" data-i18n="auth.switch.signin">Se connecter</a>
+      </div>
+    </div>
+
     <!-- ── Formulaire : Connexion ── -->
-    <form class="auth-form" id="formLogin" onsubmit="handleLogin(event)">
+    <form class="auth-form" id="formLogin" hidden onsubmit="handleLogin(event)">
+
+      <button type="button" class="form-back" onclick="backToMethods('login')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        <span data-i18n="auth.method.back">Retour</span>
+      </button>
 
       <div class="auth-alert" id="loginAlert"></div>
 
       <div class="form-group">
         <label class="form-label" for="loginEmail" data-i18n="auth.label.email">Adresse email</label>
-        <input
-          class="form-input"
-          type="email"
-          id="loginEmail"
-          placeholder="vous@exemple.com"
-          data-i18n-placeholder="auth.ph.email"
-          autocomplete="email"
-          required
-        />
+        <input class="form-input" type="email" id="loginEmail" placeholder="vous@exemple.com"
+          data-i18n-placeholder="auth.ph.email" autocomplete="email" required/>
       </div>
 
       <div class="form-group">
@@ -919,20 +1058,10 @@
           <a href="reset-password.html" class="forgot-link" data-i18n="auth.forgot">Oublié ?</a>
         </div>
         <div class="input-wrap">
-          <input
-            class="form-input"
-            type="password"
-            id="loginPwd"
-            placeholder="••••••••"
-            autocomplete="current-password"
-            required
-          />
-          <button type="button" class="btn-eye" onclick="toggleEye('loginPwd', this)"
-                  aria-label="Afficher le mot de passe">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
+          <input class="form-input" type="password" id="loginPwd" placeholder="••••••••"
+            autocomplete="current-password" required/>
+          <button type="button" class="btn-eye" onclick="toggleEye('loginPwd', this)" aria-label="Afficher le mot de passe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
       </div>
@@ -947,24 +1076,9 @@
         <span class="btn-text" data-i18n="auth.btn.login">Se connecter</span>
       </button>
 
-      <div class="divider" data-i18n="auth.or">ou</div>
-
-      <a class="btn-google" id="btnGoogleLogin" href="#">
-        <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          <path fill="none" d="M0 0h48v48H0z"/>
-        </svg>
-        <span data-i18n="auth.google.login">Continuer avec Google</span>
-      </a>
-
       <div class="switch-hint">
         <span data-i18n="auth.switch.register">Pas encore de compte ?</span>
-        <a href="#" onclick="switchTab('register'); return false;" data-i18n="auth.switch.signup">
-          Créer un compte gratuit
-        </a>
+        <a href="#" onclick="switchTab('register'); return false;" data-i18n="auth.switch.signup">Créer un compte gratuit</a>
       </div>
 
     </form>
@@ -972,40 +1086,27 @@
     <!-- ── Formulaire : Inscription ── -->
     <form class="auth-form" id="formRegister" hidden onsubmit="handleRegister(event)">
 
+      <button type="button" class="form-back" onclick="backToMethods('register')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        <span data-i18n="auth.method.back">Retour</span>
+      </button>
+
       <div class="auth-alert" id="registerAlert"></div>
 
       <div class="form-group">
         <label class="form-label" for="regEmail" data-i18n="auth.label.email">Adresse email</label>
-        <input
-          class="form-input"
-          type="email"
-          id="regEmail"
-          placeholder="vous@exemple.com"
-          data-i18n-placeholder="auth.ph.email"
-          autocomplete="email"
-          required
-        />
+        <input class="form-input" type="email" id="regEmail" placeholder="vous@exemple.com"
+          data-i18n-placeholder="auth.ph.email" autocomplete="email" required/>
       </div>
 
       <div class="form-group">
         <label class="form-label" for="regPwd" data-i18n="auth.label.password">Mot de passe</label>
         <div class="input-wrap">
-          <input
-            class="form-input"
-            type="password"
-            id="regPwd"
-            placeholder="8 caractères minimum"
-            data-i18n-placeholder="auth.pwd.min8"
-            autocomplete="new-password"
-            required
-            oninput="checkPwdStrength(this.value)"
-          />
-          <button type="button" class="btn-eye" onclick="toggleEye('regPwd', this)"
-                  aria-label="Afficher le mot de passe">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
+          <input class="form-input" type="password" id="regPwd" placeholder="8 caractères minimum"
+            data-i18n-placeholder="auth.pwd.min8" autocomplete="new-password" required
+            oninput="checkPwdStrength(this.value)"/>
+          <button type="button" class="btn-eye" onclick="toggleEye('regPwd', this)" aria-label="Afficher le mot de passe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
         <div class="pwd-strength">
@@ -1019,20 +1120,10 @@
       <div class="form-group">
         <label class="form-label" for="regPwd2" data-i18n="auth.label.confirm">Confirmer le mot de passe</label>
         <div class="input-wrap">
-          <input
-            class="form-input"
-            type="password"
-            id="regPwd2"
-            placeholder="••••••••"
-            autocomplete="new-password"
-            required
-          />
-          <button type="button" class="btn-eye" onclick="toggleEye('regPwd2', this)"
-                  aria-label="Afficher le mot de passe">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
+          <input class="form-input" type="password" id="regPwd2" placeholder="••••••••"
+            autocomplete="new-password" required/>
+          <button type="button" class="btn-eye" onclick="toggleEye('regPwd2', this)" aria-label="Afficher le mot de passe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
       </div>
@@ -1046,19 +1137,6 @@
         <div class="spinner"></div>
         <span class="btn-text" data-i18n="auth.btn.register">Créer mon compte gratuit</span>
       </button>
-
-      <div class="divider" data-i18n="auth.or">ou</div>
-
-      <a class="btn-google" id="btnGoogleRegister" href="#">
-        <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          <path fill="none" d="M0 0h48v48H0z"/>
-        </svg>
-        <span data-i18n="auth.google.register">S'inscrire avec Google</span>
-      </a>
 
       <div class="switch-hint">
         <span data-i18n="auth.switch.login">Déjà un compte ?</span>
@@ -1190,7 +1268,7 @@
         google_no_email: t('auth.google.noemail'),
         google_failed:   t('auth.google.failed')
       };
-      showAlert('loginAlert', msgs[googleError] || t('auth.error.google'), 'error');
+      showAlert('methodLoginAlert', msgs[googleError] || t('auth.error.google'), 'err');
     }
 
     // Afficher le lien dashboard si déjà connecté (non vérifié)
@@ -1206,24 +1284,44 @@
   function switchTab(tab) {
     var isLogin = (tab === 'login');
 
-    // Mettre à jour les onglets
+    // Onglets
     document.getElementById('tabLogin').classList.toggle('active', isLogin);
     document.getElementById('tabRegister').classList.toggle('active', !isLogin);
 
-    // Afficher le bon formulaire
-    document.getElementById('formLogin').hidden    = !isLogin;
-    document.getElementById('formRegister').hidden = isLogin;
+    // Toujours afficher le method picker (pas le formulaire direct)
+    document.getElementById('methodPickerLogin').hidden    = !isLogin;
+    document.getElementById('methodPickerRegister').hidden = isLogin;
+    document.getElementById('formLogin').hidden    = true;
+    document.getElementById('formRegister').hidden = true;
 
     // Réinitialiser l'état de vérification
     document.getElementById('verifyState').classList.remove('visible');
     document.getElementById('authTabs').style.display = '';
 
-    // Mettre à jour le titre de l'en-tête
+    // Titre
     document.getElementById('rightHeaderTitle').textContent = isLogin
       ? t('auth.title.login')
       : t('auth.title.register');
 
     clearAlerts();
+  }
+
+  // Afficher le formulaire email (depuis le picker)
+  function showEmailMethod(tab) {
+    var isLogin = (tab === 'login');
+    document.getElementById('methodPickerLogin').hidden    = true;
+    document.getElementById('methodPickerRegister').hidden = true;
+    document.getElementById('formLogin').hidden    = !isLogin;
+    document.getElementById('formRegister').hidden = isLogin;
+    clearAlerts();
+    // Focus sur le champ email
+    var emailField = document.getElementById(isLogin ? 'loginEmail' : 'regEmail');
+    if (emailField) setTimeout(function() { emailField.focus(); }, 50);
+  }
+
+  // Retour au picker depuis le formulaire
+  function backToMethods(tab) {
+    switchTab(tab);
   }
 
   /* ─────────────────────────────────────────────────────────

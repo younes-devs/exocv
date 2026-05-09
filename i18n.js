@@ -204,6 +204,13 @@
       'footer.link.privacy': 'Confidentialité',
       'footer.copy':         '© 2026 ExoCV. Tous droits réservés.',
 
+      /* AUTH — METHOD PICKER */
+      'auth.method.sub.login':     'Choisissez votre méthode de connexion',
+      'auth.method.sub.register':  'Choisissez votre méthode d\'inscription',
+      'auth.method.email.login':   'Se connecter avec Email',
+      'auth.method.email.register':'Créer un compte avec Email',
+      'auth.method.back':          'Retour',
+
       /* AUTH */
       'auth.tab.login':       'Connexion',
       'auth.tab.register':    'Inscription',
@@ -958,6 +965,13 @@
       'footer.link.privacy': 'Privacy',
       'footer.copy':         '© 2026 ExoCV. All rights reserved.',
 
+      /* AUTH — METHOD PICKER */
+      'auth.method.sub.login':     'Choose your sign-in method',
+      'auth.method.sub.register':  'Choose your sign-up method',
+      'auth.method.email.login':   'Continue with Email',
+      'auth.method.email.register':'Create account with Email',
+      'auth.method.back':          'Back',
+
       /* AUTH */
       'auth.tab.login':       'Sign in',
       'auth.tab.register':    'Sign up',
@@ -1711,6 +1725,13 @@
       'footer.link.tos':     'الشروط والأحكام',
       'footer.link.privacy': 'الخصوصية',
       'footer.copy':         '© 2026 ExoCV. جميع الحقوق محفوظة.',
+
+      /* AUTH — METHOD PICKER */
+      'auth.method.sub.login':     'اختر طريقة تسجيل الدخول',
+      'auth.method.sub.register':  'اختر طريقة إنشاء الحساب',
+      'auth.method.email.login':   'الدخول بالبريد الإلكتروني',
+      'auth.method.email.register':'إنشاء حساب بالبريد الإلكتروني',
+      'auth.method.back':          'رجوع',
 
       /* AUTH */
       'auth.tab.login':       'تسجيل الدخول',
