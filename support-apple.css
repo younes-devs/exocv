@@ -102,6 +102,14 @@ body::after {
   box-shadow: 0 0 0 3px rgba(10,132,255,.1) !important;
 }
 
+/* ── FOOTER ── */
+.footer { background: #1c1c1e !important; border-top-color: rgba(255,255,255,.07) !important; }
+.footer-brand a { color: #fff !important; }
+.footer-brand a span[style] { color: #fff !important; }
+.footer-brand a b { color: #fff !important; }
+.footer-col-links a:hover { color: #409cff !important; }
+.footer-bottom-links a:hover { color: #409cff !important; }
+
 /* ── BOUTON SUBMIT — pill bleu ── */
 .btn-submit {
   background: #0a84ff !important;
@@ -189,6 +197,16 @@ html[data-theme="light"] .ftextarea:focus {
   border-color: rgba(0,113,227,.4) !important;
   box-shadow: 0 0 0 3px rgba(0,113,227,.08) !important;
 }
+
+html[data-theme="light"] .footer {
+  background: #eef1f8 !important;
+  border-top-color: rgba(0,0,0,.07) !important;
+}
+html[data-theme="light"] .footer-brand a { color: #1d1d1f !important; }
+html[data-theme="light"] .footer-brand a span[style] { color: #1d1d1f !important; }
+html[data-theme="light"] .footer-brand a b { color: #1d1d1f !important; }
+html[data-theme="light"] .footer-col-links a:hover { color: #0071e3 !important; }
+html[data-theme="light"] .footer-bottom-links a:hover { color: #0071e3 !important; }
 
 html[data-theme="light"] .btn-submit {
   background: #0071e3 !important;
