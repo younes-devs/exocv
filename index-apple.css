@@ -413,6 +413,11 @@ body::before { opacity: 0 !important; } /* supprime la noise texture */
    3 BOUTONS HERO — design identique pill bleu solide Apple
    (btn-primary-hero, btn-interview-hero, btn-letter-hero)
 ══════════════════════════════════════════════════════════════ */
+/* ── Conteneur — les 3 boutons s'étendent également ── */
+.hero-actions {
+  align-items: stretch !important;
+}
+
 .btn-primary-hero,
 .btn-interview-hero,
 .btn-letter-hero {
@@ -425,8 +430,10 @@ body::before { opacity: 0 !important; } /* supprime la noise texture */
   font-size: 1rem !important;
   font-weight: 700 !important;
   padding: 15px 28px !important;
-  min-width: 220px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
   justify-content: center !important;
+  white-space: nowrap !important;
 }
 .btn-primary-hero:hover,
 .btn-interview-hero:hover,
@@ -572,7 +579,17 @@ html[data-theme="light"] .templates-section { background: #fff !important; }
 html[data-theme="light"] .interview-mock { background: #fff !important; }
 html[data-theme="light"] .pricing-card { background: rgba(255,255,255,.95) !important; border-color: rgba(0,0,0,.09) !important; }
 html[data-theme="light"] .pricing-card.featured { background: linear-gradient(165deg, #fff 0%, rgba(0,113,227,.07) 100%) !important; border-color: rgba(0,113,227,.4) !important; }
-html[data-theme="light"] .btn-primary-hero { background: #0071e3 !important; box-shadow: 0 4px 24px rgba(0,113,227,.3) !important; }
-html[data-theme="light"] .btn-primary-hero:hover { background: #0077ed !important; }
+html[data-theme="light"] .btn-primary-hero,
+html[data-theme="light"] .btn-interview-hero,
+html[data-theme="light"] .btn-letter-hero {
+  background: #0071e3 !important;
+  box-shadow: 0 4px 18px rgba(0,113,227,.28) !important;
+}
+html[data-theme="light"] .btn-primary-hero:hover,
+html[data-theme="light"] .btn-interview-hero:hover,
+html[data-theme="light"] .btn-letter-hero:hover {
+  background: #0077ed !important;
+  box-shadow: 0 8px 28px rgba(0,113,227,.4) !important;
+}
 html[data-theme="light"] .btn-interview-cta { background: #0071e3 !important; box-shadow: 0 4px 24px rgba(0,113,227,.3) !important; }
 html[data-theme="light"] .footer { background: #f5f5f7 !important; }
