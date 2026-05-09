@@ -129,7 +129,7 @@
     .footer-brand{display:flex;flex-direction:column;gap:16px}
     .footer-tagline{font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.6;max-width:220px}
     .footer-social{display:flex;align-items:center;gap:.5rem;margin-top:4px}
-    .footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+    .footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
     .footer-col-title{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;padding:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);cursor:default;font-family:inherit}
     .ft-chevron{display:none;transition:transform .25s}
     .footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
@@ -142,7 +142,7 @@
     .footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
     .social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
     .social-btn:hover{transform:translateY(-3px);color:#fff}
-    @media(max-width:900px){.footer-inner{grid-template-columns:1fr;gap:32px}.footer-cols{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:900px){.footer-inner{grid-template-columns:1fr;gap:32px}.footer-cols{grid-template-columns:repeat(4,1fr)}}
     @media(max-width:600px){.footer-cols{grid-template-columns:1fr}.footer-col-title{cursor:pointer;border-top:1px solid var(--border-2);padding:14px 0}.ft-chevron{display:block}.footer-col-title[aria-expanded="true"] .ft-chevron{transform:rotate(180deg)}.footer-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease}.footer-col-title[aria-expanded="true"]+.footer-col-links{max-height:200px}}
     html[data-theme="light"] .footer{background:#eef1f8;border-top-color:rgba(15,23,42,.07)}
     html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
@@ -404,9 +404,26 @@
       </div>
     </div>
     <div class="footer-cols">
+
       <div class="footer-col"><button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.product">Produit</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><ul class="footer-col-links"><li><a href="ai-cv-builder.html" data-i18n="footer.link.create">Créer un CV</a></li><li><a href="ai-cv-builder.html" data-i18n="footer.link.score">Score CV IA</a></li><li><a href="cover-letter.html" data-i18n="footer.link.cover">Lettre de motivation</a></li><li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li></ul></div>
+
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.articles">Articles</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="guide-cv-professionnel.html" data-i18n="footer.art.guide">Guide CV professionnel</a></li>
+          <li><a href="cv-ats-recruteurs.html" data-i18n="footer.art.ats">CV ATS recruteurs</a></li>
+          <li><a href="erreurs-cv.html" data-i18n="footer.art.erreurs">Erreurs CV à éviter</a></li>
+          <li><a href="score-cv-ia.html" data-i18n="footer.art.score">Score CV IA</a></li>
+          <li><a href="modeles-cv-gratuits.html" data-i18n="footer.art.modeles">Modèles CV gratuits</a></li>
+          <li><a href="cv-sans-experience.html" data-i18n="footer.art.noexp">CV sans expérience</a></li>
+          <li><a href="lettre-de-motivation-exemple.html" data-i18n="footer.art.lettre">Lettre de motivation</a></li>
+        </ul>
+      </div>
+
       <div class="footer-col"><button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.pricing">Abonnement</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><ul class="footer-col-links"><li><a href="pricing.html" data-i18n="footer.link.free">Gratuit</a></li><li><a href="pricing.html" data-i18n="footer.link.pro">Pro — $7/mois</a></li><li><a href="pricing.html" data-i18n="footer.link.max">Max — $12/mois</a></li></ul></div>
+
       <div class="footer-col"><button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.help">Aide</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><ul class="footer-col-links"><li><a href="about.html" data-i18n="footer.link.about">À propos</a></li><li><a href="support.html" data-i18n="footer.link.support">Support</a></li><li><a href="legal.html" data-i18n="footer.link.tos">CGU</a></li></ul></div>
+
     </div>
   </div>
   <div class="footer-bottom">

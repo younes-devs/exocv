@@ -1002,7 +1002,7 @@
   .footer-brand{display:flex;flex-direction:column;gap:16px}
   .footer-tagline{font-size:.82rem;color:rgba(255,255,255,.3);line-height:1.6;max-width:220px}
   .footer-social{display:flex;align-items:center;gap:.5rem;margin-top:4px}
-  .footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
   .footer-col-title{
     display:flex;align-items:center;justify-content:space-between;width:100%;
     background:none;border:none;padding:0 0 12px;
@@ -1054,7 +1054,7 @@
     .pricing-cards{grid-template-columns:1fr 1fr}
     .nav-links{display:none}
     .footer-inner{grid-template-columns:1fr;gap:32px;padding:48px 2rem 32px}
-    .footer-cols{grid-template-columns:repeat(3,1fr)}
+    .footer-cols{grid-template-columns:repeat(4,1fr)}
   }
   @media (max-width:600px){
     .pricing-cards{grid-template-columns:1fr}
@@ -1940,6 +1940,19 @@
           <li><a href="interview-prep.html" data-i18n="footer.link.interview">Préparer mon entretien</a></li>
           <li><a href="interview-prep.html" data-i18n="footer.link.tracking">Suivi des candidatures</a></li>
           <li><a href="dashboard.html" data-i18n="nav.dashboard">Mon tableau de bord</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.articles">Articles</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <ul class="footer-col-links">
+          <li><a href="guide-cv-professionnel.html" data-i18n="footer.art.guide">Guide CV professionnel</a></li>
+          <li><a href="cv-ats-recruteurs.html" data-i18n="footer.art.ats">CV ATS recruteurs</a></li>
+          <li><a href="erreurs-cv.html" data-i18n="footer.art.erreurs">Erreurs CV à éviter</a></li>
+          <li><a href="score-cv-ia.html" data-i18n="footer.art.score">Score CV IA</a></li>
+          <li><a href="modeles-cv-gratuits.html" data-i18n="footer.art.modeles">Modèles CV gratuits</a></li>
+          <li><a href="cv-sans-experience.html" data-i18n="footer.art.noexp">CV sans expérience</a></li>
+          <li><a href="lettre-de-motivation-exemple.html" data-i18n="footer.art.lettre">Lettre de motivation</a></li>
         </ul>
       </div>
 
