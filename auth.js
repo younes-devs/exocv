@@ -59,11 +59,11 @@ var Auth = {
   },
 
   // ── API CALLS ────────────────────────────────────────────────
-  register: async function(email, password) {
+  register: async function(email, password, firstName, lastName) {
     var res = await fetch(API_BASE + '/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email, password, firstName, lastName })
     });
     return res.json();
   },

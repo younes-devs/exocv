@@ -19,6 +19,10 @@ const UserSchema = new mongoose.Schema({
     required: function() { return !this.googleId; }
   },
 
+  // ── Identité ──────────────────────────────────────────────
+  firstName: { type: String, default: null, trim: true },
+  lastName:  { type: String, default: null, trim: true },
+
   // ── Google OAuth ───────────────────────────────────────────
   googleId:      { type: String, default: null, sparse: true },
   googlePicture: { type: String, default: null },
@@ -181,6 +185,8 @@ UserSchema.methods.toSafeJSON = function() {
   return {
     id:           this._id,
     email:        this.email,
+    firstName:    this.firstName || null,
+    lastName:     this.lastName  || null,
     verified:     this.verified,
     googleId:     !!this.googleId,  // boolean: a-t-il un compte Google lié ?
     googlePicture:this.googlePicture,

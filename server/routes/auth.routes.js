@@ -59,8 +59,10 @@ const verifyLimiter = rateLimit({
 ══════════════════════════════════════════════════════════ */
 router.post('/register', registerLimiter, authStrictLimiter, validateAuthBody, async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, firstName, lastName } = req.body;
     if (!email || !password)      return res.status(400).json({ error: 'Email et mot de passe requis.' });
+    if (!firstName || !firstName.trim()) return res.status(400).json({ error: 'Le prénom est requis.' });
+    if (!lastName  || !lastName.trim())  return res.status(400).json({ error: 'Le nom est requis.' });
     if (password.length < 8)      return res.status(400).json({ error: 'Le mot de passe doit faire au moins 8 caractères.' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Adresse email invalide.' });
 
@@ -76,7 +78,12 @@ router.post('/register', registerLimiter, authStrictLimiter, validateAuthBody, a
       return res.status(409).json({ error: 'Un compte existe déjà avec cet email.' });
     }
 
-    const user      = new User({ email: email.toLowerCase().trim(), password });
+    const user      = new User({
+      email:     email.toLowerCase().trim(),
+      password,
+      firstName: firstName.trim(),
+      lastName:  lastName.trim()
+    });
     const raw       = user.createVerifyToken();
     await user.save();
 
@@ -414,9 +421,13 @@ router.get('/google/callback', googleOAuthLimiter, async (req, res) => {
       audience: process.env.GOOGLE_CLIENT_ID
     });
     const payload = ticket.getPayload();
-    const { sub: googleId, email, name, picture, email_verified } = payload;
+    const { sub: googleId, email, name, given_name, family_name, picture, email_verified } = payload;
 
     if (!email) return res.redirect(`${FRONTEND}/login.html?error=google_no_email`);
+
+    // Dériver prénom / nom depuis le payload Google
+    const gFirstName = given_name || (name ? name.split(' ')[0] : null) || null;
+    const gLastName  = family_name || (name && name.includes(' ') ? name.split(' ').slice(1).join(' ') : null) || null;
 
     // ── Trouver ou créer l'utilisateur ────────────────────
     let user = await User.findOne({ $or: [{ googleId }, { email: email.toLowerCase() }] });
@@ -427,6 +438,8 @@ router.get('/google/callback', googleOAuthLimiter, async (req, res) => {
         email:         email.toLowerCase(),
         googleId,
         googlePicture: picture || null,
+        firstName:     gFirstName,
+        lastName:      gLastName,
         verified:      !!email_verified,
         lastLogin:     new Date()
       });
@@ -439,6 +452,9 @@ router.get('/google/callback', googleOAuthLimiter, async (req, res) => {
       if (!user.googleId)      { user.googleId = googleId; changed = true; }
       if (!user.googlePicture && picture) { user.googlePicture = picture; changed = true; }
       if (!user.verified && email_verified) { user.verified = true; changed = true; }
+      // Remplir prénom/nom si manquants (rétrocompatibilité)
+      if (!user.firstName && gFirstName) { user.firstName = gFirstName; changed = true; }
+      if (!user.lastName  && gLastName)  { user.lastName  = gLastName;  changed = true; }
       user.lastLogin = new Date();
       if (changed) await user.save({ validateBeforeSave: false });
       else         await user.updateOne({ lastLogin: new Date() });
