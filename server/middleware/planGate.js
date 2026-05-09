@@ -30,16 +30,12 @@ function requirePlan(plans) {
 
 /* ══════════════════════════════════════════════
    checkExportCooldown
-   → Plans free + pro : 1 export toutes les 4 min
+   → Tous les plans : 1 export toutes les 4 min
      (PDF, JPG ou PNG — cooldown partagé via lastPdfAt)
-   → Plan max : aucune restriction
 ══════════════════════════════════════════════ */
 async function checkExportCooldown(req, res, next) {
   const user = req.user;
   if (!user) return res.status(401).json({ error: 'Non authentifié.' });
-
-  // Max : pas de cooldown export
-  if (user.plan === 'max') return next();
 
   const now      = Date.now();
   const last     = user.lastPdfAt ? new Date(user.lastPdfAt).getTime() : 0;

@@ -307,8 +307,8 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     await browser.close();
 
     const safeName = (filename || 'mon_cv').replace(/[^a-zA-Z0-9_\-]/g, '_');
-    // Mettre à jour lastPdfAt (cooldown partagé free + pro)
-    if (req.user && req.user.plan !== 'max') {
+    // Mettre à jour lastPdfAt (cooldown partagé tous les plans)
+    if (req.user) {
       req.user.lastPdfAt = new Date();
       await req.user.save({ validateBeforeSave: false }).catch(() => {});
     }
@@ -451,8 +451,8 @@ app.post('/generate-image', imgLimiter, verifyToken, checkExportCooldown, async 
       fileExt,
       expiresAt: Date.now() + 10 * 60 * 1000
     });
-    // Mettre à jour lastPdfAt (cooldown partagé free + pro)
-    if (req.user && req.user.plan !== 'max') {
+    // Mettre à jour lastPdfAt (cooldown partagé tous les plans)
+    if (req.user) {
       req.user.lastPdfAt = new Date();
       await req.user.save({ validateBeforeSave: false }).catch(() => {});
     }
