@@ -413,6 +413,9 @@ body::before { opacity: 0 !important; } /* supprime la noise texture */
    3 BOUTONS HERO — design identique pill bleu solide Apple
    (btn-primary-hero, btn-interview-hero, btn-letter-hero)
 ══════════════════════════════════════════════════════════════ */
+/* ── Masquer "Voir les modèles" sous les 3 boutons ── */
+.hero-actions-sub { display: none !important; }
+
 /* ── Conteneur — les 3 boutons s'étendent également ── */
 .hero-actions {
   align-items: stretch !important;
