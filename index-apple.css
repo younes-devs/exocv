@@ -456,14 +456,28 @@ body::before { opacity: 0 !important; } /* supprime la noise texture */
   box-shadow: 0 8px 28px rgba(10,132,255,.5) !important;
   transform: translateY(-2px) !important;
 }
-.btn-pricing.outline {
-  border-color: rgba(255,255,255,.15) !important;
-  color: rgba(255,255,255,.55) !important;
+/* Dark mode — texte blanc visible sur fond sombre */
+html:not([data-theme="light"]) .btn-pricing.outline {
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  color: #f5f5f7 !important;
 }
-.btn-pricing.outline:hover {
-  border-color: rgba(10,132,255,.45) !important;
+html:not([data-theme="light"]) .btn-pricing.outline:hover {
+  background: rgba(10,132,255,.12) !important;
+  border-color: rgba(10,132,255,.5) !important;
   color: #409cff !important;
-  background: rgba(10,132,255,.07) !important;
+}
+
+/* Light mode — texte sombre visible sur fond blanc */
+html[data-theme="light"] .btn-pricing.outline {
+  background: rgba(0,0,0,.04) !important;
+  border: 1px solid rgba(0,0,0,.18) !important;
+  color: #1d1d1f !important;
+}
+html[data-theme="light"] .btn-pricing.outline:hover {
+  background: rgba(0,113,227,.08) !important;
+  border-color: rgba(0,113,227,.4) !important;
+  color: #0071e3 !important;
 }
 .pf-check {
   background: rgba(10,132,255,.1) !important;
