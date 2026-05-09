@@ -803,13 +803,15 @@ function fitPreview() {
   var offsetL = Math.round((stageW - scaledW) / 2);
   if (offsetL < 0) offsetL = 0;
 
+  var isRtl = document.documentElement.dir === 'rtl' || document.body.classList.contains('rtl');
+
   scaler.style.display         = 'inline-block';
   scaler.style.transform       = 'scale(' + ratio + ')';
-  scaler.style.transformOrigin = 'top left';
-  scaler.style.marginLeft      = offsetL + 'px';
+  scaler.style.transformOrigin = isRtl ? 'top right' : 'top left';
+  scaler.style.marginLeft      = isRtl ? '0'         : offsetL + 'px';
+  scaler.style.marginRight     = isRtl ? offsetL + 'px' : '0';
   scaler.style.marginTop       = padding + 'px';
   scaler.style.marginBottom    = '-' + (PAPER_H - scaledH - padding) + 'px';
-  scaler.style.marginRight     = '0';
 
   /* Hauteur du stage */
   var stageContent = scaledH + padding * 2;
