@@ -320,7 +320,7 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
       preferCSSPageSize: true, displayHeaderFooter: false,
       // pas de pageRanges : si le contenu dépasse 1 page, le PDF inclut les pages suivantes
     });
-    await browser.close();
+    await page.close();
 
     const safeName = (filename || 'mon_cv').replace(/[^a-zA-Z0-9_\-]/g, '_');
     // Mettre à jour lastPdfAt (cooldown partagé tous les plans)
