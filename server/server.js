@@ -592,6 +592,11 @@ try {
 }
 
 app.listen(PORT, () => {
+  // Préchauffer Chrome dès le démarrage → 1ère demande PDF aussi rapide que les suivantes
+  getOrLaunchBrowser()
+    .then(() => console.log('  ✓ Puppeteer browser préchauffé'))
+    .catch(e  => console.warn('  ⚠ Puppeteer pre-warm échoué :', e.message));
+
   console.log(`
   ◈ ExoCV Server v2.0 démarré
   → http://localhost:${PORT}
