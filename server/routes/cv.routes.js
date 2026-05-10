@@ -187,8 +187,11 @@ router.delete('/:localId', verifyToken, requireVerified, async (req, res) => {
 ══════════════════════════════════════════════════════════════ */
 router.get('/restore/all', verifyToken, requireVerified, async (req, res) => {
   try {
+    // Exclure les photos du restore/all — elles sont lourdes (base64) et déjà en localStorage
+    // La photo est récupérée séparément via GET /cv/:localId si besoin
     const profiles = await ExoCVfile.find(
-      { userId: req.user._id }
+      { userId: req.user._id },
+      { photo: 0 }
     ).sort({ updatedAt: -1 }).lean();
 
     res.json({ ok: true, profiles });
