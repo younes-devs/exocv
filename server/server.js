@@ -186,6 +186,23 @@ setInterval(() => {
   }
 }, 5 * 60 * 1000);
 
+/* ── Browser Puppeteer persistant ─────────────────────────────
+   Lancer Chrome une seule fois au lieu d'une fois par PDF.
+   Gain : ~10s sur la 2ème demande et suivantes.
+─────────────────────────────────────────────────────────────── */
+let _browser = null;
+async function getOrLaunchBrowser() {
+  if (_browser) {
+    try { await _browser.pages(); return _browser; } catch(e) { _browser = null; }
+  }
+  _browser = await puppeteer.launch({
+    headless: 'new',
+    args: ['--no-sandbox','--disable-setuid-sandbox','--disable-dev-shm-usage','--disable-gpu','--font-rendering-hinting=medium']
+  });
+  _browser.on('disconnected', () => { _browser = null; });
+  return _browser;
+}
+
 app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req, res) => {
   const { html, css, filename, fontUrl } = req.body;
   if (!html) return res.status(400).json({ error: 'Champ html manquant.' });
@@ -261,16 +278,13 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
 <body>${html}</body>
 </html>`;
 
-  let browser;
+  let page;
   try {
-    browser = await puppeteer.launch({
-      headless: 'new',
-      args: ['--no-sandbox','--disable-setuid-sandbox','--disable-dev-shm-usage','--disable-gpu','--font-rendering-hinting=medium']
-    });
-    const page = await browser.newPage();
+    const browser = await getOrLaunchBrowser();
+    page = await browser.newPage();
     // Viewport exactement = largeur cv-paper pour que flex:1 distribute correctement
     await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 1 });
-    await page.setContent(fullHtml, { waitUntil: 'networkidle0', timeout: 30000 });
+    await page.setContent(fullHtml, { waitUntil: 'networkidle2', timeout: 30000 });
     await Promise.race([
       page.evaluateHandle('document.fonts.ready'),
       new Promise(resolve => setTimeout(resolve, 5000))
@@ -327,7 +341,7 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     res.json({ ok: true, token, filename: safeName });
 
   } catch (err) {
-    if (browser) await browser.close().catch(() => {});
+    if (page) await page.close().catch(() => {});
     console.error('  ✗ PDF :', err.message);
     res.status(500).json({ error: 'Échec génération PDF. Réessayez.' });
   }
@@ -404,15 +418,12 @@ app.post('/generate-image', imgLimiter, verifyToken, checkExportCooldown, async 
 <body>${html}</body>
 </html>`;
 
-  let browser;
+  let page;
   try {
-    browser = await puppeteer.launch({
-      headless: 'new',
-      args: ['--no-sandbox','--disable-setuid-sandbox','--disable-dev-shm-usage','--disable-gpu']
-    });
-    const page = await browser.newPage();
+    const browser = await getOrLaunchBrowser();
+    page = await browser.newPage();
     await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 2 });
-    await page.setContent(fullHtml, { waitUntil: 'networkidle0', timeout: 30000 });
+    await page.setContent(fullHtml, { waitUntil: 'networkidle2', timeout: 30000 });
     await Promise.race([
       page.evaluateHandle('document.fonts.ready'),
       new Promise(resolve => setTimeout(resolve, 5000))
@@ -441,7 +452,7 @@ app.post('/generate-image', imgLimiter, verifyToken, checkExportCooldown, async 
       omitBackground:  false,
       ...(imgFormat === 'jpeg' ? { quality: 95 } : {})
     });
-    await browser.close();
+    await page.close();
 
     const safeName = (filename || 'mon_cv').replace(/[^a-zA-Z0-9_\-]/g, '_');
     const { randomBytes } = require('crypto');
@@ -462,7 +473,7 @@ app.post('/generate-image', imgLimiter, verifyToken, checkExportCooldown, async 
     res.json({ ok: true, token, filename: safeName });
 
   } catch (err) {
-    if (browser) await browser.close().catch(() => {});
+    if (page) await page.close().catch(() => {});
     console.error('  ✗ Image :', err.message);
     res.status(500).json({ error: 'Échec génération image. Réessayez.' });
   }
