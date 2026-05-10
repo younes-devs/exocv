@@ -11,6 +11,8 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       z-index: 99999;
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
       background: rgba(14,18,32,0.97);
       border-top: 1px solid rgba(255,255,255,.08);
       backdrop-filter: blur(12px);
@@ -121,7 +123,7 @@
       '<button class="cb-accept" id="cb-accept-btn">' + t.accept + '</button>' +
     '</div>';
 
-  document.body.appendChild(banner);
+  document.documentElement.appendChild(banner);
 
   function dismiss(choice) {
     localStorage.setItem('exocv-cookie-consent', choice);
