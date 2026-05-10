@@ -175,6 +175,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/comment-faire-un-cv.html"/>
   </url>
 
+  <url>
+    <loc>https://exocv.com/cv-etudiant.html</loc>
+    <lastmod>2026-05-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cv-etudiant.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/cv-etudiant.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/cv-etudiant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/cv-etudiant.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/competences-cv.html</loc>
+    <lastmod>2026-05-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/competences-cv.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/competences-cv.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/competences-cv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/competences-cv.html"/>
+  </url>
+
   <!-- Legal -->
   <url>
     <loc>https://exocv.com/legal.html</loc>
