@@ -26,8 +26,8 @@ function withTimeout(promise, ms) {
   return Promise.race([promise, timeout]);
 }
 
-/* ── Limite photo : 400 KB max en base64 (~300 KB image réelle) ── */
-const PHOTO_MAX_BYTES = 400_000;
+/* ── Limite photo : 1 MB max en base64 (après compression frontend ~20-60 KB) ── */
+const PHOTO_MAX_BYTES = 1_000_000;
 
 /* ══════════════════════════════════════════════════════════════
    SCHÉMA MongoDB pour les CV

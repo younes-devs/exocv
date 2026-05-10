@@ -372,13 +372,27 @@ function wireEvents() {
   document.getElementById('photoFileInput').addEventListener('change', function() {
     var file = this.files[0];
     if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { showToast(t('msgPhotoTooBig'), 'err'); return; }
+    // Accepter jusqu'à 10 Mo — on compresse côté client avant stockage
+    if (file.size > 10 * 1024 * 1024) { showToast(t('msgPhotoTooBig'), 'err'); return; }
     var reader = new FileReader();
     reader.onload = function(e) {
-      photoDataUrl = e.target.result;
-      setPhotoPreview(photoDataUrl);
-      showToast(t('msgPhotoAdded'), 'ok');
-      scheduleSave();
+      var img = new Image();
+      img.onload = function() {
+        // Redimensionner à max 320×320 px en conservant le ratio
+        var MAX = 320;
+        var w = img.width, h = img.height;
+        if (w > h) { if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; } }
+        else        { if (h > MAX) { w = Math.round(w * MAX / h); h = MAX; } }
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        // JPEG 80 % qualité → typiquement 20-60 KB quelle que soit la source
+        photoDataUrl = canvas.toDataURL('image/jpeg', 0.80);
+        setPhotoPreview(photoDataUrl);
+        showToast(t('msgPhotoAdded'), 'ok');
+        scheduleSave();
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   });
