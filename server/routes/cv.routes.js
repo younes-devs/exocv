@@ -15,20 +15,6 @@ const syncLimiter = rateLimit({
   message:  { error: 'Trop de syncs. Ralentissez.' }
 });
 
-/* ── Limite taille body spécifique sync (3 MB max) ── */
-const syncBodyLimit = express.json({ limit: '3mb' });
-
-/* ── Timeout bulkWrite : 30s max pour éviter les requêtes de 186s ── */
-function withTimeout(promise, ms) {
-  const timeout = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error(`Timeout après ${ms}ms`)), ms)
-  );
-  return Promise.race([promise, timeout]);
-}
-
-/* ── Limite photo : 1 MB max en base64 (après compression frontend ~20-60 KB) ── */
-const PHOTO_MAX_BYTES = 1_000_000;
-
 /* ══════════════════════════════════════════════════════════════
    SCHÉMA MongoDB pour les CV
    Stocké dans la même base que les users, collection "exocvfiles"
@@ -99,8 +85,7 @@ router.get('/:localId', verifyToken, requireVerified, async (req, res) => {
    → Upsert de tous les profils locaux vers MongoDB
    → Stratégie : last-write-wins sur updatedAt
 ══════════════════════════════════════════════════════════════ */
-router.post('/sync', syncLimiter, syncBodyLimit, verifyToken, requireVerified, async (req, res) => {
-  const t0 = Date.now();
+router.post('/sync', syncLimiter, verifyToken, requireVerified, async (req, res) => {
   try {
     const { profiles, data, photos } = req.body;
 
@@ -126,9 +111,9 @@ router.post('/sync', syncLimiter, syncBodyLimit, verifyToken, requireVerified, a
       const snapshot  = data && data[meta.id] ? data[meta.id] : null;
       const photo     = photos && photos[meta.id] ? photos[meta.id] : null;
 
-      // Vérifier que la photo ne dépasse pas 400 KB
-      if (photo && photo.length > PHOTO_MAX_BYTES) {
-        console.warn(`  ⚠ Photo trop grande pour ${meta.id} (${photo.length} bytes), ignorée`);
+      // Vérifier que la photo n'est pas trop grande (5 Mo max en base64)
+      if (photo && photo.length > 5_000_000) {
+        console.warn(`  ⚠ Photo trop grande pour ${meta.id}, ignorée`);
       }
 
       // Date : accepter uniquement une date valide, pas dans le futur
@@ -153,8 +138,8 @@ router.post('/sync', syncLimiter, syncBodyLimit, verifyToken, requireVerified, a
         updatedAt
       };
 
-      if (snapshot)                                update.data  = snapshot;
-      if (photo && photo.length <= PHOTO_MAX_BYTES) update.photo = photo;
+      if (snapshot)                           update.data  = snapshot;
+      if (photo && photo.length < 5_000_000)  update.photo = photo;
 
       ops.push({
         updateOne: {
@@ -166,24 +151,13 @@ router.post('/sync', syncLimiter, syncBodyLimit, verifyToken, requireVerified, a
     }
 
     if (ops.length > 0) {
-      // Timeout 30s max — évite les requêtes suspendues indéfiniment
-      await withTimeout(
-        ExoCVfile.bulkWrite(ops, { ordered: false }),
-        30_000
-      );
+      await ExoCVfile.bulkWrite(ops, { ordered: false });
     }
 
-    const ms = Date.now() - t0;
-    if (ms > 5000) console.warn(`  ⚠ Sync lente : ${req.user.email} → ${ms}ms`);
-    console.log(`  ✓ CV sync : ${req.user.email} (${ops.length} profils) ${ms}ms`);
+    console.log(`  ✓ CV sync : ${req.user.email} (${ops.length} profils)`);
     res.json({ ok: true, synced: ops.length });
 
   } catch (err) {
-    const ms = Date.now() - t0;
-    if (err.message && err.message.startsWith('Timeout')) {
-      console.error(`  ✗ CV sync timeout : ${req.user?.email} après ${ms}ms`);
-      return res.status(503).json({ error: 'Sync timeout. Réessayez.' });
-    }
     console.error('CV sync error:', err.message);
     res.status(500).json({ error: 'Erreur de synchronisation.' });
   }

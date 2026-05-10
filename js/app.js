@@ -372,43 +372,13 @@ function wireEvents() {
   document.getElementById('photoFileInput').addEventListener('change', function() {
     var file = this.files[0];
     if (!file) return;
-    // Limite 5 MB à l'entrée — raisonnable pour tous les appareils
-    if (file.size > 5 * 1024 * 1024) { showToast(t('msgPhotoTooBig'), 'err'); return; }
+    if (file.size > 2 * 1024 * 1024) { showToast(t('msgPhotoTooBig'), 'err'); return; }
     var reader = new FileReader();
     reader.onload = function(e) {
-      var img = new Image();
-      img.onerror = function() { showToast(t('msgPhotoTooBig'), 'err'); };
-      img.onload = function() {
-        try {
-          // Redimensionner à max 300×300 px (safe sur mobile)
-          var MAX = 300;
-          var w = img.width, h = img.height;
-          if (w > h) { if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; } }
-          else        { if (h > MAX) { w = Math.round(w * MAX / h); h = MAX; } }
-          var canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          var ctx = canvas.getContext('2d');
-          // Fond blanc pour les PNG transparents
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          var compressed = canvas.toDataURL('image/jpeg', 0.80);
-          // Vérification : le canvas a bien produit une image valide < 800 KB
-          if (!compressed || compressed.length < 200 || compressed.length > 800_000) {
-            showToast(t('msgPhotoTooBig'), 'err');
-            return;
-          }
-          photoDataUrl = compressed;
-        } catch (err) {
-          // Canvas indisponible — refus propre
-          showToast(t('msgPhotoTooBig'), 'err');
-          return;
-        }
-        setPhotoPreview(photoDataUrl);
-        showToast(t('msgPhotoAdded'), 'ok');
-        scheduleSave();
-      };
-      img.src = e.target.result;
+      photoDataUrl = e.target.result;
+      setPhotoPreview(photoDataUrl);
+      showToast(t('msgPhotoAdded'), 'ok');
+      scheduleSave();
     };
     reader.readAsDataURL(file);
   });
