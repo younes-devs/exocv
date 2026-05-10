@@ -642,7 +642,7 @@
   </div>
 
   <!-- ── ARABIC ── -->
-  <div data-page-lang="ar" hidden>
+  <div data-page-lang="ar" hidden dir="rtl" style="text-align:right">
     <div class="hero">
       <div class="eyebrow">✦ دليل شامل 2026</div>
       <h1>مهارات السيرة الذاتية:<br/><em>القائمة الكاملة التي تجلب التوظيف</em></h1>
@@ -929,6 +929,19 @@ function ftToggle(btn){
   var expanded = btn.getAttribute('aria-expanded')==='true';
   btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
 }
+</script>
+<script>
+(function(){
+  function applyPageLang(){
+    var lang=(window.ExoCVI18n?window.ExoCVI18n.get():null)||localStorage.getItem('exocv-lang')||(navigator.language||'').slice(0,2)||'fr';
+    if(!['fr','en','ar'].includes(lang))lang='fr';
+    document.querySelectorAll('[data-page-lang]').forEach(function(el){el.hidden=el.getAttribute('data-page-lang')!==lang;});
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  }
+  window.addEventListener('DOMContentLoaded',applyPageLang);
+  window.addEventListener('exocv-lang-change',applyPageLang);
+})();
 </script>
   <script src="js/cookie-banner.js"></script>
 </body>
