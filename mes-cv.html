@@ -18,18 +18,16 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ── TOKENS ── */
     :root {
-      --ink:    #07090f; --ink-2: #0f1117; --ink-3: #161b28;
-      --blue:   #409cff; --blue-dim: rgba(10,132,255,.18); --blue-pale: rgba(10,132,255,.09);
-      --muted:  #8892b0; --text: #e8eaf0;
-      --border: rgba(255,255,255,.09); --border-2: rgba(255,255,255,.05);
-      --r: 10px; --r2: 16px;
-      --ok: #30d158; --err: #e05c5c;
+      --ink:  #07090f; --ink-2: #0f1117; --ink-3: #1c1c1e;
+      --blue: #409cff; --blue-dim: rgba(10,132,255,.18); --blue-pale: rgba(10,132,255,.08);
+      --muted: #8892b0; --text: #e8eaf0;
+      --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.04);
+      --r: 10px; --r2: 14px;
     }
     html[data-theme="light"] {
-      --ink:   #f5f5f7; --ink-2: #ffffff; --ink-3: #f0f0f5;
-      --blue:  #0071e3; --blue-dim: rgba(0,113,227,.12); --blue-pale: rgba(0,113,227,.06);
+      --ink:  #f2f2f7; --ink-2: #ffffff; --ink-3: #f5f5f7;
+      --blue: #0071e3; --blue-dim: rgba(0,113,227,.14); --blue-pale: rgba(0,113,227,.06);
       --muted: #86868b; --text: #1d1d1f;
       --border: rgba(0,0,0,.08); --border-2: rgba(0,0,0,.04);
     }
@@ -40,180 +38,251 @@
     /* ── TOPBAR ── */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; height: 60px;
+      padding: 0 24px; height: 56px;
       border-bottom: 1px solid var(--border);
       background: var(--ink-2);
       position: sticky; top: 0; z-index: 100;
     }
     .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); }
-    .logo img { height: 26px; width: auto; }
-    .logo-text { font-size: 1.05rem; font-weight: 700; }
+    .logo img { height: 24px; width: auto; }
+    .logo-text { font-size: 1rem; font-weight: 700; }
     .logo-text b { color: var(--blue); }
     .topbar-right { display: flex; align-items: center; gap: 8px; }
-
     .btn-topbar {
       display: inline-flex; align-items: center; gap: .4rem;
-      padding: .45rem 1rem; border-radius: 980px;
-      font-size: .8rem; font-weight: 600; cursor: pointer;
-      transition: all .18s; border: 1.5px solid var(--border);
-      background: transparent; color: var(--text); font-family: 'Epilogue', sans-serif;
-      text-decoration: none;
+      padding: .42rem .9rem; border-radius: 980px;
+      font-size: .78rem; font-weight: 600; cursor: pointer;
+      transition: all .15s; border: 1.5px solid var(--border);
+      background: transparent; color: var(--text);
+      font-family: 'Epilogue', sans-serif; text-decoration: none;
     }
-    .btn-topbar:hover { border-color: rgba(10,132,255,.45); color: #409cff; }
-    html[data-theme="light"] .btn-topbar:hover { border-color: rgba(0,113,227,.4); color: #0071e3; }
-    .btn-topbar.primary {
-      background: var(--blue); border-color: var(--blue); color: #fff;
-    }
+    .btn-topbar:hover { border-color: var(--blue-dim); color: var(--blue); }
+    .btn-topbar.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
     .btn-topbar.primary:hover { opacity: .88; }
 
     /* ── MAIN ── */
-    .main { flex: 1; max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; width: 100%; }
+    .main { flex: 1; max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; width: 100%; }
 
     /* ── PAGE HEADER ── */
-    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
-    .page-title { font-size: 1.7rem; font-weight: 800; }
-    .page-title span { color: var(--blue); }
-    .cv-count { font-size: .82rem; color: var(--muted); margin-top: .25rem; }
-
-    .btn-new {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .65rem 1.4rem; border-radius: 980px;
-      background: var(--blue); border: none; color: #fff;
-      font-size: .85rem; font-weight: 700; cursor: pointer;
-      transition: all .18s; font-family: 'Epilogue', sans-serif;
-      text-decoration: none;
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
     }
-    .btn-new:hover { opacity: .88; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(10,132,255,.3); }
-    html[data-theme="light"] .btn-new:hover { box-shadow: 0 4px 16px rgba(0,113,227,.25); }
+    .page-title { font-size: 1.55rem; font-weight: 800; }
+    .cv-count { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
 
     /* ── BANNER (non connecté) ── */
     .cloud-banner {
       display: flex; align-items: center; gap: 1rem;
-      padding: 1rem 1.25rem; border-radius: var(--r2);
+      padding: .9rem 1.2rem; border-radius: var(--r2);
       background: var(--blue-pale); border: 1px solid var(--blue-dim);
-      margin-bottom: 2rem; flex-wrap: wrap;
+      margin-bottom: 1.8rem; flex-wrap: wrap;
     }
     .cloud-banner svg { flex-shrink: 0; color: var(--blue); }
-    .cloud-banner-text { flex: 1; }
-    .cloud-banner-text strong { display: block; font-size: .9rem; font-weight: 700; color: var(--text); }
-    .cloud-banner-text span { font-size: .8rem; color: var(--muted); }
+    .cloud-banner-text { flex: 1; min-width: 0; }
+    .cloud-banner-text strong { display: block; font-size: .85rem; font-weight: 700; }
+    .cloud-banner-text span { font-size: .78rem; color: var(--muted); }
     .btn-login-banner {
       display: inline-flex; align-items: center; gap: .4rem;
-      padding: .5rem 1.1rem; border-radius: 980px;
+      padding: .45rem 1rem; border-radius: 980px;
       background: var(--blue); color: #fff; border: none;
-      font-size: .8rem; font-weight: 700; cursor: pointer;
+      font-size: .78rem; font-weight: 700; cursor: pointer;
       font-family: 'Epilogue', sans-serif; text-decoration: none;
-      transition: all .18s; white-space: nowrap;
+      transition: opacity .15s; white-space: nowrap;
     }
     .btn-login-banner:hover { opacity: .88; }
 
     /* ── GRID ── */
     .cv-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 1rem;
     }
 
-    /* ── CV CARD ── */
-    .cv-card {
-      background: var(--ink-2); border: 1px solid var(--border);
-      border-radius: var(--r2); padding: 1.25rem;
-      display: flex; flex-direction: column; gap: .9rem;
-      transition: border-color .18s, box-shadow .18s;
+    /* ── NEW CV CARD ── */
+    .card-new {
+      border: 2px dashed var(--border);
+      border-radius: var(--r2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .7rem; cursor: pointer;
+      background: transparent;
+      transition: border-color .18s, background .18s;
+      min-height: 240px;
+      color: var(--muted);
+      font-family: 'Epilogue', sans-serif;
+    }
+    .card-new:hover {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+      color: var(--blue);
+    }
+    .card-new-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--blue-pale); border: 1.5px solid var(--blue-dim);
+      color: var(--blue); transition: background .18s;
+    }
+    .card-new:hover .card-new-icon { background: var(--blue-dim); }
+    .card-new-label { font-size: .82rem; font-weight: 700; }
+
+    /* ── DOCUMENT CARD ── */
+    .cv-doc-card {
+      border-radius: var(--r2);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--ink-2);
+      display: flex; flex-direction: column;
+      transition: box-shadow .18s, border-color .18s, transform .18s;
+      cursor: pointer;
       position: relative;
     }
-    .cv-card:hover { border-color: rgba(10,132,255,.3); box-shadow: 0 4px 24px rgba(0,0,0,.12); }
-    html[data-theme="light"] .cv-card:hover { border-color: rgba(0,113,227,.25); }
-    .cv-card.active-card { border-color: rgba(10,132,255,.55); box-shadow: 0 0 0 2px rgba(10,132,255,.12); }
-    html[data-theme="light"] .cv-card.active-card { border-color: rgba(0,113,227,.5); box-shadow: 0 0 0 2px rgba(0,113,227,.1); }
-
-    .cv-card-head { display: flex; align-items: center; gap: .85rem; }
-    .cv-thumb {
-      width: 44px; height: 44px; border-radius: 10px;
-      background: var(--blue-pale); border: 1px solid var(--blue-dim);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; font-weight: 800; color: var(--blue); flex-shrink: 0;
+    .cv-doc-card:hover {
+      border-color: rgba(10,132,255,.3);
+      box-shadow: 0 6px 28px rgba(0,0,0,.18);
+      transform: translateY(-2px);
     }
-    .cv-thumb.has-photo { overflow: hidden; }
-    .cv-thumb.has-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .cv-meta { flex: 1; min-width: 0; }
-    .cv-name { font-size: .92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cv-sub { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+    html[data-theme="light"] .cv-doc-card:hover { border-color: rgba(0,113,227,.25); box-shadow: 0 6px 24px rgba(0,0,0,.09); }
+    .cv-doc-card.is-active {
+      border-color: rgba(10,132,255,.55);
+      box-shadow: 0 0 0 2px rgba(10,132,255,.15);
+    }
+    html[data-theme="light"] .cv-doc-card.is-active { border-color: rgba(0,113,227,.5); box-shadow: 0 0 0 2px rgba(0,113,227,.1); }
 
-    .cv-badge {
-      display: inline-flex; align-items: center; gap: .3rem;
-      padding: .2rem .55rem; border-radius: 6px;
-      font-size: .7rem; font-weight: 600;
-      background: var(--blue-pale); color: var(--blue);
+    /* Active pill */
+    .active-pill {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(48,209,88,.15); color: #30d158;
+      border: 1px solid rgba(48,209,88,.3);
+      border-radius: 30px; font-size: .6rem; font-weight: 700;
+      padding: .18rem .5rem; pointer-events: none;
+    }
+    /* Cloud pill */
+    .cloud-pill {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(10,132,255,.12); color: var(--blue);
       border: 1px solid var(--blue-dim);
-      align-self: flex-start;
+      border-radius: 30px; font-size: .6rem; font-weight: 700;
+      padding: .18rem .5rem; pointer-events: none;
+      display: flex; align-items: center; gap: .25rem;
     }
-    .cv-badge.cloud { background: rgba(48,209,88,.08); color: #30d158; border-color: rgba(48,209,88,.2); }
 
-    .cv-card-actions { display: flex; gap: .6rem; margin-top: auto; }
-    .btn-card {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-      padding: .55rem .8rem; border-radius: 8px;
-      font-size: .78rem; font-weight: 600; cursor: pointer;
-      transition: all .15s; border: 1.5px solid var(--border);
+    /* ── DOCUMENT PREVIEW AREA ── */
+    .doc-preview {
+      --tpl-h: #409cff;
+      --tpl-lt: rgba(10,132,255,.12);
+      --tpl-line: rgba(10,132,255,.25);
+      padding: 0;
+      position: relative;
+      background: var(--ink-3);
+    }
+    html[data-theme="light"] .doc-preview { background: #f7f7f9; }
+
+    /* Colored top stripe */
+    .doc-stripe {
+      height: 5px;
+      background: var(--tpl-h);
+    }
+
+    .doc-inner { padding: 12px 12px 10px; }
+
+    /* Avatar + name */
+    .doc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .doc-avatar {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      background: var(--tpl-h); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 800; letter-spacing: .02em;
+    }
+    .doc-name-wrap { min-width: 0; flex: 1; }
+    .doc-preview-name {
+      font-size: .7rem; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+    .doc-preview-title {
+      font-size: .6rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    /* Simulated content lines */
+    .doc-lines { display: flex; flex-direction: column; gap: 4px; }
+    .doc-section-gap { height: 6px; }
+    .doc-line {
+      height: 4px; border-radius: 2px;
+      background: var(--tpl-line);
+    }
+    .doc-line.dark { background: color-mix(in srgb, var(--tpl-h) 30%, transparent); }
+    .w-90 { width: 90%; }
+    .w-75 { width: 75%; }
+    .w-60 { width: 60%; }
+    .w-50 { width: 50%; }
+    .w-40 { width: 40%; }
+    .w-30 { width: 30%; }
+
+    /* ── CARD INFO BAR ── */
+    .doc-info {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .doc-info-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px;
+    }
+    .doc-tpl-badge {
+      font-size: .62rem; font-weight: 700; color: var(--muted);
+      background: var(--tpl-lt); border: 1px solid var(--tpl-line);
+      padding: .15rem .45rem; border-radius: 5px;
+      text-transform: capitalize;
+    }
+    .doc-date { font-size: .62rem; color: var(--muted); }
+
+    /* Action buttons */
+    .doc-actions { display: flex; gap: 5px; }
+    .btn-doc {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+      padding: .42rem .5rem; border-radius: 7px;
+      font-size: .72rem; font-weight: 600; cursor: pointer;
+      transition: all .15s; border: 1px solid var(--border);
       background: transparent; color: var(--text);
       font-family: 'Epilogue', sans-serif;
     }
-    .btn-card.open { background: var(--blue-pale); border-color: var(--blue-dim); color: var(--blue); }
-    .btn-card.open:hover { background: var(--blue-dim); }
-    .btn-card.del { color: var(--muted); }
-    .btn-card.del:hover { border-color: rgba(224,92,92,.4); color: #e05c5c; background: rgba(224,92,92,.07); }
-
-    /* Active badge */
-    .active-chip {
-      position: absolute; top: .75rem; right: .75rem;
-      background: rgba(48,209,88,.1); color: #30d158;
-      border: 1px solid rgba(48,209,88,.25);
-      border-radius: 6px; font-size: .65rem; font-weight: 700;
-      padding: .15rem .45rem;
+    .btn-doc.open {
+      background: var(--blue-pale); border-color: var(--blue-dim); color: var(--blue);
     }
+    .btn-doc.open:hover { background: var(--blue-dim); }
+    .btn-doc.del { color: var(--muted); flex: 0; padding: .42rem .55rem; }
+    .btn-doc.del:hover { border-color: rgba(224,92,92,.4); color: #e05c5c; background: rgba(224,92,92,.07); }
 
     /* ── EMPTY STATE ── */
     .empty-state {
       grid-column: 1 / -1;
       text-align: center; padding: 4rem 2rem;
-      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
     }
     .empty-icon {
-      width: 72px; height: 72px; border-radius: 20px;
+      width: 64px; height: 64px; border-radius: 18px;
       background: var(--blue-pale); border: 1px solid var(--blue-dim);
       display: flex; align-items: center; justify-content: center; color: var(--blue);
     }
-    .empty-state h3 { font-size: 1.1rem; font-weight: 700; }
-    .empty-state p { font-size: .85rem; color: var(--muted); max-width: 320px; }
+    .empty-state h3 { font-size: 1rem; font-weight: 700; }
+    .empty-state p { font-size: .82rem; color: var(--muted); max-width: 300px; }
 
     /* ── LOADING ── */
     .loading-state {
       grid-column: 1 / -1; text-align: center; padding: 3rem;
-      color: var(--muted); font-size: .88rem;
-      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      color: var(--muted); font-size: .85rem;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
     }
     .spin { animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── SECTION LABEL ── */
-    .section-label {
-      font-size: .72rem; font-weight: 700; letter-spacing: .06em;
-      text-transform: uppercase; color: var(--muted);
-      margin-bottom: .9rem; margin-top: 2rem;
-    }
-    .section-label:first-child { margin-top: 0; }
-
-    /* ── STAR ── */
-    .cv-star { color: #f5c518; font-size: .85rem; }
-
     /* ── FOOTER ── */
-    .footer {
-      background: var(--ink-2); border-top: 1px solid var(--border-2);
-      margin-top: auto;
-    }
+    .footer { background: var(--ink-2); border-top: 1px solid var(--border-2); margin-top: auto; }
     .footer-inner {
-      max-width: 1100px; margin: 0 auto;
+      max-width: 1200px; margin: 0 auto;
       padding: 48px 1.5rem 36px;
       display: grid; grid-template-columns: 220px 1fr; gap: 48px;
     }
@@ -222,39 +291,34 @@
     .footer-logo img { height: 24px; width: auto; }
     .footer-logo-text { font-size: 1rem; font-weight: 700; }
     .footer-logo-text b { color: var(--blue); }
-    .footer-tagline { font-size: .8rem; color: var(--muted); line-height: 1.6; max-width: 200px; }
-    .footer-social { display: flex; align-items: center; gap: .45rem; margin-top: 4px; }
+    .footer-tagline { font-size: .78rem; color: var(--muted); line-height: 1.6; max-width: 200px; }
+    .footer-social { display: flex; align-items: center; gap: .4rem; margin-top: 4px; }
     .social-btn {
       width: 30px; height: 30px; border-radius: 8px;
       display: inline-flex; align-items: center; justify-content: center;
       background: var(--ink-3); border: 1px solid var(--border);
-      color: var(--muted); text-decoration: none; transition: all .18s;
+      color: var(--muted); text-decoration: none; transition: all .15s;
     }
     .social-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-pale); }
-
     .footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
     .footer-col-title {
       display: flex; align-items: center; justify-content: space-between; width: 100%;
       background: none; border: none; padding: 0 0 10px;
-      font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
       color: var(--muted); cursor: default; font-family: 'Epilogue', sans-serif;
     }
     .ft-chevron { display: none; }
     .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .footer-col-links a {
-      font-size: .8rem; color: var(--muted); text-decoration: none; transition: color .15s;
-    }
+    .footer-col-links a { font-size: .78rem; color: var(--muted); text-decoration: none; transition: color .15s; }
     .footer-col-links a:hover { color: var(--blue); }
-
     .footer-bottom {
       border-top: 1px solid var(--border-2);
-      max-width: 1100px; margin: 0 auto;
-      padding: 16px 1.5rem;
+      max-width: 1200px; margin: 0 auto; padding: 16px 1.5rem;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .footer-copy { font-size: .74rem; color: var(--muted); }
+    .footer-copy { font-size: .73rem; color: var(--muted); }
     .footer-bottom-links { display: flex; align-items: center; gap: 10px; }
-    .footer-bottom-links a { font-size: .74rem; color: var(--muted); text-decoration: none; transition: color .15s; }
+    .footer-bottom-links a { font-size: .73rem; color: var(--muted); text-decoration: none; transition: color .15s; }
     .footer-bottom-links a:hover { color: var(--blue); }
     .footer-bottom-links span { color: var(--border); font-size: .72rem; }
 
@@ -265,9 +329,8 @@
     }
     @media (max-width: 600px) {
       .main { padding: 1.5rem 1rem 3rem; }
-      .page-title { font-size: 1.35rem; }
-      .cv-grid { grid-template-columns: 1fr; }
       .topbar { padding: 0 16px; }
+      .cv-grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
       .footer-inner { padding: 28px 1rem 20px; }
       .footer-cols { grid-template-columns: 1fr; }
       .footer-col-title { cursor: pointer; border-top: 1px solid var(--border-2); padding: 12px 0; }
@@ -289,7 +352,7 @@
     </a>
     <div class="topbar-right">
       <a class="btn-topbar" href="ai-cv-builder.html">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         <span data-i18n="mcv.back">← Retour au CV</span>
       </a>
       <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Mode clair" aria-label="Mode clair">
@@ -306,20 +369,18 @@
   </header>
 
   <main class="main">
+
+    <!-- Header -->
     <div class="page-header">
       <div>
         <h1 class="page-title" data-i18n="mcv.title">Mes CVs</h1>
         <div class="cv-count" id="cvCount">—</div>
       </div>
-      <button class="btn-new" id="btnNewCv" onclick="createNewCv()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span data-i18n="mcv.new">Nouveau CV</span>
-      </button>
     </div>
 
-    <!-- Bannière si pas connecté -->
+    <!-- Bannière connexion -->
     <div class="cloud-banner" id="cloudBanner" style="display:none">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
       <div class="cloud-banner-text">
         <strong data-i18n="mcv.banner.title">Synchronisez vos CVs sur tous vos appareils</strong>
         <span data-i18n="mcv.banner.sub">Connectez-vous pour accéder à vos CVs depuis n'importe où.</span>
@@ -327,24 +388,14 @@
       <a class="btn-login-banner" href="auth.html" data-i18n="mcv.banner.cta">Se connecter</a>
     </div>
 
-    <!-- CV locaux -->
-    <div id="localSection">
-      <div class="section-label" id="localLabel" data-i18n="mcv.local.label">Sur cet appareil</div>
-      <div class="cv-grid" id="localGrid"></div>
-    </div>
+    <!-- Grille unique -->
+    <div class="cv-grid" id="cvGrid"></div>
 
-    <!-- CV cloud -->
-    <div id="cloudSection" style="display:none">
-      <div class="section-label" data-i18n="mcv.cloud.label">Cloud — synchronisés</div>
-      <div class="cv-grid" id="cloudGrid"></div>
-    </div>
   </main>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
-
-      <!-- Brand -->
       <div class="footer-brand">
         <a class="footer-logo" href="index.html">
           <img src="logo.png" alt="ExoCV"/>
@@ -366,10 +417,7 @@
           </a>
         </div>
       </div>
-
-      <!-- Nav cols -->
       <div class="footer-cols">
-
         <div class="footer-col">
           <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">
             <span data-i18n="footer.col.product">Produit</span>
@@ -383,7 +431,6 @@
             <li><a href="dashboard.html" data-i18n="nav.dashboard">Mon tableau de bord</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">
             <span data-i18n="footer.col.articles">Articles</span>
@@ -398,7 +445,6 @@
             <li><a href="competences-cv.html">Compétences CV</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">
             <span data-i18n="footer.col.plans">Abonnement</span>
@@ -411,7 +457,6 @@
             <li><a href="pricing.html" data-i18n="footer.link.compare">Comparer les plans</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)">
             <span data-i18n="footer.col.help">Aide</span>
@@ -424,11 +469,8 @@
             <li><a href="privacy-policy.html" data-i18n="footer.link.privacy">Confidentialité</a></li>
           </ul>
         </div>
-
       </div>
     </div>
-
-    <!-- Bottom bar -->
     <div class="footer-bottom">
       <span class="footer-copy" data-i18n="footer.copy">© 2026 ExoCV. Tous droits réservés.</span>
       <div class="footer-bottom-links">
@@ -445,104 +487,208 @@
   <script>
   'use strict';
 
+  /* ══ Config ══ */
   var PROFILES_KEY = 'exocv_profiles';
   var ACTIVE_KEY   = 'exocv_active';
 
-  /* ── Helpers localStorage ── */
-  function getAllProfiles() {
-    try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]'); } catch(e) { return []; }
+  /* ══ Template palette (couleur principale) ══ */
+  var TPL_COLORS = {
+    classic:   '#409cff',
+    modern:    '#9b6dff',
+    minimal:   '#6e6e73',
+    executive: '#2c4a7c',
+    tech:      '#00b894',
+    timeline:  '#fd9644',
+    elegant:   '#c8922a',
+    bold:      '#e05c5c',
+    compact:   '#0984e3',
+    split:     '#6c5ce7',
+    noir:      '#4a4a55',
+    terra:     '#8d6e63',
+    grid:      '#00cec9'
+  };
+  var TPL_COLORS_LIGHT = {
+    classic:   '#0071e3',
+    modern:    '#6c3fc5',
+    minimal:   '#3a3a3c',
+    executive: '#1a3a6c',
+    tech:      '#00a381',
+    timeline:  '#e67e22',
+    elegant:   '#b07219',
+    bold:      '#c0392b',
+    compact:   '#0077cc',
+    split:     '#5c4fe0',
+    noir:      '#2c2c2e',
+    terra:     '#6d4c41',
+    grid:      '#00b5b5'
+  };
+
+  function getTplColor(tpl) {
+    var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    var map = isDark ? TPL_COLORS : TPL_COLORS_LIGHT;
+    return map[tpl] || (isDark ? '#409cff' : '#0071e3');
   }
-  function getActiveId() {
-    return localStorage.getItem(ACTIVE_KEY) || null;
-  }
-  function setActiveId(id) {
-    localStorage.setItem(ACTIVE_KEY, id);
-  }
-  function deleteProfileLocal(id) {
-    var profiles = getAllProfiles().filter(function(p){ return p.id !== id; });
-    localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
-    localStorage.removeItem('exocv_profile_' + id);
-    localStorage.removeItem('exocv_profile_' + id + '_photo');
-  }
-  function fmtDate(ts) {
-    if (!ts) return '';
-    var d = new Date(ts);
-    var diff = Math.floor((Date.now() - d) / 1000);
-    if (diff < 60)     return 'À l\'instant';
-    if (diff < 3600)   return Math.floor(diff/60) + ' min';
-    if (diff < 86400)  return Math.floor(diff/3600) + 'h';
-    if (diff < 604800) return Math.floor(diff/86400) + 'j';
-    return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'short' });
+  function hexToRgba(hex, a) {
+    var r = parseInt(hex.slice(1,3),16),
+        g = parseInt(hex.slice(3,5),16),
+        b = parseInt(hex.slice(5,7),16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
   }
 
-  /* ── i18n helper ── */
-  function _t(key, fallback) {
-    return (window.ExoCVI18n && window.ExoCVI18n.t) ? (window.ExoCVI18n.t(key) || fallback) : fallback;
-  }
-
-  /* ── Footer accordion (mobile) ── */
-  function ftToggle(btn) {
-    if (window.innerWidth > 600) return;
-    var expanded = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!expanded));
-  }
-
-  /* ── Auth state ── */
+  /* ══ Auth ══ */
   var isLoggedIn = (typeof Auth !== 'undefined') && Auth.isLoggedIn && Auth.isLoggedIn() && Auth.isVerified && Auth.isVerified();
 
-  /* ── Topbar ── */
+  /* ══ Topbar ══ */
   if (isLoggedIn) {
     document.getElementById('btnLogoutTop').style.display = 'inline-flex';
   } else {
     document.getElementById('btnAuthTop').style.display = 'inline-flex';
     document.getElementById('cloudBanner').style.display = 'flex';
   }
-
   function doLogout() {
-    if (Auth && Auth.logout) Auth.logout();
+    if (typeof Auth !== 'undefined' && Auth.logout) Auth.logout();
     window.location.href = 'index.html';
   }
 
-  /* ── Ouvrir un CV dans le builder ── */
+  /* ══ Footer accordion mobile ══ */
+  function ftToggle(btn) {
+    if (window.innerWidth > 600) return;
+    btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+  }
+
+  /* ══ i18n helper ══ */
+  function _t(key, fallback) {
+    return (window.ExoCVI18n && window.ExoCVI18n.t) ? (window.ExoCVI18n.t(key) || fallback) : fallback;
+  }
+
+  /* ══ localStorage helpers ══ */
+  function getAllProfiles() {
+    try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]'); } catch(e) { return []; }
+  }
+  function getActiveId() { return localStorage.getItem(ACTIVE_KEY) || null; }
+
+  /* ══ Date helper ══ */
+  function fmtDate(ts) {
+    if (!ts) return '';
+    var diff = Math.floor((Date.now() - ts) / 1000);
+    if (diff < 60)     return 'À l\'instant';
+    if (diff < 3600)   return Math.floor(diff/60) + ' min';
+    if (diff < 86400)  return Math.floor(diff/3600) + 'h';
+    if (diff < 604800) return Math.floor(diff/86400) + 'j';
+    return new Date(ts).toLocaleDateString('fr-FR', { day:'2-digit', month:'short' });
+  }
+
+  /* ══ Ouvrir un CV ══ */
   function openCv(id) {
-    setActiveId(id);
+    localStorage.setItem(ACTIVE_KEY, id);
     window.location.href = 'ai-cv-builder.html';
   }
 
-  /* ── Construire une carte CV ── */
-  function buildCard(cv, isActive, isCloud) {
+  /* ══ Créer un nouveau CV vide ══ */
+  function createNewCv() {
+    var list = getAllProfiles();
+    var id = 'cv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    list.push({ id: id, name: 'CV ' + (list.length + 1), star: false, updatedAt: Date.now(), preview: 'Nouveau CV', thumb: '+' });
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
+    localStorage.setItem('exocv_profile_' + id, JSON.stringify({ version: 5, fields: {}, exps: [], edus: [], langs: [], skills: [], soft: [], projs: [], certs: [], hobbies: [] }));
+    localStorage.setItem(ACTIVE_KEY, id);
+    window.location.href = 'ai-cv-builder.html';
+  }
+
+  /* ══ Supprimer un CV ══ */
+  function deleteCv(id, isCloud, btn) {
+    if (!confirm(_t('mcv.delete.confirm','Supprimer ce CV ?'))) return;
+    btn.disabled = true;
+    // Supprimer en local
+    var list = getAllProfiles().filter(function(p){ return p.id !== id; });
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
+    localStorage.removeItem('exocv_profile_' + id);
+    localStorage.removeItem('exocv_profile_' + id + '_photo');
+    // Supprimer en cloud si connecté
+    if (isCloud && isLoggedIn && typeof EXOCV_API !== 'undefined') {
+      fetch(EXOCV_API + '/cv/' + id, {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
+      }).catch(function(){});
+    }
+    var card = btn.closest('.cv-doc-card');
+    if (card) card.remove();
+    updateCount();
+  }
+
+  /* ══ Construire une carte document ══ */
+  function buildDocCard(cv, isActive, isCloud) {
+    var color = getTplColor(cv.tpl);
+    var colorLt  = hexToRgba(color, 0.10);
+    var colorLine = hexToRgba(color, 0.22);
+
+    // Initiales
+    var parts = (cv.preview || cv.name || '').split(/[\s\-—]+/).filter(Boolean);
+    var initials = parts.length >= 2
+      ? (parts[0][0] + parts[1][0]).toUpperCase()
+      : (cv.thumb && cv.thumb !== '+' ? cv.thumb : (parts[0] ? parts[0][0].toUpperCase() : '?'));
+
+    // Nom + titre depuis preview "Prénom Nom — Titre"
+    var dashIdx = (cv.preview || '').indexOf('—');
+    var dispName  = dashIdx > 0 ? cv.preview.slice(0, dashIdx).trim() : (cv.preview || cv.name || 'Sans titre');
+    var dispTitle = dashIdx > 0 ? cv.preview.slice(dashIdx + 1).trim() : '';
+
+    var tplLabel = cv.tpl ? cv.tpl.charAt(0).toUpperCase() + cv.tpl.slice(1) : 'Classique';
+    var dateStr  = fmtDate(cv.updatedAt);
+
     var card = document.createElement('div');
-    card.className = 'cv-card' + (isActive ? ' active-card' : '');
-
-    var thumb = cv.thumb || '?';
-    var thumbHtml = '<div class="cv-thumb">' + thumb + '</div>';
-
-    var dateStr = fmtDate(cv.updatedAt || cv.createdAt);
-    var tplStr  = cv.tpl ? cv.tpl.charAt(0).toUpperCase() + cv.tpl.slice(1) : 'Classique';
-    var badgeHtml = isCloud
-      ? '<span class="cv-badge cloud"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>' + _t('mcv.badge.cloud','Cloud') + '</span>'
-      : '<span class="cv-badge">' + _t('mcv.badge.local','Local') + '</span>';
-
-    var starHtml = cv.star ? '<span class="cv-star">★</span> ' : '';
+    card.className = 'cv-doc-card' + (isActive ? ' is-active' : '');
+    card.onclick = function(e) {
+      if (!e.target.closest('.btn-doc')) openCv(cv.id);
+    };
 
     card.innerHTML =
-      (isActive ? '<span class="active-chip">' + _t('mcv.card.active','Actif') + '</span>' : '') +
-      '<div class="cv-card-head">' +
-        thumbHtml +
-        '<div class="cv-meta">' +
-          '<div class="cv-name">' + starHtml + escHtml(cv.preview || cv.name || 'Sans titre') + '</div>' +
-          '<div class="cv-sub">' + tplStr + (dateStr ? ' · ' + dateStr : '') + '</div>' +
+      (isActive  ? '<span class="active-pill">' + _t('mcv.card.active','Actif') + '</span>' : '') +
+      (isCloud   ? '<span class="cloud-pill"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>Cloud</span>' : '') +
+
+      /* Preview zone */
+      '<div class="doc-preview" style="--tpl-h:' + color + ';--tpl-lt:' + colorLt + ';--tpl-line:' + colorLine + '">' +
+        '<div class="doc-stripe"></div>' +
+        '<div class="doc-inner">' +
+          '<div class="doc-head">' +
+            '<div class="doc-avatar" style="background:' + color + '">' + initials + '</div>' +
+            '<div class="doc-name-wrap">' +
+              '<div class="doc-preview-name">' + escHtml(dispName) + '</div>' +
+              (dispTitle ? '<div class="doc-preview-title">' + escHtml(dispTitle) + '</div>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="doc-lines">' +
+            '<div class="doc-line dark w-40"></div>' +
+            '<div class="doc-line w-90"></div>' +
+            '<div class="doc-line w-75"></div>' +
+            '<div class="doc-line w-60"></div>' +
+            '<div class="doc-section-gap"></div>' +
+            '<div class="doc-line dark w-30"></div>' +
+            '<div class="doc-line w-80"></div>' +
+            '<div class="doc-line w-50"></div>' +
+            '<div class="doc-section-gap"></div>' +
+            '<div class="doc-line dark w-40"></div>' +
+            '<div class="doc-line w-70"></div>' +
+            '<div class="doc-line w-45"></div>' +
+          '</div>' +
         '</div>' +
       '</div>' +
-      badgeHtml +
-      '<div class="cv-card-actions">' +
-        '<button class="btn-card open" onclick="openCv(\'' + cv.id + '\')">' +
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><polyline points="16 2 22 2 22 8"/><line x1="11" y1="13" x2="22" y2="2"/></svg>' +
-          _t('mcv.card.edit','Modifier') +
-        '</button>' +
-        '<button class="btn-card del" onclick="deleteCv(\'' + cv.id + '\', ' + isCloud + ', this)">' +
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>' +
-        '</button>' +
+
+      /* Info bar */
+      '<div class="doc-info">' +
+        '<div class="doc-info-row">' +
+          '<span class="doc-tpl-badge" style="background:' + colorLt + ';border-color:' + colorLine + ';color:' + color + '">' + escHtml(tplLabel) + '</span>' +
+          '<span class="doc-date">' + escHtml(dateStr) + '</span>' +
+        '</div>' +
+        '<div class="doc-actions">' +
+          '<button class="btn-doc open" onclick="openCv(\'' + cv.id + '\')">' +
+            '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><polyline points="16 2 22 2 22 8"/><line x1="11" y1="13" x2="22" y2="2"/></svg>' +
+            _t('mcv.card.edit','Modifier') +
+          '</button>' +
+          '<button class="btn-doc del" onclick="deleteCv(\'' + cv.id + '\',' + isCloud + ',this)">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>' +
+          '</button>' +
+        '</div>' +
       '</div>';
 
     return card;
@@ -552,124 +698,89 @@
     return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  /* ── Supprimer un CV ── */
-  function deleteCv(id, isCloud, btn) {
-    if (!confirm(_t('mcv.delete.confirm','Supprimer ce CV ?'))) return;
-    btn.disabled = true;
-
-    deleteProfileLocal(id);
-
-    if (isCloud && isLoggedIn) {
-      fetch(EXOCV_API + '/cv/' + id, {
-        method: 'DELETE',
-        headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
-      }).catch(function(){});
-    }
-
-    var card = btn.closest('.cv-card');
-    if (card) card.remove();
-    updateCount();
+  /* ══ Construire la carte "+ Nouveau CV" ══ */
+  function buildNewCard() {
+    var el = document.createElement('button');
+    el.className = 'card-new';
+    el.onclick = createNewCv;
+    el.innerHTML =
+      '<div class="card-new-icon">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+      '</div>' +
+      '<span class="card-new-label" data-i18n="mcv.new">' + _t('mcv.new','Nouveau CV') + '</span>';
+    return el;
   }
 
+  /* ══ Mettre à jour le compteur ══ */
   function updateCount() {
-    var cards = document.querySelectorAll('.cv-card').length;
-    document.getElementById('cvCount').textContent = cards + ' CV' + (cards > 1 ? 's' : '');
+    var n = document.querySelectorAll('.cv-doc-card').length;
+    document.getElementById('cvCount').textContent = n + ' CV' + (n > 1 ? 's' : '');
   }
 
-  /* ── Charger les CVs locaux ── */
-  function loadLocalCvs() {
-    var profiles = getAllProfiles();
-    var activeId  = getActiveId();
-    var grid      = document.getElementById('localGrid');
+  /* ══ Rendu principal ══ */
+  function render() {
+    var grid    = document.getElementById('cvGrid');
+    var local   = getAllProfiles();
+    var activeId = getActiveId();
     grid.innerHTML = '';
 
-    if (profiles.length === 0) {
-      grid.innerHTML =
-        '<div class="empty-state">' +
-          '<div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>' +
-          '<h3>' + _t('mcv.empty.title','Aucun CV sur cet appareil') + '</h3>' +
-          '<p>' + _t('mcv.empty.sub','Créez votre premier CV en cliquant sur "Nouveau CV".') + '</p>' +
-        '</div>';
+    // Carte "+ Nouveau CV" en premier
+    grid.appendChild(buildNewCard());
+
+    if (local.length === 0 && !isLoggedIn) {
+      var empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.innerHTML =
+        '<div class="empty-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>' +
+        '<h3>' + _t('mcv.empty.title','Aucun CV sur cet appareil') + '</h3>' +
+        '<p>' + _t('mcv.empty.sub','Créez votre premier CV en cliquant sur "+ Nouveau CV".') + '</p>';
+      grid.appendChild(empty);
+      updateCount();
       return;
     }
 
-    profiles.sort(function(a,b){ return (b.updatedAt||0) - (a.updatedAt||0); });
-    profiles.forEach(function(cv) {
-      grid.appendChild(buildCard(cv, cv.id === activeId, false));
+    // CVs locaux
+    local.sort(function(a,b){ return (b.updatedAt||0) - (a.updatedAt||0); });
+    local.forEach(function(cv) {
+      grid.appendChild(buildDocCard(cv, cv.id === activeId, false));
     });
-  }
 
-  /* ── Charger les CVs cloud ── */
-  var SPIN_HTML = '<div class="loading-state"><svg class="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>' + _t('mcv.loading','Chargement...') + '</div>';
+    updateCount();
 
-  function loadCloudCvs() {
+    // CVs cloud si connecté
     if (!isLoggedIn) return;
-    document.getElementById('cloudSection').style.display = 'block';
-    document.getElementById('cloudGrid').innerHTML = SPIN_HTML;
+    var loadEl = document.createElement('div');
+    loadEl.className = 'loading-state';
+    loadEl.style.cssText = 'grid-column:1/-1;padding:1.5rem';
+    loadEl.innerHTML = '<svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+    grid.appendChild(loadEl);
 
-    fetch(EXOCV_API + '/cv/all', {
+    var localIds = local.map(function(p){ return p.id; });
+
+    fetch((typeof EXOCV_API !== 'undefined' ? EXOCV_API : '') + '/cv/all', {
       headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
     })
     .then(function(r){ return r.json(); })
     .then(function(d) {
-      var grid = document.getElementById('cloudGrid');
-      grid.innerHTML = '';
-
-      if (!d.ok || !d.profiles || d.profiles.length === 0) {
-        grid.innerHTML =
-          '<div class="empty-state">' +
-            '<div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>' +
-            '<h3>' + _t('mcv.cloud.empty.title','Aucun CV synchronisé') + '</h3>' +
-            '<p>' + _t('mcv.cloud.empty.sub','Vos CVs seront synchronisés automatiquement depuis le builder.') + '</p>' +
-          '</div>';
-        return;
-      }
-
-      var activeId = getActiveId();
+      grid.removeChild(loadEl);
+      if (!d.ok || !d.profiles) return;
+      // N'afficher que les CVs cloud qui ne sont pas déjà en local
       d.profiles.forEach(function(cv) {
+        if (localIds.indexOf(cv.localId) !== -1) return; // déjà affiché
         var adapted = {
-          id:        cv.localId,
-          name:      cv.name,
-          thumb:     cv.thumb,
-          tpl:       cv.tpl,
-          star:      cv.star,
+          id: cv.localId, name: cv.name, preview: cv.name,
+          thumb: cv.thumb, tpl: cv.tpl, star: cv.star,
           updatedAt: cv.updatedAt ? new Date(cv.updatedAt).getTime() : null
         };
-        grid.appendChild(buildCard(adapted, adapted.id === activeId, true));
+        grid.appendChild(buildDocCard(adapted, adapted.id === activeId, true));
       });
-
       updateCount();
     })
-    .catch(function() {
-      document.getElementById('cloudGrid').innerHTML =
-        '<div class="loading-state" style="color:#e05c5c">' + _t('mcv.err','Erreur de chargement.') + '</div>';
-    });
+    .catch(function(){ grid.removeChild(loadEl); });
   }
 
-  /* ── Créer un nouveau CV vide ── */
-  function createNewCv() {
-    var list;
-    try { list = JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]'); } catch(e) { list = []; }
-    var id = 'cv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-    list.push({
-      id:        id,
-      name:      'CV ' + (list.length + 1),
-      star:      false,
-      updatedAt: Date.now(),
-      preview:   'Nouveau CV',
-      thumb:     '+'
-    });
-    localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
-    // Données vides
-    localStorage.setItem('exocv_profile_' + id, JSON.stringify({ version: 5, fields: {}, exps: [], edus: [], langs: [], skills: [], soft: [], projs: [], certs: [], hobbies: [] }));
-    localStorage.setItem(ACTIVE_KEY, id);
-    window.location.href = 'ai-cv-builder.html';
-  }
-
-  /* ── Init ── */
-  loadLocalCvs();
-  updateCount();
-  loadCloudCvs();
+  /* ══ Init ══ */
+  render();
   </script>
 </body>
 </html>
