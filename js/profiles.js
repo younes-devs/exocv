@@ -252,6 +252,44 @@ function saveCurrentProfile() {
     saveAllProfiles(list);
   }
   showSaveIndicator();
+
+  // Capturer le preview du CV comme thumbnail (async, fire-and-forget)
+  clearTimeout(saveCurrentProfile._thumbTimer);
+  saveCurrentProfile._thumbTimer = setTimeout(function() {
+    capturePreviewThumb(activeProfileId);
+  }, 800);
+}
+
+/* ══════════════════════════════════════════════
+   CAPTURE THUMBNAIL DU PREVIEW CV
+══════════════════════════════════════════════ */
+function capturePreviewThumb(profileId) {
+  if (typeof html2canvas === 'undefined') return;
+  var preview = document.getElementById('cvPreview');
+  if (!preview || !profileId) return;
+
+  // Dimensions cibles : ~240×339px (ratio A4)
+  var srcW = preview.scrollWidth  || preview.offsetWidth  || 794;
+  var srcH = preview.scrollHeight || preview.offsetHeight || 1122;
+  var scale = Math.min(240 / srcW, 339 / srcH, 1);
+
+  html2canvas(preview, {
+    scale:       scale,
+    useCORS:     true,
+    logging:     false,
+    allowTaint:  false,
+    width:       srcW,
+    height:      Math.min(srcH, srcW * 1.415), // A4 max height
+    windowWidth: srcW,
+    scrollX:     0,
+    scrollY:     -window.scrollY
+  }).then(function(canvas) {
+    try {
+      // JPEG à 80% qualité ≈ 15-30KB
+      var dataUrl = canvas.toDataURL('image/jpeg', 0.80);
+      localStorage.setItem('exocv_profile_' + profileId + '_thumb_img', dataUrl);
+    } catch(e) {}
+  }).catch(function() {});
 }
 
 /* ══════════════════════════════════════════════
