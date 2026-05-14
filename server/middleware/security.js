@@ -152,7 +152,7 @@ function suspicionDetector(req, res, next) {
 
   // Payload trop grand (hors routes avec photos base64)
   const contentLength = parseInt(req.headers['content-length'] || '0');
-  const LARGE_PAYLOAD_ROUTES = ['/generate-pdf', '/generate-image', '/cv/sync'];
+  const LARGE_PAYLOAD_ROUTES = ['/generate-pdf', '/generate-image', '/cv/sync', '/ai/improve', '/ai/cover-letter', '/ai/score'];
   const isLargePayloadRoute  = LARGE_PAYLOAD_ROUTES.some(r => req.path.startsWith(r));
   if (!isLargePayloadRoute && contentLength > 100_000) {  // 100 Ko max ailleurs
     console.warn(`  ⚠ Payload suspect : ${contentLength} bytes sur ${req.path} depuis ${req.ip}`);
