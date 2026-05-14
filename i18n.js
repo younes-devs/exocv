@@ -677,7 +677,7 @@
       /* MES CVs PAGE */
       'mcv.title':             'Mes CVs',
       'mcv.new':               'Nouveau CV',
-      'mcv.back':              '← Retour au CV',
+      'mcv.back':              'Retour au CV',
       'mcv.login':             'Se connecter',
       'mcv.logout':            'Déconnexion',
       'mcv.banner.title':      'Synchronisez vos CVs sur tous vos appareils',
@@ -1496,7 +1496,7 @@
       /* MES CVs PAGE */
       'mcv.title':             'My CVs',
       'mcv.new':               'New CV',
-      'mcv.back':              '← Back to CV',
+      'mcv.back':              'Back to CV',
       'mcv.login':             'Sign in',
       'mcv.logout':            'Sign out',
       'mcv.banner.title':      'Sync your CVs across all your devices',
@@ -2315,7 +2315,7 @@
       /* MES CVs PAGE */
       'mcv.title':             'سيرتي الذاتية',
       'mcv.new':               'سيرة ذاتية جديدة',
-      'mcv.back':              '→ العودة',
+      'mcv.back':              'العودة',
       'mcv.login':             'تسجيل الدخول',
       'mcv.logout':            'تسجيل الخروج',
       'mcv.banner.title':      'زامن سيرتك الذاتية على جميع أجهزتك',
