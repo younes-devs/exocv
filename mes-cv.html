@@ -95,8 +95,8 @@
     /* ── GRID ── */
     .cv-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.1rem;
     }
 
     /* ── NEW CV CARD ── */
@@ -105,26 +105,35 @@
       border-radius: var(--r2);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      gap: .7rem; cursor: pointer;
+      gap: .75rem; cursor: pointer;
       background: transparent;
       transition: border-color .18s, background .18s;
-      min-height: 240px;
+      min-height: 290px;
       color: var(--muted);
       font-family: 'Epilogue', sans-serif;
+      border: none; /* reset button */
     }
-    .card-new:hover {
+    .card-new-inner {
+      width: 100%; height: 100%; min-height: 290px;
+      border: 2px dashed var(--border); border-radius: var(--r2);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: .75rem;
+      transition: border-color .18s, background .18s;
+      color: var(--muted);
+    }
+    .card-new:hover .card-new-inner {
       border-color: var(--blue);
       background: var(--blue-pale);
       color: var(--blue);
     }
     .card-new-icon {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 48px; height: 48px; border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
       background: var(--blue-pale); border: 1.5px solid var(--blue-dim);
       color: var(--blue); transition: background .18s;
     }
     .card-new:hover .card-new-icon { background: var(--blue-dim); }
-    .card-new-label { font-size: .82rem; font-weight: 700; }
+    .card-new-label { font-size: .85rem; font-weight: 700; }
 
     /* ── DOCUMENT CARD ── */
     .cv-doc-card {
@@ -133,118 +142,101 @@
       border: 1px solid var(--border);
       background: var(--ink-2);
       display: flex; flex-direction: column;
-      transition: box-shadow .18s, border-color .18s, transform .18s;
+      transition: box-shadow .2s, border-color .2s, transform .2s;
       cursor: pointer;
       position: relative;
     }
     .cv-doc-card:hover {
-      border-color: rgba(10,132,255,.3);
-      box-shadow: 0 6px 28px rgba(0,0,0,.18);
-      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.22);
+      transform: translateY(-3px);
     }
-    html[data-theme="light"] .cv-doc-card:hover { border-color: rgba(0,113,227,.25); box-shadow: 0 6px 24px rgba(0,0,0,.09); }
-    .cv-doc-card.is-active {
-      border-color: rgba(10,132,255,.55);
-      box-shadow: 0 0 0 2px rgba(10,132,255,.15);
-    }
-    html[data-theme="light"] .cv-doc-card.is-active { border-color: rgba(0,113,227,.5); box-shadow: 0 0 0 2px rgba(0,113,227,.1); }
+    html[data-theme="light"] .cv-doc-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.1); }
+    .cv-doc-card.is-active { box-shadow: 0 0 0 2.5px var(--blue); }
 
-    /* Active pill */
+    /* Pills */
     .active-pill {
-      position: absolute; top: 8px; right: 8px;
-      background: rgba(48,209,88,.15); color: #30d158;
-      border: 1px solid rgba(48,209,88,.3);
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(48,209,88,.2); color: #30d158;
+      border: 1px solid rgba(48,209,88,.35);
       border-radius: 30px; font-size: .6rem; font-weight: 700;
-      padding: .18rem .5rem; pointer-events: none;
+      padding: .2rem .55rem; pointer-events: none; z-index: 2;
     }
-    /* Cloud pill */
     .cloud-pill {
-      position: absolute; top: 8px; left: 8px;
-      background: rgba(10,132,255,.12); color: var(--blue);
-      border: 1px solid var(--blue-dim);
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(0,0,0,.25); color: #fff;
       border-radius: 30px; font-size: .6rem; font-weight: 700;
-      padding: .18rem .5rem; pointer-events: none;
-      display: flex; align-items: center; gap: .25rem;
+      padding: .2rem .55rem; pointer-events: none; z-index: 2;
+      display: flex; align-items: center; gap: .3rem;
     }
 
-    /* ── DOCUMENT PREVIEW AREA ── */
-    .doc-preview {
-      --tpl-h: #409cff;
-      --tpl-lt: rgba(10,132,255,.12);
-      --tpl-line: rgba(10,132,255,.25);
-      padding: 0;
+    /* ── HERO HEADER (colored gradient zone) ── */
+    .doc-hero {
+      height: 160px;
       position: relative;
-      background: var(--ink-3);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 16px 14px;
+      overflow: hidden;
     }
-    html[data-theme="light"] .doc-preview { background: #f7f7f9; }
-
-    /* Colored top stripe */
-    .doc-stripe {
-      height: 5px;
-      background: var(--tpl-h);
+    /* subtle pattern overlay */
+    .doc-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.08) 0%, transparent 60%);
+      pointer-events: none;
     }
-
-    .doc-inner { padding: 12px 12px 10px; }
-
-    /* Avatar + name */
-    .doc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .doc-avatar {
-      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
-      background: var(--tpl-h); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: .7rem; font-weight: 800; letter-spacing: .02em;
+    /* decorative circles */
+    .doc-hero::after {
+      content: ''; position: absolute;
+      width: 120px; height: 120px; border-radius: 50%;
+      top: -40px; right: -30px;
+      background: rgba(255,255,255,.06);
+      pointer-events: none;
     }
-    .doc-name-wrap { min-width: 0; flex: 1; }
-    .doc-preview-name {
-      font-size: .7rem; font-weight: 700;
+    .doc-hero-initials {
+      font-size: 2rem; font-weight: 800;
+      color: rgba(255,255,255,.18);
+      position: absolute; top: 12px; right: 14px;
+      letter-spacing: -.03em; pointer-events: none;
+      line-height: 1;
+    }
+    .doc-hero-name {
+      font-size: .88rem; font-weight: 800; color: #fff;
+      line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      line-height: 1.3;
+      position: relative; z-index: 1;
+      text-shadow: 0 1px 4px rgba(0,0,0,.2);
     }
-    .doc-preview-title {
-      font-size: .6rem; color: var(--muted);
+    .doc-hero-title {
+      font-size: .72rem; color: rgba(255,255,255,.75);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      margin-top: 1px;
+      margin-top: 2px; position: relative; z-index: 1;
+    }
+    .doc-hero-new { /* when no name yet */
+      font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.6);
+      position: relative; z-index: 1;
     }
 
-    /* Simulated content lines */
-    .doc-lines { display: flex; flex-direction: column; gap: 4px; }
-    .doc-section-gap { height: 6px; }
-    .doc-line {
-      height: 4px; border-radius: 2px;
-      background: var(--tpl-line);
-    }
-    .doc-line.dark { background: color-mix(in srgb, var(--tpl-h) 30%, transparent); }
-    .w-90 { width: 90%; }
-    .w-75 { width: 75%; }
-    .w-60 { width: 60%; }
-    .w-50 { width: 50%; }
-    .w-40 { width: 40%; }
-    .w-30 { width: 30%; }
-
-    /* ── CARD INFO BAR ── */
-    .doc-info {
-      padding: 10px 12px;
+    /* ── BOTTOM BAR ── */
+    .doc-bar {
+      padding: 10px 14px;
       border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .doc-info-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 6px;
+      display: flex; align-items: center; gap: 8px;
     }
     .doc-tpl-badge {
-      font-size: .62rem; font-weight: 700; color: var(--muted);
-      background: var(--tpl-lt); border: 1px solid var(--tpl-line);
-      padding: .15rem .45rem; border-radius: 5px;
-      text-transform: capitalize;
+      font-size: .62rem; font-weight: 700;
+      padding: .18rem .5rem; border-radius: 5px;
+      text-transform: capitalize; flex-shrink: 0;
     }
-    .doc-date { font-size: .62rem; color: var(--muted); }
+    .doc-date { font-size: .62rem; color: var(--muted); flex: 1; text-align: right; }
 
-    /* Action buttons */
-    .doc-actions { display: flex; gap: 5px; }
+    /* ── ACTION ROW ── */
+    .doc-actions {
+      padding: 0 10px 10px;
+      display: flex; gap: 6px;
+    }
     .btn-doc {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
-      padding: .42rem .5rem; border-radius: 7px;
-      font-size: .72rem; font-weight: 600; cursor: pointer;
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+      padding: .48rem .6rem; border-radius: 8px;
+      font-size: .74rem; font-weight: 600; cursor: pointer;
       transition: all .15s; border: 1px solid var(--border);
       background: transparent; color: var(--text);
       font-family: 'Epilogue', sans-serif;
@@ -253,7 +245,7 @@
       background: var(--blue-pale); border-color: var(--blue-dim); color: var(--blue);
     }
     .btn-doc.open:hover { background: var(--blue-dim); }
-    .btn-doc.del { color: var(--muted); flex: 0; padding: .42rem .55rem; }
+    .btn-doc.del { color: var(--muted); flex: 0 0 auto; padding: .48rem .6rem; }
     .btn-doc.del:hover { border-color: rgba(224,92,92,.4); color: #e05c5c; background: rgba(224,92,92,.07); }
 
     /* ── EMPTY STATE ── */
@@ -618,20 +610,22 @@
 
   /* ══ Construire une carte document ══ */
   function buildDocCard(cv, isActive, isCloud) {
-    var color = getTplColor(cv.tpl);
-    var colorLt  = hexToRgba(color, 0.10);
-    var colorLine = hexToRgba(color, 0.22);
-
-    // Initiales
-    var parts = (cv.preview || cv.name || '').split(/[\s\-—]+/).filter(Boolean);
-    var initials = parts.length >= 2
-      ? (parts[0][0] + parts[1][0]).toUpperCase()
-      : (cv.thumb && cv.thumb !== '+' ? cv.thumb : (parts[0] ? parts[0][0].toUpperCase() : '?'));
+    var color    = getTplColor(cv.tpl);
+    var colorLt  = hexToRgba(color, 0.14);
+    var colorLine = hexToRgba(color, 0.3);
 
     // Nom + titre depuis preview "Prénom Nom — Titre"
-    var dashIdx = (cv.preview || '').indexOf('—');
-    var dispName  = dashIdx > 0 ? cv.preview.slice(0, dashIdx).trim() : (cv.preview || cv.name || 'Sans titre');
-    var dispTitle = dashIdx > 0 ? cv.preview.slice(dashIdx + 1).trim() : '';
+    var raw = cv.preview || cv.name || '';
+    var dashIdx  = raw.indexOf('—');
+    var dispName  = dashIdx > 0 ? raw.slice(0, dashIdx).trim() : raw || 'Nouveau CV';
+    var dispTitle = dashIdx > 0 ? raw.slice(dashIdx + 1).trim() : '';
+    var isNew     = (raw === 'Nouveau CV' || raw === '' || !raw);
+
+    // Initiales (max 2 chars)
+    var nameParts = dispName.split(/\s+/).filter(Boolean);
+    var initials  = nameParts.length >= 2
+      ? (nameParts[0][0] + nameParts[nameParts.length-1][0]).toUpperCase()
+      : (cv.thumb && cv.thumb.length <= 3 && cv.thumb !== '+' ? cv.thumb : (nameParts[0] ? nameParts[0][0].toUpperCase() : '?'));
 
     var tplLabel = cv.tpl ? cv.tpl.charAt(0).toUpperCase() + cv.tpl.slice(1) : 'Classique';
     var dateStr  = fmtDate(cv.updatedAt);
@@ -642,56 +636,53 @@
       if (!e.target.closest('.btn-doc')) openCv(cv.id);
     };
 
-    card.innerHTML =
-      (isActive  ? '<span class="active-pill">' + _t('mcv.card.active','Actif') + '</span>' : '') +
-      (isCloud   ? '<span class="cloud-pill"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>Cloud</span>' : '') +
+    // Gradient background : color → légèrement plus sombre
+    var heroStyle = 'background:linear-gradient(145deg,' + color + ' 0%,' + shadeColor(color, -25) + ' 100%)';
 
-      /* Preview zone */
-      '<div class="doc-preview" style="--tpl-h:' + color + ';--tpl-lt:' + colorLt + ';--tpl-line:' + colorLine + '">' +
-        '<div class="doc-stripe"></div>' +
-        '<div class="doc-inner">' +
-          '<div class="doc-head">' +
-            '<div class="doc-avatar" style="background:' + color + '">' + initials + '</div>' +
-            '<div class="doc-name-wrap">' +
-              '<div class="doc-preview-name">' + escHtml(dispName) + '</div>' +
-              (dispTitle ? '<div class="doc-preview-title">' + escHtml(dispTitle) + '</div>' : '') +
-            '</div>' +
-          '</div>' +
-          '<div class="doc-lines">' +
-            '<div class="doc-line dark w-40"></div>' +
-            '<div class="doc-line w-90"></div>' +
-            '<div class="doc-line w-75"></div>' +
-            '<div class="doc-line w-60"></div>' +
-            '<div class="doc-section-gap"></div>' +
-            '<div class="doc-line dark w-30"></div>' +
-            '<div class="doc-line w-80"></div>' +
-            '<div class="doc-line w-50"></div>' +
-            '<div class="doc-section-gap"></div>' +
-            '<div class="doc-line dark w-40"></div>' +
-            '<div class="doc-line w-70"></div>' +
-            '<div class="doc-line w-45"></div>' +
-          '</div>' +
-        '</div>' +
+    card.innerHTML =
+      /* pills */
+      (isActive ? '<span class="active-pill">' + _t('mcv.card.active','Actif') + '</span>' : '') +
+      (isCloud  ? '<span class="cloud-pill"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>Cloud</span>' : '') +
+
+      /* Hero coloré */
+      '<div class="doc-hero" style="' + heroStyle + '">' +
+        '<div class="doc-hero-initials">' + escHtml(initials) + '</div>' +
+        (isNew
+          ? '<p class="doc-hero-new">Nouveau CV</p>'
+          : '<p class="doc-hero-name">' + escHtml(dispName) + '</p>' +
+            (dispTitle ? '<p class="doc-hero-title">' + escHtml(dispTitle) + '</p>' : '')
+        ) +
       '</div>' +
 
-      /* Info bar */
-      '<div class="doc-info">' +
-        '<div class="doc-info-row">' +
-          '<span class="doc-tpl-badge" style="background:' + colorLt + ';border-color:' + colorLine + ';color:' + color + '">' + escHtml(tplLabel) + '</span>' +
-          '<span class="doc-date">' + escHtml(dateStr) + '</span>' +
-        '</div>' +
-        '<div class="doc-actions">' +
-          '<button class="btn-doc open" onclick="openCv(\'' + cv.id + '\')">' +
-            '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><polyline points="16 2 22 2 22 8"/><line x1="11" y1="13" x2="22" y2="2"/></svg>' +
-            _t('mcv.card.edit','Modifier') +
-          '</button>' +
-          '<button class="btn-doc del" onclick="deleteCv(\'' + cv.id + '\',' + isCloud + ',this)">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>' +
-          '</button>' +
-        '</div>' +
+      /* Barre info */
+      '<div class="doc-bar">' +
+        '<span class="doc-tpl-badge" style="background:' + colorLt + ';color:' + color + ';border:1px solid ' + colorLine + '">' + escHtml(tplLabel) + '</span>' +
+        '<span class="doc-date">' + escHtml(dateStr) + '</span>' +
+      '</div>' +
+
+      /* Actions */
+      '<div class="doc-actions">' +
+        '<button class="btn-doc open" onclick="openCv(\'' + cv.id + '\')">' +
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><polyline points="16 2 22 2 22 8"/><line x1="11" y1="13" x2="22" y2="2"/></svg>' +
+          _t('mcv.card.edit','Modifier') +
+        '</button>' +
+        '<button class="btn-doc del" onclick="deleteCv(\'' + cv.id + '\',' + isCloud + ',this)">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>' +
+        '</button>' +
       '</div>';
 
     return card;
+  }
+
+  /* Assombrir/éclaircir une couleur hex */
+  function shadeColor(hex, pct) {
+    var r = parseInt(hex.slice(1,3),16),
+        g = parseInt(hex.slice(3,5),16),
+        b = parseInt(hex.slice(5,7),16);
+    r = Math.max(0, Math.min(255, r + Math.round(r * pct/100)));
+    g = Math.max(0, Math.min(255, g + Math.round(g * pct/100)));
+    b = Math.max(0, Math.min(255, b + Math.round(b * pct/100)));
+    return '#' + [r,g,b].map(function(x){ return x.toString(16).padStart(2,'0'); }).join('');
   }
 
   function escHtml(str) {
@@ -704,10 +695,12 @@
     el.className = 'card-new';
     el.onclick = createNewCv;
     el.innerHTML =
-      '<div class="card-new-icon">' +
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
-      '</div>' +
-      '<span class="card-new-label" data-i18n="mcv.new">' + _t('mcv.new','Nouveau CV') + '</span>';
+      '<div class="card-new-inner">' +
+        '<div class="card-new-icon">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+        '</div>' +
+        '<span class="card-new-label">' + _t('mcv.new','Nouveau CV') + '</span>' +
+      '</div>';
     return el;
   }
 
