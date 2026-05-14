@@ -470,8 +470,7 @@ function wireEvents() {
     if (e.target === this) closeAiModal();
   });
 
-  // ── Profiles modal ──
-  document.getElementById('btnOpenProfiles').addEventListener('click', openProfilesModal);
+  // ── Profiles modal — btnOpenProfiles est maintenant un lien vers mes-cv.html ──
   document.getElementById('btnCloseProfiles').addEventListener('click', closeProfilesModal);
   document.getElementById('btnNewProfile').addEventListener('click', createProfileFromModal);
   document.getElementById('modalProfiles').addEventListener('click', function(e) {
