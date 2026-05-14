@@ -311,10 +311,10 @@
         <h1 class="page-title" data-i18n="mcv.title">Mes CVs</h1>
         <div class="cv-count" id="cvCount">—</div>
       </div>
-      <a class="btn-new" href="ai-cv-builder.html" id="btnNewCv">
+      <button class="btn-new" id="btnNewCv" onclick="createNewCv()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span data-i18n="mcv.new">Nouveau CV</span>
-      </a>
+      </button>
     </div>
 
     <!-- Bannière si pas connecté -->
@@ -440,7 +440,7 @@
   </footer>
 
   <script src="js/config.js?v=1"></script>
-  <script src="js/auth.js?v=1"></script>
+  <script src="auth.js?v=1"></script>
   <script src="support.js?v=20260429"></script>
   <script>
   'use strict';
@@ -488,7 +488,7 @@
   }
 
   /* ── Auth state ── */
-  var isLoggedIn = Auth && Auth.isLoggedIn && Auth.isLoggedIn() && Auth.isVerified && Auth.isVerified();
+  var isLoggedIn = (typeof Auth !== 'undefined') && Auth.isLoggedIn && Auth.isLoggedIn() && Auth.isVerified && Auth.isVerified();
 
   /* ── Topbar ── */
   if (isLoggedIn) {
@@ -530,7 +530,7 @@
       '<div class="cv-card-head">' +
         thumbHtml +
         '<div class="cv-meta">' +
-          '<div class="cv-name">' + starHtml + escHtml(cv.name || 'Sans titre') + '</div>' +
+          '<div class="cv-name">' + starHtml + escHtml(cv.preview || cv.name || 'Sans titre') + '</div>' +
           '<div class="cv-sub">' + tplStr + (dateStr ? ' · ' + dateStr : '') + '</div>' +
         '</div>' +
       '</div>' +
@@ -644,6 +644,26 @@
       document.getElementById('cloudGrid').innerHTML =
         '<div class="loading-state" style="color:#e05c5c">' + _t('mcv.err','Erreur de chargement.') + '</div>';
     });
+  }
+
+  /* ── Créer un nouveau CV vide ── */
+  function createNewCv() {
+    var list;
+    try { list = JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]'); } catch(e) { list = []; }
+    var id = 'cv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    list.push({
+      id:        id,
+      name:      'CV ' + (list.length + 1),
+      star:      false,
+      updatedAt: Date.now(),
+      preview:   'Nouveau CV',
+      thumb:     '+'
+    });
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
+    // Données vides
+    localStorage.setItem('exocv_profile_' + id, JSON.stringify({ version: 5, fields: {}, exps: [], edus: [], langs: [], skills: [], soft: [], projs: [], certs: [], hobbies: [] }));
+    localStorage.setItem(ACTIVE_KEY, id);
+    window.location.href = 'ai-cv-builder.html';
   }
 
   /* ── Init ── */
