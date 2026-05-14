@@ -757,6 +757,11 @@ html:not([data-theme="light"]) .sb-user-wrap       { color: #f5f5f7; }
 #prev6 {
   border-radius: 980px !important;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif !important;
+  flex-shrink: 0 !important;
+}
+.step-actions-export .cta-group {
+  overflow: visible !important;
+  padding-right: .5rem;
 }
 
 /* Light */
