@@ -76,10 +76,6 @@ const UserSchema = new mongoose.Schema({
   // ── Cooldown export (PDF/JPG/PNG — 4 min, free + pro) ─────
   lastPdfAt: { type: Date, default: null },
 
-  // ── Paddle (legacy — conservé pour les anciens abonnements) ──
-  paddleCustomerId:     { type: String, default: null },
-  paddleSubscriptionId: { type: String, default: null },
-
   // ── Lemon Squeezy ─────────────────────────────────────────
   lsCustomerId:       { type: String, default: null },
   lsSubscriptionId:   { type: String, default: null },
