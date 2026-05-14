@@ -5,6 +5,7 @@ const express   = require('express');
 const mongoose  = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const { verifyToken, requireVerified } = require('../middleware/auth');
+const User      = require('../models/User');
 
 const router = express.Router();
 
@@ -152,6 +153,8 @@ router.post('/sync', syncLimiter, verifyToken, requireVerified, async (req, res)
 
     if (ops.length > 0) {
       await ExoCVfile.bulkWrite(ops, { ordered: false });
+      // Mettre à jour lastCvActivity pour le cron de rappel
+      await User.findByIdAndUpdate(req.user._id, { lastCvActivity: new Date() });
     }
 
     console.log(`  ✓ CV sync : ${req.user.email} (${ops.length} profils)`);
