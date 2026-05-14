@@ -903,7 +903,9 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 ═══════════════════════════════════════ */
 #prev6,
 .btn-share-cta,
-.btn-pdf-cta {
+.btn-pdf-cta,
+.btn-score-cta,
+.btn-letter-cta {
   display: inline-flex; align-items: center; gap: .5rem;
   padding: .7rem 1.2rem; border-radius: 10px;
   background: rgba(108,63,197,.15);
@@ -911,7 +913,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   color: #9b6dff; font-size: .82rem; font-weight: 700;
   font-family: 'Epilogue', sans-serif;
   cursor: pointer; transition: all .2s;
-  box-shadow: none;
+  box-shadow: none; text-decoration: none;
 }
 #prev6:hover,
 .btn-share-cta:hover,
