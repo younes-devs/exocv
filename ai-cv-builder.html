@@ -1201,19 +1201,32 @@
 </div>
 
 <style>
-.btn-letter-cta {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .7rem 1.2rem; border-radius: 10px;
-  background: rgba(108,63,197,.15);
-  border: 1.5px solid rgba(108,63,197,.45);
-  color: #9b6dff; font-size: .82rem; font-weight: 700; cursor: pointer;
-  transition: all .2s;
+.btn-letter-cta,
+.btn-ai-cta,
+.btn-score-cta,
+.btn-share-cta,
+.btn-pdf-cta,
+#prev6 {
+  display: inline-flex !important; align-items: center !important; gap: .5rem !important;
+  padding: .7rem 1.2rem !important; border-radius: 10px !important;
+  background: rgba(108,63,197,.15) !important;
+  border: 1.5px solid rgba(108,63,197,.45) !important;
+  color: #9b6dff !important; font-size: .82rem !important; font-weight: 700 !important; cursor: pointer !important;
+  transition: all .2s !important;
+  font-family: 'Epilogue', sans-serif !important;
+  text-decoration: none !important;
 }
-.btn-letter-cta:hover {
-  background: rgba(108,63,197,.25);
-  border-color: rgba(108,63,197,.7);
-  box-shadow: 0 4px 16px rgba(108,63,197,.25);
-  transform: translateY(-1px);
+.btn-letter-cta:hover,
+.btn-ai-cta:hover,
+.btn-score-cta:hover,
+.btn-share-cta:hover,
+.btn-pdf-cta:hover,
+#prev6:hover {
+  background: rgba(108,63,197,.25) !important;
+  border-color: rgba(108,63,197,.7) !important;
+  box-shadow: 0 4px 16px rgba(108,63,197,.25) !important;
+  transform: translateY(-1px) !important;
+  color: #b48fff !important;
 }
 </style>
 
@@ -1434,13 +1447,6 @@ async function generateLetterApp() {
 
 <style>
 @keyframes scoreSpin{to{transform:rotate(360deg)}}
-.btn-score-cta{
-  display:inline-flex;align-items:center;gap:.5rem;
-  padding:.7rem 1.2rem;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:'Epilogue',sans-serif;
-  background:rgba(108,63,197,.15);border:1px solid rgba(108,63,197,.4);
-  color:#9b6dff;transition:all .18s;
-}
-.btn-score-cta:hover{background:rgba(108,63,197,.28);border-color:rgba(108,63,197,.7);transform:translateY(-1px)}
 </style>
 
 <script>
