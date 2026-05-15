@@ -49,6 +49,10 @@
 .cv-classic .cv-tag { font-size: 9pt; color: #333; font-weight: 400; background: none; border: none; padding: 0; }
 .cv-classic .cv-tag::after { content: " · "; color: #c8922a; font-weight: 700; margin: 0 2px; }
 .cv-classic .cv-tag:last-child::after { content: ""; }
+/* Soft skills & interests — bullet list, no background */
+.cv-classic .cv-bullets-wrap { list-style: none; display: flex; flex-direction: column; gap: 2px; padding: 0; margin: 0; }
+.cv-classic .cv-bullet { font-size: 9pt; color: #333; font-weight: 400; display: flex; align-items: baseline; gap: 7px; background: none !important; border: none !important; padding: 1px 0; }
+.cv-classic .cv-bullet::before { content: "•"; color: #c8922a; font-weight: 700; flex-shrink: 0; }
 .cv-classic .cv-lang-wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .cv-classic .cv-lang-item { font-size: 9pt; color: #333; }
 .cv-classic .cv-lang-level { font-size: 8.5pt; color: inherit; margin-left: 4px; font-weight: 500; }
