@@ -12,7 +12,7 @@ var _advSettings = {
   divider:      'thin',
   fontSize:     'normal',   /* 'small' | 'normal' | 'large' */
   langStyle:    'text',     /* 'text'  | 'bars'  */
-  sectionIcons: false,
+  sectionIcons: true,
   sectionOrder: null        /* null = default, or array of keys */
 };
 
@@ -532,7 +532,7 @@ function advReset() {
   if (!window.confirm('Remettre tous les réglages par défaut ?')) return;
   _advSettings = {
     density: 'normal', photoShape: 'round', divider: 'thin',
-    fontSize: 'normal', langStyle: 'text', sectionIcons: false, sectionOrder: null
+    fontSize: 'normal', langStyle: 'text', sectionIcons: true, sectionOrder: null
   };
   localStorage.removeItem('exocv_adv_settings');
   /* Re-wire all controls */

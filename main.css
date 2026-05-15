@@ -1503,6 +1503,30 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-grid-layout .cv-bullet { font-size: 8pt; color: #333; font-weight: 400; display: flex; align-items: baseline; gap: 4px; background: none; border: none; padding: 0; }
 .cv-grid-layout .cv-bullet::before { content: "•"; color: var(--cv-accent, #1a1a1a); font-weight: 700; flex-shrink: 0; }
 
+/* ── Language dots — per-template contrast fixes ──
+   Generic dots use rgba(128,128,128,.25) which is invisible on light backgrounds.
+   Override per template so dots always contrast with their actual background. */
+
+/* Grid: light grey left column (#f4f4f6) → use template accent for filled, dark grey for empty */
+.cv-grid-layout .cv-ld     { background: rgba(0,0,0,.15) !important; }
+.cv-grid-layout .cv-ld-on  { background: #c8922a !important; opacity: 1 !important; }
+
+/* Noir: fully dark background (#13151f) → dots must be light */
+.cv-noir-layout .cv-ld    { background: rgba(255,255,255,.22) !important; }
+.cv-noir-layout .cv-ld-on { background: rgba(255,255,255,.9) !important; opacity: 1 !important; }
+
+/* Terra / Bold: light/white backgrounds → slightly darker empty dots for contrast */
+.cv-terra-layout .cv-ld,
+.cv-bold-layout  .cv-ld   { background: rgba(0,0,0,.14) !important; }
+.cv-terra-layout .cv-ld-on { background: #c8922a !important; opacity: 1 !important; }
+.cv-bold-layout  .cv-ld-on { background: #c8922a !important; opacity: 1 !important; }
+
+/* Modern / Split: lang items live on dark sidebar (#0b1628) → light dots */
+.cv-modern-layout .cv-sidebar .cv-ld,
+.cv-split-layout  .cv-split-sidebar .cv-ld   { background: rgba(255,255,255,.22) !important; }
+.cv-modern-layout .cv-sidebar .cv-ld-on,
+.cv-split-layout  .cv-split-sidebar .cv-ld-on { background: rgba(255,255,255,.9) !important; opacity: 1 !important; }
+
 /* Thumbnail shapes — new templates */
 .tpl-elegant { padding: 5px 6px; display: flex; flex-direction: column; }
 .tp-elegant-center { text-align: center; margin-bottom: 2px; }
