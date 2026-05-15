@@ -1112,7 +1112,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-classic .cv-header-row { display: flex; align-items: center; gap: 14px; }
 .cv-classic .cv-photo { width: 118px; height: 118px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,0,0,.28); }
 .cv-classic .cv-name { font-size: 24pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #fff; line-height: 1.1; margin-bottom: 2px; }
-.cv-classic .cv-jobtitle { font-size: 10pt; color: #c8922a; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+.cv-classic .cv-jobtitle { font-size: 10pt; color: rgba(255,255,255,.82); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
 .cv-classic .cv-contacts { display: flex; flex-wrap: wrap; gap: 5px 18px; font-size: 8.5pt; color: rgba(255,255,255,.8); }
 .cv-classic .cv-contact-item { display: flex; align-items: center; gap: 4px; }
 .cv-classic .cv-body { padding: 22px 34px; }
@@ -1143,7 +1143,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-modern-layout .cv-sidebar { width: 255px; min-height: 1122px; background: #0b1628; color: #fff; padding: 32px 24px; flex-shrink: 0; overflow: hidden; }
 .cv-modern-layout .cv-photo { width: 136px; height: 136px; border-radius: 50%; object-fit: cover; object-position: center top; display: block; margin: 0 auto 18px; box-shadow: 0 6px 22px rgba(0,0,0,.32); }
 .cv-modern-layout .cv-name { font-size: 20pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #fff; line-height: 1.15; margin-bottom: 5px; text-align: center; word-break: break-word; }
-.cv-modern-layout .cv-jobtitle { font-size: 9pt; color: #c8922a; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 22px; font-weight: 600; text-align: center; word-break: break-word; }
+.cv-modern-layout .cv-jobtitle { font-size: 9pt; color: rgba(255,255,255,.78); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 22px; font-weight: 600; text-align: center; word-break: break-word; }
 .cv-modern-layout .cv-sb-section { margin-bottom: 20px; }
 .cv-modern-layout .cv-sb-title { font-size: 7.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #c8922a; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(200,146,42,.3); }
 .cv-modern-layout .cv-contact-item { display: flex; align-items: flex-start; gap: 5px; font-size: 8.5pt; color: rgba(255,255,255,.7); margin-bottom: 6px; word-break: break-word; overflow-wrap: break-word; }
@@ -1168,7 +1168,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-minimal-layout .cv-header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 3px solid #0b1628; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; }
 .cv-minimal-layout .cv-photo { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 4px 16px rgba(0,0,0,.14); }
 .cv-minimal-layout .cv-name { font-size: 27pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #0b1628; line-height: 1.1; margin-bottom: 3px; }
-.cv-minimal-layout .cv-jobtitle { font-size: 9.5pt; color: #c8922a; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+.cv-minimal-layout .cv-jobtitle { font-size: 9.5pt; color: #555; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
 .cv-minimal-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 8.5pt; color: #555; }
 .cv-minimal-layout .cv-section { margin-bottom: 24px; }
 .cv-minimal-layout .cv-section-title { font-size: 7.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #bbb; margin-bottom: 12px; }
@@ -1195,7 +1195,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-executive .cv-photo-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
 .cv-executive .cv-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 0 0 2px #c8922a, 0 6px 22px rgba(0,0,0,.24); }
 .cv-executive .cv-name { font-size: 26pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #0b1628; letter-spacing: -0.3px; margin-bottom: 4px; }
-.cv-executive .cv-jobtitle { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: #c8922a; font-weight: 600; margin-bottom: 10px; }
+.cv-executive .cv-jobtitle { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: #555; font-weight: 600; margin-bottom: 10px; }
 .cv-executive .cv-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 8.5pt; color: #555; }
 .cv-executive .cv-contact-item { display: flex; align-items: center; gap: 4px; }
 .cv-executive .cv-body { padding-top: 18px; }
@@ -1225,7 +1225,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-tech-layout .cv-header { display: flex; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #e0dbd2; margin-bottom: 20px; }
 .cv-tech-layout .cv-photo { width: 114px; height: 114px; border-radius: 12px; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 4px 18px rgba(0,0,0,.16); }
 .cv-tech-layout .cv-name { font-size: 24pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #0b1628; line-height: 1.1; margin-bottom: 3px; }
-.cv-tech-layout .cv-jobtitle { font-size: 9.5pt; color: #c8922a; font-weight: 600; letter-spacing: .06em; margin-bottom: 8px; }
+.cv-tech-layout .cv-jobtitle { font-size: 9.5pt; color: #555; font-weight: 600; letter-spacing: .06em; margin-bottom: 8px; }
 .cv-tech-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 8.5pt; color: #555; }
 .cv-tech-layout .cv-contact-item { display: flex; align-items: center; gap: 3px; }
 .cv-tech-layout .cv-section { margin-bottom: 20px; }
@@ -1252,7 +1252,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-timeline-layout .cv-header-row { display: flex; align-items: center; gap: 16px; }
 .cv-timeline-layout .cv-photo { width: 118px; height: 118px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,0,0,.28); }
 .cv-timeline-layout .cv-name { font-size: 24pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #fff; margin-bottom: 3px; line-height: 1.1; }
-.cv-timeline-layout .cv-jobtitle { font-size: 9.5pt; color: #c8922a; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
+.cv-timeline-layout .cv-jobtitle { font-size: 9.5pt; color: rgba(255,255,255,.82); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
 .cv-timeline-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 8.5pt; color: rgba(255,255,255,.8); }
 .cv-timeline-layout .cv-contact-item { display: flex; align-items: center; gap: 4px; }
 .cv-timeline-layout .cv-body { padding: 24px 40px; }
@@ -1280,7 +1280,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-elegant .cv-elegant-photo-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
 .cv-elegant .cv-photo { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; object-position: center top; box-shadow: 0 0 0 2px #c8922a, 0 4px 16px rgba(0,0,0,.12); }
 .cv-elegant .cv-name { font-size: 26pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #1a1a1a; letter-spacing: .02em; margin-bottom: 4px; line-height: 1.1; }
-.cv-elegant .cv-jobtitle { font-size: 9.5pt; color: #c8922a; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 10px; }
+.cv-elegant .cv-jobtitle { font-size: 9.5pt; color: #777; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 10px; }
 .cv-elegant .cv-elegant-rule { display: flex; align-items: center; gap: 10px; margin: 8px auto; max-width: 320px; }
 .cv-elegant .cv-elegant-rule::before, .cv-elegant .cv-elegant-rule::after { content: ''; flex: 1; height: 1px; background: #c8922a; opacity: .55; }
 .cv-elegant .cv-elegant-ornament { color: #c8922a; font-size: 7pt; line-height: 1; opacity: .8; }
@@ -1312,7 +1312,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-bold-layout .cv-bold-header-inner { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; }
 .cv-bold-layout .cv-photo { width: 104px; height: 104px; border-radius: 8px; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
 .cv-bold-layout .cv-name { font-size: 28pt; font-weight: 800; font-family: 'Epilogue', Arial, sans-serif; color: #0b1628; line-height: 1; margin-bottom: 5px; }
-.cv-bold-layout .cv-jobtitle { font-size: 10pt; color: #c8922a; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
+.cv-bold-layout .cv-jobtitle { font-size: 10pt; color: #444; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; }
 .cv-bold-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 8.5pt; color: #555; }
 .cv-bold-layout .cv-contact-item { display: flex; align-items: center; gap: 4px; }
 .cv-bold-layout .cv-body { padding: 20px 36px; }
@@ -1338,7 +1338,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-compact-layout .cv-header { display: flex; align-items: center; gap: 14px; padding: 16px 28px 14px; border-bottom: 2px solid #0b1628; }
 .cv-compact-layout .cv-photo { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 3px 12px rgba(0,0,0,.14); }
 .cv-compact-layout .cv-name { font-size: 20pt; font-weight: 800; color: #0b1628; font-family: 'Epilogue', Arial, sans-serif; margin-bottom: 2px; line-height: 1.1; }
-.cv-compact-layout .cv-jobtitle { font-size: 9pt; color: #c8922a; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 5px; }
+.cv-compact-layout .cv-jobtitle { font-size: 9pt; color: #555; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 5px; }
 .cv-compact-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 8pt; color: #555; }
 .cv-compact-layout .cv-contact-item { display: flex; align-items: center; gap: 3px; }
 .cv-compact-layout .cv-body { padding: 13px 28px; }
@@ -1368,7 +1368,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-split-sidebar { width: 238px; background: #0b1628; color: #fff; padding: 32px 20px; flex-shrink: 0; min-height: 1122px; }
 .cv-split-layout .cv-photo { width: 116px; height: 116px; border-radius: 50%; object-fit: cover; object-position: center top; display: block; margin: 0 auto 20px; box-shadow: 0 4px 20px rgba(0,0,0,.32); }
 .cv-split-layout .cv-name { font-size: 22pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #0b1628; line-height: 1.1; margin-bottom: 4px; }
-.cv-split-layout .cv-jobtitle { font-size: 9.5pt; color: #c8922a; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 20px; }
+.cv-split-layout .cv-jobtitle { font-size: 9.5pt; color: #555; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 20px; }
 .cv-split-layout .cv-section { margin-bottom: 20px; }
 .cv-split-layout .cv-section-title { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0b1628; padding-bottom: 5px; border-bottom: 2px solid #c8922a; margin-bottom: 12px; }
 .cv-split-layout .cv-summary { font-size: 9.5pt; color: #444; line-height: 1.7; }
@@ -1422,7 +1422,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-terra-layout .cv-terra-rule { height: 4px; background: linear-gradient(90deg, #c8922a 0%, #d4a843 50%, #c8922a 100%); }
 .cv-terra-layout .cv-photo { width: 94px; height: 94px; border-radius: 4px; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
 .cv-terra-layout .cv-name { font-size: 28pt; font-weight: 700; font-family: 'Cormorant Garamond', Georgia, serif; color: #1a1209; margin-bottom: 5px; letter-spacing: -.01em; line-height: 1.1; }
-.cv-terra-layout .cv-jobtitle { font-size: 9.5pt; color: #c8922a; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px; }
+.cv-terra-layout .cv-jobtitle { font-size: 9.5pt; color: #6b5040; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 12px; }
 .cv-terra-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 8.5pt; color: #6b5040; }
 .cv-terra-layout .cv-contact-item { display: flex; align-items: center; gap: 4px; }
 .cv-terra-layout .cv-body { padding: 24px 40px 32px; }
@@ -1449,7 +1449,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-grid-layout .cv-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 4px 16px rgba(0,0,0,.26); }
 .cv-grid-layout .cv-header-text { flex: 1; }
 .cv-grid-layout .cv-name { font-size: 22pt; font-weight: 700; color: #fff; margin-bottom: 4px; line-height: 1.1; }
-.cv-grid-layout .cv-jobtitle { font-size: 9pt; color: #c8922a; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 10px; }
+.cv-grid-layout .cv-jobtitle { font-size: 9pt; color: rgba(255,255,255,.82); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 10px; }
 .cv-grid-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 8pt; color: rgba(255,255,255,.62); }
 .cv-grid-layout .cv-contact-item { display: flex; align-items: center; gap: 4px; }
 .cv-grid-layout .cv-grid-body { display: flex; min-height: 940px; }
