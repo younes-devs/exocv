@@ -806,6 +806,9 @@ function renderCV() {
     default:          html = renderClassic(d);   break;
   }
   container.innerHTML = html;
+  /* Apply color/font overrides, then advanced setting overrides */
+  if (typeof applyCustomStyles   === 'function') applyCustomStyles();
+  if (typeof applyAdvancedStyles === 'function') applyAdvancedStyles();
   fitPreview();
 }
 

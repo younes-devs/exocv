@@ -288,7 +288,27 @@ function renderFontPicker() {
 
 /* ══════════════════════════════════════════════
    ADVANCED STYLES — read from exocv_adv_settings
+   Applied on builder AND advanced page after every renderCV()
 ══════════════════════════════════════════════ */
+var _ADV_SEC_DEFS = [
+  { key:'experience', match:/exp|work|career|emploi|poste|profess/i },
+  { key:'education',  match:/educ|form|stud|school|univ|dipl/i },
+  { key:'skills',     match:/comp|skill|tech|soft|qual|outil/i },
+  { key:'languages',  match:/lang|parle|spoken/i },
+  { key:'projects',   match:/proj/i },
+  { key:'certs',      match:/cert|licen/i },
+  { key:'hobbies',    match:/hobb|loisir|inter|passion/i }
+];
+var _ADV_ICONS_MAP = {
+  experience:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>',
+  education:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  skills:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
+  languages:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>',
+  projects:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>',
+  certs:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  hobbies:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>'
+};
+
 function applyAdvancedStyles() {
   var old = document.getElementById('cv-adv-style');
   if (old) old.parentNode.removeChild(old);
@@ -297,6 +317,8 @@ function applyAdvancedStyles() {
   var s = {};
   try { s = JSON.parse(raw); } catch(e) { return; }
   var css = [];
+
+  /* Density */
   if (s.density === 'compact') {
     css.push('.cv-section{margin-bottom:10px!important}');
     css.push('.cv-entry{margin-bottom:7px!important;padding-bottom:7px!important}');
@@ -304,21 +326,97 @@ function applyAdvancedStyles() {
     css.push('.cv-section{margin-bottom:30px!important}');
     css.push('.cv-entry{margin-bottom:20px!important;padding-bottom:20px!important}');
   }
-  if (s.photoShape === 'square') {
-    css.push('.cv-photo{border-radius:6px!important}');
-  } else if (s.photoShape === 'round') {
-    css.push('.cv-photo{border-radius:50%!important}');
+  /* Photo shape */
+  if (s.photoShape === 'square') css.push('.cv-photo{border-radius:6px!important}');
+  else if (s.photoShape === 'round') css.push('.cv-photo{border-radius:50%!important}');
+  /* Dividers */
+  if (s.divider === 'thick') css.push('.cv-section-title{border-bottom-width:3px!important}');
+  else if (s.divider === 'none') css.push('.cv-section-title{border-bottom:none!important;padding-bottom:0!important}');
+  /* Font size */
+  if (s.fontSize === 'small') {
+    css.push('#cvPreviewScaler .cv-name{font-size:1.55rem!important}');
+    css.push('#cvPreviewScaler .cv-job-title{font-size:.8rem!important}');
+    css.push('#cvPreviewScaler .cv-section-title{font-size:.62rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-title{font-size:.83rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-body,#cvPreviewScaler .cv-summary,#cvPreviewScaler .cv-entry-meta{font-size:.74rem!important}');
+  } else if (s.fontSize === 'large') {
+    css.push('#cvPreviewScaler .cv-name{font-size:2.3rem!important}');
+    css.push('#cvPreviewScaler .cv-job-title{font-size:1rem!important}');
+    css.push('#cvPreviewScaler .cv-section-title{font-size:.83rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-title{font-size:1.05rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-body,#cvPreviewScaler .cv-summary,#cvPreviewScaler .cv-entry-meta{font-size:.9rem!important}');
   }
-  if (s.divider === 'thick') {
-    css.push('.cv-section-title{border-bottom-width:3px!important}');
-  } else if (s.divider === 'none') {
-    css.push('.cv-section-title{border-bottom:none!important;padding-bottom:0!important}');
-  }
-  if (!css.length) return;
+  /* Section icon spacing */
+  if (s.sectionIcons) css.push('.cv-sec-icon{display:inline-flex;align-items:center;margin-right:6px;opacity:.75;vertical-align:middle}');
+  /* Lang dots base CSS (always injected so dots render correctly) */
+  css.push('.cv-lang-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}');
+  css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:rgba(128,128,128,.25)}');
+  css.push('.cv-ld-on{background:currentColor;opacity:.85}');
+
   var style = document.createElement('style');
   style.id = 'cv-adv-style';
   style.textContent = css.join('\n');
   document.head.appendChild(style);
+
+  /* ── DOM post-processing ── */
+  if (s.langStyle === 'bars')  _advApplyLangBarsDOM();
+  if (s.sectionIcons)         _advApplySectionIconsDOM();
+  if (s.sectionOrder && s.sectionOrder.length) _advApplySectionOrderDOM(s.sectionOrder);
+}
+
+function _advApplyLangBarsDOM() {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  var d = (typeof collectCVData === 'function') ? collectCVData() : {};
+  var langs = d.langs || [];
+  container.querySelectorAll('.cv-lang-item').forEach(function(item, i) {
+    var levelEl = item.querySelector('.cv-lang-level');
+    if (!levelEl || !langs[i]) return;
+    var idx = langs[i].levelIdx !== undefined ? langs[i].levelIdx : 2;
+    var filled = [5,5,4,3,2,1,1][Math.min(idx,6)];
+    var html = ' <span class="cv-lang-dots">';
+    for (var k = 0; k < 5; k++) html += '<span class="cv-ld' + (k < filled ? ' cv-ld-on' : '') + '"></span>';
+    levelEl.innerHTML = html + '</span>';
+  });
+}
+
+function _advApplySectionIconsDOM() {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  container.querySelectorAll('.cv-section-title').forEach(function(el) {
+    if (el.querySelector('.cv-sec-icon')) return;
+    var text = el.textContent || '';
+    var icon = null;
+    for (var key in _ADV_ICONS_MAP) {
+      var def = _ADV_SEC_DEFS.find(function(d){ return d.key === key; });
+      if (def && def.match.test(text)) { icon = _ADV_ICONS_MAP[key]; break; }
+    }
+    if (!icon) return;
+    var span = document.createElement('span');
+    span.className = 'cv-sec-icon';
+    span.innerHTML = icon;
+    el.insertBefore(span, el.firstChild);
+  });
+}
+
+function _advApplySectionOrderDOM(order) {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  var bodyEl = container.querySelector('.cv-body,.cv-classic,.cv-minimal,.cv-executive,.cv-compact') || container;
+  var sections = Array.from(bodyEl.querySelectorAll(':scope > .cv-section'));
+  if (sections.length < 2) return;
+  var map = {};
+  sections.forEach(function(sec) {
+    var titleEl = sec.querySelector('.cv-section-title');
+    if (!titleEl) return;
+    var text = titleEl.textContent || '';
+    _ADV_SEC_DEFS.forEach(function(def){ if (def.match.test(text)) map[def.key] = sec; });
+  });
+  var parent = sections[0].parentNode;
+  var done = {};
+  order.forEach(function(key) {
+    if (map[key] && !done[key]) { parent.appendChild(map[key]); done[key] = true; }
+  });
 }
 
 /* ══════════════════════════════════════════════

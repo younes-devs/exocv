@@ -1056,6 +1056,17 @@ document.addEventListener('DOMContentLoaded', function() {
     if (advState) {
       try {
         var parsed = JSON.parse(advState);
+        /* Restore template */
+        if (parsed.tpl) {
+          currentTemplate = parsed.tpl;
+          /* Sync template selector UI */
+          document.querySelectorAll('[data-tpl]').forEach(function(card) {
+            var isActive = card.dataset.tpl === parsed.tpl;
+            card.classList.toggle('selected', isActive);
+            card.classList.toggle('active',   isActive);
+          });
+        }
+        /* Restore color/font */
         if (parsed.customize && typeof restoreCustomizeState === 'function') {
           restoreCustomizeState(parsed.customize);
         }
