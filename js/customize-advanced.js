@@ -149,10 +149,6 @@ function advApplyLang() {
   /* RTL for Arabic */
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
-  /* Active lang button */
-  document.querySelectorAll('.adv-lang-btn').forEach(function(btn) {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
-  });
 }
 
 /* ══════════════════════════════════════════════
@@ -196,19 +192,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* ── Apply lang ── */
   advApplyLang();
-
-  /* ── Wire lang buttons ── */
-  document.querySelectorAll('.adv-lang-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      uiLang = btn.dataset.lang;
-      cvLang = btn.dataset.lang;
-      localStorage.setItem('exocv-ui-lang', uiLang);
-      advApplyLang();
-      renderColorPalette();
-      renderFontPicker();
-      advRender();
-    });
-  });
 
   /* ── Wire option groups ── */
   wireOptions('densityOptions', 'density');

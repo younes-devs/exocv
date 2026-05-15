@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex,nofollow"/>
   <title>Personnalisation avancée — ExoCV</title>
+  <!-- Detect theme before paint to avoid flash -->
+  <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
   <link rel="icon" href="favicon.ico"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -17,27 +19,29 @@
   <!-- ── HEADER ─────────────────────────────────────────────── -->
   <header class="adv-header">
     <div class="adv-header-inner">
+
+      <!-- Logo -->
       <a href="index.html" class="adv-logo">
-        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
           <rect width="32" height="32" rx="8" fill="#c8922a"/>
           <path d="M8 24L16 8l8 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M11 19h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <span>ExoCV</span>
       </a>
+
+      <!-- Center title -->
       <div class="adv-header-center">
         <h1 class="adv-page-title" id="adv-i18n-title">Personnalisation avancée</h1>
         <p class="adv-page-sub" id="adv-i18n-subtitle">Affinez chaque détail de votre CV</p>
       </div>
-      <div class="adv-header-right">
-        <div class="adv-lang-switcher">
-          <button class="adv-lang-btn" data-lang="fr">FR</button>
-          <button class="adv-lang-btn" data-lang="en">EN</button>
-          <button class="adv-lang-btn" data-lang="ar">AR</button>
-          <button class="adv-lang-btn" data-lang="es">ES</button>
-          <button class="adv-lang-btn" data-lang="de">DE</button>
-        </div>
+
+      <!-- Spacer to balance logo -->
+      <div class="adv-logo" style="visibility:hidden" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/></svg>
+        <span>ExoCV</span>
       </div>
+
     </div>
   </header>
 
@@ -102,7 +106,7 @@
 
       </aside>
 
-      <!-- RIGHT: Preview -->
+      <!-- RIGHT: Live preview -->
       <section class="adv-preview-panel">
         <div class="adv-preview-label" id="adv-i18n-preview">Aperçu en direct</div>
         <div class="adv-preview-wrap">
@@ -117,10 +121,14 @@
 
   <!-- ── FOOTER ─────────────────────────────────────────────── -->
   <footer class="adv-footer">
-    <button class="adv-back-btn" id="adv-back-btn" onclick="advGoBack()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      <span id="adv-i18n-back">Retour pour télécharger</span>
-    </button>
+    <div class="adv-footer-inner">
+      <button class="adv-back-btn" id="adv-back-btn" onclick="advGoBack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span id="adv-i18n-back">Retour pour télécharger</span>
+      </button>
+    </div>
   </footer>
 
   <!-- ── SCRIPTS ────────────────────────────────────────────── -->
