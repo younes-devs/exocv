@@ -4236,6 +4236,11 @@ html[data-theme="light"] .adv-site-footer-links a:hover { color: #1c1c1e; }
 /* ── Mobile tabs (desktop: hidden) ── */
 .adv-mobile-tabs { display: none; }
 
+@keyframes tabDotPulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.5); opacity: .6; }
+}
+
 @media (max-width: 768px) {
 
   /* Tab bar */
@@ -4292,10 +4297,6 @@ html[data-theme="light"] .adv-site-footer-links a:hover { color: #1c1c1e; }
     animation: tabDotPulse 1.2s ease-in-out infinite;
   }
   .adv-tab-dot.visible { display: block; }
-  @keyframes tabDotPulse {
-    0%,100% { transform: scale(1); opacity: 1; }
-    50%      { transform: scale(1.5); opacity: .6; }
-  }
 
   /* Tab content visibility */
   .adv-layout[data-tab="preview"] .adv-controls-wrap { display: none; }
