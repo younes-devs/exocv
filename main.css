@@ -3690,7 +3690,14 @@ html[data-theme="light"] .adv-header-title { color: #1c1c1e; }
   gap: 12px;
   position: sticky;
   top: 82px;
+  max-height: calc(100vh - 98px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 8px;
 }
+.adv-controls::-webkit-scrollbar { display: none; }
 
 /* ── Cards ── */
 .adv-card {
@@ -3967,6 +3974,9 @@ html[data-theme="light"] .adv-reset-btn:hover { border-color: #ff3b30; color: #f
   display: flex;
   flex-direction: column;
   gap: 12px;
+  position: sticky;
+  top: 82px;
+  max-height: calc(100vh - 98px);
 }
 .adv-preview-label {
   font-size: .64rem;
