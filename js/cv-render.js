@@ -322,6 +322,26 @@ function renderMinimal(d) {
   '</div>';
 }
 
+// ── SHARED — bullet skills & hobbies (used by Tech, Timeline, Elegant, Compact, Grid) ──
+function renderBulletSkillSection(d) {
+  var html = '';
+  if (d.skills && d.skills.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSkills') + '</h2>' +
+      '<ul class="cv-bullets-wrap">' + d.skills.map(function(s) { return '<li class="cv-bullet">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  if (d.soft && d.soft.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSoft') + '</h2>' +
+      '<ul class="cv-bullets-wrap">' + d.soft.map(function(s) { return '<li class="cv-bullet">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  return html;
+}
+function renderBulletHobbiesSection(d) {
+  var hobbies = d.hobbies || [];
+  if (!hobbies.length) return '';
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvHobbies') + '</h2>' +
+    '<ul class="cv-bullets-wrap">' + hobbies.map(function(h) { return '<li class="cv-bullet">' + h + '</li>'; }).join('') + '</ul></section>';
+}
+
 // ── EXECUTIVE — skills & hobbies as bullet list ──
 function renderExecutiveSkills(d) {
   var html = '';
@@ -410,11 +430,11 @@ function renderTech(d) {
       (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
       expHTML +
       renderEduSection(d, 'cv-tech') +
-      renderSkillSection(d) +
+      renderBulletSkillSection(d) +
       renderLangSection(d) +
       renderProjSection(d) +
       renderCertSection(d) +
-      renderHobbiesSection(d) +
+      renderBulletHobbiesSection(d) +
     '</div>' +
   '</div>';
 }
@@ -467,11 +487,11 @@ function renderTimeline(d) {
       (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
       tlSection(d.exps || [], 'cvExp', true) +
       tlSection(d.edus || [], 'cvEdu', true) +
-      renderSkillSection(d) +
+      renderBulletSkillSection(d) +
       renderLangSection(d) +
       renderProjSection(d) +
       renderCertSection(d) +
-      renderHobbiesSection(d) +
+      renderBulletHobbiesSection(d) +
     '</div>' +
   '</div>';
 }
@@ -499,9 +519,9 @@ function renderElegant(d) {
         renderCertSection(d) +
       '</div>' +
       '<div class="cv-elegant-aside">' +
-        renderSkillSection(d) +
+        renderBulletSkillSection(d) +
         renderLangSection(d) +
-        renderHobbiesSection(d) +
+        renderBulletHobbiesSection(d) +
       '</div>' +
     '</div>' +
   '</div>';
@@ -594,11 +614,11 @@ function renderCompact(d) {
       (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
       expHTML +
       eduHTML +
-      renderSkillSection(d) +
+      renderBulletSkillSection(d) +
       renderLangSection(d) +
       renderProjSection(d) +
       renderCertSection(d) +
-      renderHobbiesSection(d) +
+      renderBulletHobbiesSection(d) +
     '</div>' +
   '</div>';
 }
@@ -617,16 +637,16 @@ function renderSplit(d) {
           return '<div class="cv-contact-item"><span aria-hidden="true">' + ICONS[c.icon] + '</span> ' + c.text + '</div>';
         }).join('') + '</div>' : '') +
       (d.skills && d.skills.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSkills') + '</div>' +
-        '<ul class="cv-sb-skill-list">' + d.skills.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<ul class="cv-sb-bullet-list">' + d.skills.map(function(s) { return '<li class="cv-sb-bullet">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
       (d.soft && d.soft.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSoft') + '</div>' +
-        '<ul class="cv-sb-skill-list">' + d.soft.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<ul class="cv-sb-bullet-list">' + d.soft.map(function(s) { return '<li class="cv-sb-bullet">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
       ((d.langs || []).filter(function(l) { return l.name; }).length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvLangs') + '</div>' +
         '<ul class="cv-sb-skill-list">' + d.langs.filter(function(l) { return l.name; }).map(function(l) {
           var lv = getLangLevel(l);
           return '<li class="cv-lang-item"><span>' + l.name + '</span>' + (lv ? '<span class="cv-lang-level"> — ' + lv + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>' : '') +
       (d.hobbies && d.hobbies.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvHobbies') + '</div>' +
-        '<ul class="cv-sb-skill-list">' + d.hobbies.map(function(h) { return '<li class="cv-sb-skill">' + h + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<ul class="cv-sb-bullet-list">' + d.hobbies.map(function(h) { return '<li class="cv-sb-bullet">' + h + '</li>'; }).join('') + '</ul></div>' : '') +
     '</div>';
 
   var main =
@@ -711,9 +731,9 @@ function renderGrid(d) {
   var contacts = buildContacts(d);
 
   var leftHTML =
-    renderSkillSection(d) +
+    renderBulletSkillSection(d) +
     renderLangSection(d) +
-    renderHobbiesSection(d);
+    renderBulletHobbiesSection(d);
 
   var rightHTML =
     (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
