@@ -3723,33 +3723,33 @@ html[data-theme="light"] .adv-controls-fade {
 /* ── Scroll hint pill ── */
 .adv-scroll-hint {
   position: absolute;
-  bottom: 12px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px 5px 10px;
-  background: var(--ink-3);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  font-size: .67rem;
-  font-weight: 600;
-  color: var(--muted);
+  gap: 6px;
+  padding: 8px 16px 8px 13px;
+  background: #0071e3;
+  border: none;
+  border-radius: 24px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .01em;
   white-space: nowrap;
   cursor: pointer;
-  transition: opacity .3s, transform .3s;
-  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  transition: opacity .3s, transform .3s, box-shadow .2s;
+  box-shadow: 0 4px 16px rgba(0,113,227,.45), 0 1px 4px rgba(0,0,0,.18);
 }
-html[data-theme="light"] .adv-scroll-hint {
-  background: #fff;
-  border-color: rgba(0,0,0,.1);
-  box-shadow: 0 2px 10px rgba(0,0,0,.10);
-  color: #6e6e73;
+.adv-scroll-hint:hover {
+  box-shadow: 0 6px 22px rgba(0,113,227,.55), 0 2px 6px rgba(0,0,0,.2);
+  transform: translateX(-50%) translateY(-1px);
 }
 .adv-scroll-hint svg {
-  animation: advBounce 1.6s ease-in-out infinite;
+  animation: advBounce 1.4s ease-in-out infinite;
   flex-shrink: 0;
+  stroke: #fff;
 }
 @keyframes advBounce {
   0%,100% { transform: translateY(0); }
@@ -3758,7 +3758,7 @@ html[data-theme="light"] .adv-scroll-hint {
 .adv-scroll-hint.hidden {
   opacity: 0;
   pointer-events: none;
-  transform: translateX(-50%) translateY(6px);
+  transform: translateX(-50%) translateY(8px);
 }
 .adv-controls-fade.hidden { opacity: 0; }
 
