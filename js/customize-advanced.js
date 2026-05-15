@@ -56,8 +56,17 @@ function collectCVData()  { return _advCVData || {}; }
 function scheduleSave()   { /* no-op */ }
 function doSave()         { /* no-op */ }
 
-/* ── fmtDate override — applies dateFormat setting ── */
-var _origFmtDate = (typeof fmtDate === 'function') ? fmtDate : null;
+/* ── fmtDate override — applies dateFormat setting ──
+   NOTE: uses a var assignment (not a function declaration) to avoid hoisting.
+   A function declaration would be hoisted before the script runs, making
+   _origFmtDate capture itself and causing infinite recursion. */
+var _SHORT_MONTHS = {
+  fr: ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+  en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  ar: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+  es: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+  de: ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez']
+};
 var _LONG_MONTHS = {
   fr: ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
   en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -65,20 +74,21 @@ var _LONG_MONTHS = {
   es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
   de: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
 };
-function fmtDate(s) {
+/* Assign via window to override the global without a hoisted function declaration */
+window.fmtDate = function fmtDate(s) {
   if (!s) return '';
-  var fmt = (_advSettings && _advSettings.dateFormat) || 'short';
-  if (fmt === 'short') return _origFmtDate ? _origFmtDate(s) : s;
   if (!/^\d{4}-\d{2}$/.test(s)) return s; /* pass through non-YYYY-MM strings */
   var parts = s.split('-');
   var y = parts[0], m = parseInt(parts[1], 10) - 1;
+  var fmt = (_advSettings && _advSettings.dateFormat) || 'short';
   switch (fmt) {
+    case 'short':   return (_SHORT_MONTHS[cvLang] || _SHORT_MONTHS.fr)[m] + ' ' + y;
+    case 'long':    return (_LONG_MONTHS[cvLang]  || _LONG_MONTHS.fr)[m]  + ' ' + y;
     case 'numeric': return (m + 1).toString().padStart(2, '0') + '/' + y;
     case 'year':    return y;
-    case 'long':    return (_LONG_MONTHS[cvLang] || _LONG_MONTHS.fr)[m] + ' ' + y;
   }
-  return _origFmtDate ? _origFmtDate(s) : s;
-}
+  return (_SHORT_MONTHS[cvLang] || _SHORT_MONTHS.fr)[m] + ' ' + y;
+};
 
 /* ══════════════════════════════════════════════
    RENDER PREVIEW
