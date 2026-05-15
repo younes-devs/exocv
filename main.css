@@ -3778,7 +3778,6 @@ html[data-theme="light"] .adv-opt-btn.active {
 }
 html[data-theme="light"] .adv-preview-label { color: #aaa; }
 .adv-preview-wrap {
-  height: 760px;
   background: var(--ink-3);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -3790,7 +3789,6 @@ html[data-theme="light"] .adv-preview-wrap {
 }
 .adv-preview-wrap .preview-stage {
   width: 100%;
-  height: 100%;
   overflow-y: auto;
   padding: 24px;
   box-sizing: border-box;
