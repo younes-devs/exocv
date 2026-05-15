@@ -3753,6 +3753,7 @@ html[data-theme="light"] .adv-opt-btn:hover { background: #e2e2e7; border-color:
 }
 html[data-theme="light"] .adv-opt-btn.active {
   background: #0071e3;
+  color: #fff;
   box-shadow: 0 2px 10px rgba(0,113,227,.3);
 }
 
