@@ -5,6 +5,7 @@
    CONFIG — couleurs & polices
 ══════════════════════════════════════════════ */
 var CV_COLORS = [
+  { id: 'noir',     accent: '#1a1a1a', dark: '#1a1a1a', labelKey: 'colorNoir'      },
   { id: 'gold',     accent: '#c8922a', dark: '#0b1628', labelKey: 'colorGold'      },
   { id: 'navy',     accent: '#1e3a5f', dark: '#0b1628', labelKey: 'colorNavy'      },
   { id: 'crimson',  accent: '#b91c1c', dark: '#1a0a0a', labelKey: 'colorCrimson'   },
@@ -27,11 +28,11 @@ var CV_FONTS = [
   { id: 'merriweather',family: "'Merriweather', Georgia, serif",      labelKey: 'fontMerriweather', url: 'https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap' },
 ];
 
-/* Current selections */
-var cvAccentColor = '#c8922a';
-var cvDarkColor   = '#0b1628';
+/* Current selections — default: noir */
+var cvAccentColor = '#1a1a1a';
+var cvDarkColor   = '#1a1a1a';
 var cvFontFamily  = "'Epilogue', Arial, sans-serif";
-var cvColorId     = 'gold';
+var cvColorId     = 'noir';
 var cvFontId      = 'epilogue';
 
 /* ══════════════════════════════════════════════
