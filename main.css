@@ -1515,11 +1515,15 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-noir-layout .cv-ld    { background: rgba(255,255,255,.22) !important; }
 .cv-noir-layout .cv-ld-on { background: rgba(255,255,255,.9) !important; opacity: 1 !important; }
 
-/* Terra / Bold: light/white backgrounds → slightly darker empty dots for contrast */
+/* Terra / Bold / Tech / Compact: light/white backgrounds → darker empty dots */
 .cv-terra-layout .cv-ld,
-.cv-bold-layout  .cv-ld   { background: rgba(0,0,0,.14) !important; }
-.cv-terra-layout .cv-ld-on { background: #c8922a !important; opacity: 1 !important; }
-.cv-bold-layout  .cv-ld-on { background: #c8922a !important; opacity: 1 !important; }
+.cv-bold-layout  .cv-ld,
+.cv-tech-layout  .cv-ld,
+.cv-compact-layout .cv-ld  { background: rgba(0,0,0,.14) !important; }
+.cv-terra-layout .cv-ld-on,
+.cv-bold-layout  .cv-ld-on,
+.cv-tech-layout  .cv-ld-on,
+.cv-compact-layout .cv-ld-on { background: #c8922a !important; opacity: 1 !important; }
 
 /* Modern / Split: lang items live on dark sidebar (#0b1628) → light dots */
 .cv-modern-layout .cv-sidebar .cv-ld,
