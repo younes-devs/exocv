@@ -259,10 +259,10 @@ function advApplySettings() {
     css.push('.cv-sec-icon{display:inline-flex;align-items:center;margin-right:6px;opacity:.75;vertical-align:middle}');
   }
 
-  /* Language dots — gold on every template */
+  /* Language dots — inherit text color of the template automatically */
   css.push('.cv-lang-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}');
-  css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:rgba(200,146,42,.28)}');
-  css.push('.cv-ld-on{background:#c8922a!important;opacity:1}');
+  css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.2}');
+  css.push('.cv-ld-on{background:currentColor;opacity:.85}');
 
   if (!css.length) return;
   var style = document.createElement('style');

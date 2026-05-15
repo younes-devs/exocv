@@ -354,8 +354,8 @@ function applyAdvancedStyles() {
   if (s.sectionIcons) css.push('.cv-sec-icon{display:inline-flex;align-items:center;margin-right:6px;opacity:.75;vertical-align:middle}');
   /* Lang dots base CSS (always injected so dots render correctly) */
   css.push('.cv-lang-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}');
-  css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:rgba(200,146,42,.28)}');
-  css.push('.cv-ld-on{background:#c8922a!important;opacity:1}');
+  css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.2}');
+  css.push('.cv-ld-on{background:currentColor;opacity:.85}');
 
   var style = document.createElement('style');
   style.id = 'cv-adv-style';

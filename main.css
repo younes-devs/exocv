@@ -1503,9 +1503,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-grid-layout .cv-bullet { font-size: 8pt; color: #333; font-weight: 400; display: flex; align-items: baseline; gap: 4px; background: none; border: none; padding: 0; }
 .cv-grid-layout .cv-bullet::before { content: "•"; color: var(--cv-accent, #1a1a1a); font-weight: 700; flex-shrink: 0; }
 
-/* ── Language dots — gold universal ──
-   Filled dots always #c8922a, empty dots transparent gold.
-   Works on both light and dark template backgrounds. */
+/* ── Language dots — use currentColor (adapts to each template automatically) ── */
 
 /* Thumbnail shapes — new templates */
 .tpl-elegant { padding: 5px 6px; display: flex; flex-direction: column; }
