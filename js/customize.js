@@ -334,7 +334,7 @@ function openAdvancedCustomize() {
     customize: getCustomizeState()
   };
   localStorage.setItem('exocv_adv_state', JSON.stringify(state));
-  window.location.href = 'customize-advanced.html';
+  /* Navigation handled by the <a href> on the button */
 }
 
 /* ══════════════════════════════════════════════
