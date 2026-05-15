@@ -37,7 +37,7 @@ var cvColorId     = 'noir';
 var cvFontId      = 'epilogue';
 
 /* Default color per template (applied when no saved customization) */
-var CV_TEMPLATE_DEFAULTS = { 'noir': 'blanc' };
+var CV_TEMPLATE_DEFAULTS = { 'noir': 'blanc', 'modern': 'blanc', 'split': 'blanc' };
 
 /* Apply a color preset by id — used by template auto-defaults */
 function applyColorById(colorId) {
