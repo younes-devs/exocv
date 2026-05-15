@@ -3794,8 +3794,9 @@ html[data-theme="light"] .adv-card-title { color: #0071e3; }
 html[data-theme="light"] .adv-label { color: #6e6e73; }
 
 /* ── Option buttons ── */
-.adv-options { display: flex; gap: 6px; }
+.adv-options { display: flex; gap: 6px; flex-wrap: wrap; }
 .adv-options-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.adv-options-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 .adv-opt-btn {
   flex: 1;
   padding: 9px 8px;

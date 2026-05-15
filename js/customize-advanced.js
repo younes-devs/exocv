@@ -131,15 +131,16 @@ function advRender() {
 function renderCV() { advRender(); }
 
 /* ══════════════════════════════════════════════
-   POST-PROCESS (lang bars, icons, section order)
+   POST-PROCESS (lang bars/rings, icons, section order)
 ══════════════════════════════════════════════ */
 function _advPostProcess() {
   if (_advSettings.langStyle === 'bars')  _applyLangBars();
+  if (_advSettings.langStyle === 'rings') _applyLangRings();
   if (_advSettings.sectionIcons)         _applySectionIcons();
   if (_advSettings.sectionOrder)         _applySectionOrder();
 }
 
-/* ── Language bars ── */
+/* ── Language dots (●●●○○) ── */
 function _levelToDots(idx) {
   /* levels array in i18n.js goes lowest→highest (0=Notions … 5=Langue maternelle)
      so dots go 1→2→3→4→5→5 */
@@ -159,6 +160,33 @@ function _applyLangBars() {
     var levelEl = item.querySelector('.cv-lang-level');
     if (!levelEl || !langs[i]) return;
     levelEl.innerHTML = _levelToDots(langs[i].levelIdx);
+  });
+}
+
+/* ── Language rings (SVG arc) ── */
+function _levelToRing(idx) {
+  /* circumference of r=7 circle ≈ 44 px */
+  var filled = [1, 2, 3, 4, 5, 5][Math.min(idx || 0, 5)];
+  var circ   = 43.98;
+  var dash   = (filled / 5 * circ).toFixed(2);
+  return ' <span class="cv-lang-ring-wrap" aria-hidden="true">' +
+    '<svg class="cv-lang-ring" width="20" height="20" viewBox="0 0 20 20">' +
+      '<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" class="cv-ring-track"/>' +
+      '<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" ' +
+        'stroke-dasharray="' + dash + ' ' + circ + '" stroke-linecap="round" ' +
+        'transform="rotate(-90 10 10)" class="cv-ring-fill"/>' +
+    '</svg>' +
+  '</span>';
+}
+
+function _applyLangRings() {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  var langs = (_advCVData && _advCVData.langs) ? _advCVData.langs : [];
+  container.querySelectorAll('.cv-lang-item').forEach(function(item, i) {
+    var levelEl = item.querySelector('.cv-lang-level');
+    if (!levelEl || !langs[i]) return;
+    levelEl.innerHTML = _levelToRing(langs[i].levelIdx);
   });
 }
 
@@ -307,6 +335,12 @@ function advApplySettings() {
   css.push('.cv-lang-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}');
   css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.2}');
   css.push('.cv-ld-on{background:currentColor;opacity:.85}');
+
+  /* Language rings — SVG arc adapts to template text color via currentColor */
+  css.push('.cv-lang-ring-wrap{display:inline-flex;align-items:center;margin-left:5px;vertical-align:middle}');
+  css.push('.cv-lang-ring{display:block;overflow:visible}');
+  css.push('.cv-ring-track{opacity:.15}');
+  css.push('.cv-ring-fill{opacity:.9;transition:stroke-dasharray .3s ease}');
 
   if (!css.length) return;
   var style = document.createElement('style');
