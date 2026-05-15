@@ -142,6 +142,9 @@
 .cv-executive .cv-lang-wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .cv-executive .cv-lang-item { font-size: 9pt; color: #333; }
 .cv-executive .cv-lang-level { font-size: 8.5pt; color: inherit; margin-left: 4px; font-weight: 500; }
+.cv-executive .cv-bullets-wrap { list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 3px 14px; padding: 0; margin: 0; }
+.cv-executive .cv-bullet { font-size: 9pt; color: #333; font-weight: 400; display: flex; align-items: baseline; gap: 5px; background: none; border: none; padding: 0; }
+.cv-executive .cv-bullet::before { content: "•"; color: var(--cv-accent, #c8922a); font-weight: 700; flex-shrink: 0; }
 
 /* Tech */
 .cv-tech-layout { display: flex; }

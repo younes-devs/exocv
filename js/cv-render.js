@@ -322,6 +322,26 @@ function renderMinimal(d) {
   '</div>';
 }
 
+// ── EXECUTIVE — skills & hobbies as bullet list ──
+function renderExecutiveSkills(d) {
+  var html = '';
+  if (d.skills && d.skills.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSkills') + '</h2>' +
+      '<ul class="cv-bullets-wrap">' + d.skills.map(function(s) { return '<li class="cv-bullet">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  if (d.soft && d.soft.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSoft') + '</h2>' +
+      '<ul class="cv-bullets-wrap">' + d.soft.map(function(s) { return '<li class="cv-bullet">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  return html;
+}
+function renderExecutiveHobbies(d) {
+  var hobbies = d.hobbies || [];
+  if (!hobbies.length) return '';
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvHobbies') + '</h2>' +
+    '<ul class="cv-bullets-wrap">' + hobbies.map(function(h) { return '<li class="cv-bullet">' + h + '</li>'; }).join('') + '</ul></section>';
+}
+
 // ── TEMPLATE: EXECUTIVE ───────────────────────────────────────
 function renderExecutive(d) {
   var rtl      = cvLang === 'ar' ? ' rtl' : '';
@@ -341,11 +361,11 @@ function renderExecutive(d) {
       (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
       renderExpSection(d, 'cv-executive', present) +
       renderEduSection(d, 'cv-executive') +
-      renderSkillSection(d) +
+      renderExecutiveSkills(d) +
       renderLangSection(d) +
       renderProjSection(d) +
       renderCertSection(d) +
-      renderHobbiesSection(d) +
+      renderExecutiveHobbies(d) +
     '</div>' +
   '</div>';
 }
