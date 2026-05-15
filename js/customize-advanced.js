@@ -336,11 +336,15 @@ function advApplySettings() {
   css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.2}');
   css.push('.cv-ld-on{background:currentColor;opacity:.85}');
 
-  /* Language rings — SVG arc adapts to template text color via currentColor */
+  /* Language rings — SVG arc, color set per-template for max contrast */
   css.push('.cv-lang-ring-wrap{display:inline-flex;align-items:center;margin-left:5px;vertical-align:middle}');
   css.push('.cv-lang-ring{display:block;overflow:visible}');
-  css.push('.cv-ring-track{opacity:.15}');
-  css.push('.cv-ring-fill{opacity:.9;transition:stroke-dasharray .3s ease}');
+  css.push('.cv-ring-track{opacity:.18}');
+  css.push('.cv-ring-fill{opacity:.92}');
+  /* Dark-background templates → white rings */
+  css.push('.cv-modern-layout .cv-lang-ring-wrap,.cv-split-layout .cv-lang-ring-wrap,.cv-noir-layout .cv-lang-ring-wrap{color:#fff!important}');
+  /* Light-background templates → neutral dark rings (override any gold/accent color) */
+  css.push('.cv-classic .cv-lang-ring-wrap,.cv-minimal-layout .cv-lang-ring-wrap,.cv-executive .cv-lang-ring-wrap,.cv-tech-layout .cv-lang-ring-wrap,.cv-timeline-layout .cv-lang-ring-wrap,.cv-elegant .cv-lang-ring-wrap,.cv-bold-layout .cv-lang-ring-wrap,.cv-compact-layout .cv-lang-ring-wrap,.cv-terra-layout .cv-lang-ring-wrap,.cv-grid-layout .cv-lang-ring-wrap{color:#2d2d2d!important}');
 
   if (!css.length) return;
   var style = document.createElement('style');
