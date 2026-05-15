@@ -3534,6 +3534,10 @@ html[data-theme="light"] .color-swatch.active {
 html[data-theme="light"] .color-swatch-custom {
   border-color: rgba(15,23,42,.25);
 }
+/* Noir invisible en dark mode → outline clair */
+.color-swatch[data-color-id="noir"] { box-shadow: 0 0 0 1.5px rgba(255,255,255,.28); }
+/* Blanc invisible en light mode → outline sombre */
+.color-swatch[data-color-id="blanc"] { box-shadow: 0 0 0 1.5px rgba(0,0,0,.18); }
 
 /* ── Zone aperçu CV ── */
 html[data-theme="light"] .preview-shell {

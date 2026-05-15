@@ -5,20 +5,18 @@
    CONFIG — couleurs & polices
 ══════════════════════════════════════════════ */
 var CV_COLORS = [
-  { id: 'noir',     accent: '#1a1a1a', dark: '#1a1a1a', labelKey: 'colorNoir'      },
-  { id: 'blanc',    accent: '#ffffff', dark: '#1e2136', labelKey: 'colorBlanc'     },
-  { id: 'gold',     accent: '#c8922a', dark: '#0b1628', labelKey: 'colorGold'      },
-  { id: 'navy',     accent: '#1e3a5f', dark: '#0b1628', labelKey: 'colorNavy'      },
-  { id: 'crimson',  accent: '#b91c1c', dark: '#1a0a0a', labelKey: 'colorCrimson'   },
-  { id: 'emerald',  accent: '#065f46', dark: '#0a1a14', labelKey: 'colorEmerald'   },
-  { id: 'violet',   accent: '#5b21b6', dark: '#150d2e', labelKey: 'colorViolet'    },
-  { id: 'slate',    accent: '#374151', dark: '#111827', labelKey: 'colorSlate'     },
-  { id: 'rose',     accent: '#be185d', dark: '#1a0614', labelKey: 'colorRose'      },
-  { id: 'teal',     accent: '#0e7490', dark: '#061a20', labelKey: 'colorTeal'      },
-  { id: 'amber',    accent: '#b45309', dark: '#1a1000', labelKey: 'colorAmber'     },
-  { id: 'indigo',   accent: '#3730a3', dark: '#0d0c2e', labelKey: 'colorIndigo'    },
-  { id: 'graphite', accent: '#4b5563', dark: '#1f2937', labelKey: 'colorGraphite'  },
-  { id: 'copper',   accent: '#92400e', dark: '#1a0e00', labelKey: 'colorCopper'    },
+  { id: 'noir',    accent: '#1a1a1a', dark: '#1a1a1a', labelKey: 'colorNoir'    },
+  { id: 'blanc',   accent: '#ffffff', dark: '#1e2136', labelKey: 'colorBlanc'   },
+  { id: 'gold',    accent: '#c8922a', dark: '#0b1628', labelKey: 'colorGold'    },
+  { id: 'navy',    accent: '#3b82f6', dark: '#1e3a5f', labelKey: 'colorNavy'    },
+  { id: 'crimson', accent: '#f05c5c', dark: '#7f1d1d', labelKey: 'colorCrimson' },
+  { id: 'emerald', accent: '#34d399', dark: '#064e3b', labelKey: 'colorEmerald' },
+  { id: 'violet',  accent: '#a78bfa', dark: '#2e1065', labelKey: 'colorViolet'  },
+  { id: 'rose',    accent: '#f472b6', dark: '#831843', labelKey: 'colorRose'    },
+  { id: 'teal',    accent: '#22d3ee', dark: '#0e4a5e', labelKey: 'colorTeal'    },
+  { id: 'amber',   accent: '#fbbf24', dark: '#78350f', labelKey: 'colorAmber'   },
+  { id: 'indigo',  accent: '#818cf8', dark: '#1e1b4b', labelKey: 'colorIndigo'  },
+  { id: 'copper',  accent: '#fb923c', dark: '#7c2d12', labelKey: 'colorCopper'  },
 ];
 
 var CV_FONTS = [
