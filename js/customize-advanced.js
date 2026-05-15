@@ -13,7 +13,8 @@ var _advSettings = {
   fontSize:     'normal',   /* 'small' | 'normal' | 'large' */
   langStyle:    'text',     /* 'text'  | 'bars'  */
   sectionIcons: true,
-  sectionOrder: null        /* null = default, or array of keys */
+  sectionOrder: null,       /* null = default, or array of keys */
+  dateFormat:   'short'     /* 'short' | 'long' | 'numeric' | 'year' */
 };
 
 /* ══════════════════════════════════════════════
@@ -54,6 +55,30 @@ var ADV_ICONS = {
 function collectCVData()  { return _advCVData || {}; }
 function scheduleSave()   { /* no-op */ }
 function doSave()         { /* no-op */ }
+
+/* ── fmtDate override — applies dateFormat setting ── */
+var _origFmtDate = (typeof fmtDate === 'function') ? fmtDate : null;
+var _LONG_MONTHS = {
+  fr: ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],
+  en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+  ar: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+  es: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+  de: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+};
+function fmtDate(s) {
+  if (!s) return '';
+  var fmt = (_advSettings && _advSettings.dateFormat) || 'short';
+  if (fmt === 'short') return _origFmtDate ? _origFmtDate(s) : s;
+  if (!/^\d{4}-\d{2}$/.test(s)) return s; /* pass through non-YYYY-MM strings */
+  var parts = s.split('-');
+  var y = parts[0], m = parseInt(parts[1], 10) - 1;
+  switch (fmt) {
+    case 'numeric': return (m + 1).toString().padStart(2, '0') + '/' + y;
+    case 'year':    return y;
+    case 'long':    return (_LONG_MONTHS[cvLang] || _LONG_MONTHS.fr)[m] + ' ' + y;
+  }
+  return _origFmtDate ? _origFmtDate(s) : s;
+}
 
 /* ══════════════════════════════════════════════
    RENDER PREVIEW
@@ -548,7 +573,7 @@ function advReset() {
   if (!window.confirm('Remettre tous les réglages par défaut ?')) return;
   _advSettings = {
     density: 'normal', photoShape: 'round', divider: 'thin',
-    fontSize: 'normal', langStyle: 'text', sectionIcons: true, sectionOrder: null
+    fontSize: 'normal', langStyle: 'text', sectionIcons: true, sectionOrder: null, dateFormat: 'short'
   };
   localStorage.removeItem('exocv_adv_settings');
   /* Re-wire all controls */
@@ -556,7 +581,8 @@ function advReset() {
   wireOptions('photoOptions',    'photoShape');
   wireOptions('dividerOptions',  'divider');
   wireOptions('fontSizeOptions', 'fontSize');
-  wireOptions('langStyleOptions','langStyle');
+  wireOptions('langStyleOptions', 'langStyle');
+  wireOptions('dateFormatOptions','dateFormat');
   wireSectionIconsToggle();
   renderTemplateGrid();
   renderSectionOrderList();
@@ -710,7 +736,8 @@ document.addEventListener('DOMContentLoaded', function() {
   wireOptions('photoOptions',     'photoShape');
   wireOptions('dividerOptions',   'divider');
   wireOptions('fontSizeOptions',  'fontSize');
-  wireOptions('langStyleOptions', 'langStyle');
+  wireOptions('langStyleOptions',  'langStyle');
+  wireOptions('dateFormatOptions', 'dateFormat');
   wireSectionIconsToggle();
   renderTemplateGrid();
   renderColorPalette();
