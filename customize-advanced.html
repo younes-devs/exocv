@@ -110,11 +110,11 @@
   <div class="adv-mobile-tabs" id="advMobileTabs">
     <button class="adv-tab active" id="advTabSettings" onclick="advSwitchTab('settings')">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
-      Réglages
+      <span id="adv-i18n-tabSettings">Réglages</span>
     </button>
     <button class="adv-tab" id="advTabPreview" onclick="advSwitchTab('preview')">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-      Aperçu
+      <span id="adv-i18n-tabPreview">Aperçu</span>
       <span class="adv-tab-dot" id="advTabDot"></span>
     </button>
   </div>
@@ -142,7 +142,7 @@
 
         <!-- Taille de police -->
         <div class="adv-card">
-          <div class="adv-card-title">Taille de police</div>
+          <div class="adv-card-title" id="adv-i18n-fontSize">Taille de police</div>
           <div class="adv-control-group">
             <div class="adv-options" id="fontSizeOptions">
               <button class="adv-opt-btn" data-value="small">S</button>
@@ -177,7 +177,7 @@
 
         <!-- Format des dates -->
         <div class="adv-card">
-          <div class="adv-card-title">Format des dates</div>
+          <div class="adv-card-title" id="adv-i18n-dateFormat">Format des dates</div>
           <div class="adv-control-group">
             <div class="adv-options adv-options-2col" id="dateFormatOptions">
               <button class="adv-opt-btn active" data-value="short">Jan 2024</button>
@@ -190,22 +190,22 @@
 
         <!-- Style des langues -->
         <div class="adv-card">
-          <div class="adv-card-title">Affichage des langues</div>
+          <div class="adv-card-title" id="adv-i18n-langStyle">Affichage des langues</div>
           <div class="adv-control-group">
             <div class="adv-options adv-options-3col" id="langStyleOptions">
               <button class="adv-opt-btn active" data-value="text">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/></svg>
-                Texte
+                <span id="adv-i18n-langText">Texte</span>
               </button>
               <button class="adv-opt-btn" data-value="bars">
-                ●●●○○ Barres
+                ●●●○○ <span id="adv-i18n-langBars">Barres</span>
               </button>
               <button class="adv-opt-btn" data-value="rings">
                 <svg width="14" height="14" viewBox="0 0 20 20" style="vertical-align:middle;margin-right:3px">
                   <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.2"/>
                   <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"
                           stroke-dasharray="35.2 43.98" stroke-linecap="round" transform="rotate(-90 10 10)"/>
-                </svg>Cercles
+                </svg><span id="adv-i18n-langRings">Cercles</span>
               </button>
             </div>
           </div>
@@ -213,9 +213,9 @@
 
         <!-- Icônes de section -->
         <div class="adv-card">
-          <div class="adv-card-title">Icônes de section</div>
+          <div class="adv-card-title" id="adv-i18n-sectionIcons">Icônes de section</div>
           <div class="adv-toggle-row">
-            <span class="adv-toggle-label">Activer les icônes</span>
+            <span class="adv-toggle-label" id="adv-i18n-iconsToggle">Activer les icônes</span>
             <label class="adv-toggle">
               <input type="checkbox" id="sectionIconsCheck"/>
               <span class="adv-toggle-slider"></span>
@@ -225,12 +225,12 @@
 
         <!-- Ordre des sections -->
         <div class="adv-card">
-          <div class="adv-card-title">Ordre des sections</div>
-          <p class="adv-section-hint">Glisser-déposer pour réorganiser</p>
+          <div class="adv-card-title" id="adv-i18n-sectionOrder">Ordre des sections</div>
+          <p class="adv-section-hint" id="adv-i18n-dragHint">Glisser-déposer pour réorganiser</p>
           <!-- Note sidebar templates -->
           <div class="adv-section-order-note" id="sectionOrderNote" style="display:none">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span>Ce template a une barre latérale — certaines sections y sont fixées</span>
+            <span id="adv-i18n-sidebarNote">Ce template a une barre latérale — certaines sections y sont fixées</span>
           </div>
           <ul class="adv-section-list" id="sectionOrderList"></ul>
         </div>
@@ -253,14 +253,14 @@
 
         <!-- Template -->
         <div class="adv-card">
-          <div class="adv-card-title">Template</div>
+          <div class="adv-card-title" id="adv-i18n-template">Template</div>
           <div class="adv-template-grid" id="templateGrid"></div>
         </div>
 
         <!-- Réinitialiser -->
         <button class="adv-reset-btn" onclick="advReset()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
-          Réinitialiser les réglages
+          <span id="adv-i18n-reset">Réinitialiser les réglages</span>
         </button>
 
       </aside>
@@ -269,7 +269,7 @@
       <div class="adv-controls-fade" id="advControlsFade" aria-hidden="true"></div>
       <div class="adv-scroll-hint" id="advScrollHint" aria-hidden="true">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        <span>plus d'options</span>
+        <span id="adv-i18n-moreOptions">plus d'options</span>
       </div>
 
       </div><!-- /.adv-controls-wrap -->
@@ -314,7 +314,7 @@
         <div class="adv-back-row">
           <button class="adv-back-btn" onclick="advGoBack()">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            <span id="adv-i18n-back-btn">Retour pour télécharger</span>
+            <span id="adv-i18n-back">Retour pour télécharger</span>
           </button>
         </div>
       </section>

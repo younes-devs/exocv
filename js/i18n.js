@@ -179,7 +179,17 @@ var LANG = {
     advPhoto:'Photo', advPhotoRound:'Ronde', advPhotoSquare:'Carrée',
     advDivider:'Séparateurs de section', advDividerThin:'Fin', advDividerThick:'Épais', advDividerNone:'Sans',
     advColor:'Couleur d\'accent', advFont:'Police', advPreview:'Aperçu en direct',
-    advBack:'← Retour pour télécharger'
+    advBack:'← Retour pour télécharger',
+    advFontSize:'Taille de police',
+    advDateFormat:'Format des dates',
+    advLangStyle:'Affichage des langues',
+    advLangText:'Texte', advLangBars:'Barres', advLangRings:'Cercles',
+    advSectionIcons:'Icônes de section', advIconsToggle:'Activer les icônes',
+    advSectionOrder:'Ordre des sections', advDragHint:'Glisser-déposer pour réorganiser',
+    advSidebarNote:'Ce template a une barre latérale — certaines sections y sont fixées',
+    advTemplate:'Template', advReset:'Réinitialiser les réglages',
+    advMoreOptions:'plus d\'options',
+    advTabSettings:'Réglages', advTabPreview:'Aperçu'
   },
   en: {
     snl: ['Info','Experience','Education','Skills','Extras','Preview'],
@@ -353,7 +363,17 @@ var LANG = {
     advPhoto:'Photo', advPhotoRound:'Round', advPhotoSquare:'Square',
     advDivider:'Section dividers', advDividerThin:'Thin', advDividerThick:'Bold', advDividerNone:'None',
     advColor:'Accent color', advFont:'Font', advPreview:'Live preview',
-    advBack:'← Back to download'
+    advBack:'← Back to download',
+    advFontSize:'Font size',
+    advDateFormat:'Date format',
+    advLangStyle:'Language display',
+    advLangText:'Text', advLangBars:'Bars', advLangRings:'Rings',
+    advSectionIcons:'Section icons', advIconsToggle:'Enable icons',
+    advSectionOrder:'Section order', advDragHint:'Drag to reorder',
+    advSidebarNote:'This template has a sidebar — some sections are fixed there',
+    advTemplate:'Template', advReset:'Reset settings',
+    advMoreOptions:'more options',
+    advTabSettings:'Settings', advTabPreview:'Preview'
   },
   ar: {
     snl: ['معلومات','الخبرة','التعليم','المهارات','إضافات','معاينة'],
@@ -527,7 +547,17 @@ var LANG = {
     advPhoto:'الصورة', advPhotoRound:'دائرية', advPhotoSquare:'مربعة',
     advDivider:'فواصل الأقسام', advDividerThin:'رفيع', advDividerThick:'سميك', advDividerNone:'بدون',
     advColor:'لون التمييز', advFont:'الخط', advPreview:'معاينة مباشرة',
-    advBack:'→ العودة للتحميل'
+    advBack:'→ العودة للتحميل',
+    advFontSize:'حجم الخط',
+    advDateFormat:'تنسيق التاريخ',
+    advLangStyle:'عرض اللغات',
+    advLangText:'نص', advLangBars:'أشرطة', advLangRings:'دوائر',
+    advSectionIcons:'أيقونات الأقسام', advIconsToggle:'تفعيل الأيقونات',
+    advSectionOrder:'ترتيب الأقسام', advDragHint:'اسحب لإعادة الترتيب',
+    advSidebarNote:'هذا القالب يحتوي على شريط جانبي — بعض الأقسام ثابتة فيه',
+    advTemplate:'Template', advReset:'إعادة تعيين الإعدادات',
+    advMoreOptions:'المزيد من الخيارات',
+    advTabSettings:'الإعدادات', advTabPreview:'معاينة'
   },
   es: {
     pdfCta:'Descargar',
@@ -555,7 +585,17 @@ var LANG = {
     advPhoto:'Foto', advPhotoRound:'Redonda', advPhotoSquare:'Cuadrada',
     advDivider:'Separadores de sección', advDividerThin:'Fino', advDividerThick:'Grueso', advDividerNone:'Sin línea',
     advColor:'Color de acento', advFont:'Fuente', advPreview:'Vista previa',
-    advBack:'← Volver para descargar'
+    advBack:'← Volver para descargar',
+    advFontSize:'Tamaño de fuente',
+    advDateFormat:'Formato de fecha',
+    advLangStyle:'Mostrar idiomas',
+    advLangText:'Texto', advLangBars:'Barras', advLangRings:'Anillos',
+    advSectionIcons:'Íconos de sección', advIconsToggle:'Activar íconos',
+    advSectionOrder:'Orden de secciones', advDragHint:'Arrastra para reorganizar',
+    advSidebarNote:'Esta plantilla tiene barra lateral — algunas secciones están fijas',
+    advTemplate:'Template', advReset:'Restablecer ajustes',
+    advMoreOptions:'más opciones',
+    advTabSettings:'Ajustes', advTabPreview:'Vista previa'
   },
   de: {
     pdfCta:'Herunterladen',
@@ -583,7 +623,17 @@ var LANG = {
     advPhoto:'Foto', advPhotoRound:'Rund', advPhotoSquare:'Quadratisch',
     advDivider:'Abschnittstrenner', advDividerThin:'Dünn', advDividerThick:'Dick', advDividerNone:'Keiner',
     advColor:'Akzentfarbe', advFont:'Schrift', advPreview:'Live-Vorschau',
-    advBack:'← Zurück zum Download'
+    advBack:'← Zurück zum Download',
+    advFontSize:'Schriftgröße',
+    advDateFormat:'Datumsformat',
+    advLangStyle:'Sprachanzeige',
+    advLangText:'Text', advLangBars:'Balken', advLangRings:'Ringe',
+    advSectionIcons:'Abschnitts-Icons', advIconsToggle:'Icons aktivieren',
+    advSectionOrder:'Abschnittsreihenfolge', advDragHint:'Ziehen zum Neuordnen',
+    advSidebarNote:'Diese Vorlage hat eine Seitenleiste — einige Abschnitte sind dort fixiert',
+    advTemplate:'Template', advReset:'Einstellungen zurücksetzen',
+    advMoreOptions:'weitere Optionen',
+    advTabSettings:'Einstellungen', advTabPreview:'Vorschau'
   }
 };
 
@@ -650,6 +700,9 @@ function applyUILang() {
     'i18n-dlTitle','i18n-dlSub','i18n-dlPdfBadge','i18n-dlPdfDesc',
     'i18n-dlJpgDesc','i18n-dlPngDesc','i18n-dlWarn',
   ];
+  // "Plus de personnalisation" button text (span inside <a> — can't use generic loop)
+  var advMoreBtnEl = document.getElementById('i18n-advMoreBtn-text');
+  if (advMoreBtnEl) advMoreBtnEl.textContent = t('advMoreBtn');
   keys.forEach(function(id) {
     var el = document.getElementById(id);
     if (!el) return;

@@ -661,7 +661,23 @@ function advApplyLang() {
     'adv-i18n-color':          'advColor',
     'adv-i18n-font':           'advFont',
     'adv-i18n-preview':        'advPreview',
-    'adv-i18n-back':           'advBack'
+    'adv-i18n-back':           'advBack',
+    'adv-i18n-fontSize':       'advFontSize',
+    'adv-i18n-dateFormat':     'advDateFormat',
+    'adv-i18n-langStyle':      'advLangStyle',
+    'adv-i18n-langText':       'advLangText',
+    'adv-i18n-langBars':       'advLangBars',
+    'adv-i18n-langRings':      'advLangRings',
+    'adv-i18n-sectionIcons':   'advSectionIcons',
+    'adv-i18n-iconsToggle':    'advIconsToggle',
+    'adv-i18n-sectionOrder':   'advSectionOrder',
+    'adv-i18n-dragHint':       'advDragHint',
+    'adv-i18n-sidebarNote':    'advSidebarNote',
+    'adv-i18n-template':       'advTemplate',
+    'adv-i18n-reset':          'advReset',
+    'adv-i18n-moreOptions':    'advMoreOptions',
+    'adv-i18n-tabSettings':    'advTabSettings',
+    'adv-i18n-tabPreview':     'advTabPreview'
   };
   Object.keys(map).forEach(function(id) {
     var el = document.getElementById(id);
