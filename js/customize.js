@@ -6,6 +6,7 @@
 ══════════════════════════════════════════════ */
 var CV_COLORS = [
   { id: 'noir',     accent: '#1a1a1a', dark: '#1a1a1a', labelKey: 'colorNoir'      },
+  { id: 'blanc',    accent: '#ffffff', dark: '#1e2136', labelKey: 'colorBlanc'     },
   { id: 'gold',     accent: '#c8922a', dark: '#0b1628', labelKey: 'colorGold'      },
   { id: 'navy',     accent: '#1e3a5f', dark: '#0b1628', labelKey: 'colorNavy'      },
   { id: 'crimson',  accent: '#b91c1c', dark: '#1a0a0a', labelKey: 'colorCrimson'   },
@@ -34,6 +35,20 @@ var cvDarkColor   = '#1a1a1a';
 var cvFontFamily  = "'Epilogue', Arial, sans-serif";
 var cvColorId     = 'noir';
 var cvFontId      = 'epilogue';
+
+/* Default color per template (applied when no saved customization) */
+var CV_TEMPLATE_DEFAULTS = { 'noir': 'blanc' };
+
+/* Apply a color preset by id — used by template auto-defaults */
+function applyColorById(colorId) {
+  var preset = CV_COLORS.find(function(c) { return c.id === colorId; });
+  if (!preset) return;
+  cvColorId     = preset.id;
+  cvAccentColor = preset.accent;
+  cvDarkColor   = preset.dark;
+  applyCustomStyles();
+  renderColorPalette();
+}
 
 /* ══════════════════════════════════════════════
    INJECT STYLE INTO CV PAPER

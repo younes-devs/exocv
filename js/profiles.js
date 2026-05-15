@@ -212,6 +212,8 @@ function restoreProfile(id) {
   // Customization
   if (data.customize && typeof restoreCustomizeState === 'function') {
     restoreCustomizeState(data.customize);
+  } else if (typeof CV_TEMPLATE_DEFAULTS !== 'undefined' && data.tpl && CV_TEMPLATE_DEFAULTS[data.tpl]) {
+    applyColorById(CV_TEMPLATE_DEFAULTS[data.tpl]);
   }
 
   setActiveId(id);

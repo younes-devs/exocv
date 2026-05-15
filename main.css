@@ -1394,7 +1394,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .cv-noir-layout .cv-photo { width: 102px; height: 102px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; box-shadow: 0 0 0 2px #7c3aed, 0 4px 16px rgba(0,0,0,.3); }
 .cv-noir-layout .cv-noir-header-text { flex: 1; }
 .cv-noir-layout .cv-name { font-size: 26pt; font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 4px; }
-.cv-noir-layout .cv-jobtitle { font-size: 9pt; color: #a78bfa; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
+.cv-noir-layout .cv-jobtitle { font-size: 9pt; color: rgba(255,255,255,.82); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
 .cv-noir-layout .cv-contacts { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 8pt; color: rgba(255,255,255,.55); }
 .cv-noir-layout .cv-contact-item { display: flex; align-items: center; gap: 4px; }
 .cv-noir-layout .cv-body { padding: 22px 40px 32px; }
