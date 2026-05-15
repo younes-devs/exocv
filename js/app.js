@@ -1049,6 +1049,22 @@ document.addEventListener('DOMContentLoaded', function() {
   // Update header profile name
   updateActiveProfileName();
 
+  // ── Return from advanced customization page ──
+  if (localStorage.getItem('exocv_adv_return') === '1') {
+    localStorage.removeItem('exocv_adv_return');
+    var advState = localStorage.getItem('exocv_adv_state');
+    if (advState) {
+      try {
+        var parsed = JSON.parse(advState);
+        if (parsed.customize && typeof restoreCustomizeState === 'function') {
+          restoreCustomizeState(parsed.customize);
+        }
+      } catch(e) {}
+    }
+    applyAdvancedStyles();
+    setTimeout(function() { goToStep(6); }, 150);
+  }
+
   // ── Post-auth redirect : if user just came back from auth.html ──
   if (window.location.hash === '#step6' && Auth.isLoggedIn() && Auth.isVerified()) {
     history.replaceState(null, '', window.location.pathname);

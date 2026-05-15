@@ -171,7 +171,15 @@ var LANG = {
     'app.score.cat.competences':'Compétences',
     'app.score.cat.lisibilite':'Lisibilité',
     'app.score.cat.impact':'Impact & chiffres',
-    'app.score.cat.mots_cles':'Mots-clés ATS'
+    'app.score.cat.mots_cles':'Mots-clés ATS',
+    advMoreBtn:'Plus de personnalisation →',
+    advTitle:'Personnalisation avancée', advSubtitle:'Affinez chaque détail de votre CV',
+    advLayout:'Mise en page', advDensity:'Densité',
+    advDensityCompact:'Compact', advDensityNormal:'Normal', advDensityAiry:'Aéré',
+    advPhoto:'Photo', advPhotoRound:'Ronde', advPhotoSquare:'Carrée',
+    advDivider:'Séparateurs de section', advDividerThin:'Fin', advDividerThick:'Épais', advDividerNone:'Sans',
+    advColor:'Couleur d\'accent', advFont:'Police', advPreview:'Aperçu en direct',
+    advBack:'← Retour pour télécharger'
   },
   en: {
     snl: ['Info','Experience','Education','Skills','Extras','Preview'],
@@ -337,7 +345,15 @@ var LANG = {
     'app.score.cat.competences':'Skills',
     'app.score.cat.lisibilite':'Readability',
     'app.score.cat.impact':'Impact & numbers',
-    'app.score.cat.mots_cles':'ATS Keywords'
+    'app.score.cat.mots_cles':'ATS Keywords',
+    advMoreBtn:'More customization →',
+    advTitle:'Advanced Customization', advSubtitle:'Fine-tune every detail of your CV',
+    advLayout:'Layout', advDensity:'Density',
+    advDensityCompact:'Compact', advDensityNormal:'Normal', advDensityAiry:'Spacious',
+    advPhoto:'Photo', advPhotoRound:'Round', advPhotoSquare:'Square',
+    advDivider:'Section dividers', advDividerThin:'Thin', advDividerThick:'Bold', advDividerNone:'None',
+    advColor:'Accent color', advFont:'Font', advPreview:'Live preview',
+    advBack:'← Back to download'
   },
   ar: {
     snl: ['معلومات','الخبرة','التعليم','المهارات','إضافات','معاينة'],
@@ -503,7 +519,15 @@ var LANG = {
     'app.score.cat.competences':'المهارات',
     'app.score.cat.lisibilite':'سهولة القراءة',
     'app.score.cat.impact':'التأثير والأرقام',
-    'app.score.cat.mots_cles':'كلمات ATS المفتاحية'
+    'app.score.cat.mots_cles':'كلمات ATS المفتاحية',
+    advMoreBtn:'تخصيص متقدم →',
+    advTitle:'تخصيص متقدم', advSubtitle:'ضبط كل تفاصيل سيرتك الذاتية',
+    advLayout:'تخطيط الصفحة', advDensity:'الكثافة',
+    advDensityCompact:'مضغوط', advDensityNormal:'عادي', advDensityAiry:'مريح',
+    advPhoto:'الصورة', advPhotoRound:'دائرية', advPhotoSquare:'مربعة',
+    advDivider:'فواصل الأقسام', advDividerThin:'رفيع', advDividerThick:'سميك', advDividerNone:'بدون',
+    advColor:'لون التمييز', advFont:'الخط', advPreview:'معاينة مباشرة',
+    advBack:'→ العودة للتحميل'
   },
   es: {
     pdfCta:'Descargar',
@@ -523,7 +547,15 @@ var LANG = {
     cvSkills:'Competencias técnicas', cvSoft:'Habilidades interpersonales',
     cvLangs:'Idiomas', cvPresent:'Actualidad', cvContact:'Contacto',
     cvProjects:'Proyectos', cvCerts:'Certificaciones', cvHobbies:'Intereses',
-    levels:['Básico','Elemental','Intermedio','Avanzado','Fluido','Lengua materna']
+    levels:['Básico','Elemental','Intermedio','Avanzado','Fluido','Lengua materna'],
+    advMoreBtn:'Más personalización →',
+    advTitle:'Personalización avanzada', advSubtitle:'Ajusta cada detalle de tu CV',
+    advLayout:'Diseño', advDensity:'Densidad',
+    advDensityCompact:'Compacto', advDensityNormal:'Normal', advDensityAiry:'Espaciado',
+    advPhoto:'Foto', advPhotoRound:'Redonda', advPhotoSquare:'Cuadrada',
+    advDivider:'Separadores de sección', advDividerThin:'Fino', advDividerThick:'Grueso', advDividerNone:'Sin línea',
+    advColor:'Color de acento', advFont:'Fuente', advPreview:'Vista previa',
+    advBack:'← Volver para descargar'
   },
   de: {
     pdfCta:'Herunterladen',
@@ -543,7 +575,15 @@ var LANG = {
     cvSkills:'Technische Fähigkeiten', cvSoft:'Soziale Kompetenzen',
     cvLangs:'Sprachen', cvPresent:'Heute', cvContact:'Kontakt',
     cvProjects:'Projekte', cvCerts:'Zertifizierungen', cvHobbies:'Interessen',
-    levels:['Grundkenntnisse','Elementar','Mittelstufe','Fortgeschritten','Fließend','Muttersprache']
+    levels:['Grundkenntnisse','Elementar','Mittelstufe','Fortgeschritten','Fließend','Muttersprache'],
+    advMoreBtn:'Mehr Anpassungen →',
+    advTitle:'Erweiterte Anpassung', advSubtitle:'Verfeinern Sie jeden Detail Ihres Lebenslaufs',
+    advLayout:'Layout', advDensity:'Dichte',
+    advDensityCompact:'Kompakt', advDensityNormal:'Normal', advDensityAiry:'Luftig',
+    advPhoto:'Foto', advPhotoRound:'Rund', advPhotoSquare:'Quadratisch',
+    advDivider:'Abschnittstrenner', advDividerThin:'Dünn', advDividerThick:'Dick', advDividerNone:'Keiner',
+    advColor:'Akzentfarbe', advFont:'Schrift', advPreview:'Live-Vorschau',
+    advBack:'← Zurück zum Download'
   }
 };
 

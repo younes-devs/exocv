@@ -287,12 +287,64 @@ function renderFontPicker() {
 }
 
 /* ══════════════════════════════════════════════
+   ADVANCED STYLES — read from exocv_adv_settings
+══════════════════════════════════════════════ */
+function applyAdvancedStyles() {
+  var old = document.getElementById('cv-adv-style');
+  if (old) old.parentNode.removeChild(old);
+  var raw = localStorage.getItem('exocv_adv_settings');
+  if (!raw) return;
+  var s = {};
+  try { s = JSON.parse(raw); } catch(e) { return; }
+  var css = [];
+  if (s.density === 'compact') {
+    css.push('.cv-section{margin-bottom:10px!important}');
+    css.push('.cv-entry{margin-bottom:7px!important;padding-bottom:7px!important}');
+  } else if (s.density === 'airy') {
+    css.push('.cv-section{margin-bottom:30px!important}');
+    css.push('.cv-entry{margin-bottom:20px!important;padding-bottom:20px!important}');
+  }
+  if (s.photoShape === 'square') {
+    css.push('.cv-photo{border-radius:6px!important}');
+  } else if (s.photoShape === 'round') {
+    css.push('.cv-photo{border-radius:50%!important}');
+  }
+  if (s.divider === 'thick') {
+    css.push('.cv-section-title{border-bottom-width:3px!important}');
+  } else if (s.divider === 'none') {
+    css.push('.cv-section-title{border-bottom:none!important;padding-bottom:0!important}');
+  }
+  if (!css.length) return;
+  var style = document.createElement('style');
+  style.id = 'cv-adv-style';
+  style.textContent = css.join('\n');
+  document.head.appendChild(style);
+}
+
+/* ══════════════════════════════════════════════
+   OPEN ADVANCED PAGE
+══════════════════════════════════════════════ */
+function openAdvancedCustomize() {
+  var data = (typeof collectCVData === 'function') ? collectCVData() : {};
+  var state = {
+    data: data,
+    tpl: (typeof currentTemplate !== 'undefined') ? currentTemplate : 'classic',
+    cvLang: (typeof cvLang !== 'undefined') ? cvLang : 'fr',
+    uiLang: (typeof uiLang !== 'undefined') ? uiLang : 'fr',
+    customize: getCustomizeState()
+  };
+  localStorage.setItem('exocv_adv_state', JSON.stringify(state));
+  window.location.href = 'customize-advanced.html';
+}
+
+/* ══════════════════════════════════════════════
    INIT
 ══════════════════════════════════════════════ */
 function initCustomize() {
   renderColorPalette();
   renderFontPicker();
   applyCustomStyles();
+  applyAdvancedStyles();
 }
 
 /* ══════════════════════════════════════════════

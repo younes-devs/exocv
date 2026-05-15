@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>Personnalisation avancée — ExoCV</title>
+  <link rel="icon" href="favicon.ico"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="main.css"/>
+  <link rel="stylesheet" href="cv-print.css" media="print"/>
+</head>
+<body class="adv-body">
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <header class="adv-header">
+    <div class="adv-header-inner">
+      <a href="index.html" class="adv-logo">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#c8922a"/>
+          <path d="M8 24L16 8l8 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11 19h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>ExoCV</span>
+      </a>
+      <div class="adv-header-center">
+        <h1 class="adv-page-title" id="adv-i18n-title">Personnalisation avancée</h1>
+        <p class="adv-page-sub" id="adv-i18n-subtitle">Affinez chaque détail de votre CV</p>
+      </div>
+      <div class="adv-header-right">
+        <div class="adv-lang-switcher">
+          <button class="adv-lang-btn" data-lang="fr">FR</button>
+          <button class="adv-lang-btn" data-lang="en">EN</button>
+          <button class="adv-lang-btn" data-lang="ar">AR</button>
+          <button class="adv-lang-btn" data-lang="es">ES</button>
+          <button class="adv-lang-btn" data-lang="de">DE</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ───────────────────────────────────────────────── -->
+  <main class="adv-main">
+    <div class="adv-layout">
+
+      <!-- LEFT: Controls -->
+      <aside class="adv-controls">
+
+        <!-- Mise en page -->
+        <div class="adv-card">
+          <div class="adv-card-title" id="adv-i18n-layout">Mise en page</div>
+          <div class="adv-control-group">
+            <label class="adv-label" id="adv-i18n-density">Densité</label>
+            <div class="adv-options" id="densityOptions">
+              <button class="adv-opt-btn" data-value="compact" id="adv-i18n-densityCompact">Compact</button>
+              <button class="adv-opt-btn active" data-value="normal" id="adv-i18n-densityNormal">Normal</button>
+              <button class="adv-opt-btn" data-value="airy" id="adv-i18n-densityAiry">Aéré</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="adv-card">
+          <div class="adv-card-title" id="adv-i18n-photo">Photo</div>
+          <div class="adv-control-group">
+            <div class="adv-options" id="photoOptions">
+              <button class="adv-opt-btn active" data-value="round" id="adv-i18n-photoRound">Ronde</button>
+              <button class="adv-opt-btn" data-value="square" id="adv-i18n-photoSquare">Carrée</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Séparateurs -->
+        <div class="adv-card">
+          <div class="adv-card-title" id="adv-i18n-divider">Séparateurs de section</div>
+          <div class="adv-control-group">
+            <div class="adv-options" id="dividerOptions">
+              <button class="adv-opt-btn active" data-value="thin" id="adv-i18n-dividerThin">Fin</button>
+              <button class="adv-opt-btn" data-value="thick" id="adv-i18n-dividerThick">Épais</button>
+              <button class="adv-opt-btn" data-value="none" id="adv-i18n-dividerNone">Sans</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Couleur -->
+        <div class="adv-card">
+          <div class="adv-card-title" id="adv-i18n-color">Couleur d'accent</div>
+          <div class="adv-control-group">
+            <div class="color-palette" id="colorPalette"></div>
+          </div>
+        </div>
+
+        <!-- Police -->
+        <div class="adv-card">
+          <div class="adv-card-title" id="adv-i18n-font">Police</div>
+          <div class="adv-control-group">
+            <div class="font-picker" id="fontPicker"></div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT: Preview -->
+      <section class="adv-preview-panel">
+        <div class="adv-preview-label" id="adv-i18n-preview">Aperçu en direct</div>
+        <div class="adv-preview-wrap">
+          <div id="previewStage" class="preview-stage">
+            <div id="cvPreviewScaler"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="adv-footer">
+    <button class="adv-back-btn" id="adv-back-btn" onclick="advGoBack()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span id="adv-i18n-back">Retour pour télécharger</span>
+    </button>
+  </footer>
+
+  <!-- ── SCRIPTS ────────────────────────────────────────────── -->
+  <script src="js/i18n.js"></script>
+  <script src="js/customize.js"></script>
+  <script src="js/cv-render.js"></script>
+  <script src="js/customize-advanced.js"></script>
+</body>
+</html>
