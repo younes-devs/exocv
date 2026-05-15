@@ -259,6 +259,10 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
     .cv-grid-layout .cv-grid-body { display: flex !important; }
     .cv-grid-layout .cv-grid-left { flex: 0 0 230px !important; width: 230px !important; max-width: 230px !important; min-width: 230px !important; background: #f4f4f6 !important; }
     .cv-grid-layout .cv-grid-right { flex: 1 !important; min-width: 0 !important; }
+    /* Elegant : flex:1 sur le body force une hauteur artificielle = hauteur page Puppeteer.
+       On neutralise le flex vertical pour que le body prenne sa hauteur naturelle. */
+    .cv-paper.cv-elegant { height: auto !important; }
+    .cv-elegant-body     { flex: none !important; }
     /* Fonds explicites par template */
     .cv-paper.cv-noir-layout  { background: #13151f !important; color: #e8e8e8 !important; }
     .cv-paper.cv-noir-layout .cv-header { background: #1e2136 !important; }
