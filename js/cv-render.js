@@ -189,7 +189,7 @@ function renderClassicSoftAndSkills(d) {
   var html = '';
   if (d.skills && d.skills.length) {
     html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSkills') + '</h2>' +
-      '<ul class="cv-tags-wrap">' + d.skills.map(function(s) { return '<li class="cv-tag">' + s + '</li>'; }).join('') + '</ul></section>';
+      '<ul class="cv-bullets-wrap">' + d.skills.map(function(s) { return '<li class="cv-bullet">' + s + '</li>'; }).join('') + '</ul></section>';
   }
   if (d.soft && d.soft.length) {
     html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSoft') + '</h2>' +
@@ -252,7 +252,7 @@ function renderModern(d) {
           return '<div class="cv-contact-item"><span aria-hidden="true">' + ICONS[c.icon] + '</span> ' + c.text + '</div>';
         }).join('') + '</div>' : '') +
       (d.skills && d.skills.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSkills') + '</div>' +
-        '<ul class="cv-sb-skill-list">' + d.skills.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<ul class="cv-sb-bullet-list">' + d.skills.map(function(s) { return '<li class="cv-sb-bullet">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
       (d.soft && d.soft.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSoft') + '</div>' +
         '<ul class="cv-sb-bullet-list">' + d.soft.map(function(s) { return '<li class="cv-sb-bullet">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
       ((d.langs || []).filter(function(l){return l.name;}).length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvLangs') + '</div>' +
@@ -281,7 +281,7 @@ function renderMinimalSoftAndSkills(d) {
   var html = '';
   if (d.skills && d.skills.length) {
     html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSkills') + '</h2>' +
-      '<ul class="cv-tags-wrap">' + d.skills.map(function(s) { return '<li class="cv-tag">' + s + '</li>'; }).join('') + '</ul></section>';
+      '<ul class="cv-bullets-wrap">' + d.skills.map(function(s) { return '<li class="cv-bullet">' + s + '</li>'; }).join('') + '</ul></section>';
   }
   if (d.soft && d.soft.length) {
     html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSoft') + '</h2>' +
