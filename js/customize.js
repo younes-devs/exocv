@@ -377,7 +377,7 @@ function _advApplyLangBarsDOM() {
     var levelEl = item.querySelector('.cv-lang-level');
     if (!levelEl || !langs[i]) return;
     var idx = langs[i].levelIdx !== undefined ? langs[i].levelIdx : 2;
-    var filled = [5,5,4,3,2,1,1][Math.min(idx,6)];
+    var filled = [1,2,3,4,5,5][Math.min(idx,5)]; /* 0=lowest…5=native */
     var html = ' <span class="cv-lang-dots">';
     for (var k = 0; k < 5; k++) html += '<span class="cv-ld' + (k < filled ? ' cv-ld-on' : '') + '"></span>';
     levelEl.innerHTML = html + '</span>';

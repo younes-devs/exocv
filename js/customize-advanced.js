@@ -104,8 +104,9 @@ function _advPostProcess() {
 
 /* ── Language bars ── */
 function _levelToDots(idx) {
-  /* levelIdx: 0=Natif/C2→5, 1=C1→4, 2=B2→3, 3=B1→2, 4=A2→1, 5=A1→1 */
-  var filled = [5, 5, 4, 3, 2, 1, 1][Math.min(idx || 0, 6)];
+  /* levels array in i18n.js goes lowest→highest (0=Notions … 5=Langue maternelle)
+     so dots go 1→2→3→4→5→5 */
+  var filled = [1, 2, 3, 4, 5, 5][Math.min(idx || 0, 5)];
   var html = ' <span class="cv-lang-dots">';
   for (var i = 0; i < 5; i++) {
     html += '<span class="cv-ld' + (i < filled ? ' cv-ld-on' : '') + '"></span>';
