@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex,nofollow"/>
   <title>Personnalisation avancée — ExoCV</title>
-  <!-- Detect theme before paint to avoid flash -->
+  <!-- Lit le thème avant le premier paint → pas de flash -->
   <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
   <link rel="icon" href="favicon.ico"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -16,13 +16,13 @@
 </head>
 <body class="adv-body">
 
-  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <!-- ══ HEADER ══════════════════════════════════════════════ -->
   <header class="adv-header">
     <div class="adv-header-inner">
 
-      <!-- Logo -->
+      <!-- Logo ExoCV -->
       <a href="index.html" class="adv-logo">
-        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
           <rect width="32" height="32" rx="8" fill="#c8922a"/>
           <path d="M8 24L16 8l8 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M11 19h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
@@ -30,37 +30,37 @@
         <span>ExoCV</span>
       </a>
 
-      <!-- Center title -->
+      <!-- Titre centré -->
       <div class="adv-header-center">
         <h1 class="adv-page-title" id="adv-i18n-title">Personnalisation avancée</h1>
-        <p class="adv-page-sub" id="adv-i18n-subtitle">Affinez chaque détail de votre CV</p>
+        <p  class="adv-page-sub"   id="adv-i18n-subtitle">Affinez chaque détail de votre CV</p>
       </div>
 
-      <!-- Spacer to balance logo -->
-      <div class="adv-logo" style="visibility:hidden" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/></svg>
+      <!-- Placeholder pour équilibrer le flex -->
+      <div class="adv-logo adv-logo-ghost" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/></svg>
         <span>ExoCV</span>
       </div>
 
     </div>
   </header>
 
-  <!-- ── MAIN ───────────────────────────────────────────────── -->
+  <!-- ══ MAIN ════════════════════════════════════════════════ -->
   <main class="adv-main">
     <div class="adv-layout">
 
-      <!-- LEFT: Controls -->
+      <!-- Panneau gauche : contrôles -->
       <aside class="adv-controls">
 
-        <!-- Mise en page -->
+        <!-- Densité -->
         <div class="adv-card">
           <div class="adv-card-title" id="adv-i18n-layout">Mise en page</div>
           <div class="adv-control-group">
             <label class="adv-label" id="adv-i18n-density">Densité</label>
             <div class="adv-options" id="densityOptions">
               <button class="adv-opt-btn" data-value="compact" id="adv-i18n-densityCompact">Compact</button>
-              <button class="adv-opt-btn active" data-value="normal" id="adv-i18n-densityNormal">Normal</button>
-              <button class="adv-opt-btn" data-value="airy" id="adv-i18n-densityAiry">Aéré</button>
+              <button class="adv-opt-btn active" data-value="normal"  id="adv-i18n-densityNormal">Normal</button>
+              <button class="adv-opt-btn" data-value="airy"   id="adv-i18n-densityAiry">Aéré</button>
             </div>
           </div>
         </div>
@@ -70,20 +70,20 @@
           <div class="adv-card-title" id="adv-i18n-photo">Photo</div>
           <div class="adv-control-group">
             <div class="adv-options" id="photoOptions">
-              <button class="adv-opt-btn active" data-value="round" id="adv-i18n-photoRound">Ronde</button>
-              <button class="adv-opt-btn" data-value="square" id="adv-i18n-photoSquare">Carrée</button>
+              <button class="adv-opt-btn active" data-value="round"  id="adv-i18n-photoRound">Ronde</button>
+              <button class="adv-opt-btn"         data-value="square" id="adv-i18n-photoSquare">Carrée</button>
             </div>
           </div>
         </div>
 
         <!-- Séparateurs -->
         <div class="adv-card">
-          <div class="adv-card-title" id="adv-i18n-divider">Séparateurs de section</div>
+          <div class="adv-card-title" id="adv-i18n-divider">Séparateurs</div>
           <div class="adv-control-group">
             <div class="adv-options" id="dividerOptions">
-              <button class="adv-opt-btn active" data-value="thin" id="adv-i18n-dividerThin">Fin</button>
-              <button class="adv-opt-btn" data-value="thick" id="adv-i18n-dividerThick">Épais</button>
-              <button class="adv-opt-btn" data-value="none" id="adv-i18n-dividerNone">Sans</button>
+              <button class="adv-opt-btn active" data-value="thin"  id="adv-i18n-dividerThin">Fin</button>
+              <button class="adv-opt-btn"         data-value="thick" id="adv-i18n-dividerThick">Épais</button>
+              <button class="adv-opt-btn"         data-value="none"  id="adv-i18n-dividerNone">Sans</button>
             </div>
           </div>
         </div>
@@ -106,7 +106,7 @@
 
       </aside>
 
-      <!-- RIGHT: Live preview -->
+      <!-- Panneau droit : aperçu -->
       <section class="adv-preview-panel">
         <div class="adv-preview-label" id="adv-i18n-preview">Aperçu en direct</div>
         <div class="adv-preview-wrap">
@@ -119,19 +119,18 @@
     </div>
   </main>
 
-  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <!-- ══ FOOTER ══════════════════════════════════════════════ -->
   <footer class="adv-footer">
-    <div class="adv-footer-inner">
-      <button class="adv-back-btn" id="adv-back-btn" onclick="advGoBack()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
-        <span id="adv-i18n-back">Retour pour télécharger</span>
-      </button>
-    </div>
+    <button class="adv-back-btn" onclick="advGoBack()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      <span id="adv-i18n-back">Retour pour télécharger</span>
+    </button>
   </footer>
 
-  <!-- ── SCRIPTS ────────────────────────────────────────────── -->
+  <!-- ══ SCRIPTS ════════════════════════════════════════════ -->
   <script src="js/i18n.js"></script>
   <script src="js/customize.js"></script>
   <script src="js/cv-render.js"></script>
