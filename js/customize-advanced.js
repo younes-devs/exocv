@@ -20,24 +20,28 @@ var _advSettings = {
    SECTION DEFINITIONS
 ══════════════════════════════════════════════ */
 var ADV_SECTION_DEFS = [
-  { key:'experience', label:'Expérience',      match:/exp|work|career|emploi|poste|profess/i },
-  { key:'education',  label:'Formation',        match:/educ|form|stud|school|univ|dipl/i },
-  { key:'skills',     label:'Compétences',      match:/comp|skill|tech|soft|qual|outil/i },
-  { key:'languages',  label:'Langues',          match:/lang|parle|spoken/i },
-  { key:'projects',   label:'Projets',          match:/proj/i },
-  { key:'certs',      label:'Certifications',   match:/cert|licen/i },
-  { key:'hobbies',    label:'Loisirs',          match:/hobb|loisir|inter|passion/i }
+  { key:'summary',    label:'Résumé / Profil',         match:/profil|summary|résumé|resume|الملخص|perfil|profess.*profil/i },
+  { key:'experience', label:'Expérience',              match:/expérience|experience|berufserf|خبرة|experiencia|emploi|poste|career/i },
+  { key:'education',  label:'Formation',               match:/formation|education|ausbildung|تعليم|formación|school|univ|dipl/i },
+  { key:'skills',     label:'Compétences techniques',  match:/technique|technical|competencias.?técn|technische.?fähig|تقنية/i },
+  { key:'soft',       label:'Soft Skills',             match:/comportement|soft.?skill|interperson|soziale|شخصية|habilidades/i },
+  { key:'languages',  label:'Langues',                 match:/langues|languages|sprachen|اللغات|idiomas/i },
+  { key:'projects',   label:'Projets',                 match:/projets|projects|projekte|مشاريع|proyectos/i },
+  { key:'certs',      label:'Certifications',          match:/certif|zertif|شهادات/i },
+  { key:'hobbies',    label:'Loisirs',                 match:/intérêt|interests|interessen|اهتمامات|intereses|loisir|hobb/i }
 ];
 
-var ADV_DEFAULT_ORDER = ADV_SECTION_DEFS.map(function(s){ return s.key; });
+var ADV_DEFAULT_ORDER = ['summary','experience','education','skills','soft','languages','projects','certs','hobbies'];
 
 /* ══════════════════════════════════════════════
    SECTION ICONS MAP
 ══════════════════════════════════════════════ */
 var ADV_ICONS = {
+  summary:    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
   experience: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>',
   education:  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
   skills:     '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
+  soft:       '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',
   languages:  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>',
   projects:   '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>',
   certs:      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
@@ -352,12 +356,14 @@ function wireSectionIconsToggle() {
 function _getActiveSections() {
   var d = _advCVData || {};
   var active = [];
-  if (d.exps  && d.exps.length)   active.push('experience');
-  if (d.edus  && d.edus.length)   active.push('education');
-  if ((d.skills && d.skills.length) || (d.soft && d.soft.length)) active.push('skills');
-  if (d.langs && d.langs.length)  active.push('languages');
-  if (d.projs && d.projs.length)  active.push('projects');
-  if (d.certs && d.certs.length)  active.push('certs');
+  if (d.fields && d.fields.summary)  active.push('summary');
+  if (d.exps   && d.exps.length)     active.push('experience');
+  if (d.edus   && d.edus.length)     active.push('education');
+  if (d.skills && d.skills.length)   active.push('skills');
+  if (d.soft   && d.soft.length)     active.push('soft');
+  if (d.langs  && d.langs.length)    active.push('languages');
+  if (d.projs  && d.projs.length)    active.push('projects');
+  if (d.certs  && d.certs.length)    active.push('certs');
   if (d.hobbies && d.hobbies.length) active.push('hobbies');
   return active;
 }

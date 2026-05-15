@@ -291,18 +291,22 @@ function renderFontPicker() {
    Applied on builder AND advanced page after every renderCV()
 ══════════════════════════════════════════════ */
 var _ADV_SEC_DEFS = [
-  { key:'experience', match:/exp|work|career|emploi|poste|profess/i },
-  { key:'education',  match:/educ|form|stud|school|univ|dipl/i },
-  { key:'skills',     match:/comp|skill|tech|soft|qual|outil/i },
-  { key:'languages',  match:/lang|parle|spoken/i },
-  { key:'projects',   match:/proj/i },
-  { key:'certs',      match:/cert|licen/i },
-  { key:'hobbies',    match:/hobb|loisir|inter|passion/i }
+  { key:'summary',    match:/profil|summary|résumé|resume|الملخص|perfil/i },
+  { key:'experience', match:/expérience|experience|emploi|poste|career|berufserf|خبرة|experiencia/i },
+  { key:'education',  match:/formation|education|ausbildung|تعليم|formación|school|univ|dipl/i },
+  { key:'skills',     match:/technique|technical|competencias.?técn|technische.?fähig|تقنية/i },
+  { key:'soft',       match:/comportement|soft.?skill|interperson|soziale|شخصية|habilidades/i },
+  { key:'languages',  match:/langues|languages|sprachen|اللغات|idiomas/i },
+  { key:'projects',   match:/projets|projects|projekte|مشاريع|proyectos/i },
+  { key:'certs',      match:/certif|zertif|شهادات/i },
+  { key:'hobbies',    match:/intérêt|interests|interessen|اهتمامات|intereses|loisir|hobb/i }
 ];
 var _ADV_ICONS_MAP = {
+  summary:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
   experience:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>',
   education:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
   skills:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
+  soft:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>',
   languages:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>',
   projects:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>',
   certs:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
