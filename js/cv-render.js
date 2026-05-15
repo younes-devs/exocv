@@ -266,7 +266,7 @@ function renderModern(d) {
 
   var main =
     '<div class="cv-main">' +
-      (d.summary ? '<div class="cv-summary">' + d.summary + '</div>' : '') +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
       renderExpSection(d, 'cv-modern', present) +
       renderEduSection(d, 'cv-modern') +
       renderProjSection(d) +
