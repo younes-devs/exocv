@@ -649,6 +649,21 @@ document.addEventListener('DOMContentLoaded', function() {
     } catch(e) {}
   }
 
+  /* ── One-time migration: clear sectionOrder saved by buggy old code ──
+     Before fix, order was saved on every tap/click (not just real drags).
+     We clear it once so the CV renders in its natural order. */
+  if (!localStorage.getItem('exocv_adv_so_v3')) {
+    try {
+      var _migRaw = localStorage.getItem('exocv_adv_settings');
+      if (_migRaw) {
+        var _migS = JSON.parse(_migRaw);
+        delete _migS.sectionOrder;
+        localStorage.setItem('exocv_adv_settings', JSON.stringify(_migS));
+      }
+    } catch(e) {}
+    localStorage.setItem('exocv_adv_so_v3', '1');
+  }
+
   /* ── Load advanced settings ── */
   var advRaw = localStorage.getItem('exocv_adv_settings');
   if (advRaw) {
