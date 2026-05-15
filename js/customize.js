@@ -356,6 +356,13 @@ function applyAdvancedStyles() {
   css.push('.cv-lang-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}');
   css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.2}');
   css.push('.cv-ld-on{background:currentColor;opacity:.85}');
+  /* Lang rings base CSS */
+  css.push('.cv-lang-ring-wrap{display:inline-flex;align-items:center;margin-left:5px;vertical-align:middle}');
+  css.push('.cv-lang-ring{display:block;overflow:visible}');
+  css.push('.cv-ring-track{opacity:.18}');
+  css.push('.cv-ring-fill{opacity:.92}');
+  css.push('.cv-modern-layout .cv-lang-ring-wrap,.cv-split-layout .cv-lang-ring-wrap,.cv-noir-layout .cv-lang-ring-wrap{color:#fff!important}');
+  css.push('.cv-classic .cv-lang-ring-wrap,.cv-minimal-layout .cv-lang-ring-wrap,.cv-executive .cv-lang-ring-wrap,.cv-tech-layout .cv-lang-ring-wrap,.cv-timeline-layout .cv-lang-ring-wrap,.cv-elegant .cv-lang-ring-wrap,.cv-bold-layout .cv-lang-ring-wrap,.cv-compact-layout .cv-lang-ring-wrap,.cv-terra-layout .cv-lang-ring-wrap,.cv-grid-layout .cv-lang-ring-wrap{color:#2d2d2d!important}');
 
   var style = document.createElement('style');
   style.id = 'cv-adv-style';
@@ -364,6 +371,7 @@ function applyAdvancedStyles() {
 
   /* ── DOM post-processing ── */
   if (s.langStyle === 'bars')  _advApplyLangBarsDOM();
+  if (s.langStyle === 'rings') _advApplyLangRingsDOM();
   if (s.sectionIcons)         _advApplySectionIconsDOM();
   if (s.sectionOrder && s.sectionOrder.length) _advApplySectionOrderDOM(s.sectionOrder);
 }
@@ -381,6 +389,30 @@ function _advApplyLangBarsDOM() {
     var html = ' <span class="cv-lang-dots">';
     for (var k = 0; k < 5; k++) html += '<span class="cv-ld' + (k < filled ? ' cv-ld-on' : '') + '"></span>';
     levelEl.innerHTML = html + '</span>';
+  });
+}
+
+function _advApplyLangRingsDOM() {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  var d = (typeof collectCVData === 'function') ? collectCVData() : {};
+  var langs = d.langs || [];
+  var circ  = 43.98;
+  container.querySelectorAll('.cv-lang-item').forEach(function(item, i) {
+    var levelEl = item.querySelector('.cv-lang-level');
+    if (!levelEl || !langs[i]) return;
+    var idx    = langs[i].levelIdx !== undefined ? langs[i].levelIdx : 2;
+    var filled = [1, 2, 3, 4, 5, 5][Math.min(idx, 5)];
+    var dash   = (filled / 5 * circ).toFixed(2);
+    levelEl.innerHTML =
+      ' <span class="cv-lang-ring-wrap" aria-hidden="true">' +
+        '<svg class="cv-lang-ring" width="20" height="20" viewBox="0 0 20 20">' +
+          '<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" class="cv-ring-track"/>' +
+          '<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5" ' +
+            'stroke-dasharray="' + dash + ' ' + circ + '" stroke-linecap="round" ' +
+            'transform="rotate(-90 10 10)" class="cv-ring-fill"/>' +
+        '</svg>' +
+      '</span>';
   });
 }
 
