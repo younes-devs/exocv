@@ -4149,27 +4149,36 @@ html[data-theme="light"] .adv-site-footer-links a:hover { color: #1c1c1e; }
 
 /* ── Builder button (in ai-cv-builder) ── */
 .adv-customize-btn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   width: 100%;
   margin-top: 14px;
-  padding: 10px 16px;
-  background: none;
-  border: 1px dashed var(--border);
+  padding: 11px 16px;
+  background: linear-gradient(135deg, #0071e3 0%, #0077ed 100%);
+  border: none;
   border-radius: 10px;
-  color: var(--gold);
-  font-size: .8rem;
-  font-weight: 600;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
   cursor: pointer;
   font-family: inherit;
   transition: all .18s;
   text-align: center;
-  letter-spacing: .02em;
+  letter-spacing: .01em;
   text-decoration: none;
+  box-shadow: 0 3px 12px rgba(0,113,227,.4), 0 1px 3px rgba(0,0,0,.15);
 }
 .adv-customize-btn:hover {
-  background: var(--gold-pale);
-  border-color: var(--gold);
-  border-style: solid;
+  background: linear-gradient(135deg, #0077ed 0%, #0080ff 100%);
+  box-shadow: 0 5px 18px rgba(0,113,227,.5), 0 2px 5px rgba(0,0,0,.18);
+  transform: translateY(-1px);
+  color: #fff;
+}
+.adv-customize-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0,113,227,.35);
 }
 
 /* ── Responsive ── */
