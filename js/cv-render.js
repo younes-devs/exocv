@@ -254,12 +254,14 @@ function renderModern(d) {
       (d.skills && d.skills.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSkills') + '</div>' +
         '<ul class="cv-sb-skill-list">' + d.skills.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
       (d.soft && d.soft.length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvSoft') + '</div>' +
-        '<ul class="cv-sb-skill-list">' + d.soft.map(function(s) { return '<li class="cv-sb-skill">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<ul class="cv-sb-bullet-list">' + d.soft.map(function(s) { return '<li class="cv-sb-bullet">' + s + '</li>'; }).join('') + '</ul></div>' : '') +
       ((d.langs || []).filter(function(l){return l.name;}).length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvLangs') + '</div>' +
         '<ul class="cv-sb-skill-list">' + d.langs.filter(function(l){return l.name;}).map(function(l) {
           var lv = getLangLevel(l);
           return '<li class="cv-lang-item"><span>' + l.name + '</span>' + (lv ? '<span class="cv-lang-level"> — ' + lv + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>' : '') +
+      ((d.hobbies || []).length ? '<div class="cv-sb-section"><div class="cv-sb-title">' + tc('cvHobbies') + '</div>' +
+        '<ul class="cv-sb-bullet-list">' + d.hobbies.map(function(h) { return '<li class="cv-sb-bullet">' + h + '</li>'; }).join('') + '</ul></div>' : '') +
     '</div>';
 
   var main =
@@ -269,7 +271,6 @@ function renderModern(d) {
       renderEduSection(d, 'cv-modern') +
       renderProjSection(d) +
       renderCertSection(d) +
-      renderHobbiesSection(d) +
     '</div>';
 
   return '<div class="cv-paper cv-modern-layout' + rtl + '">' + sidebar + main + '</div>';
