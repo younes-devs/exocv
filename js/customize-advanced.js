@@ -169,6 +169,7 @@ function _isSidebarTemplate() {
 
 function _applySectionOrder() {
   var order = _advSettings.sectionOrder;
+  /* null means user never dragged → leave template's natural order intact */
   if (!order || !order.length) return;
   var container = document.getElementById('cvPreviewScaler');
   if (!container) return;
@@ -196,6 +197,11 @@ function _applySectionOrder() {
     var k = _getSectionKeyForEl(sec);
     if (k) map[k] = sec;
   });
+
+  /* Safety check: if fewer than 2 keys in the order match actual sections,
+     the saved order is stale/irrelevant — leave the CV unchanged */
+  var matches = order.filter(function(k){ return !!map[k]; }).length;
+  if (matches < 2) return;
 
   /* Append in desired order */
   var parent = group.parent;
@@ -461,56 +467,63 @@ function _renderSidebarLockedItems(listEl, active) {
 
 function _wireSectionDragDrop(list) {
   var dragging = null;
+  var moved    = false; /* true only if item was actually repositioned */
 
   list.querySelectorAll('.adv-section-item').forEach(function(item) {
     /* Desktop drag */
     item.addEventListener('dragstart', function(e) {
       dragging = item;
+      moved    = false;
       item.classList.add('adv-section-dragging');
       e.dataTransfer.effectAllowed = 'move';
     });
     item.addEventListener('dragend', function() {
       if (dragging) dragging.classList.remove('adv-section-dragging');
+      var wasMoved = moved;
       dragging = null;
-      _saveSectionOrder(list);
+      moved    = false;
+      if (wasMoved) _saveSectionOrder(list); /* only save if position actually changed */
     });
     item.addEventListener('dragover', function(e) {
       e.preventDefault();
       if (!dragging || dragging === item) return;
       var rect = item.getBoundingClientRect();
-      if (e.clientY < rect.top + rect.height / 2) {
-        list.insertBefore(dragging, item);
-      } else {
-        list.insertBefore(dragging, item.nextSibling);
+      var before = e.clientY < rect.top + rect.height / 2;
+      var ref    = before ? item : item.nextSibling;
+      if (dragging.nextSibling !== ref && dragging !== item) {
+        list.insertBefore(dragging, ref);
+        moved = true;
       }
     });
 
     /* Mobile touch drag */
-    var touchStartY = 0;
     item.addEventListener('touchstart', function(e) {
       dragging = item;
-      touchStartY = e.touches[0].clientY;
+      moved    = false;
       item.classList.add('adv-section-dragging');
     }, { passive: true });
     item.addEventListener('touchmove', function(e) {
       e.preventDefault();
       if (!dragging) return;
-      var touch = e.touches[0];
-      var el = document.elementFromPoint(touch.clientX, touch.clientY);
+      var touch  = e.touches[0];
+      var el     = document.elementFromPoint(touch.clientX, touch.clientY);
       var target = el && el.closest('.adv-section-item');
       if (target && target !== dragging) {
-        var rect = target.getBoundingClientRect();
-        if (touch.clientY < rect.top + rect.height / 2) {
-          list.insertBefore(dragging, target);
-        } else {
-          list.insertBefore(dragging, target.nextSibling);
+        var rect   = target.getBoundingClientRect();
+        var before = touch.clientY < rect.top + rect.height / 2;
+        var ref    = before ? target : target.nextSibling;
+        if (dragging.nextSibling !== ref) {
+          list.insertBefore(dragging, ref);
+          moved = true;
         }
       }
     }, { passive: false });
     item.addEventListener('touchend', function() {
       if (dragging) dragging.classList.remove('adv-section-dragging');
+      var wasMoved = moved;
       dragging = null;
-      _saveSectionOrder(list);
+      moved    = false;
+      if (wasMoved) _saveSectionOrder(list); /* only save if position actually changed */
     });
   });
 }
