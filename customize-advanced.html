@@ -106,9 +106,22 @@
     </div>
   </div>
 
+  <!-- ══ MOBILE TABS (hidden on desktop) ══ -->
+  <div class="adv-mobile-tabs" id="advMobileTabs">
+    <button class="adv-tab active" id="advTabSettings" onclick="advSwitchTab('settings')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+      Réglages
+    </button>
+    <button class="adv-tab" id="advTabPreview" onclick="advSwitchTab('preview')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Aperçu
+      <span class="adv-tab-dot" id="advTabDot"></span>
+    </button>
+  </div>
+
   <!-- ══ MAIN ══ -->
   <main class="adv-main" id="advContent">
-    <div class="adv-layout">
+    <div class="adv-layout" id="advLayout">
 
       <!-- Contrôles -->
       <div class="adv-controls-wrap">

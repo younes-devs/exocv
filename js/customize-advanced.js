@@ -88,6 +88,8 @@ function advRender() {
   /* Post-process DOM features */
   _advPostProcess();
   fitPreview();
+  /* Notify mobile tab that preview changed */
+  advMarkPreviewDirty();
 }
 
 /* Override renderCV so color/font pickers trigger advRender */
@@ -596,6 +598,35 @@ function advApplyLang() {
 }
 
 /* ══════════════════════════════════════════════
+   MOBILE TABS
+══════════════════════════════════════════════ */
+function advSwitchTab(tab) {
+  var layout  = document.getElementById('advLayout');
+  var tabSettings = document.getElementById('advTabSettings');
+  var tabPreview  = document.getElementById('advTabPreview');
+  var dot     = document.getElementById('advTabDot');
+  if (!layout) return;
+
+  layout.dataset.tab = tab;
+  if (tabSettings) tabSettings.classList.toggle('active', tab === 'settings');
+  if (tabPreview)  tabPreview.classList.toggle('active',  tab === 'preview');
+
+  /* Clear dot when user looks at preview */
+  if (tab === 'preview') {
+    if (dot) dot.classList.remove('visible');
+    setTimeout(function(){ if (typeof fitPreview === 'function') fitPreview(); }, 60);
+  }
+}
+
+function advMarkPreviewDirty() {
+  /* Only show dot if currently on settings tab (mobile only) */
+  var layout = document.getElementById('advLayout');
+  if (!layout || layout.dataset.tab !== 'settings') return;
+  var dot = document.getElementById('advTabDot');
+  if (dot) dot.classList.add('visible');
+}
+
+/* ══════════════════════════════════════════════
    BACK TO BUILDER
 ══════════════════════════════════════════════ */
 function advGoBack() {
@@ -690,6 +721,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* ── Section order list (after render so active sections are known) ── */
   renderSectionOrderList();
+
+  /* ── Mobile tabs — init default state ── */
+  var _layout = document.getElementById('advLayout');
+  if (_layout && !_layout.dataset.tab) _layout.dataset.tab = 'settings';
 
   /* ── Mobile zoom buttons ── */
   if (typeof initPreviewZoomBtns === 'function') initPreviewZoomBtns();

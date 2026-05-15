@@ -4232,10 +4232,77 @@ html[data-theme="light"] .adv-site-footer-links a:hover { color: #1c1c1e; }
   .adv-controls-wrap { width: 260px; }
   .adv-controls { max-height: calc(100vh - 98px); }
 }
+/* ── Mobile tabs (desktop: hidden) ── */
+.adv-mobile-tabs { display: none; }
+
 @media (max-width: 768px) {
+
+  /* Tab bar */
+  .adv-mobile-tabs {
+    display: flex;
+    position: sticky;
+    top: 56px;
+    z-index: 120;
+    background: var(--ink-1);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    gap: 4px;
+  }
+  html[data-theme="light"] .adv-mobile-tabs {
+    background: #fff;
+    border-bottom-color: rgba(0,0,0,.09);
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .adv-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px 8px 11px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color .18s, border-color .18s;
+    position: relative;
+  }
+  .adv-tab.active {
+    color: #0071e3;
+    border-bottom-color: #0071e3;
+  }
+  html[data-theme="light"] .adv-tab.active { color: #0055b3; border-bottom-color: #0055b3; }
+  .adv-tab svg { flex-shrink: 0; }
+
+  /* Badge pulsant sur l'onglet Aperçu */
+  .adv-tab-dot {
+    display: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0071e3;
+    position: absolute;
+    top: 10px;
+    right: calc(50% - 28px);
+    animation: tabDotPulse 1.2s ease-in-out infinite;
+  }
+  .adv-tab-dot.visible { display: block; }
+  @keyframes tabDotPulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.5); opacity: .6; }
+  }
+
+  /* Tab content visibility */
+  .adv-layout[data-tab="preview"] .adv-controls-wrap { display: none; }
+  .adv-layout[data-tab="settings"] .adv-preview-panel { display: none; }
+
   .adv-header { padding: 0 16px; height: 56px; }
-  .adv-main { padding: 20px 16px 40px; overflow-x: hidden; }
-  .adv-layout { flex-direction: column; gap: 20px; align-items: stretch; }
+  .adv-main { padding: 16px 16px 32px; overflow-x: hidden; }
+  .adv-layout { flex-direction: column; gap: 0; align-items: stretch; }
   .adv-controls-wrap { width: 100%; position: static; max-height: none; }
   .adv-controls { width: 100%; max-height: none; padding-bottom: 0; }
   .adv-controls-fade,
