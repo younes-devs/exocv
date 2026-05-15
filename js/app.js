@@ -407,10 +407,8 @@ function wireEvents() {
       currentTemplate = card.dataset.tpl;
       document.querySelectorAll('.template-card').forEach(function(c) { c.classList.remove('active'); });
       card.classList.add('active');
-      /* Auto-apply default color for templates that need it */
-      if (typeof CV_TEMPLATE_DEFAULTS !== 'undefined' && CV_TEMPLATE_DEFAULTS[currentTemplate]) {
-        applyColorById(CV_TEMPLATE_DEFAULTS[currentTemplate]);
-      }
+      /* Auto-apply template default color only if user hasn't manually chosen one */
+      if (typeof applyTemplateDefaultColor === 'function') applyTemplateDefaultColor(currentTemplate);
       renderCV();
       scheduleSave();
     });

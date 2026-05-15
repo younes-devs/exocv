@@ -210,10 +210,11 @@ function restoreProfile(id) {
   if (data.hobbies && data.hobbies.length) data.hobbies.forEach(function(h) { appendTag(h, hl); });
 
   // Customization
+  if (typeof cvColorUserSet !== 'undefined') cvColorUserSet = false; /* reset before loading */
   if (data.customize && typeof restoreCustomizeState === 'function') {
-    restoreCustomizeState(data.customize);
-  } else if (typeof CV_TEMPLATE_DEFAULTS !== 'undefined' && data.tpl && CV_TEMPLATE_DEFAULTS[data.tpl]) {
-    applyColorById(CV_TEMPLATE_DEFAULTS[data.tpl]);
+    restoreCustomizeState(data.customize); /* sets cvColorUserSet = true internally */
+  } else if (typeof applyTemplateDefaultColor === 'function' && data.tpl) {
+    applyTemplateDefaultColor(data.tpl);
   }
 
   setActiveId(id);
