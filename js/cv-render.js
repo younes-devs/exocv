@@ -992,10 +992,15 @@ function exportImage(format) {
     .then(function(r) { return r.ok ? r.text() : Promise.resolve(''); })
     .catch(function() { return ''; })
     .then(function(cssText) {
-      // Ajouter les styles de personnalisation
+      // Ajouter les styles de personnalisation (couleur/police)
       try {
         var customStyle = document.getElementById('cv-custom-style');
         if (customStyle) cssText += '\n' + customStyle.textContent;
+      } catch(e) {}
+      // Ajouter les styles avancés (barres de langue, icônes, taille police…)
+      try {
+        var advStyle = document.getElementById('cv-adv-style');
+        if (advStyle) cssText += '\n' + advStyle.textContent;
       } catch(e) {}
 
       var payload = {
@@ -1141,10 +1146,15 @@ function exportPDF() {
       return fallback;
     })
     .then(function(cssText) {
-      // Ajouter les styles de personnalisation
+      // Ajouter les styles de personnalisation (couleur/police)
       try {
         var customStyle = document.getElementById('cv-custom-style');
         if (customStyle) cssText += '\n' + customStyle.textContent;
+      } catch(e) {}
+      // Ajouter les styles avancés (barres de langue, icônes, taille police…)
+      try {
+        var advStyle = document.getElementById('cv-adv-style');
+        if (advStyle) cssText += '\n' + advStyle.textContent;
       } catch(e) {}
 
       // Forcer fond blanc en contexte PDF (écrase le dark theme de main.css)
