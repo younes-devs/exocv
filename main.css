@@ -3655,21 +3655,20 @@ html[data-theme="light"] .dl-format-card:hover .dl-icon-img {
   --adv-card-bg:   #ffffff;
 }
 
-/* ── Body : height fixe pour que le footer soit toujours visible ── */
+/* ── Body ── */
 .adv-body {
-  height: 100vh;
-  overflow: hidden;
   background: var(--adv-bg);
   color: var(--adv-text);
   font-family: -apple-system, BlinkMacSystemFont, 'Epilogue', sans-serif;
-  display: flex;
-  flex-direction: column;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
-/* ── Header ── */
+/* ── Header — position fixed comme le topbar du builder ── */
 .adv-header {
-  flex-shrink: 0;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
   height: 60px;
   display: flex;
   align-items: center;
@@ -3678,7 +3677,6 @@ html[data-theme="light"] .dl-format-card:hover .dl-icon-img {
   background: rgba(12,15,26,.92);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  z-index: 100;
 }
 [data-theme="light"] .adv-header {
   background: rgba(242,242,247,.94);
@@ -3690,7 +3688,6 @@ html[data-theme="light"] .dl-format-card:hover .dl-icon-img {
   justify-content: space-between;
   gap: 16px;
 }
-/* Centre du header */
 .adv-header-center { text-align: center; flex: 1; }
 .adv-page-title {
   font-size: .88rem;
@@ -3704,14 +3701,16 @@ html[data-theme="light"] .dl-format-card:hover .dl-icon-img {
   color: var(--adv-text2);
   margin: 2px 0 0;
 }
-/* Droite du header */
 .adv-header-right { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
 
-/* ── Main — min-height:0 est indispensable pour que le footer soit visible ── */
+/* ── Main — entre header (60px) et footer (68px) ── */
 .adv-main {
-  flex: 1;
-  min-height: 0;
-  padding: 18px 24px 0;
+  position: fixed;
+  top: 60px;
+  bottom: 68px;
+  left: 0;
+  right: 0;
+  padding: 18px 24px;
   overflow: hidden;
   display: flex;
 }
@@ -3882,9 +3881,11 @@ html[data-theme="light"] .dl-format-card:hover .dl-icon-img {
   border-style: solid;
 }
 
-/* ── Footer ── height fixe + flex-shrink:0 garantit la visibilité ── */
+/* ── Footer — position fixed en bas comme le header en haut ── */
 .adv-footer {
-  flex-shrink: 0;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 200;
   height: 68px;
   display: flex;
   align-items: center;
@@ -3925,13 +3926,12 @@ html[data-theme="light"] .dl-format-card:hover .dl-icon-img {
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .adv-body   { height: auto; overflow: auto; }
   .adv-header { padding: 0 16px; height: 54px; }
-  .adv-main   { padding: 14px 14px 0; flex: none; }
+  .adv-main   { top: 54px; bottom: 64px; padding: 12px 14px; overflow-y: auto; }
   .adv-layout { flex-direction: column; height: auto; gap: 12px; }
   .adv-controls { width: 100%; overflow: visible; padding-bottom: 0; flex-direction: row; flex-wrap: wrap; }
   .adv-card { flex: 1 1 220px; }
-  .adv-preview-panel { min-height: 480px; }
-  .adv-preview-wrap  { min-height: 480px; }
-  .adv-footer { flex-shrink: 0; height: 64px; }
+  .adv-preview-panel { min-height: 460px; }
+  .adv-preview-wrap  { min-height: 460px; }
+  .adv-footer { height: 64px; }
 }
