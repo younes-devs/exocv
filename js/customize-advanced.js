@@ -161,9 +161,35 @@ function advGoBack() {
 }
 
 /* ══════════════════════════════════════════════
+   AUTH LOCK
+══════════════════════════════════════════════ */
+function advShowLock() {
+  var lockEl    = document.getElementById('advLock');
+  var contentEl = document.getElementById('advContent');
+  if (lockEl)    lockEl.style.display = 'block';
+  if (contentEl) contentEl.style.display = 'none';
+}
+
+function advUnlock() {
+  var returnUrl = window.location.href;
+  localStorage.setItem('exocv_return', returnUrl);
+  window.location.href = 'login.html?return=' + encodeURIComponent(returnUrl);
+}
+
+function advIsAuthed() {
+  return typeof Auth !== 'undefined' && Auth.isLoggedIn() && Auth.isVerified();
+}
+
+/* ══════════════════════════════════════════════
    INIT
 ══════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', function() {
+
+  /* ── Auth guard — same as step 6 ── */
+  if (!advIsAuthed()) {
+    advShowLock();
+    return; /* stop init — ne pas charger le preview */
+  }
   /* ── Load state ── */
   var raw = localStorage.getItem('exocv_adv_state');
   if (raw) {

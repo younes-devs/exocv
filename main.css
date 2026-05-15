@@ -3828,6 +3828,18 @@ html[data-theme="light"] .adv-back-btn { background: #0071e3; box-shadow: 0 4px 
 .adv-back-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
 .adv-back-btn:active { transform: translateY(0); filter: brightness(.95); }
 
+/* ── Lock screen (advanced page) ── */
+#advLock {
+  position: fixed;
+  top: 62px;
+  left: 0; right: 0; bottom: 0;
+  z-index: 200;
+  overflow-y: auto;
+}
+@media (max-width: 768px) {
+  #advLock { top: 56px; }
+}
+
 /* ── Site footer ── */
 .adv-site-footer {
   border-top: 1px solid var(--border-2);
