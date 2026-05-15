@@ -187,6 +187,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/mes-cv.html"/>
   </url>
 
+  <!-- Advanced Customization (tool page) -->
+  <url>
+    <loc>https://exocv.com/customize-advanced.html</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/customize-advanced.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/customize-advanced.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/customize-advanced.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/customize-advanced.html"/>
+  </url>
+
   <!-- Legal -->
   <url>
     <loc>https://exocv.com/legal.html</loc>
