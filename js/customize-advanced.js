@@ -205,6 +205,39 @@ document.addEventListener('DOMContentLoaded', function() {
   /* ── Initial render ── */
   advRender();
 
+  /* ── Mobile zoom buttons (reuse cv-render.js logic) ── */
+  if (typeof initPreviewZoomBtns === 'function') initPreviewZoomBtns();
+
+  /* ── Mobile scroll buttons ── */
+  function wireScrollBtn(id, dx, dy) {
+    var btn = document.getElementById(id);
+    if (!btn) return;
+    /* Single tap */
+    btn.addEventListener('click', function() {
+      var stage = document.getElementById('previewStage');
+      if (stage) stage.scrollBy({ left: dx, top: dy, behavior: 'smooth' });
+    });
+    /* Hold to scroll continuously */
+    var _holdTimer = null;
+    var _holdInterval = null;
+    btn.addEventListener('pointerdown', function() {
+      _holdTimer = setTimeout(function() {
+        _holdInterval = setInterval(function() {
+          var stage = document.getElementById('previewStage');
+          if (stage) stage.scrollBy({ left: dx, top: dy, behavior: 'auto' });
+        }, 80);
+      }, 350);
+    });
+    function stopHold() { clearTimeout(_holdTimer); clearInterval(_holdInterval); }
+    btn.addEventListener('pointerup',     stopHold);
+    btn.addEventListener('pointerleave',  stopHold);
+    btn.addEventListener('pointercancel', stopHold);
+  }
+  wireScrollBtn('advScrollUp',    0,   -100);
+  wireScrollBtn('advScrollDown',  0,    100);
+  wireScrollBtn('advScrollLeft', -100,    0);
+  wireScrollBtn('advScrollRight', 100,    0);
+
   /* ── Window resize ── */
   window.addEventListener('resize', function() { fitPreview(); });
 });

@@ -3796,6 +3796,11 @@ html[data-theme="light"] .adv-preview-wrap {
   box-sizing: border-box;
 }
 
+/* ── Mobile preview controls ── */
+.adv-preview-controls {
+  display: none;
+}
+
 /* ── Back button (sous le preview) ── */
 .adv-back-row {
   display: flex;
@@ -3896,7 +3901,56 @@ html[data-theme="light"] .adv-site-footer-links a:hover { color: #1c1c1e; }
   .adv-controls { width: 100%; position: static; }
   .adv-preview-panel { width: 100%; min-width: 0; max-width: 100%; }
   .adv-preview-wrap { width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box; }
-  .adv-preview-wrap .preview-stage { overflow: hidden; }
+  .adv-preview-wrap .preview-stage { overflow: auto; scrollbar-width: none; -ms-overflow-style: none; }
+  .adv-preview-wrap .preview-stage::-webkit-scrollbar { display: none; }
+  .adv-preview-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 0 4px;
+  }
+  .adv-pctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--ink-2);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 5px 10px;
+  }
+  html[data-theme="light"] .adv-pctrl-group { background: #f2f2f7; border-color: rgba(0,0,0,.09); }
+  .adv-pctrl-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[data-theme="light"] .adv-pctrl-btn { color: #1c1c1e; }
+  .adv-pctrl-btn:active { background: var(--muted-3); transform: scale(.92); }
+  .adv-pctrl-pct {
+    font-size: .72rem;
+    font-weight: 700;
+    color: #0a84ff;
+    min-width: 38px;
+    text-align: center;
+    font-family: inherit;
+  }
+  html[data-theme="light"] .adv-pctrl-pct { color: #0071e3; }
+  .adv-pctrl-sep {
+    width: 1px;
+    height: 30px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
   .adv-back-row { padding-top: 8px; }
   .adv-back-btn { width: 100%; justify-content: center; box-sizing: border-box; }
   .adv-site-footer { padding: 20px 16px; }
