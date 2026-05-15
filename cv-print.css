@@ -710,14 +710,8 @@
 }
 
 /* Empêcher qu'un titre de section soit seul en bas de page
-   (widow/orphan pour les sections) */
-.cv-paper .cv-section {
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-
-/* Si une section est trop longue (ex: 8 expériences),
-   au moins garantir que le titre reste avec la 1ère entrée */
+   (break-after:avoid suffit — éviter break-inside:avoid sur .cv-section
+   car ça pousse des sections entières en page 2 et crée des espaces blancs) */
 .cv-paper .cv-section-title {
   page-break-after: avoid;
   break-after: avoid;
