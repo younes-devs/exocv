@@ -268,6 +268,9 @@
 .cv-bold-layout .cv-lang-wrap { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .cv-bold-layout .cv-lang-item { font-size: 9pt; color: #333; }
 .cv-bold-layout .cv-lang-level { color: #c8922a; font-weight: 600; }
+.cv-bold-layout .cv-bullets-wrap { list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 3px 14px; padding: 0; margin: 0; }
+.cv-bold-layout .cv-bullet { font-size: 9pt; color: #333; font-weight: 400; display: flex; align-items: baseline; gap: 5px; background: none; border: none; padding: 0; }
+.cv-bold-layout .cv-bullet::before { content: "•"; color: var(--cv-accent, #c8922a); font-weight: 700; flex-shrink: 0; }
 
 /* Compact */
 .cv-compact-layout .cv-header { display: flex; align-items: center; gap: 14px; padding: 16px 28px 14px; border-bottom: 2px solid #0b1628; }

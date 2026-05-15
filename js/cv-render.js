@@ -548,11 +548,11 @@ function renderBold(d) {
       (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
       renderExpSection(d, 'cv-bold', present) +
       renderEduSection(d, 'cv-bold') +
-      renderSkillSection(d) +
+      renderBulletSkillSection(d) +
       renderLangSection(d) +
       renderProjSection(d) +
       renderCertSection(d) +
-      renderHobbiesSection(d) +
+      renderBulletHobbiesSection(d) +
     '</div>' +
   '</div>';
 }
