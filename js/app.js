@@ -414,6 +414,80 @@ function wireEvents() {
     });
   });
 
+  // ── Template filter (Step 6) ──
+  (function() {
+    var PROFILE_TPLS = {
+      student:    ['classic','minimal','timeline','modern','tech'],
+      junior:     ['classic','modern','minimal','tech','timeline','bold'],
+      senior:     ['executive','compact','classic','elegant','split'],
+      techdev:    ['tech','minimal','grid','modern','compact'],
+      creative:   ['elegant','noir','terra','bold','grid','timeline'],
+      commercial: ['bold','split','modern','classic','terra','compact'],
+      career:     ['classic','minimal','executive','timeline','compact']
+    };
+
+    var filterBtn    = document.getElementById('tplFilterBtn');
+    var filterPanel  = document.getElementById('tplFilterPanel');
+    var filterDot    = document.getElementById('tplFilterDot');
+    var filterClear  = document.getElementById('tplFilterClear');
+    var filterApply  = document.getElementById('tplFilterApply');
+    var chips        = document.querySelectorAll('.tpl-chip');
+    var selectedProfile = null;
+    var activeFilter    = null;
+
+    if (!filterBtn || !filterPanel) return;
+
+    /* toggle panel */
+    filterBtn.addEventListener('click', function() {
+      filterPanel.classList.toggle('open');
+    });
+
+    /* chip selection — single choice */
+    chips.forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        chips.forEach(function(c) { c.classList.remove('selected'); });
+        chip.classList.add('selected');
+        selectedProfile = chip.dataset.profile;
+      });
+    });
+
+    /* apply filter */
+    filterApply.addEventListener('click', function() {
+      if (!selectedProfile) return;
+      activeFilter = selectedProfile;
+      var allowed = PROFILE_TPLS[activeFilter] || [];
+
+      document.querySelectorAll('.template-card').forEach(function(card) {
+        var tpl = card.dataset.tpl;
+        if (allowed.indexOf(tpl) === -1) {
+          card.classList.add('tpl-hidden');
+        } else {
+          card.classList.remove('tpl-hidden');
+        }
+      });
+
+      /* hide groups where all cards are hidden */
+      document.querySelectorAll('.tpl-group').forEach(function(grp) {
+        var visible = grp.querySelectorAll('.template-card:not(.tpl-hidden)').length;
+        grp.classList.toggle('tpl-group-empty', visible === 0);
+      });
+
+      filterDot.classList.add('visible');
+      filterClear.classList.add('visible');
+      filterPanel.classList.remove('open');
+    });
+
+    /* clear filter */
+    filterClear.addEventListener('click', function() {
+      activeFilter = null; selectedProfile = null;
+      document.querySelectorAll('.template-card').forEach(function(card) { card.classList.remove('tpl-hidden'); });
+      document.querySelectorAll('.tpl-group').forEach(function(grp) { grp.classList.remove('tpl-group-empty'); });
+      chips.forEach(function(c) { c.classList.remove('selected'); });
+      filterDot.classList.remove('visible');
+      filterClear.classList.remove('visible');
+    });
+  }());
+
   // ── Download button → ouvre le modal de format ──
   document.getElementById('btnPdfCta').addEventListener('click', openDownloadModal);
   document.getElementById('btnAiCta').addEventListener('click', launchAI);

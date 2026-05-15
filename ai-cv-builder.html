@@ -625,228 +625,286 @@
         <!-- User badge -->
 
 
-      <h3 class="subsection-title" id="i18n-titTemplates">Choisir un modèle ATS</h3>
-      <div class="template-picker">
-        <div class="template-card active" data-tpl="classic">
-          <div class="tpl-preview tpl-classic">
-            <div class="tp-bar"></div>
-            <div class="tp-line gold"></div><div class="tp-line"></div>
-            <div class="tp-sep"></div>
-            <div class="tp-line"></div><div class="tp-line short"></div>
-          </div>
-          <span id="i18n-tplClassic">Classique</span>
-          <em class="tpl-badge">ATS ✓</em>
+      <h3 class="subsection-title" id="i18n-titTemplates">Choisir un modèle</h3>
+
+      <!-- ── Filter bar ── -->
+      <div class="tpl-filter-bar">
+        <button class="tpl-filter-btn" id="tplFilterBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span id="i18n-tplFilter">Filtrer</span>
+          <span class="tpl-filter-active-dot" id="tplFilterDot"></span>
+        </button>
+        <button class="tpl-filter-clear" id="tplFilterClear">
+          <span id="i18n-tplFilterClear">Effacer le filtre</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- ── Filter panel ── -->
+      <div class="tpl-filter-panel" id="tplFilterPanel">
+        <p class="tpl-filter-hint" id="i18n-tplFilterHint">Choisissez un profil pour voir les modèles recommandés</p>
+        <div class="tpl-filter-chips">
+          <button class="tpl-chip" data-profile="student"    id="i18n-profStudent">Étudiant / Stage</button>
+          <button class="tpl-chip" data-profile="junior"     id="i18n-profJunior">Junior (0-3 ans)</button>
+          <button class="tpl-chip" data-profile="senior"     id="i18n-profSenior">Senior / Manager</button>
+          <button class="tpl-chip" data-profile="techdev"    id="i18n-profTechDev">Tech / Dev</button>
+          <button class="tpl-chip" data-profile="creative"   id="i18n-profCreative">Créatif / Design</button>
+          <button class="tpl-chip" data-profile="commercial" id="i18n-profCommercial">Commercial / Marketing</button>
+          <button class="tpl-chip" data-profile="career"     id="i18n-profCareer">Reconversion</button>
         </div>
-        <div class="template-card" data-tpl="modern">
-          <div class="tpl-preview tpl-modern">
-            <div class="tp-sidebar">
-              <div class="tp-mod-avatar"></div>
-              <div class="tp-mod-sline" style="background:rgba(255,255,255,.75);width:72%"></div>
-              <div class="tp-mod-sline" style="background:rgba(200,146,42,.8);width:55%"></div>
-              <div class="tp-mod-sline" style="background:rgba(255,255,255,.28);width:66%;margin-top:5px"></div>
-              <div class="tp-mod-sline" style="background:rgba(255,255,255,.28);width:56%"></div>
-              <div class="tp-mod-sline" style="background:rgba(255,255,255,.28);width:62%"></div>
-            </div>
-            <div class="tp-body">
+        <button class="tpl-filter-apply" id="tplFilterApply">
+          <span id="i18n-tplFilterApply">Appliquer</span>
+        </button>
+      </div>
+
+      <!-- ══ GROUP 1 : ATS Classique ══ -->
+      <div class="tpl-group" data-group="ats">
+        <div class="tpl-group-header">
+          <span class="tpl-group-label" id="i18n-grpAts">ATS Classique</span>
+          <span class="tpl-group-desc" id="i18n-grpAtsDesc">Optimisé recruteurs &amp; moteurs ATS</span>
+        </div>
+        <div class="template-picker">
+          <div class="template-card active" data-tpl="classic">
+            <div class="tpl-preview tpl-classic">
+              <div class="tp-bar"></div>
               <div class="tp-line gold"></div><div class="tp-line"></div>
-              <div class="tp-sep"></div><div class="tp-line"></div>
-              <div class="tp-line short"></div>
-            </div>
-          </div>
-          <span id="i18n-tplModern">Moderne</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="minimal">
-          <div class="tpl-preview tpl-minimal">
-            <div class="tp-line xl"></div><div class="tp-line md"></div>
-            <div class="tp-div"></div>
-            <div class="tp-line"></div><div class="tp-line short"></div>
-          </div>
-          <span id="i18n-tplMinimal">Épuré</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="executive">
-          <div class="tpl-preview tpl-executive">
-            <div class="tp-exec-top">
-              <div class="tp-line xl" style="margin-bottom:3px"></div>
-              <div class="tp-line md"></div>
-            </div>
-            <div class="tp-exec-rule"></div>
-            <div class="tp-line"></div><div class="tp-line short"></div>
-            <div class="tp-exec-rule"></div>
-            <div class="tp-line"></div><div class="tp-line short"></div>
-          </div>
-          <span id="i18n-tplExecutive">Executive</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="tech">
-          <div class="tpl-preview tpl-tech">
-            <div class="tp-tech-accent"></div>
-            <div class="tp-tech-body">
-              <div class="tp-line xl" style="margin-bottom:3px"></div>
-              <div class="tp-line gold"></div>
               <div class="tp-sep"></div>
               <div class="tp-line"></div><div class="tp-line short"></div>
             </div>
+            <span id="i18n-tplClassic">Classique</span>
+            <em class="tpl-badge">ATS ✓</em>
           </div>
-          <span id="i18n-tplTech">Tech</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="timeline">
-          <div class="tpl-preview tpl-timeline">
-            <div class="tp-bar"></div>
-            <div class="tp-tl-row"><div class="tp-tl-dot"></div><div class="tp-tl-content"><div class="tp-line short"></div><div class="tp-line" style="width:55%"></div></div></div>
-            <div class="tp-tl-row"><div class="tp-tl-dot"></div><div class="tp-tl-content"><div class="tp-line short"></div><div class="tp-line" style="width:55%"></div></div></div>
-            <div class="tp-tl-row"><div class="tp-tl-dot"></div><div class="tp-tl-content"><div class="tp-line short"></div><div class="tp-line" style="width:45%"></div></div></div>
-          </div>
-          <span id="i18n-tplTimeline">Timeline</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="elegant">
-          <div class="tpl-preview tpl-elegant">
-            <div class="tp-elegant-center">
-              <div class="tp-line xl" style="width:65%;margin:0 auto 2px"></div>
-              <div class="tp-line" style="width:45%;margin:0 auto;background:#c8922a;height:3px"></div>
+          <div class="template-card" data-tpl="minimal">
+            <div class="tpl-preview tpl-minimal">
+              <div class="tp-line xl"></div><div class="tp-line md"></div>
+              <div class="tp-div"></div>
+              <div class="tp-line"></div><div class="tp-line short"></div>
             </div>
-            <div class="tp-elegant-rule"></div>
-            <div class="tp-elegant-body">
-              <div class="tp-elegant-main">
-                <div class="tp-line short" style="margin-bottom:2px"></div>
-                <div class="tp-line"></div>
+            <span id="i18n-tplMinimal">Épuré</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="executive">
+            <div class="tpl-preview tpl-executive">
+              <div class="tp-exec-top">
+                <div class="tp-line xl" style="margin-bottom:3px"></div>
+                <div class="tp-line md"></div>
+              </div>
+              <div class="tp-exec-rule"></div>
+              <div class="tp-line"></div><div class="tp-line short"></div>
+              <div class="tp-exec-rule"></div>
+              <div class="tp-line"></div><div class="tp-line short"></div>
+            </div>
+            <span id="i18n-tplExecutive">Executive</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="compact">
+            <div class="tpl-preview tpl-compact">
+              <div class="tp-compact-header">
+                <div class="tp-line xl" style="margin-bottom:2px"></div>
+                <div class="tp-line" style="background:#c8922a;height:2.5px;width:60%"></div>
+              </div>
+              <div class="tp-compact-row2">
+                <div class="tp-compact-datelabel"></div>
+                <div style="flex:1"><div class="tp-line short" style="margin-bottom:2px"></div><div class="tp-line" style="width:80%"></div></div>
+              </div>
+              <div class="tp-compact-row2">
+                <div class="tp-compact-datelabel"></div>
+                <div style="flex:1"><div class="tp-line short" style="margin-bottom:2px"></div><div class="tp-line" style="width:70%"></div></div>
+              </div>
+              <div class="tp-compact-row2">
+                <div class="tp-compact-datelabel"></div>
+                <div style="flex:1"><div class="tp-line short" style="margin-bottom:2px"></div></div>
+              </div>
+            </div>
+            <span id="i18n-tplCompact">Compact</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="tech">
+            <div class="tpl-preview tpl-tech">
+              <div class="tp-tech-accent"></div>
+              <div class="tp-tech-body">
+                <div class="tp-line xl" style="margin-bottom:3px"></div>
+                <div class="tp-line gold"></div>
                 <div class="tp-sep"></div>
-                <div class="tp-line short" style="margin-bottom:2px"></div>
-                <div class="tp-line"></div>
+                <div class="tp-line"></div><div class="tp-line short"></div>
+              </div>
+            </div>
+            <span id="i18n-tplTech">Tech</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ GROUP 2 : Design Moderne ══ -->
+      <div class="tpl-group" data-group="modern">
+        <div class="tpl-group-header">
+          <span class="tpl-group-label" id="i18n-grpModern">Design Moderne</span>
+          <span class="tpl-group-desc" id="i18n-grpModernDesc">Structure visuelle impactante</span>
+        </div>
+        <div class="template-picker">
+          <div class="template-card" data-tpl="modern">
+            <div class="tpl-preview tpl-modern">
+              <div class="tp-sidebar">
+                <div class="tp-mod-avatar"></div>
+                <div class="tp-mod-sline" style="background:rgba(255,255,255,.75);width:72%"></div>
+                <div class="tp-mod-sline" style="background:rgba(200,146,42,.8);width:55%"></div>
+                <div class="tp-mod-sline" style="background:rgba(255,255,255,.28);width:66%;margin-top:5px"></div>
+                <div class="tp-mod-sline" style="background:rgba(255,255,255,.28);width:56%"></div>
+                <div class="tp-mod-sline" style="background:rgba(255,255,255,.28);width:62%"></div>
+              </div>
+              <div class="tp-body">
+                <div class="tp-line gold"></div><div class="tp-line"></div>
+                <div class="tp-sep"></div><div class="tp-line"></div>
+                <div class="tp-line short"></div>
+              </div>
+            </div>
+            <span id="i18n-tplModern">Moderne</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="split">
+            <div class="tpl-preview tpl-split">
+              <div class="tp-split-main">
+                <div class="tp-line xl" style="margin-bottom:2px"></div>
+                <div class="tp-line" style="background:#c8922a;height:3px;width:62%;margin-bottom:5px"></div>
                 <div class="tp-sep"></div>
-                <div class="tp-line short" style="margin-bottom:2px"></div>
-                <div class="tp-line" style="width:75%"></div>
+                <div class="tp-line"></div>
+                <div class="tp-line short"></div>
+                <div class="tp-sep"></div>
+                <div class="tp-line"></div>
               </div>
-              <div class="tp-elegant-side">
-                <div class="tp-line short" style="background:#c8922a;height:2px;margin-bottom:3px"></div>
-                <div class="tp-line short" style="width:90%;margin-bottom:2px"></div>
-                <div class="tp-line short" style="width:75%;margin-bottom:5px"></div>
-                <div class="tp-line short" style="background:#c8922a;height:2px;margin-bottom:3px"></div>
-                <div class="tp-line short" style="width:90%;margin-bottom:2px"></div>
+              <div class="tp-split-sidebar"></div>
+            </div>
+            <span id="i18n-tplSplit">Bicolonne</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="bold">
+            <div class="tpl-preview tpl-bold">
+              <div class="tp-bold-header">
+                <div class="tp-line xl" style="width:72%;margin-bottom:3px"></div>
+                <div class="tp-line" style="background:#c8922a;height:3px;width:52%"></div>
               </div>
-            </div>
-          </div>
-          <span id="i18n-tplElegant">Élégant</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="bold">
-          <div class="tpl-preview tpl-bold">
-            <div class="tp-bold-header">
-              <div class="tp-line xl" style="width:72%;margin-bottom:3px"></div>
-              <div class="tp-line" style="background:#c8922a;height:3px;width:52%"></div>
-            </div>
-            <div class="tp-bold-rule"></div>
-            <div class="tp-bold-line">
-              <span class="tp-bold-bar"></span>
-              <div class="tp-line" style="flex:1;margin:0"></div>
-            </div>
-            <div class="tp-bold-line">
-              <span class="tp-bold-bar"></span>
-              <div class="tp-line" style="flex:1;margin:0;width:70%"></div>
-            </div>
-          </div>
-          <span id="i18n-tplBold">Impact</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="compact">
-          <div class="tpl-preview tpl-compact">
-            <div class="tp-compact-header">
-              <div class="tp-line xl" style="margin-bottom:2px"></div>
-              <div class="tp-line" style="background:#c8922a;height:2.5px;width:60%"></div>
-            </div>
-            <div class="tp-compact-row2">
-              <div class="tp-compact-datelabel"></div>
-              <div style="flex:1"><div class="tp-line short" style="margin-bottom:2px"></div><div class="tp-line" style="width:80%"></div></div>
-            </div>
-            <div class="tp-compact-row2">
-              <div class="tp-compact-datelabel"></div>
-              <div style="flex:1"><div class="tp-line short" style="margin-bottom:2px"></div><div class="tp-line" style="width:70%"></div></div>
-            </div>
-            <div class="tp-compact-row2">
-              <div class="tp-compact-datelabel"></div>
-              <div style="flex:1"><div class="tp-line short" style="margin-bottom:2px"></div></div>
-            </div>
-          </div>
-          <span id="i18n-tplCompact">Compact</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="split">
-          <div class="tpl-preview tpl-split">
-            <div class="tp-split-main">
-              <div class="tp-line xl" style="margin-bottom:2px"></div>
-              <div class="tp-line" style="background:#c8922a;height:3px;width:62%;margin-bottom:5px"></div>
-              <div class="tp-sep"></div>
-              <div class="tp-line"></div>
-              <div class="tp-line short"></div>
-              <div class="tp-sep"></div>
-              <div class="tp-line"></div>
-            </div>
-            <div class="tp-split-sidebar"></div>
-          </div>
-          <span id="i18n-tplSplit">Bicolonne</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="noir">
-          <div class="tpl-preview tpl-noir">
-            <div class="tp-noir-header">
-              <div class="tp-line xl" style="background:rgba(255,255,255,.55);margin-bottom:2px"></div>
-              <div class="tp-line" style="background:#7c3aed;height:2px;width:55%;margin-bottom:0"></div>
-            </div>
-            <div class="tp-noir-body">
-              <div class="tp-sep" style="background:rgba(124,58,237,.25);margin:4px 0 3px"></div>
-              <div class="tp-line" style="background:rgba(255,255,255,.18)"></div>
-              <div class="tp-line short" style="background:rgba(255,255,255,.18)"></div>
-              <div class="tp-sep" style="background:rgba(124,58,237,.25);margin:4px 0 3px"></div>
-              <div class="tp-line" style="background:rgba(255,255,255,.18)"></div>
-            </div>
-          </div>
-          <span id="i18n-tplNoir">Noir</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="terra">
-          <div class="tpl-preview tpl-terra">
-            <div style="margin-bottom:2px">
-              <div class="tp-line xl" style="background:#4a3728;margin-bottom:2px"></div>
-              <div class="tp-line" style="background:#c8922a;height:2px;width:55%;margin-bottom:4px"></div>
-            </div>
-            <div class="tp-terra-rule"></div>
-            <div class="tp-sep" style="background:#e0d8cc;margin-top:4px"></div>
-            <div class="tp-line" style="background:#c5b9aa"></div>
-            <div class="tp-line short" style="background:#c5b9aa"></div>
-            <div class="tp-sep" style="background:#e0d8cc"></div>
-            <div class="tp-line" style="background:#c5b9aa"></div>
-          </div>
-          <span id="i18n-tplTerra">Terra</span>
-          <em class="tpl-badge">ATS ✓</em>
-        </div>
-        <div class="template-card" data-tpl="grid">
-          <div class="tpl-preview tpl-grid">
-            <div class="tp-grid-header">
-              <div class="tp-line xl" style="background:rgba(255,255,255,.7);margin-bottom:2px"></div>
-              <div class="tp-line" style="background:#c8922a;height:2px;width:50%;margin-bottom:0"></div>
-            </div>
-            <div class="tp-grid-body">
-              <div class="tp-grid-left">
-                <div class="tp-line" style="background:#888;height:2px;margin-bottom:3px"></div>
-                <div class="tp-line" style="background:#ccc"></div>
-                <div class="tp-line short" style="background:#ccc"></div>
-                <div class="tp-line" style="background:#888;height:2px;margin:5px 0 3px"></div>
-                <div class="tp-line" style="background:#ccc"></div>
+              <div class="tp-bold-rule"></div>
+              <div class="tp-bold-line">
+                <span class="tp-bold-bar"></span>
+                <div class="tp-line" style="flex:1;margin:0"></div>
               </div>
-              <div class="tp-grid-right">
-                <div class="tp-line" style="background:#c8922a;height:2px;margin-bottom:3px"></div>
-                <div class="tp-line" style="background:#ccc"></div>
-                <div class="tp-line short" style="background:#ccc"></div>
-                <div class="tp-line" style="background:#c8922a;height:2px;margin:5px 0 3px"></div>
-                <div class="tp-line" style="background:#ccc"></div>
+              <div class="tp-bold-line">
+                <span class="tp-bold-bar"></span>
+                <div class="tp-line" style="flex:1;margin:0;width:70%"></div>
               </div>
             </div>
+            <span id="i18n-tplBold">Impact</span>
+            <em class="tpl-badge">ATS ✓</em>
           </div>
-          <span id="i18n-tplGrid">Grid</span>
-          <em class="tpl-badge">ATS ✓</em>
+          <div class="template-card" data-tpl="timeline">
+            <div class="tpl-preview tpl-timeline">
+              <div class="tp-bar"></div>
+              <div class="tp-tl-row"><div class="tp-tl-dot"></div><div class="tp-tl-content"><div class="tp-line short"></div><div class="tp-line" style="width:55%"></div></div></div>
+              <div class="tp-tl-row"><div class="tp-tl-dot"></div><div class="tp-tl-content"><div class="tp-line short"></div><div class="tp-line" style="width:55%"></div></div></div>
+              <div class="tp-tl-row"><div class="tp-tl-dot"></div><div class="tp-tl-content"><div class="tp-line short"></div><div class="tp-line" style="width:45%"></div></div></div>
+            </div>
+            <span id="i18n-tplTimeline">Timeline</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ GROUP 3 : Créatif & Premium ══ -->
+      <div class="tpl-group" data-group="creative">
+        <div class="tpl-group-header">
+          <span class="tpl-group-label" id="i18n-grpCreative">Créatif &amp; Premium</span>
+          <span class="tpl-group-desc" id="i18n-grpCreativeDesc">Design audacieux pour vous démarquer</span>
+        </div>
+        <div class="template-picker">
+          <div class="template-card" data-tpl="elegant">
+            <div class="tpl-preview tpl-elegant">
+              <div class="tp-elegant-center">
+                <div class="tp-line xl" style="width:65%;margin:0 auto 2px"></div>
+                <div class="tp-line" style="width:45%;margin:0 auto;background:#c8922a;height:3px"></div>
+              </div>
+              <div class="tp-elegant-rule"></div>
+              <div class="tp-elegant-body">
+                <div class="tp-elegant-main">
+                  <div class="tp-line short" style="margin-bottom:2px"></div>
+                  <div class="tp-line"></div>
+                  <div class="tp-sep"></div>
+                  <div class="tp-line short" style="margin-bottom:2px"></div>
+                  <div class="tp-line"></div>
+                  <div class="tp-sep"></div>
+                  <div class="tp-line short" style="margin-bottom:2px"></div>
+                  <div class="tp-line" style="width:75%"></div>
+                </div>
+                <div class="tp-elegant-side">
+                  <div class="tp-line short" style="background:#c8922a;height:2px;margin-bottom:3px"></div>
+                  <div class="tp-line short" style="width:90%;margin-bottom:2px"></div>
+                  <div class="tp-line short" style="width:75%;margin-bottom:5px"></div>
+                  <div class="tp-line short" style="background:#c8922a;height:2px;margin-bottom:3px"></div>
+                  <div class="tp-line short" style="width:90%;margin-bottom:2px"></div>
+                </div>
+              </div>
+            </div>
+            <span id="i18n-tplElegant">Élégant</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="noir">
+            <div class="tpl-preview tpl-noir">
+              <div class="tp-noir-header">
+                <div class="tp-line xl" style="background:rgba(255,255,255,.55);margin-bottom:2px"></div>
+                <div class="tp-line" style="background:#7c3aed;height:2px;width:55%;margin-bottom:0"></div>
+              </div>
+              <div class="tp-noir-body">
+                <div class="tp-sep" style="background:rgba(124,58,237,.25);margin:4px 0 3px"></div>
+                <div class="tp-line" style="background:rgba(255,255,255,.18)"></div>
+                <div class="tp-line short" style="background:rgba(255,255,255,.18)"></div>
+                <div class="tp-sep" style="background:rgba(124,58,237,.25);margin:4px 0 3px"></div>
+                <div class="tp-line" style="background:rgba(255,255,255,.18)"></div>
+              </div>
+            </div>
+            <span id="i18n-tplNoir">Noir</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="terra">
+            <div class="tpl-preview tpl-terra">
+              <div style="margin-bottom:2px">
+                <div class="tp-line xl" style="background:#4a3728;margin-bottom:2px"></div>
+                <div class="tp-line" style="background:#c8922a;height:2px;width:55%;margin-bottom:4px"></div>
+              </div>
+              <div class="tp-terra-rule"></div>
+              <div class="tp-sep" style="background:#e0d8cc;margin-top:4px"></div>
+              <div class="tp-line" style="background:#c5b9aa"></div>
+              <div class="tp-line short" style="background:#c5b9aa"></div>
+              <div class="tp-sep" style="background:#e0d8cc"></div>
+              <div class="tp-line" style="background:#c5b9aa"></div>
+            </div>
+            <span id="i18n-tplTerra">Terra</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
+          <div class="template-card" data-tpl="grid">
+            <div class="tpl-preview tpl-grid">
+              <div class="tp-grid-header">
+                <div class="tp-line xl" style="background:rgba(255,255,255,.7);margin-bottom:2px"></div>
+                <div class="tp-line" style="background:#c8922a;height:2px;width:50%;margin-bottom:0"></div>
+              </div>
+              <div class="tp-grid-body">
+                <div class="tp-grid-left">
+                  <div class="tp-line" style="background:#888;height:2px;margin-bottom:3px"></div>
+                  <div class="tp-line" style="background:#ccc"></div>
+                  <div class="tp-line short" style="background:#ccc"></div>
+                  <div class="tp-line" style="background:#888;height:2px;margin:5px 0 3px"></div>
+                  <div class="tp-line" style="background:#ccc"></div>
+                </div>
+                <div class="tp-grid-right">
+                  <div class="tp-line" style="background:#c8922a;height:2px;margin-bottom:3px"></div>
+                  <div class="tp-line" style="background:#ccc"></div>
+                  <div class="tp-line short" style="background:#ccc"></div>
+                  <div class="tp-line" style="background:#c8922a;height:2px;margin:5px 0 3px"></div>
+                  <div class="tp-line" style="background:#ccc"></div>
+                </div>
+              </div>
+            </div>
+            <span id="i18n-tplGrid">Grid</span>
+            <em class="tpl-badge">ATS ✓</em>
+          </div>
         </div>
       </div>
 
