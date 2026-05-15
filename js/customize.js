@@ -406,17 +406,27 @@ function _advApplySectionIconsDOM() {
 function _advApplySectionOrderDOM(order) {
   var container = document.getElementById('cvPreviewScaler');
   if (!container) return;
-  var bodyEl = container.querySelector('.cv-body,.cv-classic,.cv-minimal,.cv-executive,.cv-compact') || container;
-  var sections = Array.from(bodyEl.querySelectorAll(':scope > .cv-section'));
-  if (sections.length < 2) return;
+  /* Find all .cv-section elements, group by parent, use largest group */
+  var allSections = Array.from(container.querySelectorAll('.cv-section'));
+  if (allSections.length < 2) return;
+  var groups = [];
+  allSections.forEach(function(sec) {
+    var p = sec.parentNode;
+    var g = groups.filter(function(x){ return x.parent === p; })[0];
+    if (g) g.sections.push(sec);
+    else groups.push({ parent: p, sections: [sec] });
+  });
+  groups.sort(function(a, b){ return b.sections.length - a.sections.length; });
+  var group = groups[0];
+  if (!group || group.sections.length < 2) return;
   var map = {};
-  sections.forEach(function(sec) {
+  group.sections.forEach(function(sec) {
     var titleEl = sec.querySelector('.cv-section-title');
     if (!titleEl) return;
     var text = titleEl.textContent || '';
     _ADV_SEC_DEFS.forEach(function(def){ if (def.match.test(text)) map[def.key] = sec; });
   });
-  var parent = sections[0].parentNode;
+  var parent = group.parent;
   var done = {};
   order.forEach(function(key) {
     if (map[key] && !done[key]) { parent.appendChild(map[key]); done[key] = true; }

@@ -159,32 +159,46 @@ function _getSectionKeyForEl(sectionEl) {
   return null;
 }
 
+/* Templates with a fixed sidebar — sections in sidebar are .cv-sb-section,
+   not .cv-section, so only the main column is reorderable */
+var ADV_SIDEBAR_TPLS = ['modern', 'split'];
+
+function _isSidebarTemplate() {
+  return ADV_SIDEBAR_TPLS.indexOf(_advTemplate) >= 0;
+}
+
 function _applySectionOrder() {
   var order = _advSettings.sectionOrder;
   if (!order || !order.length) return;
   var container = document.getElementById('cvPreviewScaler');
   if (!container) return;
 
-  /* Only works for single-column templates */
-  var bodyEl = container.querySelector('.cv-body') ||
-               container.querySelector('.cv-classic') ||
-               container.querySelector('.cv-minimal') ||
-               container.querySelector('.cv-executive') ||
-               container.querySelector('.cv-compact') ||
-               container;
+  /* Collect ALL .cv-section elements, then group by their direct parent.
+     This works for every template regardless of wrapper class names. */
+  var allSections = Array.from(container.querySelectorAll('.cv-section'));
+  if (allSections.length < 2) return;
 
-  var sections = Array.from(bodyEl.querySelectorAll(':scope > .cv-section'));
-  if (sections.length < 2) return;
+  /* Group by parent node — find the parent with the most sections */
+  var groups = [];
+  allSections.forEach(function(sec) {
+    var p = sec.parentNode;
+    var g = groups.filter(function(x){ return x.parent === p; })[0];
+    if (g) g.sections.push(sec);
+    else groups.push({ parent: p, sections: [sec] });
+  });
+  groups.sort(function(a, b){ return b.sections.length - a.sections.length; });
+  var group = groups[0];
+  if (!group || group.sections.length < 2) return;
 
   /* Build key→element map */
   var map = {};
-  sections.forEach(function(sec) {
+  group.sections.forEach(function(sec) {
     var k = _getSectionKeyForEl(sec);
     if (k) map[k] = sec;
   });
 
-  /* Append in desired order (unknown sections go last) */
-  var parent = sections[0].parentNode;
+  /* Append in desired order */
+  var parent = group.parent;
   var appended = {};
   order.forEach(function(key) {
     if (map[key] && !appended[key]) {
@@ -192,8 +206,8 @@ function _applySectionOrder() {
       appended[key] = true;
     }
   });
-  /* Remaining sections not in order list */
-  sections.forEach(function(sec) {
+  /* Sections not in order list go last */
+  group.sections.forEach(function(sec) {
     var k = _getSectionKeyForEl(sec);
     if (!k || !appended[k]) parent.appendChild(sec);
   });
@@ -332,6 +346,7 @@ function renderTemplateGrid() {
       _advTemplate = btn.dataset.tpl;
       advSave();
       advRender();
+      renderSectionOrderList(); /* update note + locked items for new template */
     });
   });
 }
@@ -368,18 +383,39 @@ function _getActiveSections() {
   return active;
 }
 
+/* Sections that live in the sidebar for multi-column templates (not reorderable) */
+var ADV_SIDEBAR_KEYS = ['skills', 'soft', 'languages', 'hobbies'];
+
 function renderSectionOrderList() {
-  var listEl = document.getElementById('sectionOrderList');
+  var listEl   = document.getElementById('sectionOrderList');
+  var noteEl   = document.getElementById('sectionOrderNote');
   if (!listEl) return;
+
+  var isSidebar = _isSidebarTemplate();
+
+  /* Show/hide the sidebar note */
+  if (noteEl) {
+    noteEl.style.display = isSidebar ? 'flex' : 'none';
+  }
+
   var active = _getActiveSections();
-  if (!active.length) {
+
+  /* For sidebar templates, sidebar sections are fixed — exclude from drag list */
+  var draggable = isSidebar
+    ? active.filter(function(k){ return ADV_SIDEBAR_KEYS.indexOf(k) < 0; })
+    : active;
+
+  if (!draggable.length) {
     listEl.innerHTML = '<li class="adv-section-empty">Aucune section détectée</li>';
+    /* Sidebar sections shown as locked below */
+    if (isSidebar) _renderSidebarLockedItems(listEl, active);
     return;
   }
-  /* Merge saved order with active sections */
-  var saved = _advSettings.sectionOrder || ADV_DEFAULT_ORDER;
-  var ordered = saved.filter(function(k){ return active.indexOf(k) >= 0; });
-  active.forEach(function(k){ if (ordered.indexOf(k) < 0) ordered.push(k); });
+
+  /* Merge saved order with draggable sections */
+  var saved   = _advSettings.sectionOrder || ADV_DEFAULT_ORDER;
+  var ordered = saved.filter(function(k){ return draggable.indexOf(k) >= 0; });
+  draggable.forEach(function(k){ if (ordered.indexOf(k) < 0) ordered.push(k); });
 
   listEl.innerHTML = '';
   ordered.forEach(function(key) {
@@ -398,7 +434,29 @@ function renderSectionOrderList() {
     listEl.appendChild(li);
   });
 
+  /* For sidebar templates, show locked items below with a lock icon */
+  if (isSidebar) _renderSidebarLockedItems(listEl, active);
+
   _wireSectionDragDrop(listEl);
+}
+
+function _renderSidebarLockedItems(listEl, active) {
+  var sidebarActive = active.filter(function(k){ return ADV_SIDEBAR_KEYS.indexOf(k) >= 0; });
+  if (!sidebarActive.length) return;
+  sidebarActive.forEach(function(key) {
+    var def = ADV_SECTION_DEFS.find(function(d){ return d.key === key; });
+    if (!def) return;
+    var li = document.createElement('li');
+    li.className = 'adv-section-item adv-section-locked';
+    li.innerHTML =
+      '<span class="adv-section-drag" aria-hidden="true">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+      '</span>' +
+      (ADV_ICONS[key] ? '<span class="adv-section-icon-mini">' + ADV_ICONS[key] + '</span>' : '') +
+      '<span class="adv-section-name">' + def.label + '</span>' +
+      '<span class="adv-section-sidebar-tag">barre latérale</span>';
+    listEl.appendChild(li);
+  });
 }
 
 function _wireSectionDragDrop(list) {

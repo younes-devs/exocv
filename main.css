@@ -4009,6 +4009,49 @@ html[data-theme="light"] .adv-section-item { background: #f2f2f7; border-color: 
 html[data-theme="light"] .adv-section-name { color: #1c1c1e; }
 .adv-section-empty { font-size: .75rem; color: var(--muted); font-style: italic; padding: 6px 0; }
 
+/* ── Sidebar note ── */
+.adv-section-order-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: rgba(0,113,227,.10);
+  border: 1px solid rgba(0,113,227,.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: .68rem;
+  color: #0071e3;
+  line-height: 1.4;
+}
+html[data-theme="light"] .adv-section-order-note {
+  background: rgba(0,113,227,.07);
+  color: #0055b3;
+}
+.adv-section-order-note svg { flex-shrink: 0; margin-top: 1px; }
+
+/* ── Locked (sidebar) section items ── */
+.adv-section-item.adv-section-locked {
+  cursor: not-allowed;
+  opacity: .55;
+  border-style: dashed;
+}
+.adv-section-item.adv-section-locked .adv-section-drag { opacity: .4; }
+.adv-section-sidebar-tag {
+  margin-left: auto;
+  font-size: .6rem;
+  font-weight: 600;
+  color: #0071e3;
+  background: rgba(0,113,227,.12);
+  border-radius: 4px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+html[data-theme="light"] .adv-section-sidebar-tag {
+  color: #0055b3;
+  background: rgba(0,113,227,.10);
+}
+
 /* ── Reset button ── */
 .adv-reset-btn {
   width: 100%;
