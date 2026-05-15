@@ -111,7 +111,8 @@
     <div class="adv-layout">
 
       <!-- Contrôles -->
-      <aside class="adv-controls">
+      <div class="adv-controls-wrap">
+      <aside class="adv-controls" id="advControlsAside">
 
         <!-- Mise en page / densité -->
         <div class="adv-card">
@@ -225,6 +226,15 @@
         </button>
 
       </aside>
+
+      <!-- Scroll fade + hint pill -->
+      <div class="adv-controls-fade" id="advControlsFade" aria-hidden="true"></div>
+      <div class="adv-scroll-hint" id="advScrollHint" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        <span>plus d'options</span>
+      </div>
+
+      </div><!-- /.adv-controls-wrap -->
 
       <!-- Preview + bouton retour -->
       <section class="adv-preview-panel">

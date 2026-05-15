@@ -356,7 +356,7 @@ function wireSectionIconsToggle() {
 function _getActiveSections() {
   var d = _advCVData || {};
   var active = [];
-  if (d.fields && d.fields.summary)  active.push('summary');
+  if (d.summary && d.summary.trim()) active.push('summary');
   if (d.exps   && d.exps.length)     active.push('experience');
   if (d.edus   && d.edus.length)     active.push('education');
   if (d.skills && d.skills.length)   active.push('skills');
@@ -633,6 +633,33 @@ document.addEventListener('DOMContentLoaded', function() {
   wireScrollBtn('advScrollDown',  0,    100);
   wireScrollBtn('advScrollLeft', -100,    0);
   wireScrollBtn('advScrollRight', 100,    0);
+
+  /* ── Scroll fade / hint pill ── */
+  (function() {
+    var aside = document.getElementById('advControlsAside');
+    var fade  = document.getElementById('advControlsFade');
+    var hint  = document.getElementById('advScrollHint');
+    if (!aside || !fade || !hint) return;
+
+    function updateFade() {
+      var atBottom = aside.scrollHeight - aside.scrollTop - aside.clientHeight < 24;
+      if (atBottom) {
+        fade.classList.add('hidden');
+        hint.classList.add('hidden');
+      } else {
+        fade.classList.remove('hidden');
+        hint.classList.remove('hidden');
+      }
+    }
+
+    aside.addEventListener('scroll', updateFade, { passive: true });
+    hint.addEventListener('click', function() {
+      aside.scrollBy({ top: 220, behavior: 'smooth' });
+    });
+
+    /* Run once after first render so initial state is correct */
+    setTimeout(updateFade, 120);
+  })();
 
   /* ── Window resize ── */
   window.addEventListener('resize', function() { fitPreview(); });
