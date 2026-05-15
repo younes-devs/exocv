@@ -6,16 +6,50 @@
 ══════════════════════════════════════════════ */
 var _advCVData   = null;
 var _advTemplate = 'classic';
-var _advSettings = { density: 'normal', photoShape: 'round', divider: 'thin' };
+var _advSettings = {
+  density:      'normal',
+  photoShape:   'round',
+  divider:      'thin',
+  fontSize:     'normal',   /* 'small' | 'normal' | 'large' */
+  langStyle:    'text',     /* 'text'  | 'bars'  */
+  sectionIcons: false,
+  sectionOrder: null        /* null = default, or array of keys */
+};
 
 /* ══════════════════════════════════════════════
-   OVERRIDES (must be defined before cv-render.js runs,
-   but since scripts load in order and we redefine here,
-   our version takes precedence at call time)
+   SECTION DEFINITIONS
+══════════════════════════════════════════════ */
+var ADV_SECTION_DEFS = [
+  { key:'experience', label:'Expérience',      match:/exp|work|career|emploi|poste|profess/i },
+  { key:'education',  label:'Formation',        match:/educ|form|stud|school|univ|dipl/i },
+  { key:'skills',     label:'Compétences',      match:/comp|skill|tech|soft|qual|outil/i },
+  { key:'languages',  label:'Langues',          match:/lang|parle|spoken/i },
+  { key:'projects',   label:'Projets',          match:/proj/i },
+  { key:'certs',      label:'Certifications',   match:/cert|licen/i },
+  { key:'hobbies',    label:'Loisirs',          match:/hobb|loisir|inter|passion/i }
+];
+
+var ADV_DEFAULT_ORDER = ADV_SECTION_DEFS.map(function(s){ return s.key; });
+
+/* ══════════════════════════════════════════════
+   SECTION ICONS MAP
+══════════════════════════════════════════════ */
+var ADV_ICONS = {
+  experience: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>',
+  education:  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  skills:     '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
+  languages:  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>',
+  projects:   '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>',
+  certs:      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  hobbies:    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>'
+};
+
+/* ══════════════════════════════════════════════
+   OVERRIDES
 ══════════════════════════════════════════════ */
 function collectCVData()  { return _advCVData || {}; }
-function scheduleSave()   { /* no-op on advanced page */ }
-function doSave()         { /* no-op on advanced page */ }
+function scheduleSave()   { /* no-op */ }
+function doSave()         { /* no-op */ }
 
 /* ══════════════════════════════════════════════
    RENDER PREVIEW
@@ -47,11 +81,119 @@ function advRender() {
   container.innerHTML = html;
   applyCustomStyles();
   advApplySettings();
+  /* Post-process DOM features */
+  _advPostProcess();
   fitPreview();
 }
 
 /* Override renderCV so color/font pickers trigger advRender */
 function renderCV() { advRender(); }
+
+/* ══════════════════════════════════════════════
+   POST-PROCESS (lang bars, icons, section order)
+══════════════════════════════════════════════ */
+function _advPostProcess() {
+  if (_advSettings.langStyle === 'bars')  _applyLangBars();
+  if (_advSettings.sectionIcons)         _applySectionIcons();
+  if (_advSettings.sectionOrder)         _applySectionOrder();
+}
+
+/* ── Language bars ── */
+function _levelToDots(idx) {
+  /* levelIdx: 0=Natif/C2→5, 1=C1→4, 2=B2→3, 3=B1→2, 4=A2→1, 5=A1→1 */
+  var filled = [5, 5, 4, 3, 2, 1, 1][Math.min(idx || 0, 6)];
+  var html = ' <span class="cv-lang-dots">';
+  for (var i = 0; i < 5; i++) {
+    html += '<span class="cv-ld' + (i < filled ? ' cv-ld-on' : '') + '"></span>';
+  }
+  return html + '</span>';
+}
+
+function _applyLangBars() {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  var langs = (_advCVData && _advCVData.langs) ? _advCVData.langs : [];
+  container.querySelectorAll('.cv-lang-item').forEach(function(item, i) {
+    var levelEl = item.querySelector('.cv-lang-level');
+    if (!levelEl || !langs[i]) return;
+    levelEl.innerHTML = _levelToDots(langs[i].levelIdx);
+  });
+}
+
+/* ── Section icons ── */
+function _getSectionIcon(titleText) {
+  var t = titleText || '';
+  for (var key in ADV_ICONS) {
+    var def = ADV_SECTION_DEFS.find(function(d){ return d.key === key; });
+    if (def && def.match.test(t)) return ADV_ICONS[key];
+  }
+  return null;
+}
+
+function _applySectionIcons() {
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+  container.querySelectorAll('.cv-section-title').forEach(function(el) {
+    if (el.querySelector('.cv-sec-icon')) return;
+    var icon = _getSectionIcon(el.textContent);
+    if (!icon) return;
+    var span = document.createElement('span');
+    span.className = 'cv-sec-icon';
+    span.innerHTML = icon;
+    el.insertBefore(span, el.firstChild);
+  });
+}
+
+/* ── Section order ── */
+function _getSectionKeyForEl(sectionEl) {
+  var titleEl = sectionEl.querySelector('.cv-section-title');
+  if (!titleEl) return null;
+  var text = titleEl.textContent || '';
+  for (var i = 0; i < ADV_SECTION_DEFS.length; i++) {
+    if (ADV_SECTION_DEFS[i].match.test(text)) return ADV_SECTION_DEFS[i].key;
+  }
+  return null;
+}
+
+function _applySectionOrder() {
+  var order = _advSettings.sectionOrder;
+  if (!order || !order.length) return;
+  var container = document.getElementById('cvPreviewScaler');
+  if (!container) return;
+
+  /* Only works for single-column templates */
+  var bodyEl = container.querySelector('.cv-body') ||
+               container.querySelector('.cv-classic') ||
+               container.querySelector('.cv-minimal') ||
+               container.querySelector('.cv-executive') ||
+               container.querySelector('.cv-compact') ||
+               container;
+
+  var sections = Array.from(bodyEl.querySelectorAll(':scope > .cv-section'));
+  if (sections.length < 2) return;
+
+  /* Build key→element map */
+  var map = {};
+  sections.forEach(function(sec) {
+    var k = _getSectionKeyForEl(sec);
+    if (k) map[k] = sec;
+  });
+
+  /* Append in desired order (unknown sections go last) */
+  var parent = sections[0].parentNode;
+  var appended = {};
+  order.forEach(function(key) {
+    if (map[key] && !appended[key]) {
+      parent.appendChild(map[key]);
+      appended[key] = true;
+    }
+  });
+  /* Remaining sections not in order list */
+  sections.forEach(function(sec) {
+    var k = _getSectionKeyForEl(sec);
+    if (!k || !appended[k]) parent.appendChild(sec);
+  });
+}
 
 /* ══════════════════════════════════════════════
    APPLY ADVANCED CSS
@@ -61,6 +203,8 @@ function advApplySettings() {
   if (old) old.parentNode.removeChild(old);
   var css = [];
   var s = _advSettings;
+
+  /* Density */
   if (s.density === 'compact') {
     css.push('.cv-section{margin-bottom:10px!important}');
     css.push('.cv-entry{margin-bottom:7px!important;padding-bottom:7px!important}');
@@ -68,10 +212,40 @@ function advApplySettings() {
     css.push('.cv-section{margin-bottom:30px!important}');
     css.push('.cv-entry{margin-bottom:20px!important;padding-bottom:20px!important}');
   }
+
+  /* Photo shape */
   if (s.photoShape === 'square') css.push('.cv-photo{border-radius:6px!important}');
   else                            css.push('.cv-photo{border-radius:50%!important}');
-  if (s.divider === 'thick')      css.push('.cv-section-title{border-bottom-width:3px!important}');
-  else if (s.divider === 'none')  css.push('.cv-section-title{border-bottom:none!important;padding-bottom:0!important}');
+
+  /* Dividers */
+  if (s.divider === 'thick')     css.push('.cv-section-title{border-bottom-width:3px!important}');
+  else if (s.divider === 'none') css.push('.cv-section-title{border-bottom:none!important;padding-bottom:0!important}');
+
+  /* Font size */
+  if (s.fontSize === 'small') {
+    css.push('#cvPreviewScaler .cv-name{font-size:1.55rem!important}');
+    css.push('#cvPreviewScaler .cv-job-title{font-size:.8rem!important}');
+    css.push('#cvPreviewScaler .cv-section-title{font-size:.62rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-title{font-size:.83rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-body,#cvPreviewScaler .cv-summary,#cvPreviewScaler .cv-entry-meta{font-size:.74rem!important}');
+  } else if (s.fontSize === 'large') {
+    css.push('#cvPreviewScaler .cv-name{font-size:2.3rem!important}');
+    css.push('#cvPreviewScaler .cv-job-title{font-size:1rem!important}');
+    css.push('#cvPreviewScaler .cv-section-title{font-size:.83rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-title{font-size:1.05rem!important}');
+    css.push('#cvPreviewScaler .cv-entry-body,#cvPreviewScaler .cv-summary,#cvPreviewScaler .cv-entry-meta{font-size:.9rem!important}');
+  }
+
+  /* Section icon spacing */
+  if (s.sectionIcons) {
+    css.push('.cv-sec-icon{display:inline-flex;align-items:center;margin-right:6px;opacity:.75;vertical-align:middle}');
+  }
+
+  /* Language dots */
+  css.push('.cv-lang-dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}');
+  css.push('.cv-ld{width:8px;height:8px;border-radius:50%;background:rgba(128,128,128,.25)}');
+  css.push('.cv-ld-on{background:currentColor;opacity:.85}');
+
   if (!css.length) return;
   var style = document.createElement('style');
   style.id = 'cv-adv-style';
@@ -84,37 +258,231 @@ function advApplySettings() {
 ══════════════════════════════════════════════ */
 function advSave() {
   localStorage.setItem('exocv_adv_settings', JSON.stringify(_advSettings));
-  /* Also persist updated customize state so builder picks it up */
   var raw = localStorage.getItem('exocv_adv_state');
   if (raw) {
     try {
       var state = JSON.parse(raw);
       state.customize = getCustomizeState();
+      state.tpl = _advTemplate;
       localStorage.setItem('exocv_adv_state', JSON.stringify(state));
     } catch(e) {}
   }
 }
 
 /* ══════════════════════════════════════════════
-   OPTION BUTTONS
+   OPTION BUTTONS (generic)
 ══════════════════════════════════════════════ */
 function wireOptions(containerId, settingKey) {
   var container = document.getElementById(containerId);
   if (!container) return;
   container.querySelectorAll('.adv-opt-btn').forEach(function(btn) {
-    /* Restore active state from settings */
-    if (btn.dataset.value === _advSettings[settingKey]) {
-      container.querySelectorAll('.adv-opt-btn').forEach(function(b) { b.classList.remove('active'); });
+    if (btn.dataset.value === String(_advSettings[settingKey])) {
+      container.querySelectorAll('.adv-opt-btn').forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
     }
     btn.addEventListener('click', function() {
-      container.querySelectorAll('.adv-opt-btn').forEach(function(b) { b.classList.remove('active'); });
+      container.querySelectorAll('.adv-opt-btn').forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
       _advSettings[settingKey] = btn.dataset.value;
       advSave();
-      advApplySettings();
+      advRender();
     });
   });
+}
+
+/* ══════════════════════════════════════════════
+   TEMPLATE GRID
+══════════════════════════════════════════════ */
+var ADV_TEMPLATES = [
+  { id:'classic',   label:'Classic'   },
+  { id:'modern',    label:'Modern'    },
+  { id:'minimal',   label:'Minimal'   },
+  { id:'executive', label:'Executive' },
+  { id:'tech',      label:'Tech'      },
+  { id:'timeline',  label:'Timeline'  },
+  { id:'elegant',   label:'Elegant'   },
+  { id:'bold',      label:'Bold'      },
+  { id:'compact',   label:'Compact'   },
+  { id:'split',     label:'Split'     },
+  { id:'noir',      label:'Noir'      },
+  { id:'terra',     label:'Terra'     },
+  { id:'grid',      label:'Grid'      }
+];
+
+function renderTemplateGrid() {
+  var container = document.getElementById('templateGrid');
+  if (!container) return;
+  var html = '';
+  ADV_TEMPLATES.forEach(function(tpl) {
+    var active = (_advTemplate === tpl.id) ? ' active' : '';
+    html += '<button class="adv-tpl-btn' + active + '" data-tpl="' + tpl.id + '" title="' + tpl.label + '">' +
+              '<div class="adv-tpl-thumb adv-tpl-' + tpl.id + '"></div>' +
+              '<span class="adv-tpl-label">' + tpl.label + '</span>' +
+            '</button>';
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.adv-tpl-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      container.querySelectorAll('.adv-tpl-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      _advTemplate = btn.dataset.tpl;
+      advSave();
+      advRender();
+    });
+  });
+}
+
+/* ══════════════════════════════════════════════
+   SECTION ICONS TOGGLE
+══════════════════════════════════════════════ */
+function wireSectionIconsToggle() {
+  var cb = document.getElementById('sectionIconsCheck');
+  if (!cb) return;
+  cb.checked = !!_advSettings.sectionIcons;
+  cb.addEventListener('change', function() {
+    _advSettings.sectionIcons = cb.checked;
+    advSave();
+    advRender();
+  });
+}
+
+/* ══════════════════════════════════════════════
+   SECTION ORDER — DRAG & DROP
+══════════════════════════════════════════════ */
+function _getActiveSections() {
+  var d = _advCVData || {};
+  var active = [];
+  if (d.exps  && d.exps.length)   active.push('experience');
+  if (d.edus  && d.edus.length)   active.push('education');
+  if ((d.skills && d.skills.length) || (d.soft && d.soft.length)) active.push('skills');
+  if (d.langs && d.langs.length)  active.push('languages');
+  if (d.projs && d.projs.length)  active.push('projects');
+  if (d.certs && d.certs.length)  active.push('certs');
+  if (d.hobbies && d.hobbies.length) active.push('hobbies');
+  return active;
+}
+
+function renderSectionOrderList() {
+  var listEl = document.getElementById('sectionOrderList');
+  if (!listEl) return;
+  var active = _getActiveSections();
+  if (!active.length) {
+    listEl.innerHTML = '<li class="adv-section-empty">Aucune section détectée</li>';
+    return;
+  }
+  /* Merge saved order with active sections */
+  var saved = _advSettings.sectionOrder || ADV_DEFAULT_ORDER;
+  var ordered = saved.filter(function(k){ return active.indexOf(k) >= 0; });
+  active.forEach(function(k){ if (ordered.indexOf(k) < 0) ordered.push(k); });
+
+  listEl.innerHTML = '';
+  ordered.forEach(function(key) {
+    var def = ADV_SECTION_DEFS.find(function(d){ return d.key === key; });
+    if (!def) return;
+    var li = document.createElement('li');
+    li.className = 'adv-section-item';
+    li.setAttribute('draggable', 'true');
+    li.dataset.key = key;
+    li.innerHTML =
+      '<span class="adv-section-drag" aria-hidden="true">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="5" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="19" r="1" fill="currentColor"/><circle cx="15" cy="5" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="19" r="1" fill="currentColor"/></svg>' +
+      '</span>' +
+      (ADV_ICONS[key] ? '<span class="adv-section-icon-mini">' + ADV_ICONS[key] + '</span>' : '') +
+      '<span class="adv-section-name">' + def.label + '</span>';
+    listEl.appendChild(li);
+  });
+
+  _wireSectionDragDrop(listEl);
+}
+
+function _wireSectionDragDrop(list) {
+  var dragging = null;
+
+  list.querySelectorAll('.adv-section-item').forEach(function(item) {
+    /* Desktop drag */
+    item.addEventListener('dragstart', function(e) {
+      dragging = item;
+      item.classList.add('adv-section-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', function() {
+      if (dragging) dragging.classList.remove('adv-section-dragging');
+      dragging = null;
+      _saveSectionOrder(list);
+    });
+    item.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      if (!dragging || dragging === item) return;
+      var rect = item.getBoundingClientRect();
+      if (e.clientY < rect.top + rect.height / 2) {
+        list.insertBefore(dragging, item);
+      } else {
+        list.insertBefore(dragging, item.nextSibling);
+      }
+    });
+
+    /* Mobile touch drag */
+    var touchStartY = 0;
+    item.addEventListener('touchstart', function(e) {
+      dragging = item;
+      touchStartY = e.touches[0].clientY;
+      item.classList.add('adv-section-dragging');
+    }, { passive: true });
+    item.addEventListener('touchmove', function(e) {
+      e.preventDefault();
+      if (!dragging) return;
+      var touch = e.touches[0];
+      var el = document.elementFromPoint(touch.clientX, touch.clientY);
+      var target = el && el.closest('.adv-section-item');
+      if (target && target !== dragging) {
+        var rect = target.getBoundingClientRect();
+        if (touch.clientY < rect.top + rect.height / 2) {
+          list.insertBefore(dragging, target);
+        } else {
+          list.insertBefore(dragging, target.nextSibling);
+        }
+      }
+    }, { passive: false });
+    item.addEventListener('touchend', function() {
+      if (dragging) dragging.classList.remove('adv-section-dragging');
+      dragging = null;
+      _saveSectionOrder(list);
+    });
+  });
+}
+
+function _saveSectionOrder(list) {
+  var order = [];
+  list.querySelectorAll('.adv-section-item').forEach(function(item) {
+    order.push(item.dataset.key);
+  });
+  _advSettings.sectionOrder = order;
+  advSave();
+  _applySectionOrder();
+}
+
+/* ══════════════════════════════════════════════
+   RESET
+══════════════════════════════════════════════ */
+function advReset() {
+  if (!window.confirm('Remettre tous les réglages par défaut ?')) return;
+  _advSettings = {
+    density: 'normal', photoShape: 'round', divider: 'thin',
+    fontSize: 'normal', langStyle: 'text', sectionIcons: false, sectionOrder: null
+  };
+  localStorage.removeItem('exocv_adv_settings');
+  /* Re-wire all controls */
+  wireOptions('densityOptions',  'density');
+  wireOptions('photoOptions',    'photoShape');
+  wireOptions('dividerOptions',  'divider');
+  wireOptions('fontSizeOptions', 'fontSize');
+  wireOptions('langStyleOptions','langStyle');
+  wireSectionIconsToggle();
+  renderTemplateGrid();
+  renderSectionOrderList();
+  if (typeof renderColorPalette === 'function') renderColorPalette();
+  if (typeof renderFontPicker   === 'function') renderFontPicker();
+  advRender();
 }
 
 /* ══════════════════════════════════════════════
@@ -123,31 +491,29 @@ function wireOptions(containerId, settingKey) {
 function advApplyLang() {
   var lang = uiLang || 'fr';
   var map = {
-    'adv-i18n-title':         'advTitle',
-    'adv-i18n-subtitle':      'advSubtitle',
-    'adv-i18n-layout':        'advLayout',
-    'adv-i18n-density':       'advDensity',
-    'adv-i18n-densityCompact':'advDensityCompact',
-    'adv-i18n-densityNormal': 'advDensityNormal',
-    'adv-i18n-densityAiry':   'advDensityAiry',
-    'adv-i18n-photo':         'advPhoto',
-    'adv-i18n-photoRound':    'advPhotoRound',
-    'adv-i18n-photoSquare':   'advPhotoSquare',
-    'adv-i18n-divider':       'advDivider',
-    'adv-i18n-dividerThin':   'advDividerThin',
-    'adv-i18n-dividerThick':  'advDividerThick',
-    'adv-i18n-dividerNone':   'advDividerNone',
-    'adv-i18n-color':         'advColor',
-    'adv-i18n-font':          'advFont',
-    'adv-i18n-preview':       'advPreview',
-    'adv-i18n-back':          'advBack'
+    'adv-i18n-title':          'advTitle',
+    'adv-i18n-layout':         'advLayout',
+    'adv-i18n-density':        'advDensity',
+    'adv-i18n-densityCompact': 'advDensityCompact',
+    'adv-i18n-densityNormal':  'advDensityNormal',
+    'adv-i18n-densityAiry':    'advDensityAiry',
+    'adv-i18n-photo':          'advPhoto',
+    'adv-i18n-photoRound':     'advPhotoRound',
+    'adv-i18n-photoSquare':    'advPhotoSquare',
+    'adv-i18n-divider':        'advDivider',
+    'adv-i18n-dividerThin':    'advDividerThin',
+    'adv-i18n-dividerThick':   'advDividerThick',
+    'adv-i18n-dividerNone':    'advDividerNone',
+    'adv-i18n-color':          'advColor',
+    'adv-i18n-font':           'advFont',
+    'adv-i18n-preview':        'advPreview',
+    'adv-i18n-back':           'advBack'
   };
   Object.keys(map).forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.textContent = t(map[id]);
   });
-  /* RTL for Arabic */
-  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  document.documentElement.dir  = (lang === 'ar') ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
 }
 
@@ -185,12 +551,10 @@ function advIsAuthed() {
 ══════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', function() {
 
-  /* ── Auth guard — same as step 6 ── */
-  if (!advIsAuthed()) {
-    advShowLock();
-    return; /* stop init — ne pas charger le preview */
-  }
-  /* ── Load state ── */
+  /* ── Auth guard ── */
+  if (!advIsAuthed()) { advShowLock(); return; }
+
+  /* ── Load CV state ── */
   var raw = localStorage.getItem('exocv_adv_state');
   if (raw) {
     try {
@@ -198,12 +562,10 @@ document.addEventListener('DOMContentLoaded', function() {
       _advCVData   = state.data   || null;
       _advTemplate = state.tpl    || 'classic';
       cvLang       = state.cvLang || 'fr';
-      /* Restore uiLang */
       if (state.uiLang && LANG[state.uiLang]) {
         uiLang = state.uiLang;
         localStorage.setItem('exocv-ui-lang', uiLang);
       }
-      /* Restore color/font */
       if (state.customize && typeof restoreCustomizeState === 'function') {
         restoreCustomizeState(state.customize);
       }
@@ -219,33 +581,35 @@ document.addEventListener('DOMContentLoaded', function() {
   /* ── Apply lang ── */
   advApplyLang();
 
-  /* ── Wire option groups ── */
-  wireOptions('densityOptions', 'density');
-  wireOptions('photoOptions',   'photoShape');
-  wireOptions('dividerOptions', 'divider');
-
-  /* ── Init color & font pickers (reuse customize.js) ── */
+  /* ── Wire all controls ── */
+  wireOptions('densityOptions',   'density');
+  wireOptions('photoOptions',     'photoShape');
+  wireOptions('dividerOptions',   'divider');
+  wireOptions('fontSizeOptions',  'fontSize');
+  wireOptions('langStyleOptions', 'langStyle');
+  wireSectionIconsToggle();
+  renderTemplateGrid();
   renderColorPalette();
   renderFontPicker();
 
   /* ── Initial render ── */
   advRender();
 
-  /* ── Mobile zoom buttons (reuse cv-render.js logic) ── */
+  /* ── Section order list (after render so active sections are known) ── */
+  renderSectionOrderList();
+
+  /* ── Mobile zoom buttons ── */
   if (typeof initPreviewZoomBtns === 'function') initPreviewZoomBtns();
 
   /* ── Mobile scroll buttons ── */
   function wireScrollBtn(id, dx, dy) {
     var btn = document.getElementById(id);
     if (!btn) return;
-    /* Single tap */
     btn.addEventListener('click', function() {
       var stage = document.getElementById('previewStage');
       if (stage) stage.scrollBy({ left: dx, top: dy, behavior: 'smooth' });
     });
-    /* Hold to scroll continuously */
-    var _holdTimer = null;
-    var _holdInterval = null;
+    var _holdTimer = null, _holdInterval = null;
     btn.addEventListener('pointerdown', function() {
       _holdTimer = setTimeout(function() {
         _holdInterval = setInterval(function() {
@@ -254,7 +618,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 80);
       }, 350);
     });
-    function stopHold() { clearTimeout(_holdTimer); clearInterval(_holdInterval); }
+    function stopHold(){ clearTimeout(_holdTimer); clearInterval(_holdInterval); }
     btn.addEventListener('pointerup',     stopHold);
     btn.addEventListener('pointerleave',  stopHold);
     btn.addEventListener('pointercancel', stopHold);

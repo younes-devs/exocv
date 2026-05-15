@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Epilogue:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="main.css?v=adv9"/>
+  <link rel="stylesheet" href="main.css?v=adv10"/>
   <link rel="stylesheet" href="cv-print.css" media="print"/>
 </head>
 <body class="adv-page">
@@ -113,6 +113,13 @@
       <!-- Contrôles -->
       <aside class="adv-controls">
 
+        <!-- Template -->
+        <div class="adv-card">
+          <div class="adv-card-title">Template</div>
+          <div class="adv-template-grid" id="templateGrid"></div>
+        </div>
+
+        <!-- Mise en page / densité -->
         <div class="adv-card">
           <div class="adv-card-title" id="adv-i18n-layout">Mise en page</div>
           <div class="adv-control-group">
@@ -125,6 +132,19 @@
           </div>
         </div>
 
+        <!-- Taille de police -->
+        <div class="adv-card">
+          <div class="adv-card-title">Taille de police</div>
+          <div class="adv-control-group">
+            <div class="adv-options" id="fontSizeOptions">
+              <button class="adv-opt-btn" data-value="small">S</button>
+              <button class="adv-opt-btn active" data-value="normal">M</button>
+              <button class="adv-opt-btn" data-value="large">L</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo -->
         <div class="adv-card">
           <div class="adv-card-title" id="adv-i18n-photo">Photo</div>
           <div class="adv-control-group">
@@ -135,6 +155,7 @@
           </div>
         </div>
 
+        <!-- Séparateurs -->
         <div class="adv-card">
           <div class="adv-card-title" id="adv-i18n-divider">Séparateurs</div>
           <div class="adv-control-group">
@@ -146,6 +167,42 @@
           </div>
         </div>
 
+        <!-- Style des langues -->
+        <div class="adv-card">
+          <div class="adv-card-title">Affichage des langues</div>
+          <div class="adv-control-group">
+            <div class="adv-options" id="langStyleOptions">
+              <button class="adv-opt-btn active" data-value="text">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/></svg>
+                Texte
+              </button>
+              <button class="adv-opt-btn" data-value="bars">
+                ●●●○○ Barres
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Icônes de section -->
+        <div class="adv-card">
+          <div class="adv-card-title">Icônes de section</div>
+          <div class="adv-toggle-row">
+            <span class="adv-toggle-label">Activer les icônes</span>
+            <label class="adv-toggle">
+              <input type="checkbox" id="sectionIconsCheck"/>
+              <span class="adv-toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Ordre des sections -->
+        <div class="adv-card">
+          <div class="adv-card-title">Ordre des sections</div>
+          <p class="adv-section-hint">Glisser-déposer pour réorganiser</p>
+          <ul class="adv-section-list" id="sectionOrderList"></ul>
+        </div>
+
+        <!-- Couleur -->
         <div class="adv-card">
           <div class="adv-card-title" id="adv-i18n-color">Couleur d'accent</div>
           <div class="adv-control-group">
@@ -153,12 +210,19 @@
           </div>
         </div>
 
+        <!-- Police -->
         <div class="adv-card">
           <div class="adv-card-title" id="adv-i18n-font">Police</div>
           <div class="adv-control-group">
             <div class="font-picker" id="fontPicker"></div>
           </div>
         </div>
+
+        <!-- Réinitialiser -->
+        <button class="adv-reset-btn" onclick="advReset()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          Réinitialiser les réglages
+        </button>
 
       </aside>
 
