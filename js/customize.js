@@ -30,18 +30,17 @@ var CV_FONTS = [
 ];
 
 /* Current selections — default: noir */
-var cvAccentColor    = '#1a1a1a';
-var cvDarkColor      = '#1a1a1a';
-var cvFontFamily     = "'Epilogue', Arial, sans-serif";
-var cvColorId        = 'noir';
-var cvFontId         = 'epilogue';
-var cvColorUserSet   = false; /* true = user manually chose a color, false = auto-default */
+var cvAccentColor = '#1a1a1a';
+var cvDarkColor   = '#1a1a1a';
+var cvFontFamily  = "'Epilogue', Arial, sans-serif";
+var cvColorId     = 'noir';
+var cvFontId      = 'epilogue';
 
-/* Default color per template (applied only when cvColorUserSet is false) */
+/* Default color per template — always applied when switching template */
 var CV_TEMPLATE_DEFAULTS = { 'noir': 'blanc', 'modern': 'blanc', 'split': 'blanc' };
-var CV_GLOBAL_DEFAULT    = 'noir'; /* fallback for templates with no specific default */
+var CV_GLOBAL_DEFAULT    = 'noir';
 
-/* Apply a color preset by id — programmatic, does NOT set cvColorUserSet */
+/* Apply a color preset by id */
 function applyColorById(colorId) {
   var preset = CV_COLORS.find(function(c) { return c.id === colorId; });
   if (!preset) return;
@@ -52,9 +51,8 @@ function applyColorById(colorId) {
   renderColorPalette();
 }
 
-/* Apply template default color if user hasn't manually chosen one */
+/* Apply template default color — always, no condition */
 function applyTemplateDefaultColor(templateId) {
-  if (cvColorUserSet) return; /* user has chosen — don't override */
   var colorId = CV_TEMPLATE_DEFAULTS[templateId] || CV_GLOBAL_DEFAULT;
   applyColorById(colorId);
 }
@@ -237,10 +235,9 @@ function renderColorPalette() {
       var id = sw.dataset.colorId;
       var preset = CV_COLORS.find(function(c) { return c.id === id; });
       if (!preset) return;
-      cvColorId      = preset.id;
-      cvAccentColor  = preset.accent;
-      cvDarkColor    = preset.dark;
-      cvColorUserSet = true; /* user manually chose */
+      cvColorId     = preset.id;
+      cvAccentColor = preset.accent;
+      cvDarkColor   = preset.dark;
       container.querySelectorAll('.color-swatch').forEach(function(s) { s.classList.remove('active'); });
       sw.classList.add('active');
       applyCustomStyles();
@@ -253,10 +250,9 @@ function renderColorPalette() {
   var customInput = document.getElementById('customColorInput');
   if (customInput) {
     customInput.addEventListener('input', function() {
-      cvColorId      = 'custom';
-      cvAccentColor  = this.value;
-      cvDarkColor    = '#0b1628';
-      cvColorUserSet = true; /* user manually chose */
+      cvColorId     = 'custom';
+      cvAccentColor = this.value;
+      cvDarkColor   = '#0b1628';
       container.querySelectorAll('.color-swatch').forEach(function(s) { s.classList.remove('active'); });
       applyCustomStyles();
       renderCV();
@@ -326,7 +322,6 @@ function restoreCustomizeState(state) {
   if (state.darkColor)   cvDarkColor   = state.darkColor;
   if (state.fontId)      cvFontId      = state.fontId;
   if (state.fontFamily)  cvFontFamily  = state.fontFamily;
-  cvColorUserSet = true; /* saved color = user had consciously kept it */
   // Load font if needed
   var fnt = CV_FONTS.find(function(f) { return f.id === cvFontId; });
   if (fnt) loadFont(fnt);
