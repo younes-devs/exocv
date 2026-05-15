@@ -276,6 +276,26 @@ function renderModern(d) {
   return '<div class="cv-paper cv-modern-layout' + rtl + '">' + sidebar + main + '</div>';
 }
 
+// ── MINIMAL — soft skills & hobbies as bullet list ──
+function renderMinimalSoftAndSkills(d) {
+  var html = '';
+  if (d.skills && d.skills.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSkills') + '</h2>' +
+      '<ul class="cv-tags-wrap">' + d.skills.map(function(s) { return '<li class="cv-tag">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  if (d.soft && d.soft.length) {
+    html += '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSoft') + '</h2>' +
+      '<ul class="cv-bullets-wrap">' + d.soft.map(function(s) { return '<li class="cv-bullet">' + s + '</li>'; }).join('') + '</ul></section>';
+  }
+  return html;
+}
+function renderMinimalHobbies(d) {
+  var hobbies = d.hobbies || [];
+  if (!hobbies.length) return '';
+  return '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvHobbies') + '</h2>' +
+    '<ul class="cv-bullets-wrap">' + hobbies.map(function(h) { return '<li class="cv-bullet">' + h + '</li>'; }).join('') + '</ul></section>';
+}
+
 // ── TEMPLATE: MINIMAL ─────────────────────────────────────────
 function renderMinimal(d) {
   var rtl = cvLang === 'ar' ? ' rtl' : '';
@@ -294,11 +314,11 @@ function renderMinimal(d) {
     (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
     renderExpSection(d, 'cv-minimal', present) +
     renderEduSection(d, 'cv-minimal') +
-    renderSkillSection(d) +
+    renderMinimalSoftAndSkills(d) +
     renderLangSection(d) +
     renderProjSection(d) +
     renderCertSection(d) +
-    renderHobbiesSection(d) +
+    renderMinimalHobbies(d) +
   '</div>';
 }
 
