@@ -3667,6 +3667,7 @@ html[data-theme="light"] .adv-header-title { color: #1c1c1e; }
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 .adv-main {
   flex: 1;
@@ -3890,10 +3891,14 @@ html[data-theme="light"] .adv-site-footer-links a:hover { color: #1c1c1e; }
 }
 @media (max-width: 768px) {
   .adv-header { padding: 0 16px; height: 56px; }
-  .adv-main { padding: 20px 16px 40px; }
-  .adv-layout { flex-direction: column; gap: 20px; }
+  .adv-main { padding: 20px 16px 40px; overflow-x: hidden; }
+  .adv-layout { flex-direction: column; gap: 20px; align-items: stretch; }
   .adv-controls { width: 100%; position: static; }
-  .adv-preview-wrap { height: 480px; }
+  .adv-preview-panel { width: 100%; min-width: 0; max-width: 100%; }
+  .adv-preview-wrap { width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box; }
+  .adv-preview-wrap .preview-stage { overflow: hidden; }
+  .adv-back-row { padding-top: 8px; }
+  .adv-back-btn { width: 100%; justify-content: center; box-sizing: border-box; }
   .adv-site-footer { padding: 20px 16px; }
   .adv-site-footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
