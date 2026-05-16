@@ -4238,46 +4238,76 @@ html[data-theme="light"] .adv-site-footer-links a:hover { color: #1c1c1e; }
 
 @media (max-width: 768px) {
 
-  /* Tab bar */
+  /* ── Tab bar — Apple segmented control ── */
   .adv-mobile-tabs {
     display: flex;
     position: sticky;
     top: 56px;
     z-index: 120;
+    padding: 10px 16px;
+    gap: 0;
     background: var(--ink-1);
     border-bottom: 1px solid var(--border);
-    padding: 0 16px;
-    gap: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.14);
   }
   html[data-theme="light"] .adv-mobile-tabs {
-    background: #fff;
-    border-bottom-color: rgba(0,0,0,.09);
-    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    background: #f2f2f7;
+    border-bottom-color: rgba(0,0,0,.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
   }
+
+  /* Capsule background behind both tabs */
+  .adv-mobile-tabs::before {
+    content: '';
+    position: absolute;
+    inset: 10px 16px;
+    border-radius: 11px;
+    background: rgba(118,118,128,.24);
+    pointer-events: none;
+  }
+  html[data-theme="light"] .adv-mobile-tabs::before {
+    background: rgba(118,118,128,.14);
+  }
+
   .adv-tab {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
-    padding: 13px 8px 11px;
-    background: none;
+    padding: 10px 12px;
+    background: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
+    border-radius: 9px;
     color: var(--muted);
-    font-size: .78rem;
-    font-weight: 600;
+    font-size: .85rem;
+    font-weight: 500;
     font-family: inherit;
     cursor: pointer;
-    transition: color .18s, border-color .18s;
     position: relative;
+    z-index: 1;
+    transition: color .18s, background .18s, box-shadow .18s, font-weight .18s;
+    letter-spacing: -.1px;
+    min-height: 40px;
+  }
+  .adv-tab svg {
+    flex-shrink: 0;
+    opacity: .55;
+    transition: opacity .18s;
   }
   .adv-tab.active {
-    color: #0071e3;
-    border-bottom-color: #0071e3;
+    background: rgba(255,255,255,.17);
+    box-shadow: 0 1px 5px rgba(0,0,0,.3), 0 0 0 .5px rgba(255,255,255,.1);
+    color: #ffffff;
+    font-weight: 600;
   }
-  html[data-theme="light"] .adv-tab.active { color: #0055b3; border-bottom-color: #0055b3; }
-  .adv-tab svg { flex-shrink: 0; }
+  .adv-tab.active svg { opacity: 1; }
+  html[data-theme="light"] .adv-tab        { color: #636366; }
+  html[data-theme="light"] .adv-tab.active {
+    background: #ffffff;
+    box-shadow: 0 1px 5px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.06);
+    color: #0055b3;
+  }
 
   /* Badge pulsant sur l'onglet Aperçu */
   .adv-tab-dot {
