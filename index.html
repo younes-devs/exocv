@@ -2224,12 +2224,7 @@ function ftToggle(btn) {
 
 /* ── Interview prep redirect ── */
 function goInterview() {
-  if (Auth.isLoggedIn() && Auth.isVerified()) {
-    window.location.href = 'interview-prep.html';
-  } else {
-    localStorage.setItem('exocv_return', 'interview-prep.html');
-    window.location.href = 'login.html';
-  }
+  window.location.href = 'interview-prep.html';
 }
 
 /* ── Scroll nav effect ── */
