@@ -866,20 +866,32 @@ document.addEventListener('DOMContentLoaded', function() {
     } catch(e) {}
   }
 
-  /* ── Override template from active profile storage (always freshest) ── */
+  /* ── Override template + photo from active profile (always freshest) ── */
   /* The builder saves to exocv_profile_{id} on every change — this ensures
-     the template selected in the builder is always reflected here,
-     even via browser back/refresh */
+     template, customize and photo selected in the builder are always
+     reflected here, even via browser back/refresh */
   try {
     var activeId = localStorage.getItem('exocv_active');
-    var cvRaw = activeId
-      ? localStorage.getItem('exocv_profile_' + activeId)
-      : localStorage.getItem('exocv_v4');
+    var profileKey = activeId ? 'exocv_profile_' + activeId : 'exocv_v4';
+    var photoKey   = profileKey + '_photo';
+
+    var cvRaw = localStorage.getItem(profileKey);
     if (cvRaw) {
       var cvData = JSON.parse(cvRaw);
       if (cvData && cvData.tpl) _advTemplate = cvData.tpl;
       if (cvData && cvData.customize && typeof restoreCustomizeState === 'function') {
         restoreCustomizeState(cvData.customize);
+      }
+    }
+
+    /* Inject photo into _advCVData if user enabled photo in builder */
+    var storedPhoto = localStorage.getItem(photoKey);
+    if (cvRaw && _advCVData) {
+      var cvProf = JSON.parse(cvRaw);
+      if (cvProf && cvProf.usePhoto && storedPhoto) {
+        _advCVData.photo = storedPhoto;
+      } else if (cvProf && !cvProf.usePhoto) {
+        _advCVData.photo = null;
       }
     }
   } catch(e) {}
