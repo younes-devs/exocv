@@ -10,9 +10,11 @@
     gtag('config', 'G-0GFMED8991');
   </script>
   <meta charset="UTF-8"/>
-  <link rel="icon" type="image/svg+xml" href="logo.png"/>
-  <link rel="shortcut icon" href="logo.png"/>
-  <link rel="apple-touch-icon" href="logo.png"/>
+  <!-- Preload LCP image — tells browser to fetch immediately, before parsing body -->
+  <link rel="preload" as="image" href="images/preview-1.webp" type="image/webp" fetchpriority="high"/>
+  <link rel="icon" type="image/svg+xml" href="logo.webp"/>
+  <link rel="shortcut icon" href="logo.webp"/>
+  <link rel="apple-touch-icon" href="logo.webp"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>ExoCV — Créateur de CV IA Gratuit | CV Professionnel ATS en 5 Minutes</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3018196809475995" crossorigin="anonymous"></script>
@@ -1523,7 +1525,7 @@
 <!-- ══ NAV ══ -->
 <nav class="nav" id="mainNav">
   <a class="nav-logo" href="index.html">
-    <img src="logo.png" alt="ExoCV" height="28" style="display:block;width:auto"/>
+    <img src="logo.webp" alt="ExoCV" height="28" width="28" style="display:block;height:28px"/>
     <span class="nav-name">Exo<b>CV</b></span>
   </a>
   <div class="nav-links">
@@ -2062,7 +2064,7 @@
     <!-- Brand column -->
     <div class="footer-brand">
       <a class="nav-logo" href="index.html">
-        <img src="logo.png" alt="ExoCV" height="28" style="display:block;width:auto"/>
+        <img src="logo.webp" alt="ExoCV" height="28" width="28" style="display:block;height:28px"/>
         <span class="nav-name">Exo<b>CV</b></span>
       </a>
       <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
