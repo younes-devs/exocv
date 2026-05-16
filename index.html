@@ -467,37 +467,52 @@
   .hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold-lt);line-height:1}
   .hero-stat-lbl{font-size:.72rem;color:var(--muted);margin-top:4px;letter-spacing:.05em;text-transform:uppercase}
 
-  /* CV preview flottant */
-  .hero-preview{
-    position:relative;z-index:1;margin-top:64px;
+  /* ── Templates showcase ── */
+  .hero-templates{
+    position:relative;z-index:1;margin-top:52px;
     animation:fadeSlideUp .8s .5s ease both;
+    display:flex;flex-direction:column;align-items:center;gap:20px;
   }
-  .hero-cv-card{
-    background:white;border-radius:var(--r2);
-    box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);
-    padding:20px;width:260px;
-    animation:cardFloat 6s ease-in-out infinite;
+  .hero-tpl-label{
+    font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:10px;
   }
-  @keyframes cardFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(.5deg)}}
-  .cv-preview-bar{height:20px;background:var(--gold);border-radius:4px;margin-bottom:8px}
-  .cv-preview-name{height:10px;width:60%;background:#333;border-radius:3px;margin-bottom:4px}
-  .cv-preview-title{height:7px;width:40%;background:#999;border-radius:3px;margin-bottom:10px}
-  .cv-preview-sep{height:1px;background:#eee;margin:8px 0}
-  .cv-preview-line{height:6px;background:#ddd;border-radius:3px;margin-bottom:5px}
-  .cv-preview-line.s{width:55%}
-  .cv-preview-line.xs{width:35%}
-
-  /* Badge IA flottant */
-  .hero-ai-badge{
-    position:absolute;bottom:-16px;right:-24px;
-    background:linear-gradient(135deg,var(--purple),var(--purple-lt));
-    color:#fff;padding:8px 14px;border-radius:12px;
-    font-size:.75rem;font-weight:700;
-    box-shadow:0 8px 24px rgba(108,63,197,.5);
-    display:flex;align-items:center;gap:6px;
-    animation:cardFloat 6s 2s ease-in-out infinite;
-    white-space:nowrap;
+  .hero-tpl-label::before,.hero-tpl-label::after{
+    content:'';flex:1;height:1px;background:var(--border);width:40px;
   }
+  .hero-tpl-grid{
+    display:flex;align-items:flex-end;gap:16px;
+  }
+  .hero-tpl-card{
+    border-radius:10px;overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);
+    transition:transform .3s ease,box-shadow .3s ease;
+    flex-shrink:0;
+  }
+  .hero-tpl-card img{
+    display:block;width:160px;height:auto;
+    object-fit:cover;
+  }
+  .hero-tpl-card:hover{
+    transform:translateY(-6px) scale(1.02);
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);
+  }
+  .hero-tpl-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#0071e3;color:#fff;
+    padding:11px 22px;border-radius:980px;
+    font-size:.85rem;font-weight:600;
+    text-decoration:none;
+    box-shadow:0 4px 16px rgba(0,113,227,.4);
+    transition:background .2s,box-shadow .2s,transform .2s;
+  }
+  .hero-tpl-btn:hover{
+    background:#0077ed;
+    box-shadow:0 6px 22px rgba(0,113,227,.55);
+    transform:translateY(-2px);
+  }
+  .hero-tpl-btn svg{transition:transform .2s}
+  .hero-tpl-btn:hover svg{transform:translateX(3px)}
 
   @keyframes fadeSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
@@ -1064,7 +1079,8 @@
     .hero-stat{min-width:50%;padding:12px}
     .hero-stat:nth-child(odd){border-right:1px solid var(--border)}
     .hero-stat+.hero-stat{border-left:none;border-top:1px solid var(--border)}
-    .hero-preview{display:none}
+    .hero-tpl-card img{width:110px}
+    .hero-tpl-grid{gap:10px}
     .nav-mobile-toggle{display:flex}
     .hero{padding-top:80px!important}
     /* Menu mobile déroulant */
@@ -1267,8 +1283,8 @@
   @keyframes page-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   body{animation:page-reveal .5s ease both}
 
-  /* Hero CV card 3D transform support */
-  .hero-cv-card{transform-style:preserve-3d;will-change:transform;transition:transform .1s ease}
+  /* Hero templates — desktop wider cards */
+  .hero-tpl-card img{width:180px}
 
   /* Hero orb 1 extra twinkle */
   .hero-orb-1{animation:orbFloat 8s ease-in-out infinite,twinkle 12s ease-in-out infinite}
@@ -1328,8 +1344,11 @@
   html[data-theme="light"] .hero-sub{color:rgba(15,23,42,.55)}
   html[data-theme="light"] .hero-stat-lbl{color:rgba(15,23,42,.5)}
   html[data-theme="light"] .hero-stat+.hero-stat{border-left-color:rgba(15,23,42,.08)}
-  html[data-theme="light"] .hero-cv-card{
-    box-shadow:0 16px 50px rgba(15,23,42,.15),0 0 0 1px rgba(15,23,42,.08);
+  html[data-theme="light"] .hero-tpl-card{
+    box-shadow:0 8px 28px rgba(15,23,42,.14),0 0 0 1px rgba(15,23,42,.07);
+  }
+  html[data-theme="light"] .hero-tpl-card:hover{
+    box-shadow:0 16px 48px rgba(15,23,42,.2),0 0 0 1px rgba(15,23,42,.1);
   }
   html[data-theme="light"] .btn-secondary-hero{
     background:rgba(15,23,42,.06);
@@ -1559,23 +1578,23 @@
     </div>
   </div>
 
-  <div class="hero-preview">
-    <div class="hero-cv-card">
-      <div class="cv-preview-bar"></div>
-      <div class="cv-preview-name"></div>
-      <div class="cv-preview-title"></div>
-      <div class="cv-preview-sep"></div>
-      <div class="cv-preview-line"></div>
-      <div class="cv-preview-line s"></div>
-      <div class="cv-preview-sep"></div>
-      <div class="cv-preview-line"></div>
-      <div class="cv-preview-line s"></div>
-      <div class="cv-preview-line xs"></div>
+  <div class="hero-templates">
+    <p class="hero-tpl-label" data-i18n="hero.tpl.label">Nos modèles les plus populaires</p>
+    <div class="hero-tpl-grid">
+      <div class="hero-tpl-card">
+        <img src="images/preview-1.png" alt="CV Modern template" loading="lazy" width="180" height="254">
+      </div>
+      <div class="hero-tpl-card">
+        <img src="images/preview-2.png" alt="CV Classic template" loading="lazy" width="180" height="254">
+      </div>
+      <div class="hero-tpl-card">
+        <img src="images/preview-3.png" alt="CV Timeline template" loading="lazy" width="180" height="254">
+      </div>
     </div>
-    <div class="hero-ai-badge">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      Score ATS : 94%
-    </div>
+    <a href="ai-cv-builder.html" class="hero-tpl-btn">
+      <span data-i18n="hero.tpl.btn">Voir tous les modèles</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
   </div>
 </section>
 
@@ -2185,23 +2204,6 @@ document.querySelectorAll('.feature-card').forEach(function(card){
   });
 });
 
-/* ── 3D TILT ON CV PREVIEW CARD ── */
-(function(){
-  var wrap = document.querySelector('.hero-preview');
-  var card = document.querySelector('.hero-cv-card');
-  if (!wrap || !card) return;
-  wrap.addEventListener('mousemove', function(e){
-    var r = wrap.getBoundingClientRect();
-    var x = (e.clientX - r.left  - r.width  / 2) / (r.width  / 2);
-    var y = (e.clientY - r.top   - r.height / 2) / (r.height / 2);
-    card.style.animation = 'none';
-    card.style.transform = 'rotateX(' + (-y * 12) + 'deg) rotateY(' + (x * 12) + 'deg) translateZ(14px) scale(1.04)';
-  });
-  wrap.addEventListener('mouseleave', function(){
-    card.style.transform = '';
-    card.style.animation = 'cardFloat 6s ease-in-out infinite';
-  });
-})();
 
 /* ── MAGNETIC EFFECT ON PRIMARY CTA BUTTONS ── */
 document.querySelectorAll('.btn-primary-hero').forEach(function(btn){
