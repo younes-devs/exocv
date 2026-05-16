@@ -369,6 +369,40 @@ html:not([data-theme="light"])     .tpl-group-label { color: #f5f5f7; }
 .tpl-group-desc { font-size: 11px; opacity: .5; }
 .tpl-group.tpl-group-empty { display: none; }
 
+/* ── MOBILE TOGGLE — "Plus de modèles" / "Voir moins" ── */
+.tpl-mobile-toggle { display: none; }
+
+@media (max-width: 768px) {
+  .tpl-mobile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 6px auto 20px;
+    padding: 10px 22px;
+    background: #0071e3;
+    color: #fff;
+    border: none;
+    border-radius: 980px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,113,227,.35);
+    transition: background .2s, box-shadow .2s, transform .2s;
+  }
+  .tpl-mobile-toggle:hover,
+  .tpl-mobile-toggle:active {
+    background: #0077ed;
+    box-shadow: 0 6px 20px rgba(0,113,227,.45);
+  }
+  .tpl-toggle-icon { transition: transform .25s ease; }
+  .tpl-mobile-toggle[aria-expanded="true"] .tpl-toggle-icon { transform: rotate(180deg); }
+  /* Hide modern + creative groups by default on mobile */
+  .tpl-extra { display: none; }
+  /* When toggle is expanded, show them */
+  .tpl-mobile-toggle[aria-expanded="true"] ~ .tpl-extra { display: block; }
+}
+
 /* ── FILTER BAR ── */
 .tpl-filter-bar {
   display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;

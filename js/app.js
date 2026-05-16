@@ -414,6 +414,26 @@ function wireEvents() {
     });
   });
 
+  // ── Mobile "Plus de modèles" toggle (Step 6) ──
+  (function() {
+    var toggle = document.getElementById('tplMobileToggle');
+    if (!toggle) return;
+    var label = document.getElementById('i18n-tplShowMore');
+    function getLabels() {
+      var L = (typeof LANG !== 'undefined' && LANG[uiLang]) ? LANG[uiLang] : {};
+      return {
+        more: L.tplShowMore || 'Plus de modèles',
+        less: L.tplShowLess || 'Voir moins'
+      };
+    }
+    toggle.addEventListener('click', function() {
+      var expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var labels = getLabels();
+      if (label) label.textContent = expanded ? labels.more : labels.less;
+    });
+  })();
+
   // ── Template filter (Step 6) ──
   (function() {
     var PROFILE_TPLS = {
