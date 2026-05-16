@@ -57,8 +57,11 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/app",      "destination": "/ai-cv-builder.html", "permanent": true },
+    { "source": "/app.html", "destination": "/ai-cv-builder.html", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/app",           "destination": "/ai-cv-builder.html" },
     { "source": "/auth",          "destination": "/login.html" },
     { "source": "/interview",     "destination": "/interview-prep.html" },
     { "source": "/cover-letter",  "destination": "/cover-letter.html" }

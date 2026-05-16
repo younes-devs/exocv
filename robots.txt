@@ -8,7 +8,6 @@ Disallow: /reset-password.html
 Disallow: /404.html
 
 # Anciens noms (redirects) — évite l'indexation des doublons
-Disallow: /app.html
 Disallow: /auth.html
 Disallow: /interview.html
 Disallow: /preview-shell.html
