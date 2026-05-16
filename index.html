@@ -1079,8 +1079,32 @@
     .hero-stat{min-width:50%;padding:12px}
     .hero-stat:nth-child(odd){border-right:1px solid var(--border)}
     .hero-stat+.hero-stat{border-left:none;border-top:1px solid var(--border)}
-    .hero-tpl-card img{width:95px}
-    .hero-tpl-grid{gap:8px}
+    /* Mobile carousel */
+    .hero-tpl-grid{
+      position:relative;width:220px;height:auto;overflow:hidden;
+      display:block;
+    }
+    .hero-tpl-card{
+      position:absolute;top:0;left:0;width:100%;
+      opacity:0;transition:opacity .6s ease;
+      pointer-events:none;
+    }
+    .hero-tpl-card.tpl-active{
+      opacity:1;pointer-events:auto;
+      position:relative;
+    }
+    .hero-tpl-card img{width:220px}
+    .hero-tpl-dots{
+      display:flex;justify-content:center;gap:7px;margin-top:12px;
+    }
+    .hero-tpl-dot{
+      width:7px;height:7px;border-radius:50%;
+      background:var(--border);border:none;padding:0;cursor:pointer;
+      transition:background .3s,transform .3s;
+    }
+    .hero-tpl-dot.active{
+      background:#0071e3;transform:scale(1.25);
+    }
     .nav-mobile-toggle{display:flex}
     .hero{padding-top:80px!important}
     /* Menu mobile déroulant */
@@ -1283,9 +1307,11 @@
   @keyframes page-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   body{animation:page-reveal .5s ease both}
 
-  /* Hero templates — desktop wider cards */
+  /* Hero templates — desktop: reset carousel, show all 3 side by side */
+  .hero-tpl-grid{display:flex!important;gap:24px;overflow:visible;width:auto;height:auto!important}
+  .hero-tpl-card{position:static!important;opacity:1!important;pointer-events:auto!important;transform:none}
   .hero-tpl-card img{width:300px}
-  .hero-tpl-grid{gap:24px}
+  .hero-tpl-dots{display:none!important}
 
   /* Hero orb 1 extra twinkle */
   .hero-orb-1{animation:orbFloat 8s ease-in-out infinite,twinkle 12s ease-in-out infinite}
@@ -1581,16 +1607,21 @@
 
   <div class="hero-templates">
     <p class="hero-tpl-label" data-i18n="hero.tpl.label">Nos modèles les plus populaires</p>
-    <div class="hero-tpl-grid">
-      <div class="hero-tpl-card">
-        <img src="images/preview-1.png" alt="CV Modern template" loading="lazy" width="180" height="254">
+    <div class="hero-tpl-grid" id="tplCarousel">
+      <div class="hero-tpl-card tpl-active">
+        <img src="images/preview-1.png" alt="CV Modern template" loading="lazy" width="300" height="424">
       </div>
       <div class="hero-tpl-card">
-        <img src="images/preview-2.png" alt="CV Classic template" loading="lazy" width="180" height="254">
+        <img src="images/preview-2.png" alt="CV Classic template" loading="lazy" width="300" height="424">
       </div>
       <div class="hero-tpl-card">
-        <img src="images/preview-3.png" alt="CV Timeline template" loading="lazy" width="180" height="254">
+        <img src="images/preview-3.png" alt="CV Timeline template" loading="lazy" width="300" height="424">
       </div>
+    </div>
+    <div class="hero-tpl-dots" id="tplDots" aria-hidden="true">
+      <button class="hero-tpl-dot active" data-idx="0"></button>
+      <button class="hero-tpl-dot" data-idx="1"></button>
+      <button class="hero-tpl-dot" data-idx="2"></button>
     </div>
     <a href="ai-cv-builder.html" class="hero-tpl-btn">
       <span data-i18n="hero.tpl.btn">Voir tous les modèles</span>
@@ -2286,6 +2317,48 @@ document.querySelectorAll('.btn-primary-hero').forEach(function(btn){
   document.querySelectorAll('.testi-card').forEach(function(card, i){
     card.style.transitionDelay = (i * 0.1) + 's';
   });
+})();
+
+/* ── HERO TEMPLATE CAROUSEL (mobile only) ── */
+(function(){
+  var cards = document.querySelectorAll('#tplCarousel .hero-tpl-card');
+  var dots  = document.querySelectorAll('#tplDots .hero-tpl-dot');
+  if (!cards.length) return;
+  var current = 0;
+  var timer;
+
+  function goTo(idx) {
+    cards[current].classList.remove('tpl-active');
+    dots[current].classList.remove('active');
+    current = (idx + cards.length) % cards.length;
+    cards[current].classList.add('tpl-active');
+    dots[current].classList.add('active');
+  }
+
+  function startAuto() {
+    timer = setInterval(function(){ goTo(current + 1); }, 3000);
+  }
+
+  dots.forEach(function(dot){
+    dot.addEventListener('click', function(){
+      clearInterval(timer);
+      goTo(parseInt(dot.dataset.idx));
+      startAuto();
+    });
+  });
+
+  /* Only run carousel on mobile */
+  function checkWidth() {
+    if (window.innerWidth <= 600) {
+      if (!timer) startAuto();
+    } else {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  checkWidth();
+  window.addEventListener('resize', checkWidth);
 })();
 </script>
 <script src="support.js"></script>
