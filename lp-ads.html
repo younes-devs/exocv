@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <!-- Consent Mode v2 — DOIT être avant Google Analytics -->
+  <script src="js/consent-init.js"></script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0GFMED8991"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-0GFMED8991');
+  </script>
+  <meta charset="UTF-8"/>
+  <link rel="icon" type="image/svg+xml" href="logo.png"/>
+  <link rel="shortcut icon" href="logo.png"/>
+  <link rel="apple-touch-icon" href="logo.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Créer un CV Gratuit en 5 Minutes avec l'IA | ExoCV</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3018196809475995" crossorigin="anonymous"></script>
+  <!-- Landing page publicitaire — pas indexée -->
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="description" content="Créez un CV professionnel gratuit en 5 minutes avec l'IA. 13 templates ATS, score instantané, lettre de motivation. 100% gratuit, sans carte bancaire."/>
+  <link rel="canonical" href="https://exocv.com/lp-ads.html"/>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://exocv.com/lp-ads.html"/>
+  <meta property="og:title" content="Créer un CV Gratuit en 5 Minutes — ExoCV"/>
+  <meta property="og:description" content="CV professionnel avec l'IA. 13 templates ATS, score, lettre de motivation. 100% gratuit."/>
+  <meta property="og:image" content="https://exocv.com/og-image.png"/>
+  <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Epilogue:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+  /* ── RESET ── */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden}
+  body{font-family:'Epilogue',sans-serif;background:#07090f;color:#e8eaf0}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+
+  :root{
+    --gold:#c8922a;--gold-lt:#e8b84b;--gold-dim:rgba(200,146,42,.22);--gold-pale:rgba(200,146,42,.08);
+    --purple:#6d28d9;--purple-lt:#9b6dff;--purple-dim:rgba(108,63,197,.22);--purple-pale:rgba(108,63,197,.07);
+    --ink:#07090f;--ink-2:#0f1117;--ink-3:#161b28;--ink-4:#1e2438;
+    --muted:#8892b0;--text:#e8eaf0;
+    --border:rgba(255,255,255,.09);--border-2:rgba(255,255,255,.05);
+    --r:10px;--r2:16px;
+    --green:#22c55e;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 2rem;height:60px;
+    background:rgba(7,9,15,.9);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border-2);
+  }
+  .tb-logo{display:flex;align-items:center;gap:.45rem}
+  .tb-logo-img{height:26px;width:auto}
+  .tb-logo-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#fff;letter-spacing:-.01em}
+  .tb-logo-name b{color:var(--gold-lt)}
+  .tb-cta{
+    display:inline-flex;align-items:center;gap:7px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+    color:var(--ink);border:none;border-radius:var(--r);
+    font-family:'Epilogue',sans-serif;font-size:.82rem;font-weight:800;
+    padding:.5rem 1.2rem;cursor:pointer;transition:all .18s;
+    box-shadow:0 4px 20px rgba(200,146,42,.35);
+  }
+  .tb-cta:hover{opacity:.9;transform:translateY(-1px)}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;padding:100px 1.5rem 60px;
+    position:relative;overflow:hidden;
+  }
+  .hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+  .hero-orb-1{width:500px;height:500px;background:rgba(108,63,197,.16);top:-80px;left:-180px;animation:orbFloat 8s ease-in-out infinite}
+  .hero-orb-2{width:420px;height:420px;background:rgba(200,146,42,.1);bottom:-40px;right:-120px;animation:orbFloat 8s ease-in-out infinite;animation-delay:-3s}
+  @keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-24px)}}
+
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--green);background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.22);
+    padding:5px 14px;border-radius:20px;margin-bottom:24px;
+    position:relative;z-index:1;
+  }
+  .hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .hero-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2.6rem,5.5vw,4.4rem);
+    font-weight:700;line-height:1.1;letter-spacing:-.02em;
+    margin-bottom:20px;position:relative;z-index:1;
+    animation:fadeUp .6s ease both;
+  }
+  .hero-title em{
+    font-style:italic;
+    background:linear-gradient(135deg,var(--gold),var(--gold-lt),#f7c96b,var(--gold));
+    background-size:300% 300%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 5s ease infinite;
+  }
+  @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  .hero-sub{
+    font-size:1.05rem;color:var(--muted);line-height:1.75;
+    max-width:520px;margin:0 auto 32px;position:relative;z-index:1;
+    animation:fadeUp .6s .1s ease both;
+  }
+  .hero-sub strong{color:var(--text)}
+
+  .hero-cta-wrap{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    flex-wrap:wrap;margin-bottom:16px;
+    position:relative;z-index:1;
+    animation:fadeUp .6s .2s ease both;
+  }
+  .btn-main{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:16px 36px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+    color:var(--ink);border:none;border-radius:var(--r2);
+    font-family:'Epilogue',sans-serif;font-size:1.05rem;font-weight:800;
+    cursor:pointer;letter-spacing:.01em;
+    box-shadow:0 4px 36px rgba(200,146,42,.45);
+    transition:all .2s;position:relative;overflow:hidden;
+  }
+  .btn-main::after{
+    content:'';position:absolute;top:0;left:-150%;width:60%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+    transform:skewX(-25deg);animation:shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer{0%{left:-150%}55%,100%{left:200%}}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 8px 48px rgba(200,146,42,.55)}
+  .hero-no-cc{
+    font-size:.75rem;color:rgba(255,255,255,.3);
+    display:flex;align-items:center;gap:5px;
+    position:relative;z-index:1;
+    animation:fadeUp .6s .25s ease both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  /* Stats */
+  .hero-stats{
+    display:flex;align-items:center;justify-content:center;
+    gap:0;margin-top:44px;
+    position:relative;z-index:1;
+    animation:fadeUp .7s .3s ease both;
+  }
+  .hs{padding:0 24px;text-align:center}
+  .hs+.hs{border-left:1px solid var(--border)}
+  .hs-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold-lt);line-height:1}
+  .hs-lbl{font-size:.7rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+
+  /* Template preview */
+  .tpl-section{
+    max-width:860px;margin:52px auto 0;
+    position:relative;z-index:1;
+    animation:fadeUp .8s .4s ease both;
+  }
+  .tpl-label{
+    font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:20px;
+    justify-content:center;
+  }
+  .tpl-label::before,.tpl-label::after{content:'';flex:1;height:1px;background:var(--border);max-width:60px}
+  .tpl-row{display:flex;align-items:flex-end;justify-content:center;gap:20px}
+  .tpl-card{
+    border-radius:10px;overflow:hidden;flex-shrink:0;
+    box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);
+    transition:transform .3s,box-shadow .3s;
+  }
+  .tpl-card img{width:220px;height:auto}
+  .tpl-card:nth-child(2){transform:scale(1.06)}
+  .tpl-card:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .tpl-card:nth-child(2):hover{transform:translateY(-6px) scale(1.1)}
+
+  /* ── BENEFITS ── */
+  .benefits{padding:80px 1.5rem}
+  .benefits-inner{max-width:1000px;margin:0 auto}
+  .section-eyebrow{
+    font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:12px;justify-content:center;
+  }
+  .section-eyebrow::before{content:'';width:20px;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .section-title{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);
+    font-weight:700;line-height:1.15;text-align:center;margin-bottom:48px;
+  }
+  .section-title em{font-style:italic;color:var(--gold-lt)}
+  .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .benefit-card{
+    background:var(--ink-2);border:1px solid var(--border);
+    border-radius:var(--r2);padding:28px 22px;
+    transition:all .3s;position:relative;overflow:hidden;
+  }
+  .benefit-card::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(200,146,42,.04),transparent);
+    opacity:0;transition:opacity .3s;
+  }
+  .benefit-card:hover{border-color:var(--gold-dim);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+  .benefit-card:hover::before{opacity:1}
+  .benefit-icon{
+    width:42px;height:42px;border-radius:11px;
+    background:var(--gold-pale);border:1px solid var(--gold-dim);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);margin-bottom:16px;
+  }
+  .benefit-card.purple .benefit-icon{background:var(--purple-pale);border-color:var(--purple-dim);color:var(--purple-lt)}
+  .benefit-card.green .benefit-icon{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.2);color:#22c55e}
+  .benefit-title{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:7px}
+  .benefit-desc{font-size:.82rem;color:var(--muted);line-height:1.7}
+
+  /* ── PRICING ── */
+  .pricing{padding:80px 1.5rem;background:var(--ink-2);border-top:1px solid var(--border-2);border-bottom:1px solid var(--border-2)}
+  .pricing-inner{max-width:900px;margin:0 auto}
+  .plans{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:14px;margin-top:44px;align-items:start}
+  .plan{
+    background:rgba(14,20,36,.9);border:1px solid var(--border);
+    border-radius:18px;padding:30px 22px;text-align:center;
+    transition:all .3s;
+  }
+  .plan.featured{
+    border-color:rgba(108,63,197,.5);
+    background:linear-gradient(165deg,rgba(16,20,40,.97),rgba(108,63,197,.1));
+    box-shadow:0 0 60px rgba(108,63,197,.15),0 20px 50px rgba(0,0,0,.4);
+    padding:44px 28px;border-radius:22px;
+    margin-top:-14px;margin-bottom:-14px;
+    position:relative;z-index:2;
+  }
+  .plan.featured::before{
+    content:'';position:absolute;inset:-1.5px;border-radius:24px;
+    background:linear-gradient(135deg,var(--purple),var(--gold-lt),var(--purple-lt),var(--gold));
+    background-size:300% 300%;animation:gradShift 4s ease infinite;
+    z-index:-1;opacity:.65;
+  }
+  .plan-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    background:linear-gradient(135deg,var(--purple),var(--purple-lt));
+    color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 14px;border-radius:20px;margin-bottom:16px;
+  }
+  .plan-name{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .plan-price{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:700;line-height:1;color:var(--text);display:inline-flex;align-items:flex-start;gap:.05rem}
+  .plan.featured .plan-price{font-size:4rem;color:#fff}
+  .plan-price .cur{font-size:1.1rem;margin-top:.5rem;color:var(--muted);font-family:'Epilogue',sans-serif;font-weight:600}
+  .plan-period{font-size:.74rem;color:var(--muted);margin-bottom:20px}
+  .plan-divider{width:100%;height:1px;background:rgba(255,255,255,.06);margin-bottom:18px}
+  .plan-features{list-style:none;text-align:left;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+  .plan-feature{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text)}
+  .pf-check{width:19px;height:19px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(200,146,42,.1);border:1px solid rgba(200,146,42,.2)}
+  .pf-check svg{color:var(--gold)}
+  .plan-feature.purple .pf-check{background:rgba(108,63,197,.1);border-color:rgba(108,63,197,.25)}
+  .plan-feature.purple .pf-check svg{color:var(--purple-lt)}
+  .btn-plan{
+    width:100%;padding:12px;border-radius:10px;
+    font-family:'Epilogue',sans-serif;font-size:.83rem;font-weight:700;cursor:pointer;transition:all .2s;
+    display:flex;align-items:center;justify-content:center;gap:.4rem;
+  }
+  .btn-plan.outline{background:none;border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+  .btn-plan.outline:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,146,42,.05)}
+  .btn-plan.solid{background:linear-gradient(135deg,var(--purple),#5030b8);border:none;color:#fff;box-shadow:0 4px 20px rgba(108,63,197,.4)}
+  .btn-plan.solid:hover{box-shadow:0 8px 30px rgba(108,63,197,.55);transform:translateY(-2px)}
+
+  /* ── TESTIMONIALS ── */
+  .testimonials{padding:80px 1.5rem}
+  .testi-inner{max-width:900px;margin:0 auto}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .testi-card{
+    background:var(--ink-2);border:1px solid var(--border);
+    border-radius:var(--r2);padding:24px;transition:all .3s;
+    position:relative;overflow:hidden;
+  }
+  .testi-card::before{
+    content:'"';position:absolute;top:-8px;right:12px;
+    font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:1;
+    color:rgba(200,146,42,.06);pointer-events:none;font-weight:700;
+  }
+  .testi-card:hover{border-color:rgba(200,146,42,.15);transform:translateY(-3px)}
+  .testi-stars{color:var(--gold);font-size:.95rem;letter-spacing:2px;margin-bottom:12px;text-shadow:0 0 10px rgba(200,146,42,.4)}
+  .testi-text{font-size:.84rem;color:var(--muted);line-height:1.75;margin-bottom:18px;font-style:italic}
+  .testi-text strong{color:var(--text);font-style:normal}
+  .testi-author{display:flex;align-items:center;gap:10px}
+  .testi-avatar{
+    width:36px;height:36px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--gold-dim),var(--gold-pale));
+    border:2px solid var(--gold-dim);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:var(--gold);font-size:.85rem;
+  }
+  .testi-name{font-size:.82rem;font-weight:700;color:var(--text)}
+  .testi-role{font-size:.72rem;color:var(--muted);margin-top:1px}
+
+  /* ── TRUST BAR ── */
+  .trust-bar{
+    padding:28px 1.5rem;
+    display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;
+    border-top:1px solid var(--border-2);
+    background:var(--ink-2);
+  }
+  .trust-item{display:flex;align-items:center;gap:.45rem;font-size:.75rem;color:rgba(255,255,255,.3)}
+  .trust-item svg{color:var(--gold);opacity:.55;flex-shrink:0}
+  .trust-item.green svg{color:var(--green);opacity:.7}
+  .trust-item.green{color:rgba(34,197,94,.55)}
+
+  /* ── FOOTER MINIMAL ── */
+  .foot{
+    padding:20px 1.5rem;text-align:center;
+    font-size:.72rem;color:rgba(255,255,255,.2);
+    border-top:1px solid var(--border-2);
+  }
+  .foot a{color:rgba(255,255,255,.3);transition:color .2s}
+  .foot a:hover{color:rgba(255,255,255,.6)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    .benefits-grid{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr;max-width:400px;margin-left:auto;margin-right:auto}
+    .plan.featured{margin:0;padding:30px 22px}
+    .testi-grid{grid-template-columns:1fr}
+    .tpl-row{flex-direction:column;align-items:center}
+    .tpl-card img{width:260px}
+    .tpl-card:nth-child(2){transform:none}
+    .tpl-card:not(:nth-child(2)){display:none}
+    .hero-stats{gap:0}
+    .hs{padding:0 16px}
+  }
+
+  /* ── LIGHT MODE ── */
+  html[data-theme="light"]{
+    --gold:#6d28d9;--gold-lt:#7c3aed;
+    --gold-dim:rgba(108,63,197,.18);--gold-pale:rgba(108,63,197,.07);
+    --ink:#f4f6fb;--ink-2:#ffffff;--ink-3:#f1f4fa;
+    --muted:#64748b;--text:#0d1117;
+    --border:rgba(15,23,42,.09);--border-2:rgba(15,23,42,.05);
+  }
+  html[data-theme="light"] body{background:#f4f6fb;color:#0d1117}
+  html[data-theme="light"] .topbar{background:rgba(244,246,251,.94);border-bottom-color:rgba(15,23,42,.07)}
+  html[data-theme="light"] .tb-logo-name{color:#0d1117}
+  html[data-theme="light"] .hero-sub{color:rgba(15,23,42,.55)}
+  html[data-theme="light"] .hs+.hs{border-left-color:rgba(15,23,42,.08)}
+  html[data-theme="light"] .benefit-card{background:#fff;border-color:rgba(15,23,42,.09)}
+  html[data-theme="light"] .benefit-title{color:#0d1117}
+  html[data-theme="light"] .plan{background:#fff;border-color:rgba(15,23,42,.09)}
+  html[data-theme="light"] .plan.featured{background:linear-gradient(165deg,#fff,rgba(90,50,163,.04));border-color:rgba(90,50,163,.3)}
+  html[data-theme="light"] .plan-name{color:rgba(15,23,42,.45)}
+  html[data-theme="light"] .plan-price{color:#0d1117}
+  html[data-theme="light"] .plan.featured .plan-price{color:#0d1117}
+  html[data-theme="light"] .plan-period{color:rgba(15,23,42,.45)}
+  html[data-theme="light"] .plan-feature{color:#334155}
+  html[data-theme="light"] .testi-card{background:#fff;border-color:rgba(15,23,42,.09)}
+  html[data-theme="light"] .testi-text{color:rgba(15,23,42,.55)}
+  html[data-theme="light"] .testi-name{color:#0d1117}
+  html[data-theme="light"] .trust-bar{background:#f4f6fb;border-top-color:rgba(15,23,42,.06)}
+  html[data-theme="light"] .trust-item{color:rgba(15,23,42,.38)}
+  html[data-theme="light"] .hero-no-cc{color:rgba(15,23,42,.3)}
+  </style>
+</head>
+<body>
+
+<!-- ══ TOP BAR minimal ══ -->
+<header class="topbar">
+  <a class="tb-logo" href="index.html">
+    <img src="logo.png" alt="ExoCV" class="tb-logo-img"/>
+    <span class="tb-logo-name">Exo<b>CV</b></span>
+  </a>
+  <a class="tb-cta" href="ai-cv-builder.html">
+    Créer mon CV — Gratuit
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+  </a>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    100% Gratuit — Aucune carte bancaire requise
+  </div>
+
+  <h1 class="hero-title">
+    Créez un CV professionnel<br/><em>en 5 minutes avec l'IA</em>
+  </h1>
+
+  <p class="hero-sub">
+    <strong>13 templates ATS validés</strong> par des recruteurs, score IA instantané,
+    lettre de motivation personnalisée. Export PDF gratuit — sans inscription obligatoire.
+  </p>
+
+  <div class="hero-cta-wrap">
+    <a class="btn-main" href="ai-cv-builder.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Créer mon CV gratuitement
+    </a>
+  </div>
+  <p class="hero-no-cc">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    Aucune carte bancaire · Aucun abonnement forcé · Résultat immédiat
+  </p>
+
+  <div class="hero-stats">
+    <div class="hs">
+      <div class="hs-num">13</div>
+      <div class="hs-lbl">Templates ATS</div>
+    </div>
+    <div class="hs">
+      <div class="hs-num">5</div>
+      <div class="hs-lbl">Outils IA</div>
+    </div>
+    <div class="hs">
+      <div class="hs-num">$0</div>
+      <div class="hs-lbl">Pour commencer</div>
+    </div>
+    <div class="hs">
+      <div class="hs-num">5 min</div>
+      <div class="hs-lbl">Pour créer</div>
+    </div>
+  </div>
+
+  <div class="tpl-section">
+    <p class="tpl-label">Nos modèles les plus populaires</p>
+    <div class="tpl-row">
+      <div class="tpl-card">
+        <img src="images/preview-1.png" alt="Template CV Modern — ExoCV" width="220" loading="eager"/>
+      </div>
+      <div class="tpl-card">
+        <img src="images/preview-2.png" alt="Template CV Classique ATS — ExoCV" width="220" loading="eager"/>
+      </div>
+      <div class="tpl-card">
+        <img src="images/preview-3.png" alt="Template CV Timeline — ExoCV" width="220" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BENEFITS ══ -->
+<section class="benefits">
+  <div class="benefits-inner">
+    <p class="section-eyebrow">Pourquoi ExoCV</p>
+    <h2 class="section-title">Tout ce qu'il faut pour<br/><em>décrocher le poste</em></h2>
+    <div class="benefits-grid">
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="benefit-title">Score ATS instantané par IA</div>
+        <div class="benefit-desc">Votre CV analysé en secondes. Score /100 détaillé avec les corrections exactes à apporter pour passer les filtres des recruteurs.</div>
+      </div>
+
+      <div class="benefit-card purple">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="benefit-title">Lettre de motivation IA</div>
+        <div class="benefit-desc">Collez l'offre d'emploi. L'IA génère une lettre personnalisée avec les mots-clés du poste — en 30 secondes, en français ou en anglais.</div>
+      </div>
+
+      <div class="benefit-card green">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="benefit-title">Export PDF haute qualité</div>
+        <div class="benefit-desc">CV prêt en PDF A4, pixel-perfect, lisible par tous les logiciels ATS. Partagez par lien direct, WhatsApp ou LinkedIn.</div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <div class="benefit-title">13 templates ATS professionnels</div>
+        <div class="benefit-desc">Classique, moderne, créatif, timeline — tous validés pour les logiciels de recrutement. Personnalisez les couleurs et polices.</div>
+      </div>
+
+      <div class="benefit-card purple">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><polyline points="8 10 12 14 16 10"/></svg>
+        </div>
+        <div class="benefit-title">Préparation entretien IA</div>
+        <div class="benefit-desc">10 questions d'entretien ciblées générées sur mesure pour chaque offre. Avec les meilleures réponses pour vous entraîner.</div>
+      </div>
+
+      <div class="benefit-card green">
+        <div class="benefit-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="benefit-title">Données sécurisées & RGPD</div>
+        <div class="benefit-desc">Vos CV vous appartiennent. Stockage sécurisé, chiffrement SSL, conforme RGPD. Supprimez votre compte en 1 clic.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section class="pricing">
+  <div class="pricing-inner">
+    <p class="section-eyebrow" style="justify-content:center">Tarifs transparents</p>
+    <h2 class="section-title">Commencez <em>gratuitement</em>,<br/>upgradez quand vous voulez</h2>
+    <div class="plans">
+
+      <!-- Free -->
+      <div class="plan">
+        <div class="plan-name">Gratuit</div>
+        <div class="plan-price"><span class="cur">$</span>0</div>
+        <div class="plan-period">pour toujours</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            13 templates ATS
+          </li>
+          <li class="plan-feature">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Export PDF (1/10 min)
+          </li>
+          <li class="plan-feature">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            1 amélioration IA offerte
+          </li>
+        </ul>
+        <a href="ai-cv-builder.html" class="btn-plan outline">Créer mon CV →</a>
+      </div>
+
+      <!-- Pro (featured) -->
+      <div class="plan featured">
+        <div class="plan-badge">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Le plus populaire
+        </div>
+        <div class="plan-name" style="color:rgba(155,109,255,.75)">Pro</div>
+        <div class="plan-price"><span class="cur" style="color:rgba(155,109,255,.7)">$</span>7</div>
+        <div class="plan-period">/ mois · sans engagement</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature purple">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            IA : 15 générations/jour
+          </li>
+          <li class="plan-feature purple">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            CV + lettres de motivation
+          </li>
+          <li class="plan-feature purple">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            PDF illimité · sauvegarde cloud
+          </li>
+          <li class="plan-feature purple">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <strong>Remboursé si insatisfait — 7 jours</strong>
+          </li>
+        </ul>
+        <a href="pricing.html" class="btn-plan solid">Passer Pro →</a>
+      </div>
+
+      <!-- Max -->
+      <div class="plan">
+        <div class="plan-name">Max</div>
+        <div class="plan-price"><span class="cur">$</span>12</div>
+        <div class="plan-period">/ mois · sans engagement</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="plan-feature">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Tout du plan Pro inclus
+          </li>
+          <li class="plan-feature">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <strong>Entretien IA illimité</strong>
+          </li>
+          <li class="plan-feature">
+            <span class="pf-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <strong>Suivi de candidatures</strong>
+          </li>
+        </ul>
+        <a href="pricing.html" class="btn-plan outline">Passer Max →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials">
+  <div class="testi-inner">
+    <p class="section-eyebrow" style="justify-content:center">Ce qu'ils disent</p>
+    <h2 class="section-title">Des candidats qui ont<br/><em>obtenu leur poste</em></h2>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">J'ai utilisé ExoCV pour ma reconversion. Le score ATS m'a montré exactement ce qui manquait dans mon CV. <strong>J'ai eu un entretien en 3 jours</strong> après avoir appliqué les suggestions.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">KM</div>
+          <div>
+            <div class="testi-name">Karim M.</div>
+            <div class="testi-role">Développeur · Lyon</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">La lettre de motivation générée par l'IA était <strong>bien meilleure que ce que j'écrivais moi-même</strong>. Elle a repris exactement les termes de l'offre. Embauché chez une startup en 2 semaines.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SB</div>
+          <div>
+            <div class="testi-name">Sara B.</div>
+            <div class="testi-role">Marketing Manager · Paris</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Gratuit, rapide, et le résultat est vraiment professionnel. <strong>Mon CV ressemble à ceux des consultants</strong> que je voyais sur LinkedIn. Je ne m'attendais pas à cette qualité sans payer.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">YA</div>
+          <div>
+            <div class="testi-name">Youssef A.</div>
+            <div class="testi-role">Ingénieur · Casablanca</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section style="padding:80px 1.5rem;text-align:center;background:var(--ink-2);border-top:1px solid var(--border-2)">
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;margin-bottom:16px">
+    Votre CV professionnel,<br/><em style="font-style:italic;color:var(--gold-lt)">en 5 minutes, gratuit</em>
+  </h2>
+  <p style="font-size:.95rem;color:var(--muted);margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.7">
+    Rejoignez des milliers de candidats qui ont créé leur CV avec ExoCV. Aucune carte bancaire requise.
+  </p>
+  <a class="btn-main" href="ai-cv-builder.html" style="display:inline-flex;margin:0 auto">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    Créer mon CV maintenant — C'est gratuit
+  </a>
+</section>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    Connexion SSL sécurisée
+  </div>
+  <div class="trust-item green">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    Remboursé si insatisfait — 7 jours
+  </div>
+  <div class="trust-item">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Données protégées RGPD
+  </div>
+  <div class="trust-item">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+    Annulez à tout moment
+  </div>
+  <div class="trust-item">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Paiement via Lemon Squeezy
+  </div>
+</div>
+
+<!-- ══ FOOTER MINIMAL ══ -->
+<footer class="foot">
+  © 2026 ExoCV ·
+  <a href="privacy-policy.html">Confidentialité</a> ·
+  <a href="legal.html">CGU</a> ·
+  <a href="support.html">Support</a>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="theme.js"></script>
+<script src="security-frontend.js"></script>
+<script src="js/cookie-banner.js"></script>
+</body>
+</html>
