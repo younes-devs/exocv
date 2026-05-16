@@ -380,6 +380,18 @@ function advSave() {
       localStorage.setItem('exocv_adv_state', JSON.stringify(state));
     } catch(e) {}
   }
+  /* Also persist to active profile so the builder loads fresh values on return */
+  try {
+    var activeId = localStorage.getItem('exocv_active');
+    var key = activeId ? 'exocv_profile_' + activeId : 'exocv_v4';
+    var profRaw = localStorage.getItem(key);
+    if (profRaw) {
+      var prof = JSON.parse(profRaw);
+      prof.tpl = _advTemplate;
+      if (typeof getCustomizeState === 'function') prof.customize = getCustomizeState();
+      localStorage.setItem(key, JSON.stringify(prof));
+    }
+  } catch(e) {}
 }
 
 /* ══════════════════════════════════════════════
@@ -439,6 +451,8 @@ function renderTemplateGrid() {
       container.querySelectorAll('.adv-tpl-btn').forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
       _advTemplate = btn.dataset.tpl;
+      /* Apply template default color — same logic as builder */
+      if (typeof applyTemplateDefaultColor === 'function') applyTemplateDefaultColor(_advTemplate);
       advSave();
       advRender();
       renderSectionOrderList(); /* update note + locked items for new template */
@@ -851,6 +865,24 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     } catch(e) {}
   }
+
+  /* ── Override template from active profile storage (always freshest) ── */
+  /* The builder saves to exocv_profile_{id} on every change — this ensures
+     the template selected in the builder is always reflected here,
+     even via browser back/refresh */
+  try {
+    var activeId = localStorage.getItem('exocv_active');
+    var cvRaw = activeId
+      ? localStorage.getItem('exocv_profile_' + activeId)
+      : localStorage.getItem('exocv_v4');
+    if (cvRaw) {
+      var cvData = JSON.parse(cvRaw);
+      if (cvData && cvData.tpl) _advTemplate = cvData.tpl;
+      if (cvData && cvData.customize && typeof restoreCustomizeState === 'function') {
+        restoreCustomizeState(cvData.customize);
+      }
+    }
+  } catch(e) {}
 
   /* ── One-time migration: clear sectionOrder saved by buggy old code ──
      Before fix, order was saved on every tap/click (not just real drags).
