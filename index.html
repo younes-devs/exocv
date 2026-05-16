@@ -1080,6 +1080,7 @@
     .nav-links{display:none}
     .footer-inner{grid-template-columns:1fr;gap:32px;padding:48px 2rem 32px}
     .footer-cols{grid-template-columns:repeat(4,1fr)}
+    .testi-grid{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:600px){
     .pricing-cards{grid-template-columns:1fr}
@@ -1127,6 +1128,21 @@
     .footer-col-links{max-height:0;overflow:hidden;transition:max-height .3s ease}
     .footer-col-title[aria-expanded="true"] + .footer-col-links{max-height:400px}
     .footer-bottom{padding:16px 1.4rem;flex-direction:column;align-items:flex-start;gap:6px}
+    /* Testimonials mobile — horizontal scroll */
+    .testi-section{padding:60px 0}
+    .testi-inner{padding:0 1.2rem}
+    .testi-grid{
+      display:flex;flex-direction:row;
+      overflow-x:auto;scroll-snap-type:x mandatory;
+      gap:14px;margin-top:32px;
+      padding:4px 1.2rem 16px;
+      scrollbar-width:none;
+    }
+    .testi-grid::-webkit-scrollbar{display:none}
+    .testi-card{
+      min-width:82vw;max-width:82vw;
+      scroll-snap-align:start;flex-shrink:0;
+    }
   }
 
   /* ═══════════════════════════════════════════════
