@@ -125,8 +125,31 @@
 
   document.documentElement.appendChild(banner);
 
+  function updateConsent(accepted) {
+    if (typeof gtag === 'function') {
+      if (accepted) {
+        gtag('consent', 'update', {
+          analytics_storage:  'granted',
+          ad_storage:         'granted',
+          ad_user_data:       'granted',
+          ad_personalization: 'granted'
+        });
+      } else {
+        gtag('consent', 'update', {
+          analytics_storage:  'denied',
+          ad_storage:         'denied',
+          ad_user_data:       'denied',
+          ad_personalization: 'denied'
+        });
+        // Note : AdSense continue d'afficher des publicités NON personnalisées
+        // → tu conserves tes revenus même si l'utilisateur refuse
+      }
+    }
+  }
+
   function dismiss(choice) {
     localStorage.setItem('exocv-cookie-consent', choice);
+    updateConsent(choice === 'accepted');
     banner.style.transition = 'opacity .3s, transform .3s';
     banner.style.opacity = '0';
     banner.style.transform = 'translateY(20px)';

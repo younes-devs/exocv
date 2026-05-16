@@ -30,6 +30,18 @@
     </image:image>
   </url>
 
+  <!-- AI CV Builder (app principale) -->
+  <url>
+    <loc>https://exocv.com/ai-cv-builder.html</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/ai-cv-builder.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/ai-cv-builder.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/ai-cv-builder.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/ai-cv-builder.html"/>
+  </url>
+
   <!-- Pricing -->
   <url>
     <loc>https://exocv.com/pricing.html</loc>
