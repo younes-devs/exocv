@@ -1,17 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <!-- Homepage -->
   <url>
     <loc>https://exocv.com/</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/"/>
     <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/"/>
     <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/"/>
+    <image:image>
+      <image:loc>https://exocv.com/images/preview-1.png</image:loc>
+      <image:title>CV Modern Template — ExoCV</image:title>
+      <image:caption>Modern CV template created with ExoCV AI builder — free professional resume</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://exocv.com/images/preview-2.png</image:loc>
+      <image:title>CV Classic Template — ExoCV</image:title>
+      <image:caption>Classic CV template created with ExoCV AI builder — ATS-optimized resume</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://exocv.com/images/preview-3.png</image:loc>
+      <image:title>CV Timeline Template — ExoCV</image:title>
+      <image:caption>Timeline CV template created with ExoCV AI builder — professional resume design</image:caption>
+    </image:image>
   </url>
 
   <!-- Pricing -->
