@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 
 # Pages privées / app (pas d'indexation)
-Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /reset-password.html
@@ -20,7 +19,6 @@ Disallow: /server/
 # ── Bots IA — accès total aux pages publiques ──
 User-agent: GPTBot
 Allow: /
-Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /reset-password.html
@@ -28,35 +26,30 @@ Disallow: /server/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /server/
 
 User-agent: Claude-Web
 Allow: /
-Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /server/
 
 User-agent: anthropic-ai
 Allow: /
-Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /server/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /server/
 
 User-agent: Gemini-Web
 Allow: /
-Disallow: /ai-cv-builder.html
 Disallow: /login.html
 Disallow: /dashboard.html
 Disallow: /server/
