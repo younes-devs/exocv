@@ -560,7 +560,10 @@ app.use((req, res) => {
 /* ══════════════════════════════════════════════════════════════
    ADMIN — Broadcast email customisation (one-time, à supprimer après)
 ══════════════════════════════════════════════════════════════ */
-app.post('/admin/broadcast-customization', async (req, res) => {
+app.post('/admin/broadcast-customization', (req, res, next) => {
+  // Skip checkOrigin for this admin route (protected by JWT_SECRET instead)
+  req._skipOriginCheck = true; next();
+}, async (req, res) => {
   const secret = req.headers['x-admin-secret'];
   if (secret !== process.env.JWT_SECRET) return res.status(403).json({ error: 'Forbidden' });
 

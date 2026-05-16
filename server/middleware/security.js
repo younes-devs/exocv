@@ -198,6 +198,7 @@ function checkOrigin(req, res, next) {
   if (req.path.startsWith('/paddle/webhook'))       return next();
   // Routes admin — protégées par adminAuth (ADMIN_SECRET), pas par CSRF
   if (req.path.startsWith('/notifications/admin'))  return next();
+  if (req._skipOriginCheck)                         return next();
 
   // GET / HEAD / OPTIONS sont sans effet de bord
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
