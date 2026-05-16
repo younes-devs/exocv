@@ -547,68 +547,6 @@ app.get('/health', async (req, res) => {
   });
 });
 
-/* ══════════════════════════════════════════════════════════════
-   ADMIN — Broadcast email customisation (one-time, à supprimer après)
-══════════════════════════════════════════════════════════════ */
-app.post('/admin/broadcast-customization', async (req, res) => {
-  const secret = req.headers['x-admin-secret'];
-  if (secret !== process.env.JWT_SECRET) return res.status(403).json({ error: 'Forbidden' });
-
-  const User      = require('./models/User');
-  const { sendMail } = require('./services/email');
-  const FRONTEND  = process.env.FRONTEND_URL || 'https://exocv.com';
-  const dryRun    = req.query.dry === '1';
-
-  function buildHtml(firstName) {
-    const greeting = firstName ? `Bonjour ${firstName.trim()} 👋` : 'Bonjour 👋';
-    return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Helvetica Neue',Arial,sans-serif;background:#f0f2f5;padding:32px 16px}.wrap{max-width:560px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)}.hdr{background:linear-gradient(135deg,#0055b3,#0071e3);padding:36px 32px;text-align:center}.logo{font-size:1.8rem;color:#fff;font-weight:300;letter-spacing:-.02em}.logo strong{font-weight:800}.badge{display:inline-block;margin-top:14px;background:rgba(255,255,255,.2);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px}.body{padding:36px 32px;color:#374151;font-size:.95rem;line-height:1.75}.body h2{color:#0f172a;font-size:1.25rem;font-weight:700;margin-bottom:16px}.body p{margin-bottom:14px}.features{background:#f8faff;border:1px solid #e0e9ff;border-radius:12px;padding:20px 24px;margin:20px 0;list-style:none}.features li{padding:7px 0;color:#374151;display:flex;align-items:flex-start;gap:10px;font-size:.9rem}.features li::before{content:'✦';color:#0071e3;font-size:.75rem;margin-top:3px;flex-shrink:0}.btn{display:block;width:fit-content;margin:28px auto 0;padding:15px 40px;background:#0071e3;color:#fff;border-radius:980px;text-decoration:none;font-weight:700;font-size:.95rem}.divider{height:1px;background:#f1f5f9;margin:28px 0}.tip{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 18px;font-size:.85rem;color:#92400e}.ftr{background:#f8faff;padding:22px 32px;text-align:center;font-size:.75rem;color:#9ca3af;border-top:1px solid #e5e7eb}.ftr a{color:#6b7280;text-decoration:underline}</style>
-</head><body><div class="wrap">
-<div class="hdr"><div class="logo">Exo<strong>CV</strong></div><div class="badge">✨ Nouvelle fonctionnalité</div></div>
-<div class="body">
-<h2>${greeting}</h2>
-<p>On vient de lancer une <strong>nouvelle page de personnalisation avancée</strong> pour ton CV — et on pense que tu vas l'adorer.</p>
-<ul class="features">
-<li>Réorganise l'ordre des sections par glisser-déposer</li>
-<li>Renomme chaque titre de section selon ton style</li>
-<li>Choisis la couleur principale de ton CV en un clic</li>
-<li>Ajuste la taille de la police et les marges</li>
-<li>Preview en temps réel sur tous tes changements</li>
-</ul>
-<p>Tout ça est <strong>100% gratuit</strong> et disponible maintenant sur ton compte ExoCV.</p>
-<a href="${FRONTEND}/customize-advanced.html" class="btn">🎨 Personnaliser mon CV maintenant</a>
-<div class="divider"></div>
-<div class="tip">💡 <strong>Astuce :</strong> commence par choisir un template dans le builder, puis viens ici pour le peaufiner. Le combo est redoutable !</div>
-</div>
-<div class="ftr">Tu reçois cet email car tu as un compte ExoCV.<br><a href="${FRONTEND}/dashboard.html#notifications">Se désabonner des emails marketing</a> · <a href="${FRONTEND}">exocv.com</a></div>
-</div></body></html>`;
-  }
-
-  try {
-    const users = await User.find({ verified: true }).select('email firstName').lean();
-    let sent = 0, failed = 0, skipped = 0;
-
-    for (let i = 0; i < users.length; i++) {
-      const u = users[i];
-      if (dryRun) { skipped++; continue; }
-      try {
-        await sendMail({
-          to: u.email,
-          subject: '✨ Nouveauté ExoCV — Personnalise ton CV comme jamais',
-          html: buildHtml(u.firstName),
-          text: `Bonjour,\n\nNouvelle page de personnalisation disponible :\n${FRONTEND}/customize-advanced.html`,
-          transactional: false
-        });
-        sent++;
-        if (i % 10 === 0) await new Promise(r => setTimeout(r, 1500));
-      } catch(e) { failed++; console.error('broadcast err:', u.email, e.message); }
-    }
-
-    res.json({ ok: true, total: users.length, sent, failed, skipped, dryRun });
-  } catch(e) {
-    res.status(500).json({ error: e.message });
-  }
-});
 
 /* ══════════════════════════════════════════════════════════════
    404 catch-all
