@@ -1081,19 +1081,22 @@
     .hero-stat+.hero-stat{border-left:none;border-top:1px solid var(--border)}
     /* Mobile carousel */
     .hero-tpl-grid{
-      position:relative;width:220px;height:auto;overflow:hidden;
+      position:relative;
+      width:220px;
+      height:311px;
       display:block;
+      overflow:hidden;
     }
     .hero-tpl-card{
-      position:absolute;top:0;left:0;width:100%;
-      opacity:0;transition:opacity .6s ease;
-      pointer-events:none;
+      position:absolute;top:0;left:0;
+      width:220px;
+      opacity:0;
+      transition:opacity .5s ease;
     }
     .hero-tpl-card.tpl-active{
-      opacity:1;pointer-events:auto;
-      position:relative;
+      opacity:1;
     }
-    .hero-tpl-card img{width:220px}
+    .hero-tpl-card img{width:220px;height:auto;display:block}
     .hero-tpl-dots{
       display:flex;justify-content:center;gap:7px;margin-top:12px;
     }
@@ -2321,44 +2324,47 @@ document.querySelectorAll('.btn-primary-hero').forEach(function(btn){
 
 /* ── HERO TEMPLATE CAROUSEL (mobile only) ── */
 (function(){
-  var cards = document.querySelectorAll('#tplCarousel .hero-tpl-card');
-  var dots  = document.querySelectorAll('#tplDots .hero-tpl-dot');
-  if (!cards.length) return;
+  var carousel = document.getElementById('tplCarousel');
+  var dotsWrap = document.getElementById('tplDots');
+  if (!carousel) return;
+  var cards   = carousel.querySelectorAll('.hero-tpl-card');
+  var dots    = dotsWrap ? dotsWrap.querySelectorAll('.hero-tpl-dot') : [];
   var current = 0;
-  var timer;
+  var timer   = null;
 
   function goTo(idx) {
     cards[current].classList.remove('tpl-active');
-    dots[current].classList.remove('active');
-    current = (idx + cards.length) % cards.length;
+    if (dots[current]) dots[current].classList.remove('active');
+    current = (idx % cards.length + cards.length) % cards.length;
     cards[current].classList.add('tpl-active');
-    dots[current].classList.add('active');
+    if (dots[current]) dots[current].classList.add('active');
   }
 
-  function startAuto() {
+  function start() {
+    if (timer) return;
     timer = setInterval(function(){ goTo(current + 1); }, 3000);
   }
 
-  dots.forEach(function(dot){
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  Array.prototype.forEach.call(dots, function(dot) {
     dot.addEventListener('click', function(){
-      clearInterval(timer);
-      goTo(parseInt(dot.dataset.idx));
-      startAuto();
+      stop();
+      goTo(parseInt(dot.dataset.idx, 10));
+      start();
     });
   });
 
-  /* Only run carousel on mobile */
-  function checkWidth() {
-    if (window.innerWidth <= 600) {
-      if (!timer) startAuto();
-    } else {
-      clearInterval(timer);
-      timer = null;
-    }
+  function onResize() {
+    if (window.innerWidth <= 600) { start(); }
+    else { stop(); }
   }
 
-  checkWidth();
-  window.addEventListener('resize', checkWidth);
+  onResize();
+  window.addEventListener('resize', onResize);
 })();
 </script>
 <script src="support.js"></script>
