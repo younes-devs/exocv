@@ -3970,6 +3970,59 @@ html[data-theme="light"] .adv-toggle-slider { background: #d1d1d6; }
 html[data-theme="light"] .adv-toggle input:checked + .adv-toggle-slider { background: #0071e3; }
 .adv-toggle input:checked + .adv-toggle-slider::before { transform: translateX(18px); }
 
+/* ── Section titles inputs ── */
+.adv-section-titles-list { display: flex; flex-direction: column; gap: 7px; }
+.adv-title-row { display: flex; flex-direction: column; gap: 3px; }
+.adv-title-label {
+  font-size: .67rem;
+  font-weight: 600;
+  letter-spacing: .2px;
+  text-transform: uppercase;
+  opacity: .5;
+}
+.adv-title-input-wrap { position: relative; display: flex; align-items: center; }
+.adv-title-input {
+  width: 100%;
+  padding: 8px 30px 8px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--ink-1);
+  color: var(--white);
+  font-size: .8rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s;
+  box-sizing: border-box;
+}
+html[data-theme="light"] .adv-title-input {
+  background: #f7f7f9;
+  border-color: rgba(0,0,0,.1);
+  color: #1c1c1e;
+}
+.adv-title-input::placeholder { opacity: .38; }
+.adv-title-input:focus {
+  border-color: #0a84ff;
+  box-shadow: 0 0 0 3px rgba(10,132,255,.18);
+}
+html[data-theme="light"] .adv-title-input:focus {
+  border-color: #0071e3;
+  box-shadow: 0 0 0 3px rgba(0,113,227,.14);
+}
+.adv-title-clear {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 4px;
+  color: var(--muted);
+  opacity: .6;
+  transition: opacity .15s;
+}
+.adv-title-clear:hover { opacity: 1; }
+
 /* ── Section order list ── */
 .adv-section-hint {
   font-size: .69rem;

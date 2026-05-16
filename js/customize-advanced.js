@@ -34,6 +34,19 @@ var ADV_SECTION_DEFS = [
 
 var ADV_DEFAULT_ORDER = ['summary','experience','education','skills','soft','languages','projects','certs','hobbies'];
 
+/* Map section key → i18n key used in cv-render (tc()) */
+var ADV_TITLE_MAP = [
+  { sectionKey:'summary',    i18nKey:'cvSum'      },
+  { sectionKey:'experience', i18nKey:'cvExp'      },
+  { sectionKey:'education',  i18nKey:'cvEdu'      },
+  { sectionKey:'skills',     i18nKey:'cvSkills'   },
+  { sectionKey:'soft',       i18nKey:'cvSoft'     },
+  { sectionKey:'languages',  i18nKey:'cvLangs'    },
+  { sectionKey:'projects',   i18nKey:'cvProjects' },
+  { sectionKey:'certs',      i18nKey:'cvCerts'    },
+  { sectionKey:'hobbies',    i18nKey:'cvHobbies'  }
+];
+
 /* ══════════════════════════════════════════════
    SECTION ICONS MAP
 ══════════════════════════════════════════════ */
@@ -640,6 +653,70 @@ function advReset() {
 }
 
 /* ══════════════════════════════════════════════
+   SECTION TITLES
+══════════════════════════════════════════════ */
+function buildSectionTitleInputs() {
+  var container = document.getElementById('advSectionTitlesList');
+  if (!container) return;
+
+  container.innerHTML = ADV_TITLE_MAP.map(function(item) {
+    var defaultTitle = (LANG[cvLang] || LANG.fr)[item.i18nKey] || item.i18nKey;
+    var currentVal   = (customSectionTitles[item.i18nKey] || '');
+    return '<div class="adv-title-row">' +
+      '<span class="adv-title-label">' + defaultTitle + '</span>' +
+      '<div class="adv-title-input-wrap">' +
+        '<input class="adv-title-input" type="text"' +
+          ' data-i18n-key="' + item.i18nKey + '"' +
+          ' value="' + currentVal.replace(/"/g, '&quot;') + '"' +
+          ' placeholder="' + defaultTitle.replace(/"/g, '&quot;') + '">' +
+        (currentVal ? '<button class="adv-title-clear" data-i18n-key="' + item.i18nKey + '" type="button" aria-label="Effacer">×</button>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  /* Listeners */
+  container.querySelectorAll('.adv-title-input').forEach(function(input) {
+    input.addEventListener('input', function() {
+      var key = input.dataset.i18nKey;
+      var val = input.value;
+      customSectionTitles[key] = val;
+
+      /* show/hide clear button */
+      var wrap = input.parentElement;
+      var btn  = wrap.querySelector('.adv-title-clear');
+      if (val && !btn) {
+        btn = document.createElement('button');
+        btn.className = 'adv-title-clear';
+        btn.dataset.i18nKey = key;
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Effacer');
+        btn.textContent = '×';
+        wrap.appendChild(btn);
+        btn.addEventListener('click', function() { clearTitleInput(key, input, btn); });
+      } else if (!val && btn) {
+        btn.remove();
+      }
+      advRender();
+      advSyncToMain();
+    });
+  });
+
+  container.querySelectorAll('.adv-title-clear').forEach(function(btn) {
+    var key   = btn.dataset.i18nKey;
+    var input = container.querySelector('.adv-title-input[data-i18n-key="' + key + '"]');
+    btn.addEventListener('click', function() { clearTitleInput(key, input, btn); });
+  });
+}
+
+function clearTitleInput(key, input, btn) {
+  customSectionTitles[key] = '';
+  if (input) input.value = '';
+  if (btn)   btn.remove();
+  advRender();
+  advSyncToMain();
+}
+
+/* ══════════════════════════════════════════════
    I18N
 ══════════════════════════════════════════════ */
 function advApplyLang() {
@@ -673,11 +750,13 @@ function advApplyLang() {
     'adv-i18n-sectionOrder':   'advSectionOrder',
     'adv-i18n-dragHint':       'advDragHint',
     'adv-i18n-sidebarNote':    'advSidebarNote',
-    'adv-i18n-template':       'advTemplate',
-    'adv-i18n-reset':          'advReset',
-    'adv-i18n-moreOptions':    'advMoreOptions',
-    'adv-i18n-tabSettings':    'advTabSettings',
-    'adv-i18n-tabPreview':     'advTabPreview'
+    'adv-i18n-template':          'advTemplate',
+    'adv-i18n-reset':             'advReset',
+    'adv-i18n-moreOptions':       'advMoreOptions',
+    'adv-i18n-tabSettings':       'advTabSettings',
+    'adv-i18n-tabPreview':        'advTabPreview',
+    'adv-i18n-sectionTitles':     'advSectionTitles',
+    'adv-i18n-sectionTitlesHint': 'advSectionTitlesHint'
   };
   Object.keys(map).forEach(function(id) {
     var el = document.getElementById(id);
@@ -685,6 +764,8 @@ function advApplyLang() {
   });
   document.documentElement.dir  = (lang === 'ar') ? 'rtl' : 'ltr';
   document.documentElement.lang = lang;
+  /* rebuild section title inputs so placeholders update with language */
+  buildSectionTitleInputs();
 }
 
 /* ══════════════════════════════════════════════
@@ -812,6 +893,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* ── Section order list (after render so active sections are known) ── */
   renderSectionOrderList();
+
+  /* ── Section title inputs ── */
+  buildSectionTitleInputs();
 
   /* ── Mobile tabs — init default state ── */
   var _layout = document.getElementById('advLayout');

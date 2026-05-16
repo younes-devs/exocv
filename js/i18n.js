@@ -59,6 +59,8 @@ var LANG = {
     profStudent:'Étudiant / Stage', profJunior:'Junior (0-3 ans)', profSenior:'Senior / Manager',
     profTechDev:'Tech / Dev', profCreative:'Créatif / Design',
     profCommercial:'Commercial / Marketing', profCareer:'Reconversion',
+    advSectionTitles:'Titres des sections',
+    advSectionTitlesHint:'Laisser vide pour le titre par défaut',
     titCustomize:'Personnalisation', lblAccentColor:'Couleur d\'accent', lblFont:'Police du CV',
     colorNoir:'Noir', colorBlanc:'Blanc', colorGold:'Or', colorNavy:'Marine', colorCrimson:'Bordeaux', colorEmerald:'Émeraude',
     colorViolet:'Violet', colorRose:'Rose', colorTeal:'Sarcelle',
@@ -256,6 +258,8 @@ var LANG = {
     profStudent:'Student / Internship', profJunior:'Junior (0-3 yrs)', profSenior:'Senior / Manager',
     profTechDev:'Tech / Dev', profCreative:'Creative / Design',
     profCommercial:'Sales / Marketing', profCareer:'Career change',
+    advSectionTitles:'Section titles',
+    advSectionTitlesHint:'Leave blank to use the default title',
     titCustomize:'Customization', lblAccentColor:'Accent color', lblFont:'CV font',
     colorNoir:'Black', colorBlanc:'White', colorGold:'Gold', colorNavy:'Navy', colorCrimson:'Crimson', colorEmerald:'Emerald',
     colorViolet:'Violet', colorRose:'Rose', colorTeal:'Teal',
@@ -449,6 +453,8 @@ var LANG = {
     profStudent:'طالب / تدريب', profJunior:'مبتدئ (0-3 سنوات)', profSenior:'أقدم / مدير',
     profTechDev:'تقني / مطوِّر', profCreative:'إبداعي / تصميم',
     profCommercial:'تجاري / تسويق', profCareer:'تغيير المسار',
+    advSectionTitles:'عناوين الأقسام',
+    advSectionTitlesHint:'اترك الحقل فارغاً للعنوان الافتراضي',
     titCustomize:'التخصيص', lblAccentColor:'لون التمييز', lblFont:'خط السيرة',
     colorNoir:'أسود', colorBlanc:'أبيض', colorGold:'ذهبي', colorNavy:'كحلي', colorCrimson:'قرمزي', colorEmerald:'زمردي',
     colorViolet:'بنفسجي', colorRose:'وردي', colorTeal:'فيروزي',
@@ -631,7 +637,9 @@ var LANG = {
     tplFilterApply:'Aplicar',
     profStudent:'Estudiante / Prácticas', profJunior:'Junior (0-3 años)', profSenior:'Senior / Manager',
     profTechDev:'Tech / Dev', profCreative:'Creativo / Diseño',
-    profCommercial:'Comercial / Marketing', profCareer:'Reconversión'
+    profCommercial:'Comercial / Marketing', profCareer:'Reconversión',
+    advSectionTitles:'Títulos de secciones',
+    advSectionTitlesHint:'Dejar vacío para usar el título predeterminado'
   },
   de: {
     pdfCta:'Herunterladen',
@@ -678,7 +686,9 @@ var LANG = {
     tplFilterApply:'Anwenden',
     profStudent:'Student / Praktikum', profJunior:'Junior (0-3 Jahre)', profSenior:'Senior / Manager',
     profTechDev:'Tech / Dev', profCreative:'Kreativ / Design',
-    profCommercial:'Vertrieb / Marketing', profCareer:'Umorientierung'
+    profCommercial:'Vertrieb / Marketing', profCareer:'Umorientierung',
+    advSectionTitles:'Abschnittstitel',
+    advSectionTitlesHint:'Leer lassen für den Standardtitel'
   }
 };
 
@@ -697,10 +707,14 @@ var uiLang = (function() {
 })();
 var cvLang = 'fr';
 
+/* Custom section titles — overrides tc() when non-empty */
+var customSectionTitles = {};
+
 function t(key) {
   return (LANG[uiLang] || LANG.fr)[key] || key;
 }
 function tc(key) {
+  if (customSectionTitles[key]) return customSectionTitles[key];
   return (LANG[cvLang] || LANG.fr)[key] || key;
 }
 

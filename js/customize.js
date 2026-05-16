@@ -496,11 +496,14 @@ function initCustomize() {
 ══════════════════════════════════════════════ */
 function getCustomizeState() {
   return {
-    colorId:     cvColorId,
-    accentColor: cvAccentColor,
-    darkColor:   cvDarkColor,
-    fontId:      cvFontId,
-    fontFamily:  cvFontFamily
+    colorId:      cvColorId,
+    accentColor:  cvAccentColor,
+    darkColor:    cvDarkColor,
+    fontId:       cvFontId,
+    fontFamily:   cvFontFamily,
+    sectionTitles: (typeof customSectionTitles !== 'undefined')
+                    ? JSON.parse(JSON.stringify(customSectionTitles))
+                    : {}
   };
 }
 
@@ -511,6 +514,9 @@ function restoreCustomizeState(state) {
   if (state.darkColor)   cvDarkColor   = state.darkColor;
   if (state.fontId)      cvFontId      = state.fontId;
   if (state.fontFamily)  cvFontFamily  = state.fontFamily;
+  if (state.sectionTitles && typeof customSectionTitles !== 'undefined') {
+    customSectionTitles = state.sectionTitles;
+  }
   // Load font if needed
   var fnt = CV_FONTS.find(function(f) { return f.id === cvFontId; });
   if (fnt) loadFont(fnt);
