@@ -884,7 +884,7 @@
   .pricing-card.featured::before{
     content:'';position:absolute;inset:-1.5px;border-radius:26px;
     background:linear-gradient(135deg,var(--purple),var(--gold-lt),var(--purple-lt),var(--gold),var(--purple));
-    background-size:300% 300%;animation:grad-shift 4s ease infinite;
+    background-size:100% 100%;
     z-index:-1;opacity:.7;
   }
   /* Ambient glow orb */
@@ -1168,21 +1168,19 @@
   /* Animated gradient hero title em */
   .hero-title em{
     background:linear-gradient(135deg,var(--gold) 0%,var(--gold-lt) 40%,#f7c96b 60%,var(--gold) 100%);
-    background-size:300% 300%;
     -webkit-background-clip:text;background-clip:text;
-    animation:grad-shift 5s ease infinite;
   }
-  @keyframes grad-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-  /* Shimmer sweep on primary CTA buttons */
+  /* Shimmer sweep on primary CTA buttons — uses transform (composited) */
   .btn-primary-hero{position:relative;overflow:hidden}
   .btn-primary-hero::after{
-    content:'';position:absolute;top:0;left:-150%;width:60%;height:100%;
+    content:'';position:absolute;top:0;left:0;width:60%;height:100%;
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
-    transform:skewX(-25deg);
+    transform:translateX(-200%) skewX(-25deg);
     animation:shimmer-btn 3.5s ease-in-out infinite;
+    will-change:transform;
   }
-  @keyframes shimmer-btn{0%{left:-150%}55%,100%{left:200%}}
+  @keyframes shimmer-btn{0%{transform:translateX(-200%) skewX(-25deg)}55%,100%{transform:translateX(350%) skewX(-25deg)}}
 
   /* Feature card cursor spotlight */
   .feature-card{--mx:50%;--my:50%}
@@ -2165,7 +2163,6 @@
 
 <script src="js/config.js"></script>
 <script src="theme.js"></script>
-<script src="i18n.js"></script>
 <script src="security-frontend.js"></script>
 <script src="auth.js"></script>
 <script>
@@ -2463,8 +2460,27 @@ document.querySelectorAll('.btn-primary-hero').forEach(function(btn){
 })();
 
 </script>
-<script src="support.js"></script>
   <script src="js/cookie-banner.js"></script>
+  <script>
+  /* Lazy-load non-critical scripts after page is interactive */
+  (function() {
+    function loadScript(src, cb) {
+      var s = document.createElement('script');
+      s.src = src;
+      if (cb) s.onload = cb;
+      document.body.appendChild(s);
+    }
+    if (window.requestIdleCallback) {
+      requestIdleCallback(function() {
+        loadScript('i18n.js', function() { loadScript('support.js'); });
+      }, { timeout: 2000 });
+    } else {
+      setTimeout(function() {
+        loadScript('i18n.js', function() { loadScript('support.js'); });
+      }, 300);
+    }
+  })();
+  </script>
 </body>
 </html>
 
