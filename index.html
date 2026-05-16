@@ -480,23 +480,31 @@
   .hero-tpl-label::before,.hero-tpl-label::after{
     content:'';flex:1;height:1px;background:var(--border);width:40px;
   }
-  .hero-tpl-grid{
-    display:flex;align-items:flex-end;gap:16px;
+  /* Grid = overflow container (mobile) or transparent wrapper (desktop) */
+  .hero-tpl-grid{overflow:hidden}
+  /* Track = the sliding rail */
+  .hero-tpl-track{
+    display:flex;align-items:flex-end;gap:24px;
+    transition:transform .5s cubic-bezier(.4,0,.2,1);
   }
   .hero-tpl-card{
-    border-radius:10px;overflow:hidden;
+    border-radius:10px;overflow:hidden;flex-shrink:0;
     box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);
     transition:transform .3s ease,box-shadow .3s ease;
-    flex-shrink:0;
   }
-  .hero-tpl-card img{
-    display:block;width:220px;height:auto;
-    object-fit:cover;
-  }
+  .hero-tpl-card img{display:block;width:300px;height:auto}
   .hero-tpl-card:hover{
     transform:translateY(-6px) scale(1.02);
     box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);
   }
+  /* Dots hidden on desktop */
+  .hero-tpl-dots{display:none}
+  .hero-tpl-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--border);border:none;padding:0;cursor:pointer;
+    transition:background .3s,transform .3s;
+  }
+  .hero-tpl-dot.active{background:#0071e3;transform:scale(1.3)}
   .hero-tpl-btn{
     display:inline-flex;align-items:center;gap:8px;
     background:#0071e3;color:#fff;
@@ -1079,44 +1087,12 @@
     .hero-stat{min-width:50%;padding:12px}
     .hero-stat:nth-child(odd){border-right:1px solid var(--border)}
     .hero-stat+.hero-stat{border-left:none;border-top:1px solid var(--border)}
-    /* ── Mobile carousel (CSS-only) ── */
-    .hero-tpl-grid{
-      position:relative!important;
-      width:220px!important;height:311px!important;
-      display:block!important;overflow:hidden!important;
-      gap:0!important;
-    }
-    .hero-tpl-card{
-      position:absolute!important;top:0!important;left:0!important;
-      width:220px!important;opacity:0;flex-shrink:unset;
-      animation:tplShow 9s infinite;
-    }
-    .hero-tpl-card img{width:220px!important;height:311px!important;object-fit:cover;object-position:top;display:block}
-    .hero-tpl-card:nth-child(1){animation-delay:0s}
-    .hero-tpl-card:nth-child(2){animation-delay:3s}
-    .hero-tpl-card:nth-child(3){animation-delay:6s}
-    @keyframes tplShow{
-      0%    {opacity:1}
-      27%   {opacity:1}
-      34%   {opacity:0}
-      100%  {opacity:0}
-    }
-    /* Dots — CSS animated in sync */
-    .hero-tpl-dots{display:flex!important;justify-content:center;gap:7px;margin-top:14px}
-    .hero-tpl-dot{
-      width:7px;height:7px;border-radius:50%;
-      background:var(--border);border:none;padding:0;
-      animation:dotActive 9s infinite;
-    }
-    .hero-tpl-dot:nth-child(1){animation-delay:0s}
-    .hero-tpl-dot:nth-child(2){animation-delay:3s}
-    .hero-tpl-dot:nth-child(3){animation-delay:6s}
-    @keyframes dotActive{
-      0%    {background:#0071e3;transform:scale(1.25)}
-      27%   {background:#0071e3;transform:scale(1.25)}
-      34%   {background:var(--border);transform:scale(1)}
-      100%  {background:var(--border);transform:scale(1)}
-    }
+    /* ── Mobile carousel ── */
+    .hero-tpl-grid{width:260px}
+    .hero-tpl-track{gap:0}
+    .hero-tpl-card{width:260px;flex-shrink:0}
+    .hero-tpl-card img{width:260px;height:368px;object-fit:cover;object-position:top}
+    .hero-tpl-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
     .nav-mobile-toggle{display:flex}
     .hero{padding-top:80px!important}
     /* Menu mobile déroulant */
@@ -1319,11 +1295,6 @@
   @keyframes page-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   body{animation:page-reveal .5s ease both}
 
-  /* Hero templates — desktop: cancel carousel, show all 3 side by side */
-  .hero-tpl-grid{display:flex!important;flex-direction:row!important;gap:24px!important;overflow:visible!important;width:auto!important;height:auto!important;position:static!important}
-  .hero-tpl-card{position:static!important;opacity:1!important;animation:none!important;width:auto!important}
-  .hero-tpl-card img{width:300px!important;height:auto!important;object-fit:unset!important}
-  .hero-tpl-dots{display:none!important}
 
   /* Hero orb 1 extra twinkle */
   .hero-orb-1{animation:orbFloat 8s ease-in-out infinite,twinkle 12s ease-in-out infinite}
@@ -1619,15 +1590,17 @@
 
   <div class="hero-templates">
     <p class="hero-tpl-label" data-i18n="hero.tpl.label">Nos modèles les plus populaires</p>
-    <div class="hero-tpl-grid" id="tplCarousel">
-      <div class="hero-tpl-card">
-        <img src="images/preview-1.png" alt="Modèle CV Modern gratuit créé avec ExoCV — template ATS professionnel" loading="lazy" width="300" height="424">
-      </div>
-      <div class="hero-tpl-card">
-        <img src="images/preview-2.png" alt="Modèle CV Classique gratuit créé avec ExoCV — template CV professionnel" loading="lazy" width="300" height="424">
-      </div>
-      <div class="hero-tpl-card">
-        <img src="images/preview-3.png" alt="Modèle CV Timeline gratuit créé avec ExoCV — design CV moderne" loading="lazy" width="300" height="424">
+    <div class="hero-tpl-grid">
+      <div class="hero-tpl-track" id="tplTrack">
+        <div class="hero-tpl-card">
+          <img src="images/preview-1.png" alt="Modèle CV Modern gratuit créé avec ExoCV — template ATS professionnel" loading="lazy" width="300" height="424">
+        </div>
+        <div class="hero-tpl-card">
+          <img src="images/preview-2.png" alt="Modèle CV Classique gratuit créé avec ExoCV — template CV professionnel" loading="lazy" width="300" height="424">
+        </div>
+        <div class="hero-tpl-card">
+          <img src="images/preview-3.png" alt="Modèle CV Timeline gratuit créé avec ExoCV — design CV moderne" loading="lazy" width="300" height="424">
+        </div>
       </div>
     </div>
     <div class="hero-tpl-dots" id="tplDots" aria-hidden="true">
@@ -2329,6 +2302,42 @@ document.querySelectorAll('.btn-primary-hero').forEach(function(btn){
   document.querySelectorAll('.testi-card').forEach(function(card, i){
     card.style.transitionDelay = (i * 0.1) + 's';
   });
+})();
+
+/* ── HERO CAROUSEL (mobile only) ── */
+(function(){
+  var track = document.getElementById('tplTrack');
+  var dots  = document.querySelectorAll('#tplDots .hero-tpl-dot');
+  if (!track) return;
+  var W       = 260; /* card width on mobile */
+  var current = 0;
+  var timer   = null;
+  var total   = 3;
+
+  function goTo(n) {
+    current = ((n % total) + total) % total;
+    track.style.transform = 'translateX(-' + (current * W) + 'px)';
+    dots.forEach(function(d, i){ d.classList.toggle('active', i === current); });
+  }
+
+  function startAuto() {
+    if (timer) return;
+    timer = setInterval(function(){ goTo(current + 1); }, 3000);
+  }
+  function stopAuto() { clearInterval(timer); timer = null; }
+
+  dots.forEach(function(dot, i){
+    dot.addEventListener('click', function(){
+      stopAuto(); goTo(i); startAuto();
+    });
+  });
+
+  function onResize(){
+    if (window.innerWidth <= 600) { startAuto(); }
+    else { stopAuto(); track.style.transform = ''; }
+  }
+  onResize();
+  window.addEventListener('resize', onResize);
 })();
 
 </script>
