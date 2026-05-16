@@ -529,6 +529,28 @@ html[data-theme="light"] .btn-pricing.outline:hover {
   color: #409cff !important;
 }
 
+/* Testimonials — light mode */
+html[data-theme="light"] .testi-card {
+  background: #ffffff !important;
+  border-color: rgba(0,0,0,.08) !important;
+  box-shadow: 0 2px 16px rgba(0,0,0,.06), 0 1px 4px rgba(0,0,0,.04) !important;
+}
+html[data-theme="light"] .testi-card:hover {
+  border-color: rgba(0,113,227,.3) !important;
+  box-shadow: 0 8px 32px rgba(0,113,227,.1), 0 2px 8px rgba(0,0,0,.06) !important;
+  transform: translateY(-3px) !important;
+}
+html[data-theme="light"] .testi-stars { color: #f5a623 !important; text-shadow: none !important; }
+html[data-theme="light"] .testi-avatar {
+  background: linear-gradient(135deg, rgba(0,113,227,.12), rgba(0,113,227,.05)) !important;
+  border-color: rgba(0,113,227,.2) !important;
+  color: #0071e3 !important;
+}
+html[data-theme="light"] .testi-text { color: #6e6e73 !important; }
+html[data-theme="light"] .testi-text strong { color: #1d1d1f !important; }
+html[data-theme="light"] .testi-name { color: #1d1d1f !important; }
+html[data-theme="light"] .testi-role { color: #86868b !important; }
+
 /* ══════════════════════════════════════════════════════════════
    INLINE STYLES hardcodés violet — override par sélecteur d'attribut
 ══════════════════════════════════════════════════════════════ */
