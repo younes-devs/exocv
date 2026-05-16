@@ -18,7 +18,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3018196809475995" crossorigin="anonymous"></script>
   <meta name="description" content="Préparez votre entretien d'embauche avec l'IA. Générez 10 questions personnalisées selon votre poste avec des conseils de réponse. Suivi de candidatures intégré."/>
   <meta name="keywords" content="préparation entretien IA, questions entretien emploi, simulation entretien, conseils entretien, suivi candidatures, job tracker"/>
-  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="robots" content="index, follow"/>
   <meta name="author" content="ExoCV"/>
   <link rel="canonical" href="https://exocv.com/interview-prep.html"/>
   <!-- Open Graph -->
@@ -738,6 +738,67 @@
   html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
   html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
   html[data-theme="light"] .social-btn:hover{color:#0f172a}
+
+  /* ── GUEST VIEW ── */
+  .guest-view{display:none}
+  .guest-view.show{display:block}
+
+  /* ── AUTH GATE — Apple Blue ── */
+  .auth-gate{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#0071e3 0%,#007AFF 60%,#1a8cff 100%);
+    border-radius:20px;padding:2.8rem 2rem 2.5rem;
+    text-align:center;margin-bottom:2rem;
+  }
+  .auth-gate::before{
+    content:'';position:absolute;top:-60%;left:-40%;width:200%;height:200%;
+    background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.18) 0%,transparent 55%);
+    pointer-events:none;
+  }
+  .auth-gate>*{position:relative;z-index:1}
+  .auth-gate-icon{
+    width:68px;height:68px;border-radius:20px;margin:0 auto 1.3rem;
+    background:rgba(255,255,255,.22);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.3);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .auth-gate h2{
+    font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;
+    color:#fff;margin-bottom:.6rem;line-height:1.2;
+  }
+  .auth-gate p{
+    font-size:.88rem;color:rgba(255,255,255,.88);line-height:1.7;
+    max-width:400px;margin:0 auto 1.8rem;
+  }
+  .auth-gate-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .btn-auth-login{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:#fff;color:#0071e3;
+    padding:.72rem 1.8rem;border-radius:10px;
+    font-size:.88rem;font-weight:700;
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn-auth-login:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  .btn-auth-register{
+    display:inline-flex;align-items:center;
+    color:rgba(255,255,255,.92);
+    padding:.72rem 1.4rem;border-radius:10px;
+    font-size:.88rem;font-weight:600;
+    border:1px solid rgba(255,255,255,.35);
+    transition:background .15s;
+  }
+  .btn-auth-register:hover{background:rgba(255,255,255,.12)}
+
+  /* ── SEO SECTION ── */
+  .seo-section{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border-2)}
+  .seo-section h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:.8rem}
+  .seo-section p{font-size:.87rem;color:var(--muted);line-height:1.75;margin-bottom:.9rem}
+  .seo-faq{margin-top:2rem}
+  .seo-faq h2{margin-bottom:1.2rem}
+  .faq-item{border-top:1px solid var(--border-2);padding:1rem 0}
+  .faq-item:last-child{border-bottom:1px solid var(--border-2)}
+  .faq-q{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+  .faq-a{font-size:.84rem;color:var(--muted);line-height:1.7}
   </style>
   <link rel="stylesheet" href="interview-prep-apple.css?v=20260509"/>
 </head>
@@ -775,6 +836,33 @@
     <h2 data-i18n="itv.unverified.title">Vérifiez votre email</h2>
     <p data-i18n="itv.unverified.sub">Confirmez votre adresse email pour utiliser la préparation IA. Vérifiez votre boîte mail.</p>
     <a href="ai-cv-builder.html" class="btn-back" style="margin-top:.5rem" data-i18n="itv.unverified.back">← Retour au CV</a>
+  </div>
+
+  <!-- Guest View (non connecté) -->
+  <div class="guest-view" id="guestView">
+    <div class="hero">
+      <div class="eyebrow">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span data-i18n="itv.eyebrow">Préparation IA · Entretien</span>
+      </div>
+      <h1 class="h1" data-i18n-html="itv.hero.title.html">Décrochez le poste avec<br>les <em>bonnes réponses</em></h1>
+      <p class="sub" data-i18n="itv.hero.sub">L'IA génère 10 questions ciblées pour votre poste — technique, comportemental, expérience — avec les conseils d'un expert RH.</p>
+    </div>
+
+    <div class="auth-gate">
+      <div class="auth-gate-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <h2>Préparez votre entretien avec l'IA</h2>
+      <p>Connectez-vous pour générer 10 questions d'entretien personnalisées, suivre vos candidatures et décrocher le poste idéal.</p>
+      <div class="auth-gate-btns">
+        <a href="login.html" class="btn-auth-login">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Se connecter
+        </a>
+        <a href="login.html#register" class="btn-auth-register">Créer un compte gratuit →</a>
+      </div>
+    </div>
   </div>
 
   <div id="content">
@@ -949,6 +1037,34 @@
 
 
   </div><!-- /#content -->
+
+  <!-- SEO Section — visible à tous -->
+  <section class="seo-section">
+    <h2>Préparer un entretien d'embauche avec l'IA</h2>
+    <p>ExoCV analyse votre poste visé, votre secteur et l'offre d'emploi pour générer 10 questions d'entretien ciblées — techniques, comportementales et basées sur votre expérience — accompagnées de conseils de réponse rédigés par l'IA.</p>
+    <p>Que vous passiez un entretien pour un poste de développeur, commercial, RH ou manager, notre outil s'adapte à votre profil pour vous donner les meilleures chances de réussite.</p>
+
+    <div class="seo-faq">
+      <h2>Questions fréquentes</h2>
+      <div class="faq-item">
+        <div class="faq-q">Comment préparer un entretien d'embauche avec l'IA ?</div>
+        <div class="faq-a">ExoCV génère 10 questions d'entretien personnalisées basées sur votre poste visé et votre secteur, avec des conseils de réponse pour chaque question. Connectez-vous, entrez le titre du poste et l'offre d'emploi, et l'IA s'occupe du reste.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Les questions d'entretien sont-elles personnalisées ?</div>
+        <div class="faq-a">Oui, l'IA analyse le poste, le secteur et le niveau d'expérience pour générer des questions spécifiques à votre situation — pas des questions génériques. Plus vous fournissez de contexte, plus les questions sont précises.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Puis-je suivre mes candidatures sur ExoCV ?</div>
+        <div class="faq-a">Oui, ExoCV inclut un tracker de candidatures intégré pour suivre l'état de vos postulations (envoyé, entretien planifié, relance, refus, accepté) avec les dates et notes associées.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Combien de questions d'entretien puis-je générer ?</div>
+        <div class="faq-a">Chaque session génère 10 questions ciblées. Les utilisateurs du plan Max bénéficient de générations illimitées par jour pour préparer autant d'entretiens qu'ils le souhaitent.</div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- ══ MODAL AJOUT/ÉDITION ══ -->
@@ -1074,7 +1190,8 @@ var expanded = false;
 document.addEventListener('DOMContentLoaded', function() {
   if (!Auth.isLoggedIn()) {
     localStorage.setItem('exocv_return', 'interview-prep.html');
-    window.location.href = 'login.html';
+    document.getElementById('guestView').classList.add('show');
+    document.getElementById('content').style.display = 'none';
     return;
   }
   if (!Auth.isVerified()) {

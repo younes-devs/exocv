@@ -8,8 +8,6 @@ Disallow: /reset-password.html
 Disallow: /404.html
 
 # Pages app privées (noindex dans le HTML)
-Disallow: /cover-letter.html
-Disallow: /interview-prep.html
 Disallow: /mes-cv.html
 
 # Anciens noms (redirects) — évite l'indexation des doublons

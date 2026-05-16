@@ -30,6 +30,30 @@
     </image:image>
   </url>
 
+  <!-- Préparation Entretien IA -->
+  <url>
+    <loc>https://exocv.com/interview-prep.html</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/interview-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/interview-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/interview-prep.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/interview-prep.html"/>
+  </url>
+
+  <!-- Générateur Lettre de Motivation IA -->
+  <url>
+    <loc>https://exocv.com/cover-letter.html</loc>
+    <lastmod>2026-05-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cover-letter.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/cover-letter.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/cover-letter.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/cover-letter.html"/>
+  </url>
+
   <!-- AI CV Builder (app principale) -->
   <url>
     <loc>https://exocv.com/ai-cv-builder.html</loc>
