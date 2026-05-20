@@ -98,7 +98,7 @@
     options = options || {};
     options.headers = options.headers || {};
 
-    // Ne pas modifier les requêtes cross-origin vers des APIs tiers (OpenAI, Stripe, etc.)
+    // Ne pas modifier les requêtes cross-origin vers des APIs tiers (Groq, Lemon Squeezy, etc.)
     var isSameOrigin = false;
     try {
       var parsedUrl = new URL(url, window.location.origin);

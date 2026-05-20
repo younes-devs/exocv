@@ -47,7 +47,7 @@ const PORT = process.env.PORT || 3000;
 ══════════════════════════════════════════════════════════════ */
 // Vérifications variables d'environnement
 if (!process.env.JWT_SECRET)          console.warn('  ⚠ JWT_SECRET non défini dans .env');
-if (!process.env.OPENAI_API_KEY)      console.warn('  ⚠ OPENAI_API_KEY non défini — IA désactivée');
+if (!process.env.Groq_API_KEY)      console.warn('  ⚠ Groq_API_KEY non défini — IA désactivée');
 if (!process.env.LS_API_KEY)          console.warn('  ⚠ LS_API_KEY non défini — Lemon Squeezy désactivé');
 if (!process.env.LS_STORE_ID)         console.warn('  ⚠ LS_STORE_ID non défini — Lemon Squeezy désactivé');
 if (!process.env.LS_WEBHOOK_SECRET)   console.warn('  ⚠ LS_WEBHOOK_SECRET non défini — webhooks LS non vérifiés');

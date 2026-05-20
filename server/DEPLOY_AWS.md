@@ -17,7 +17,7 @@ AWS EC2 (Ubuntu 24.04)
    │
    ├── MongoDB Atlas (cloud séparé)
    ├── SendGrid (email)
-   ├── OpenAI API
+   ├── Groq API
    └── Stripe
 ```
 
@@ -139,7 +139,7 @@ SENDGRID_API_KEY=SG.xxxxxxxxxxxxxxxxxx
 FROM_EMAIL=noreply@tondomaine.com
 FROM_NAME=ExoCV
 
-OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxx
+Groq_API_KEY=sk-xxxxxxxxxxxxxxxx
 
 STRIPE_SECRET_KEY=sk_live_xxxxxxxxxxxxxxxx
 STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxx
@@ -325,7 +325,7 @@ sudo systemctl status nginx
 | EC2 t3.small | On-Demand | ~18€ |
 | MongoDB Atlas | M0 Free | 0€ |
 | SendGrid | Free (100 emails/j) | 0€ |
-| OpenAI | Pay-as-you-go | ~2-5€ |
+| Groq | Pay-as-you-go | ~2-5€ |
 | Stripe | 1.5% + 0.25€/transaction | Variable |
 | Domaine | — | ~10€/an |
 | **Total** | | **~20-25€/mois** |

@@ -50,3 +50,5 @@ desktop.ini
 # ── Puppeteer cache ───────────────────────────────
 server/.cache/
 .local-chromium/
+
+.vercel

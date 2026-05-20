@@ -4,7 +4,7 @@
 
 ## What ExoCV does
 
-ExoCV uses artificial intelligence (GPT-4o-mini) to help job seekers create professional CVs that pass ATS (Applicant Tracking System) filters used by recruiters. It offers AI scoring, cover letter generation, interview preparation, and cloud storage.
+ExoCV uses artificial intelligence (Groq AI-mini) to help job seekers create professional CVs that pass ATS (Applicant Tracking System) filters used by recruiters. It offers AI scoring, cover letter generation, interview preparation, and cloud storage.
 
 ## Key features
 
@@ -48,7 +48,7 @@ Job seekers, students, career changers, and professionals in French-speaking cou
 
 ## Technology
 
-Web application (vanilla JS frontend), AI powered by GPT-4o-mini, PDF generation, JWT authentication, cloud storage.
+Web application (vanilla JS frontend), AI powered by Groq AI-mini, PDF generation, JWT authentication, cloud storage.
 
 ## Company
 
