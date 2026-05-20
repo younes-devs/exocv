@@ -1596,16 +1596,16 @@
     </a>
   </div>
 
-  <!-- Live users counter -->
+  <!-- CV generated counter -->
   <div class="lu-wrap">
     <div class="lu-badge">
       <div class="lu-live">
         <div class="lu-live-ring"></div>
         <div class="lu-live-dot"></div>
       </div>
-      <div class="lu-num-wrap"><span class="lu-num" id="luNum">143</span></div>
+      <div class="lu-num-wrap"><span class="lu-num" id="luNum">350+</span></div>
       <div class="lu-sep"></div>
-      <span class="lu-text" data-i18n="hero.live.text">utilisateurs actifs en ce moment</span>
+      <span class="lu-text" data-i18n="hero.live.text">CV créés avec ExoCV</span>
     </div>
   </div>
 
@@ -2193,33 +2193,10 @@ function ftToggle(btn) {
 }
 
 /* ── Interview prep redirect ── */
-/* ── Live users counter ── */
+/* ── CV generated counter ── */
 (function() {
   var el = document.getElementById('luNum');
-  if (!el) return;
-  var current = 120 + Math.floor(Math.random() * 81);
-  el.textContent = current;
-
-  function animateTo(from, to) {
-    var duration = 500;
-    var start = null;
-    function ease(t) { return 1 - Math.pow(1 - t, 3); }
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
-      el.textContent = Math.round(from + (to - from) * ease(p));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  setInterval(function() {
-    var next;
-    do { next = 120 + Math.floor(Math.random() * 81); }
-    while (Math.abs(next - current) < 8);
-    animateTo(current, next);
-    current = next;
-  }, 2200);
+  if (el) el.textContent = '350+';
 })();
 
 /* ── Interview prep redirect ── */

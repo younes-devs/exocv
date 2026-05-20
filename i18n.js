@@ -41,7 +41,7 @@
       'hero.models.link':   'Voir les modèles',
       'hero.tpl.label':     'Nos modèles les plus populaires',
       'hero.tpl.btn':       'Voir tous les modèles',
-      'hero.live.text':     'utilisateurs actifs en ce moment',
+      'hero.live.text':     'CV créés avec ExoCV',
       'hero.stat1.lbl':  'Templates ATS',
       'hero.stat2.lbl':  'Outils IA',
       'hero.stat3.lbl':  'Langues CV',
@@ -176,7 +176,7 @@
 
       /* CTA FINAL */
       'cta.title':     'Prêt à décrocher<br/><em>votre prochain poste ?</em>',
-      'cta.sub':       'Rejoignez des milliers de candidats qui ont déjà créé leur CV avec ExoCV.',
+      'cta.sub':       'Rejoignez les premiers candidats qui créent leur CV avec ExoCV.',
       'cta.btn':       'Créer mon CV gratuitement',
       'cta.trust1':    'Premier CV gratuit',
       'cta.trust2':    'Export PDF inclus',
@@ -324,7 +324,7 @@
       'about.stat1.lbl':       'CV générés',
       'about.stat2.lbl':       'Templates pro',
       'about.stat3.lbl':       'Langues supportées',
-      'about.stat4.lbl':       'Taux de passage ATS',
+      'about.stat4.lbl':       'Outils IA',
       'about.mission.label':   'Notre mission',
       'about.mission.title':   'Le marché de l\'emploi a changé.<br>Nos outils <em>aussi</em>.',
       'about.values.label':    'Nos valeurs',
@@ -334,12 +334,12 @@
       'about.history.label':   'Notre parcours',
       'about.history.title':   'De l\'idée au<br>produit <em>complet</em>',
       'about.cta.title':       'Prêt à transformer<br>votre candidature ?',
-      'about.cta.sub':         'Rejoignez des milliers de candidats qui ont déjà créé un CV qui passe les filtres ATS.',
+      'about.cta.sub':         'Rejoignez les premiers candidats qui créent un CV clair, structuré et prêt à être envoyé.',
       'about.cta.btn1':        'Créer mon CV — c\'est gratuit',
       'about.cta.btn2':        'Voir les plans',
 
       /* ABOUT — mission body */
-      'about.mission.p1':      'Les recruteurs reçoivent en moyenne 250 candidatures par poste. Les systèmes ATS en rejettent 75% avant qu\'un humain ne les lise. Pas parce que les candidats manquent de compétences — mais parce qu\'ils manquent d\'outils.',
+      'about.mission.p1':      'Les recruteurs reçoivent souvent de nombreuses candidatures pour un même poste. Les outils ATS peuvent filtrer une partie des CV avant lecture humaine, surtout quand la structure ou les mots-clés ne sont pas adaptés.',
       'about.mission.p2':      'ExoCV est construite pour combler cet écart. Grâce à l\'intelligence artificielle, nous transformons vos expériences en un CV structuré, optimisé ATS, et adapté au poste que vous visez. En quelques minutes, pas en plusieurs heures.',
       'about.mission.p3':      'Notre mission : rendre accessible à tous ce que seuls les candidats les mieux accompagnés pouvaient faire jusqu\'ici.',
 
@@ -351,7 +351,7 @@
       'about.val3.title':      'Accessibilité d\'abord',
       'about.val3.desc':       'Un CV professionnel ne devrait pas coûter une fortune. Notre plan gratuit est pensé pour que chacun puisse commencer — sans carte bancaire, sans délai.',
       'about.val4.title':      'Excellence technique',
-      'about.val4.desc':       'Des templates conçus par des designers, optimisés pour les parseurs ATS, testés sur des milliers de candidatures réelles. Chaque pixel a sa raison d\'être.',
+      'about.val4.desc':       'Des templates conçus pour rester lisibles, structurés et adaptés aux usages de candidature réels. Chaque section a sa raison d\'être.',
       'about.val5.title':      'Centré sur le candidat',
       'about.val5.desc':       'Chaque décision de produit est prise en pensant à une seule personne : vous, en train de préparer votre candidature un dimanche soir avant un entretien lundi matin.',
       'about.val6.title':      'Amélioration continue',
@@ -379,7 +379,7 @@
       'about.tl3.event':       '13 templates, 5 langues, plans premium',
       'about.tl3.desc':        'Ajout du score ATS, de la lettre de motivation IA, du suivi de candidatures, de la préparation aux entretiens, et d\'un système d\'abonnements complet avec Lemon Squeezy.',
       'about.tl4.year':        '2026 — Aujourd\'hui',
-      'about.tl4.event':       '50 000 CV générés et en croissance',
+      'about.tl4.event':       '350+ CV générés et en croissance',
       'about.tl4.desc':        'ExoCV continue d\'évoluer avec sa communauté. Nouvelles fonctionnalités IA, optimisations templates, support multilingue étendu — le meilleur reste à venir.',
 
       /* INTERVIEW PAGE */
@@ -787,7 +787,7 @@
       'cover.err.empty':     'La génération a échoué. Réessayez.',
       'cover.seo.h2':        'Comment rédiger une lettre de motivation efficace ?',
       'cover.seo.p1':        'Une bonne lettre de motivation se distingue par sa concision, sa personnalisation et sa cohérence avec votre CV. ExoCV utilise l\'IA pour analyser votre profil et l\'offre d\'emploi, puis générer une lettre percutante qui met en valeur vos compétences clés.',
-      'cover.seo.p2':        'Notre IA intègre les mots-clés de l\'offre pour que votre lettre passe les filtres ATS utilisés par 75% des grandes entreprises.',
+      'cover.seo.p2':        'Notre IA intègre les mots-clés de l\'offre pour rendre votre lettre plus claire, plus ciblée et plus cohérente avec le poste.',
       'cover.faq.title':     'Questions fréquentes',
       'cover.faq.q1':        'La lettre est-elle vraiment personnalisée à mon CV ?',
       'cover.faq.a1':        'Oui. L\'IA lit votre CV actif (expériences, compétences, formations) et l\'offre d\'emploi pour rédiger une lettre unique qui correspond exactement à votre profil.',
@@ -862,7 +862,7 @@
       'hero.models.link':   'View templates',
       'hero.tpl.label':     'Our most popular templates',
       'hero.tpl.btn':       'Browse all templates',
-      'hero.live.text':     'active users right now',
+      'hero.live.text':     'CVs created with ExoCV',
       'hero.stat1.lbl':  'ATS Templates',
       'hero.stat2.lbl':  'AI Tools',
       'hero.stat3.lbl':  'CV Languages',
@@ -997,7 +997,7 @@
 
       /* CTA */
       'cta.title':     'Ready to land<br/><em>your next role?</em>',
-      'cta.sub':       'Join thousands of candidates who already created their CV with ExoCV.',
+      'cta.sub':       'Join early candidates creating their CV with ExoCV.',
       'cta.btn':       'Create my CV for free',
       'cta.trust1':    'First CV free',
       'cta.trust2':    'PDF export included',
@@ -1155,12 +1155,12 @@
       'about.history.label':   'Our journey',
       'about.history.title':   'From idea to<br><em>complete</em> product',
       'about.cta.title':       'Ready to transform<br>your job application?',
-      'about.cta.sub':         'Join thousands of candidates who already created a CV that passes ATS filters.',
+      'about.cta.sub':         'Join early candidates creating clear, structured CVs ready to send.',
       'about.cta.btn1':        'Create my CV — it\'s free',
       'about.cta.btn2':        'View plans',
 
       /* ABOUT — mission body */
-      'about.mission.p1':      'Recruiters receive an average of 250 applications per position. ATS systems reject 75% of them before a human ever reads them. Not because candidates lack skills — but because they lack tools.',
+      'about.mission.p1':      'Recruiters often receive many applications for the same role. ATS tools can filter some CVs before human review, especially when structure or keywords are not adapted.',
       'about.mission.p2':      'ExoCV is built to close that gap. Using artificial intelligence, we transform your experience into a structured, ATS-optimized CV tailored to the job you\'re targeting. In minutes, not hours.',
       'about.mission.p3':      'Our mission: make accessible to everyone what only the best-supported candidates could do before.',
 
@@ -1172,7 +1172,7 @@
       'about.val3.title':      'Accessibility first',
       'about.val3.desc':       'A professional CV shouldn\'t cost a fortune. Our free plan is designed so anyone can start — no credit card, no delay.',
       'about.val4.title':      'Technical excellence',
-      'about.val4.desc':       'Templates designed by designers, optimized for ATS parsers, tested on thousands of real applications. Every pixel has a purpose.',
+      'about.val4.desc':       'Templates designed to stay readable, structured, and suited to real job applications. Every section has a purpose.',
       'about.val5.title':      'Candidate-centered',
       'about.val5.desc':       'Every product decision is made with one person in mind: you, preparing your application on a Sunday evening before a Monday morning interview.',
       'about.val6.title':      'Continuous improvement',
@@ -1200,7 +1200,7 @@
       'about.tl3.event':       '13 templates, 5 languages, premium plans',
       'about.tl3.desc':        'Added ATS score, AI cover letter, application tracking, interview preparation, and a full subscription system with Lemon Squeezy.',
       'about.tl4.year':        '2026 — Today',
-      'about.tl4.event':       '50,000 CVs generated and growing',
+      'about.tl4.event':       '350+ CVs generated and growing',
       'about.tl4.desc':        'ExoCV keeps evolving with its community. New AI features, template optimizations, extended multilingual support — the best is yet to come.',
 
       /* INTERVIEW PAGE */
@@ -1608,7 +1608,7 @@
       'cover.err.empty':     'Generation failed. Please try again.',
       'cover.seo.h2':        'How to write an effective cover letter?',
       'cover.seo.p1':        'A great cover letter stands out through conciseness, personalization and alignment with your CV. ExoCV uses AI to analyze your profile and the job offer, then generate an impactful letter that highlights your key skills.',
-      'cover.seo.p2':        'Our AI integrates the offer\'s keywords so your letter passes the ATS filters used by 75% of large companies.',
+      'cover.seo.p2':        'Our AI integrates the job offer\'s keywords to make your letter clearer, more targeted, and more aligned with the role.',
       'cover.faq.title':     'Frequently asked questions',
       'cover.faq.q1':        'Is the letter truly personalized to my CV?',
       'cover.faq.a1':        'Yes. The AI reads your active CV (experience, skills, education) and the job offer to write a unique letter that exactly matches your profile.',
@@ -1683,7 +1683,7 @@
       'hero.models.link':   'استعراض القوالب',
       'hero.tpl.label':     'قوالبنا الأكثر شعبية',
       'hero.tpl.btn':       'استعراض جميع القوالب',
-      'hero.live.text':     'مستخدم نشط الآن',
+      'hero.live.text':     'سيرة ذاتية أُنشئت عبر ExoCV',
       'hero.stat1.lbl':  'قالب ATS',
       'hero.stat2.lbl':  'أدوات ذكاء اصطناعي',
       'hero.stat3.lbl':  'لغات السيرة الذاتية',
@@ -1981,7 +1981,7 @@
       'about.cta.btn2':        'عرض الخطط',
 
       /* ABOUT — mission body */
-      'about.mission.p1':      'يستقبل المسؤولون عن التوظيف ما معدله 250 طلباً لكل منصب. ترفض أنظمة ATS 75% منها قبل أن يقرأها أي إنسان. ليس لأن المرشّحين يفتقرون للكفاءة — بل لأنهم يفتقرون للأدوات.',
+      'about.mission.p1':      'غالباً ما يستقبل مسؤولو التوظيف عدداً كبيراً من الطلبات للمنصب نفسه. قد تقوم أدوات ATS بفرز بعض السير قبل القراءة البشرية، خصوصاً عندما لا تكون البنية أو الكلمات المفتاحية مناسبة.',
       'about.mission.p2':      'بُنيت ExoCV لسدّ هذه الفجوة. بفضل الذكاء الاصطناعي، نحوّل تجاربك إلى سيرة ذاتية منظّمة ومُحسَّنة لأنظمة ATS، مُكيَّفة مع الوظيفة التي تستهدفها. في دقائق لا ساعات.',
       'about.mission.p3':      'مهمتنا: جعل ما كان حكراً على المرشّحين الأكثر دعماً متاحاً للجميع.',
 
@@ -1993,7 +1993,7 @@
       'about.val3.title':      'إمكانية الوصول أولاً',
       'about.val3.desc':       'لا ينبغي أن تكلّف السيرة الذاتية الاحترافية ثروة. خطتنا المجانية مصمّمة لكي يبدأ الجميع — دون بطاقة بنكية، دون تأخير.',
       'about.val4.title':      'التميّز التقني',
-      'about.val4.desc':       'قوالب صمّمها مصمّمون محترفون، مُحسَّنة لمحلّلات ATS، واختُبرت على آلاف الطلبات الحقيقية. كل تفصيل له هدفه.',
+      'about.val4.desc':       'قوالب مصممة لتبقى واضحة ومنظمة ومناسبة لاستخدامات التقديم الواقعية. كل قسم له هدفه.',
       'about.val5.title':      'تمحوّر حول المرشّح',
       'about.val5.desc':       'كل قرار في المنتج يُتّخذ بشخص واحد في الذهن: أنت، وأنت تُعدّ طلبك ليلة الأحد قبل مقابلة يوم الاثنين.',
       'about.val6.title':      'تحسين مستمر',
@@ -2021,7 +2021,7 @@
       'about.tl3.event':       '13 قالبًا، 5 لغات، خطط مدفوعة',
       'about.tl3.desc':        'أضفنا تقييم ATS، وخطاب التغطية بالذكاء الاصطناعي، وتتبّع الطلبات، والتحضير للمقابلات، ونظام اشتراكات متكامل مع Lemon Squeezy.',
       'about.tl4.year':        '2026 — اليوم',
-      'about.tl4.event':       '50,000 سيرة ذاتية ونموّ مستمر',
+      'about.tl4.event':       'أكثر من 350 سيرة ذاتية ونموّ مستمر',
       'about.tl4.desc':        'تواصل ExoCV التطوّر مع مجتمعها. ميزات ذكاء اصطناعي جديدة، تحسينات للقوالب، دعم متعدد اللغات موسَّع — الأفضل لا يزال قادماً.',
 
       /* INTERVIEW PAGE */
@@ -2429,7 +2429,7 @@
       'cover.err.empty':     'فشل التوليد. يرجى المحاولة مجدداً.',
       'cover.seo.h2':        'كيف تكتب خطاب تحفيزياً فعّالاً؟',
       'cover.seo.p1':        'يتميز الخطاب التحفيزي الجيد بإيجازه وتخصيصه وانسجامه مع سيرتك الذاتية. يستخدم ExoCV الذكاء الاصطناعي لتحليل ملفك الشخصي وإعلان الوظيفة، ثم إنشاء خطاب مؤثر يبرز مهاراتك الرئيسية.',
-      'cover.seo.p2':        'يدمج الذكاء الاصطناعي الكلمات المفتاحية للعرض حتى يجتاز خطابك فلاتر ATS المستخدمة من قِبل 75% من الشركات الكبرى.',
+      'cover.seo.p2':        'يدمج الذكاء الاصطناعي الكلمات المفتاحية للعرض لجعل خطابك أوضح وأكثر تركيزاً وملاءمة للمنصب.',
       'cover.faq.title':     'أسئلة شائعة',
       'cover.faq.q1':        'هل الخطاب مخصص فعلاً لسيرتي الذاتية؟',
       'cover.faq.a1':        'نعم. يقرأ الذكاء الاصطناعي سيرتك الذاتية النشطة (الخبرات، المهارات، التعليم) وإعلان الوظيفة لكتابة خطاب فريد يتطابق تماماً مع ملفك.',
