@@ -7,6 +7,8 @@ const User      = require('../models/User');
 const { sendMail } = require('../services/email');
 
 const router = express.Router();
+const CV_REMINDER_DAILY_LIMIT = Math.max(0, parseInt(process.env.CV_REMINDER_DAILY_LIMIT || '50', 10) || 50);
+const WEEKLY_TIP_SEND_LIMIT   = Math.max(0, parseInt(process.env.WEEKLY_TIP_SEND_LIMIT || '50', 10) || 50);
 
 /* ══════════════════════════════════════════════════════════
    GET /notifications/preferences
@@ -204,9 +206,12 @@ async function runCvReminderJob() {
       verified:                true,
       'emailNotifications.cvReminder': true,
       lastCvActivity:          { $gte: sevenDaysAgo, $lte: threeDaysAgo }
-    }).select('email emailNotifications lastCvActivity');
+    })
+      .sort({ lastCvActivity: 1, _id: 1 })
+      .limit(CV_REMINDER_DAILY_LIMIT)
+      .select('email emailNotifications lastCvActivity');
 
-    console.log(`  → CV reminder job : ${users.length} users à notifier`);
+    console.log(`  → CV reminder job : ${users.length} users à notifier (max ${CV_REMINDER_DAILY_LIMIT}/jour)`);
 
     for (const user of users) {
       try {
@@ -227,9 +232,12 @@ async function runWeeklyTipJob() {
     const users = await User.find({
       verified:  true,
       'emailNotifications.weeklyTip': true
-    }).select('email');
+    })
+      .sort({ _id: 1 })
+      .limit(WEEKLY_TIP_SEND_LIMIT)
+      .select('email');
 
-    console.log(`  → Weekly tip job : ${users.length} users`);
+    console.log(`  → Weekly tip job : ${users.length} users (max ${WEEKLY_TIP_SEND_LIMIT}/envoi)`);
 
     for (const user of users) {
       try {
