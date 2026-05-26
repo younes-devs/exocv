@@ -790,15 +790,26 @@
   .btn-auth-register:hover{background:rgba(255,255,255,.12)}
 
   /* ── SEO SECTION ── */
-  .seo-section{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border-2)}
+  .seo-section{margin-top:3.5rem;padding:clamp(1.2rem,3vw,2rem);border:1px solid rgba(10,132,255,.18);border-radius:24px;background:linear-gradient(180deg,rgba(10,132,255,.08),rgba(255,255,255,.035));box-shadow:0 22px 60px rgba(0,0,0,.18)}
+  .seo-kicker{display:inline-flex;align-items:center;gap:.45rem;margin-bottom:.85rem;font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#409cff}
+  .seo-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#0a84ff;box-shadow:0 0 0 6px rgba(10,132,255,.14)}
   .seo-section h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:.8rem}
   .seo-section p{font-size:.87rem;color:var(--muted);line-height:1.75;margin-bottom:.9rem}
-  .seo-faq{margin-top:2rem}
-  .seo-faq h2{margin-bottom:1.2rem}
-  .faq-item{border-top:1px solid var(--border-2);padding:1rem 0}
-  .faq-item:last-child{border-bottom:1px solid var(--border-2)}
-  .faq-q{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
-  .faq-a{font-size:.84rem;color:var(--muted);line-height:1.7}
+  .seo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.4rem 0}
+  .seo-card,.seo-example,.seo-check,.faq-item{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);border-radius:16px;padding:.95rem}
+  .seo-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0a84ff,#64b5ff);color:#fff;font-size:.8rem;font-weight:900;margin-bottom:.75rem}
+  .seo-card h3,.seo-example h3,.seo-check h3,.faq-q{font-size:.9rem;font-weight:800;color:var(--text);margin-bottom:.42rem}
+  .seo-card p,.seo-example p,.faq-a{font-size:.82rem;color:var(--muted);line-height:1.65;margin:0}
+  .seo-split{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:1rem}
+  .seo-check ul{margin:.2rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.82rem;line-height:1.65}
+  .seo-check li + li{margin-top:.28rem}
+  .seo-faq{margin-top:1rem}
+  .seo-faq h2{margin-bottom:.9rem}
+  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  html[data-theme="light"] .seo-section{background:linear-gradient(180deg,rgba(0,113,227,.08),rgba(0,113,227,.02)),#fff;box-shadow:0 18px 50px rgba(0,41,84,.08);border-color:rgba(0,113,227,.15)}
+  html[data-theme="light"] .seo-card,html[data-theme="light"] .seo-example,html[data-theme="light"] .seo-check,html[data-theme="light"] .faq-item{background:#f8fbff;border-color:rgba(0,113,227,.14)}
+  @media(max-width:760px){.seo-grid,.seo-split,.faq-list{grid-template-columns:1fr}.seo-section{border-radius:20px;padding:1.1rem}}
+  @media(max-width:420px){.seo-section{margin-top:2.2rem;padding:.95rem;border-radius:18px}.seo-section h2{font-size:1.28rem}.seo-card,.seo-example,.seo-check,.faq-item{padding:.85rem;border-radius:14px}}
   </style>
   <link rel="stylesheet" href="interview-prep-apple.css?v=20260509"/>
 </head>
@@ -900,7 +911,7 @@
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span data-i18n="itv.eyebrow">Préparation IA · Entretien</span>
       </div>
-      <h1 class="h1" data-i18n-html="itv.hero.title.html">Décrochez le poste avec<br>les <em>bonnes réponses</em></h1>
+      <h2 class="h1" data-i18n-html="itv.hero.title.html">Décrochez le poste avec<br>les <em>bonnes réponses</em></h2>
       <p class="sub" data-i18n="itv.hero.sub">L'IA génère 10 questions ciblées pour votre poste — technique, comportemental, expérience — avec les conseils d'un expert RH.</p>
     </div>
 
@@ -1040,27 +1051,69 @@
 
   <!-- SEO Section — visible à tous -->
   <section class="seo-section">
-    <h2>Préparer un entretien d'embauche avec l'IA</h2>
-    <p>ExoCV analyse votre poste visé, votre secteur et l'offre d'emploi pour générer 10 questions d'entretien ciblées — techniques, comportementales et basées sur votre expérience — accompagnées de conseils de réponse rédigés par l'IA.</p>
-    <p>Que vous passiez un entretien pour un poste de développeur, commercial, RH ou manager, notre outil s'adapte à votre profil pour vous donner les meilleures chances de réussite.</p>
+    <span class="seo-kicker" data-i18n="itv.seo.kicker">Guide entretien IA</span>
+    <h2 data-i18n="itv.seo.title">Préparer un entretien d'embauche avec méthode</h2>
+    <p data-i18n="itv.seo.p1">Un bon entraînement ne consiste pas à apprendre des réponses par cœur. Il faut comprendre le poste, repérer les attentes du recruteur, préparer des exemples précis et savoir expliquer ses choix avec clarté.</p>
+    <p data-i18n="itv.seo.p2">ExoCV vous aide à transformer une offre d'emploi en questions d'entraînement concrètes. Les réponses proposées servent de base de préparation : adaptez-les à votre parcours, ajoutez vos chiffres et gardez un ton naturel.</p>
+
+    <div class="seo-grid" aria-label="Méthode de préparation entretien">
+      <article class="seo-card">
+        <div class="seo-num">1</div>
+        <h3 data-i18n="itv.seo.step1.t">Analysez le poste</h3>
+        <p data-i18n="itv.seo.step1.d">Collez l'offre pour identifier les missions, outils, compétences et priorités du recruteur.</p>
+      </article>
+      <article class="seo-card">
+        <div class="seo-num">2</div>
+        <h3 data-i18n="itv.seo.step2.t">Anticipez les questions</h3>
+        <p data-i18n="itv.seo.step2.d">Préparez des questions techniques, comportementales, situationnelles et liées à votre motivation.</p>
+      </article>
+      <article class="seo-card">
+        <div class="seo-num">3</div>
+        <h3 data-i18n="itv.seo.step3.t">Structurez vos réponses</h3>
+        <p data-i18n="itv.seo.step3.d">Utilisez des exemples courts : contexte, action, résultat, puis ce que vous avez appris.</p>
+      </article>
+      <article class="seo-card">
+        <div class="seo-num">4</div>
+        <h3 data-i18n="itv.seo.step4.t">Suivez vos candidatures</h3>
+        <p data-i18n="itv.seo.step4.d">Gardez les dates, relances, statuts et notes d'entretien dans un même espace.</p>
+      </article>
+    </div>
+
+    <div class="seo-split">
+      <article class="seo-example">
+        <h3 data-i18n="itv.seo.example.t">Exemple de question mieux préparée</h3>
+        <p data-i18n="itv.seo.example.p">Au lieu de répondre vaguement à “parlez-moi d'un défi”, préparez une situation réelle, votre rôle exact, la décision prise et un résultat mesurable.</p>
+      </article>
+      <article class="seo-check">
+        <h3 data-i18n="itv.seo.check.t">À préparer avant l'appel</h3>
+        <ul>
+          <li data-i18n="itv.seo.check.1">Votre pitch en 45 secondes.</li>
+          <li data-i18n="itv.seo.check.2">Deux réussites liées au poste.</li>
+          <li data-i18n="itv.seo.check.3">Une difficulté expliquée sans vous dévaloriser.</li>
+          <li data-i18n="itv.seo.check.4">Trois questions à poser au recruteur.</li>
+        </ul>
+      </article>
+    </div>
 
     <div class="seo-faq">
-      <h2>Questions fréquentes</h2>
-      <div class="faq-item">
-        <div class="faq-q">Comment préparer un entretien d'embauche avec l'IA ?</div>
-        <div class="faq-a">ExoCV génère 10 questions d'entretien personnalisées basées sur votre poste visé et votre secteur, avec des conseils de réponse pour chaque question. Connectez-vous, entrez le titre du poste et l'offre d'emploi, et l'IA s'occupe du reste.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Les questions d'entretien sont-elles personnalisées ?</div>
-        <div class="faq-a">Oui, l'IA analyse le poste, le secteur et le niveau d'expérience pour générer des questions spécifiques à votre situation — pas des questions génériques. Plus vous fournissez de contexte, plus les questions sont précises.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Puis-je suivre mes candidatures sur ExoCV ?</div>
-        <div class="faq-a">Oui, ExoCV inclut un tracker de candidatures intégré pour suivre l'état de vos postulations (envoyé, entretien planifié, relance, refus, accepté) avec les dates et notes associées.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Combien de questions d'entretien puis-je générer ?</div>
-        <div class="faq-a">Chaque session génère 10 questions ciblées. Les utilisateurs du plan Max bénéficient de générations illimitées par jour pour préparer autant d'entretiens qu'ils le souhaitent.</div>
+      <h2 data-i18n="itv.seo.faq.title">Questions fréquentes</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" data-i18n="itv.seo.faq.q1">Comment préparer un entretien avec l'IA ?</div>
+          <div class="faq-a" data-i18n="itv.seo.faq.a1">Renseignez le poste, l'entreprise et l'offre. L'outil propose 10 questions d'entraînement et des pistes de réponse que vous pouvez adapter à votre parcours.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" data-i18n="itv.seo.faq.q2">Les réponses sont-elles à réciter ?</div>
+          <div class="faq-a" data-i18n="itv.seo.faq.a2">Non. Elles servent de support pour structurer vos idées. Le meilleur résultat vient d'une réponse personnelle, honnête et illustrée par vos propres exemples.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" data-i18n="itv.seo.faq.q3">Puis-je suivre mes candidatures ?</div>
+          <div class="faq-a" data-i18n="itv.seo.faq.a3">Oui. Le suivi de candidatures permet de garder les statuts, dates, relances, contacts recruteurs et notes d'entretien au même endroit.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" data-i18n="itv.seo.faq.q4">Combien de questions sont générées ?</div>
+          <div class="faq-a" data-i18n="itv.seo.faq.a4">Chaque session génère 10 questions. Les limites d'utilisation dépendent de votre plan et sont affichées dans l'interface.</div>
+        </div>
       </div>
     </div>
   </section>
