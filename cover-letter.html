@@ -346,19 +346,35 @@
   .result-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem;gap:1rem;flex-wrap:wrap}
   .result-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700}
   .result-meta{font-size:.74rem;color:var(--muted);margin-top:.2rem}
-  .result-btns{display:flex;gap:.5rem;flex-wrap:wrap;flex-shrink:0}
+  .result-btns{display:flex;gap:.7rem;flex-wrap:wrap;flex-shrink:0}
   .btn-sm{
-    display:flex;align-items:center;gap:.35rem;padding:.42rem .9rem;
-    border-radius:8px;font-size:.74rem;font-weight:700;
-    background:var(--surface);border:1px solid var(--border);color:var(--muted);transition:all .18s;
-  }
-  .btn-sm:hover{background:var(--surface-2);color:var(--text)}
-  .btn-sm.primary{
-    background:rgba(10,132,255,.12);
-    border-color:rgba(10,132,255,.28);
+    display:flex;align-items:center;justify-content:center;gap:.48rem;
+    min-height:42px;
+    padding:.68rem 1.08rem;
+    border-radius:12px;
+    font-size:.82rem;
+    font-weight:800;
+    letter-spacing:0;
+    background:rgba(10,132,255,.07);
+    border:1.5px solid rgba(10,132,255,.32);
     color:#409cff;
+    transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s;
   }
-  .btn-sm.primary:hover{background:rgba(10,132,255,.18);color:#64b5ff}
+  .btn-sm svg{width:15px;height:15px;flex-shrink:0}
+  .btn-sm:hover{
+    background:rgba(10,132,255,.13);
+    border-color:rgba(10,132,255,.55);
+    color:#64b5ff;
+    transform:translateY(-1px);
+    box-shadow:0 8px 24px rgba(10,132,255,.16);
+  }
+  .btn-sm.primary{
+    background:#0a84ff;
+    border-color:#0a84ff;
+    color:#fff;
+    box-shadow:0 8px 24px rgba(10,132,255,.24);
+  }
+  .btn-sm.primary:hover{background:#409cff;border-color:#409cff;color:#fff}
   .letter-body{
     background:var(--surface);border:1px solid var(--border);
     border-radius:var(--r2);padding:1.8rem;
@@ -487,7 +503,8 @@
     .wrap{padding:1.8rem 1.1rem 4rem}
     .btn-gen{width:100%;justify-content:center}
     .result-header{flex-direction:column}
-    .result-btns{width:100%}
+    .result-btns{width:100%;gap:.55rem}
+    .btn-sm{flex:1 1 calc(50% - .55rem);min-width:0;padding:.68rem .72rem}
   }
   @media(max-width:900px){
     .footer-inner{grid-template-columns:1fr;gap:32px;padding:48px 2rem 32px}
