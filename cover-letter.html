@@ -1003,6 +1003,7 @@ var _cvHasData = false;
 var _currentLetter = '';
 var _currentLang = 'fr';
 var _currentJobDesc = '';
+var COVER_LETTER_DRAFT_KEY = 'exocv_cover_letter_last';
 
 function loadActiveCv() {
   var activeId = localStorage.getItem('exocv_active');
@@ -1038,6 +1039,66 @@ function loadActiveCv() {
     nameEl.textContent = _t('cover.cv.nodata', 'Données introuvables');
     nameEl.classList.add('none');
   }
+}
+
+function getLangLabel(lang) {
+  var langLabels = { fr:'Français', en:'English', ar:'العربية', es:'Español', de:'Deutsch' };
+  return langLabels[lang] || lang || 'Français';
+}
+
+function renderSavedLetter(letter, lang, jobDesc, shouldScroll) {
+  if (!letter) return false;
+  _currentLetter = letter;
+  _currentLang = lang || 'fr';
+  _currentJobDesc = jobDesc || '';
+  document.getElementById('letterBody').textContent = letter;
+  document.getElementById('resultMeta').textContent =
+    getLangLabel(_currentLang) + ' · ' + _t('cover.result.meta', 'Personnalisée selon votre CV');
+  document.getElementById('resultSection').classList.add('show');
+  if (_currentJobDesc) {
+    document.getElementById('jobDesc').value = _currentJobDesc;
+    document.getElementById('charCount').textContent = _currentJobDesc.length;
+  }
+  var langBtn = document.querySelector('.lang-opt[data-val="' + _currentLang + '"]');
+  if (langBtn) setLang(langBtn);
+  if (shouldScroll) {
+    document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  return true;
+}
+
+function saveLetterDraft(letter, lang, jobDesc) {
+  try {
+    localStorage.setItem(COVER_LETTER_DRAFT_KEY, JSON.stringify({
+      letter: letter,
+      lang: lang || 'fr',
+      jobDesc: jobDesc || '',
+      cvId: localStorage.getItem('exocv_active') || '',
+      savedAt: Date.now()
+    }));
+  } catch (e) {}
+}
+
+function restoreLetterDraft() {
+  try {
+    var raw = localStorage.getItem(COVER_LETTER_DRAFT_KEY);
+    if (!raw) return false;
+    var draft = JSON.parse(raw);
+    if (!draft || !draft.letter) return false;
+    var activeId = localStorage.getItem('exocv_active') || '';
+    if (draft.cvId && activeId && draft.cvId !== activeId) return false;
+    return renderSavedLetter(draft.letter, draft.lang, draft.jobDesc, false);
+  } catch (e) {
+    return false;
+  }
+}
+
+function clearLetterDraft() {
+  try {
+    localStorage.removeItem(COVER_LETTER_DRAFT_KEY);
+  } catch (e) {}
+  _currentLetter = '';
+  _currentJobDesc = '';
 }
 
 /* ══ Generate ══ */
@@ -1118,13 +1179,10 @@ async function generateLetter() {
     _currentLetter = letter;
     _currentLang = lang;
     _currentJobDesc = jobDesc;
+    saveLetterDraft(letter, lang, jobDesc);
 
     // Show result
-    document.getElementById('letterBody').textContent = letter;
-    var langLabels = { fr:'Français', en:'English', ar:'العربية', es:'Español', de:'Deutsch' };
-    document.getElementById('resultMeta').textContent =
-      (langLabels[lang] || lang) + ' · ' + _t('cover.result.meta', 'Personnalisée selon votre CV');
-    resultEl.classList.add('show');
+    renderSavedLetter(letter, lang, jobDesc, false);
     resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   } catch(e) {
@@ -1409,6 +1467,7 @@ function downloadLetterWord() {
 
 /* ══ Reset form ══ */
 function resetForm() {
+  clearLetterDraft();
   document.getElementById('resultSection').classList.remove('show');
   document.getElementById('bannerErr').classList.remove('show');
   document.getElementById('bannerUpgrade').classList.remove('show');
@@ -1470,6 +1529,7 @@ document.getElementById('jobDesc').addEventListener('keydown', function(e) {
 
   // Load active CV
   loadActiveCv();
+  restoreLetterDraft();
 
   // i18n
   if (window.ExoCVI18n) window.ExoCVI18n.applyAll();
