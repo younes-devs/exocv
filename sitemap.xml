@@ -33,7 +33,7 @@
   <!-- Préparation Entretien IA -->
   <url>
     <loc>https://exocv.com/interview-prep.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/interview-prep.html"/>
@@ -45,7 +45,7 @@
   <!-- Générateur Lettre de Motivation IA -->
   <url>
     <loc>https://exocv.com/cover-letter.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cover-letter.html"/>
@@ -69,7 +69,7 @@
   <!-- Pricing -->
   <url>
     <loc>https://exocv.com/pricing.html</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/pricing.html"/>
@@ -265,7 +265,7 @@
   <!-- Legal -->
   <url>
     <loc>https://exocv.com/legal.html</loc>
-    <lastmod>2026-05-16</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/legal.html"/>
@@ -277,7 +277,7 @@
   <!-- Privacy Policy -->
   <url>
     <loc>https://exocv.com/privacy-policy.html</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-05-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.50</priority>
     <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/privacy-policy.html"/>
