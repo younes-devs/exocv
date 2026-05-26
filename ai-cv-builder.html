@@ -66,6 +66,171 @@
   <link rel="stylesheet" href="main.css?v=20260429"/>
   <link rel="stylesheet" href="profiles.css?v=20260505"/>
   <link rel="stylesheet" href="builder-apple.css?v=20260509"/>
+  <style>
+    .builder-seo {
+      max-width: 1120px;
+      margin: 3rem auto 0;
+      padding: 0 1.5rem 3rem;
+      color: var(--text, #f5f7fb);
+    }
+    .builder-seo-shell {
+      border: 1px solid rgba(0,113,227,.22);
+      background:
+        linear-gradient(180deg, rgba(0,113,227,.10), rgba(0,113,227,.03)),
+        rgba(255,255,255,.035);
+      border-radius: 28px;
+      padding: clamp(1.4rem, 3vw, 2.4rem);
+      box-shadow: 0 24px 70px rgba(0,0,0,.18);
+    }
+    .builder-seo-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      color: #64b5ff;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .9rem;
+    }
+    .builder-seo-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #0071e3;
+      box-shadow: 0 0 0 6px rgba(0,113,227,.14);
+    }
+    .builder-seo h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.55rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+      color: var(--text, #f5f7fb);
+    }
+    .builder-seo h1 em {
+      color: #64b5ff;
+      font-style: italic;
+    }
+    .builder-seo-lead {
+      max-width: 760px;
+      margin: 1rem 0 0;
+      color: var(--muted, #8d96aa);
+      line-height: 1.75;
+      font-size: .95rem;
+    }
+    .builder-seo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .9rem;
+      margin-top: 1.6rem;
+    }
+    .builder-seo-card,
+    .builder-before,
+    .builder-trust,
+    .builder-faq-item {
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.045);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+    .builder-step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0071e3, #64b5ff);
+      color: #fff;
+      font-weight: 900;
+      font-size: .82rem;
+      margin-bottom: .8rem;
+    }
+    .builder-seo-card h3,
+    .builder-before h3,
+    .builder-trust h3,
+    .builder-faq-item h3 {
+      margin: 0 0 .45rem;
+      font-size: .95rem;
+      color: var(--text, #f5f7fb);
+    }
+    .builder-seo-card p,
+    .builder-before p,
+    .builder-trust p,
+    .builder-faq-item p {
+      margin: 0;
+      color: var(--muted, #8d96aa);
+      font-size: .84rem;
+      line-height: 1.65;
+    }
+    .builder-before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.6rem;
+    }
+    .builder-before.raw {
+      border-color: rgba(148,163,184,.18);
+    }
+    .builder-before.after {
+      border-color: rgba(0,113,227,.26);
+      background: linear-gradient(180deg, rgba(0,113,227,.09), rgba(255,255,255,.045));
+    }
+    .builder-before ul,
+    .builder-trust ul {
+      margin: .75rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--muted, #8d96aa);
+      font-size: .84rem;
+      line-height: 1.65;
+    }
+    .builder-before li + li,
+    .builder-trust li + li {
+      margin-top: .35rem;
+    }
+    .builder-seo-split {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .builder-faq {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .85rem;
+    }
+    html[data-theme="light"] .builder-seo {
+      color: #0d1117;
+    }
+    html[data-theme="light"] .builder-seo-shell {
+      background:
+        linear-gradient(180deg, rgba(0,113,227,.08), rgba(0,113,227,.02)),
+        #fff;
+      box-shadow: 0 18px 60px rgba(0,41,84,.08);
+    }
+    html[data-theme="light"] .builder-seo h1,
+    html[data-theme="light"] .builder-seo-card h3,
+    html[data-theme="light"] .builder-before h3,
+    html[data-theme="light"] .builder-trust h3,
+    html[data-theme="light"] .builder-faq-item h3 {
+      color: #0d1117;
+    }
+    html[data-theme="light"] .builder-seo-card,
+    html[data-theme="light"] .builder-before,
+    html[data-theme="light"] .builder-trust,
+    html[data-theme="light"] .builder-faq-item {
+      background: #f8fbff;
+      border-color: rgba(0,113,227,.14);
+    }
+    @media (max-width: 920px) {
+      .builder-seo-grid,
+      .builder-before-after,
+      .builder-seo-split,
+      .builder-faq {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -262,7 +427,7 @@
     <section class="step active" id="step1">
       <div class="step-header">
         <p class="step-kicker" id="i18n-step1tag">Étape 1 / 5</p>
-        <h1 id="i18n-step1title">Informations personnelles</h1>
+        <h2 id="i18n-step1title">Informations personnelles</h2>
         <p class="step-sub" id="i18n-step1sub">Ces informations apparaîtront en haut de votre CV.</p>
       </div>
 
@@ -366,7 +531,7 @@
     <section class="step" id="step2">
       <div class="step-header">
         <p class="step-kicker" id="i18n-step2tag">Étape 2 / 5</p>
-        <h1 id="i18n-step2title">Expériences professionnelles</h1>
+        <h2 id="i18n-step2title">Expériences professionnelles</h2>
         <p class="step-sub" id="i18n-step2sub">Du plus récent au plus ancien.</p>
       </div>
       <div id="expList"></div>
@@ -390,7 +555,7 @@
     <section class="step" id="step3">
       <div class="step-header">
         <p class="step-kicker" id="i18n-step3tag">Étape 3 / 5</p>
-        <h1 id="i18n-step3title">Formation</h1>
+        <h2 id="i18n-step3title">Formation</h2>
         <p class="step-sub" id="i18n-step3sub">Diplômes, certifications, formations.</p>
       </div>
       <div id="eduList"></div>
@@ -414,7 +579,7 @@
     <section class="step" id="step4">
       <div class="step-header">
         <p class="step-kicker" id="i18n-step4tag">Étape 4 / 5</p>
-        <h1 id="i18n-step4title">Compétences & Langues</h1>
+        <h2 id="i18n-step4title">Compétences & Langues</h2>
         <p class="step-sub" id="i18n-step4sub">Cruciales pour passer les filtres ATS.</p>
       </div>
       <div class="form-grid">
@@ -458,7 +623,7 @@
     <section class="step" id="step5">
       <div class="step-header">
         <p class="step-kicker" id="i18n-step5tag">Étape 5 / 6</p>
-        <h1 id="i18n-step5title">Projets & Extras</h1>
+        <h2 id="i18n-step5title">Projets & Extras</h2>
         <p class="step-sub" id="i18n-step5sub">Valorisez vos réalisations, certifications et centres d'intérêt.</p>
       </div>
 
@@ -511,7 +676,7 @@
       <div class="step-header step-header-6">
         <div>
           <p class="step-kicker" id="i18n-step6tag">Étape 6 / 6</p>
-          <h1 id="i18n-step6title">Aperçu &amp; Export</h1>
+          <h2 id="i18n-step6title">Aperçu &amp; Export</h2>
           <p class="step-sub" id="i18n-step6sub">Choisissez un modèle et téléchargez votre CV.</p>
         </div>
         <div class="scroll-preview-hint" id="scrollPreviewHint">
@@ -1093,6 +1258,87 @@
     </div>
 
   </nav>
+
+  <section class="builder-seo" aria-labelledby="builderSeoTitle">
+    <div class="builder-seo-shell">
+      <span class="builder-seo-kicker" data-i18n="app.seo.kicker">Guide CV IA</span>
+      <h1 id="builderSeoTitle" data-i18n-html="app.seo.title.html">Créez un CV clair,<br><em>ciblé et prêt à envoyer</em></h1>
+      <p class="builder-seo-lead" data-i18n="app.seo.lead">ExoCV vous aide à transformer vos expériences en un CV lisible, structuré et adapté aux systèmes ATS. L'objectif n'est pas de remplacer votre parcours, mais de le présenter avec les bons mots, au bon format, pour chaque candidature.</p>
+
+      <div class="builder-seo-grid" aria-label="Processus de création CV">
+        <article class="builder-seo-card">
+          <div class="builder-step-num">1</div>
+          <h3 data-i18n="app.seo.step1.t">Renseignez votre profil</h3>
+          <p data-i18n="app.seo.step1.d">Ajoutez vos informations, expériences, formations, compétences et projets dans un parcours guidé en six étapes.</p>
+        </article>
+        <article class="builder-seo-card">
+          <div class="builder-step-num">2</div>
+          <h3 data-i18n="app.seo.step2.t">Choisissez un template ATS</h3>
+          <p data-i18n="app.seo.step2.d">Sélectionnez un modèle professionnel pensé pour rester lisible par les recruteurs et les logiciels de tri.</p>
+        </article>
+        <article class="builder-seo-card">
+          <div class="builder-step-num">3</div>
+          <h3 data-i18n="app.seo.step3.t">Optimisez avec l'IA</h3>
+          <p data-i18n="app.seo.step3.d">Améliorez le résumé, les expériences et les mots-clés pour rapprocher votre CV du poste visé.</p>
+        </article>
+        <article class="builder-seo-card">
+          <div class="builder-step-num">4</div>
+          <h3 data-i18n="app.seo.step4.t">Exportez en PDF</h3>
+          <p data-i18n="app.seo.step4.d">Téléchargez un PDF propre, partageable et prêt à être envoyé dans vos candidatures.</p>
+        </article>
+      </div>
+
+      <div class="builder-before-after" aria-label="Exemple avant après">
+        <article class="builder-before raw">
+          <h3 data-i18n="app.seo.before.t">Avant : expérience trop vague</h3>
+          <p data-i18n="app.seo.before.p">"J'ai travaillé en vente, accueilli les clients et aidé l'équipe quand il y avait beaucoup de monde."</p>
+        </article>
+        <article class="builder-before after">
+          <h3 data-i18n="app.seo.after.t">Après : formulation plus professionnelle</h3>
+          <ul>
+            <li data-i18n="app.seo.after.1">Accueil et conseil client dans un environnement à fort passage.</li>
+            <li data-i18n="app.seo.after.2">Mise en rayon, suivi des stocks et coordination avec l'équipe de vente.</li>
+            <li data-i18n="app.seo.after.3">Contribution à une expérience client fluide pendant les périodes de forte activité.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="builder-seo-split">
+        <article class="builder-trust">
+          <h3 data-i18n="app.seo.improve.t">Ce que l'IA peut améliorer</h3>
+          <ul>
+            <li data-i18n="app.seo.improve.1">Transformer des phrases simples en réalisations plus claires.</li>
+            <li data-i18n="app.seo.improve.2">Repérer les mots-clés importants d'une offre d'emploi.</li>
+            <li data-i18n="app.seo.improve.3">Rendre le résumé plus ciblé et plus convaincant.</li>
+            <li data-i18n="app.seo.improve.4">Détecter les sections manquantes avant l'export.</li>
+          </ul>
+        </article>
+        <article class="builder-trust">
+          <h3 data-i18n="app.seo.privacy.t">Confidentialité et contrôle</h3>
+          <p data-i18n="app.seo.privacy.p">Vos CV sont d'abord stockés localement dans votre navigateur. Si vous créez un compte, la synchronisation cloud vous permet de retrouver vos CV sur plusieurs appareils. Vous gardez le contrôle de vos données et pouvez supprimer votre compte depuis l'espace utilisateur.</p>
+        </article>
+      </div>
+
+      <div class="builder-faq" aria-label="Questions fréquentes CV Builder">
+        <article class="builder-faq-item">
+          <h3 data-i18n="app.seo.faq.q1">ExoCV remplace-t-il un recruteur ?</h3>
+          <p data-i18n="app.seo.faq.a1">Non. L'outil vous aide à mieux présenter votre parcours, mais vous devez toujours relire, ajuster et garder des informations exactes.</p>
+        </article>
+        <article class="builder-faq-item">
+          <h3 data-i18n="app.seo.faq.q2">Le CV est-il compatible ATS ?</h3>
+          <p data-i18n="app.seo.faq.a2">Les templates privilégient une structure simple, des titres lisibles et des sections standards pour faciliter la lecture par les logiciels ATS.</p>
+        </article>
+        <article class="builder-faq-item">
+          <h3 data-i18n="app.seo.faq.q3">Puis-je créer plusieurs CV ?</h3>
+          <p data-i18n="app.seo.faq.a3">Oui. Vous pouvez préparer différentes versions selon le poste visé, par exemple stage, premier emploi, reconversion ou candidature internationale.</p>
+        </article>
+        <article class="builder-faq-item">
+          <h3 data-i18n="app.seo.faq.q4">Que faut-il vérifier avant d'envoyer ?</h3>
+          <p data-i18n="app.seo.faq.a4">Relisez les dates, les intitulés de poste, les coordonnées, les fautes et les informations générées par l'IA avant toute candidature.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="footer-inner">
