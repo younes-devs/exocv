@@ -1005,6 +1005,13 @@ var _currentLang = 'fr';
 var _currentJobDesc = '';
 var COVER_LETTER_DRAFT_KEY = 'exocv_cover_letter_last';
 
+function getCoverLetterDraftKeys() {
+  var activeId = localStorage.getItem('exocv_active') || '';
+  var keys = [COVER_LETTER_DRAFT_KEY];
+  if (activeId) keys.unshift(COVER_LETTER_DRAFT_KEY + '_' + activeId);
+  return keys;
+}
+
 function loadActiveCv() {
   var activeId = localStorage.getItem('exocv_active');
   var nameEl = document.getElementById('cvName');
@@ -1069,37 +1076,60 @@ function renderSavedLetter(letter, lang, jobDesc, shouldScroll) {
 
 function saveLetterDraft(letter, lang, jobDesc) {
   try {
-    localStorage.setItem(COVER_LETTER_DRAFT_KEY, JSON.stringify({
+    var payload = JSON.stringify({
       letter: letter,
       lang: lang || 'fr',
       jobDesc: jobDesc || '',
       cvId: localStorage.getItem('exocv_active') || '',
       savedAt: Date.now()
-    }));
+    });
+    getCoverLetterDraftKeys().forEach(function(key) {
+      localStorage.setItem(key, payload);
+    });
   } catch (e) {}
 }
 
 function restoreLetterDraft() {
   try {
-    var raw = localStorage.getItem(COVER_LETTER_DRAFT_KEY);
-    if (!raw) return false;
+    var keys = getCoverLetterDraftKeys();
+    var raw = '';
+    for (var i = 0; i < keys.length; i++) {
+      raw = localStorage.getItem(keys[i]);
+      if (raw) break;
+    }
+    if (!raw) return restoreLegacyLetterDraft();
     var draft = JSON.parse(raw);
     if (!draft || !draft.letter) return false;
-    var activeId = localStorage.getItem('exocv_active') || '';
-    if (draft.cvId && activeId && draft.cvId !== activeId) return false;
     return renderSavedLetter(draft.letter, draft.lang, draft.jobDesc, false);
   } catch (e) {
     return false;
   }
 }
 
+function restoreLegacyLetterDraft() {
+  var letter = localStorage.getItem('exocv_last_cover_letter') || localStorage.getItem('coverLetterLast') || '';
+  if (!letter) return false;
+  var lang = localStorage.getItem('exocv_last_cover_letter_lang') || document.getElementById('letterLang').value || 'fr';
+  var jobDesc = localStorage.getItem('exocv_last_cover_letter_job') || document.getElementById('jobDesc').value || '';
+  saveLetterDraft(letter, lang, jobDesc);
+  return renderSavedLetter(letter, lang, jobDesc, false);
+}
+
 function clearLetterDraft() {
   try {
-    localStorage.removeItem(COVER_LETTER_DRAFT_KEY);
+    getCoverLetterDraftKeys().forEach(function(key) {
+      localStorage.removeItem(key);
+    });
   } catch (e) {}
   _currentLetter = '';
   _currentJobDesc = '';
 }
+
+window.addEventListener('beforeunload', function() {
+  var letter = (_currentLetter || document.getElementById('letterBody').textContent || '').trim();
+  if (!letter) return;
+  saveLetterDraft(letter, _currentLang || document.getElementById('letterLang').value, _currentJobDesc || document.getElementById('jobDesc').value);
+});
 
 /* ══ Generate ══ */
 async function generateLetter() {
