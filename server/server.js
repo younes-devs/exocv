@@ -176,6 +176,44 @@ const pdfLimiter = rateLimit({
   message: { error: 'Quota PDF atteint (20/heure). Réessayez plus tard.' }
 });
 
+const coverLetterExportLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, max: 30,
+  message: { error: 'Quota export lettre atteint (30/heure). Réessayez plus tard.' }
+});
+
+const COVER_LETTER_EXPORT_COOLDOWN_MS = 4 * 60 * 1000;
+
+app.post('/cover-letter/export', coverLetterExportLimiter, verifyToken, async (req, res) => {
+  const user = req.user;
+  if (!user) return res.status(401).json({ error: 'Non authentifié.' });
+
+  const format = String(req.body && req.body.format || '').toLowerCase();
+  const safeFormat = format === 'word' || format === 'doc' ? 'word'
+                  : format === 'pdf' ? 'pdf'
+                  : null;
+  if (!safeFormat) {
+    return res.status(400).json({ error: 'Format export lettre invalide.' });
+  }
+
+  const now = Date.now();
+  const last = user.lastCoverLetterExportAt ? new Date(user.lastCoverLetterExportAt).getTime() : 0;
+  const diff = now - last;
+  if (diff < COVER_LETTER_EXPORT_COOLDOWN_MS) {
+    const remainSec = Math.ceil((COVER_LETTER_EXPORT_COOLDOWN_MS - diff) / 1000);
+    return res.status(429).json({
+      error: `Attendez encore ${remainSec} seconde${remainSec > 1 ? 's' : ''} avant le prochain téléchargement de lettre.`,
+      cooldown: true,
+      remainSec
+    });
+  }
+
+  user.lastCoverLetterExportAt = new Date();
+  await user.save({ validateBeforeSave: false }).catch(() => {});
+
+  console.log(`  ✓ Lettre téléchargée : ${safeFormat.toUpperCase()} — ${user.email || user._id}`);
+  res.json({ ok: true, format: safeFormat });
+});
+
 /* Stockage temporaire des PDF générés (token → buffer) */
 const pdfStore = new Map();
 // Nettoyage toutes les 5 min des tokens expirés

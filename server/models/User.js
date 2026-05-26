@@ -76,6 +76,9 @@ const UserSchema = new mongoose.Schema({
   // ── Cooldown export (PDF/JPG/PNG — 4 min, free + pro) ─────
   lastPdfAt: { type: Date, default: null },
 
+  // ── Cooldown export lettre de motivation (PDF/Word — 4 min) ──
+  lastCoverLetterExportAt: { type: Date, default: null },
+
   // ── Lemon Squeezy ─────────────────────────────────────────
   lsCustomerId:       { type: String, default: null },
   lsSubscriptionId:   { type: String, default: null },

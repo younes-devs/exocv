@@ -1424,13 +1424,49 @@ function ensureLetterReady() {
   return true;
 }
 
-function downloadLetterPdf() {
+function showCoverLetterExportCooldown(data) {
+  var remain = data && data.remainSec ? formatDuration(data.remainSec) : '';
+  var msg = remain
+    ? (_t('cover.export.cooldown', 'Attendez encore {s} avant le prochain téléchargement de lettre.').replace('{s}', remain))
+    : ((data && data.error) || _t('cover.export.error', 'Téléchargement indisponible. Réessayez.'));
+  alert(msg);
+}
+
+async function registerCoverLetterExport(format) {
+  try {
+    var headers = {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest'
+    };
+    if (window.Auth && Auth.getToken()) {
+      headers.Authorization = 'Bearer ' + Auth.getToken();
+    }
+    var r = await fetch(API_BASE + '/cover-letter/export', {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({ format: format })
+    });
+    var data = await r.json().catch(function() { return {}; });
+    if (!r.ok) {
+      showCoverLetterExportCooldown(data);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    alert(_t('cover.export.error', 'Téléchargement indisponible. Réessayez.'));
+    return false;
+  }
+}
+
+async function downloadLetterPdf() {
   if (!ensureLetterReady()) return;
   var jsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
   if (!jsPDF) {
     alert(_t('cover.err.pdf', 'Le téléchargement PDF est indisponible pour le moment.'));
     return;
   }
+  var allowed = await registerCoverLetterExport('pdf');
+  if (!allowed) return;
 
   var doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
   var marginX = 20;
@@ -1512,8 +1548,10 @@ function downloadLetterPdf() {
   savePdfDocument(doc, makeDownloadName('pdf'));
 }
 
-function downloadLetterWord() {
+async function downloadLetterWord() {
   if (!ensureLetterReady()) return;
+  var allowed = await registerCoverLetterExport('word');
+  if (!allowed) return;
   var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
     buildLetterDocCss('word').replace(/210mm/g, '100%').replace(/297mm/g, 'auto') +
     '</style></head><body>' + buildLetterDocHtml() + '</body></html>';
