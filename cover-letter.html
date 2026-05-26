@@ -1374,6 +1374,46 @@ function makeDownloadName(ext) {
   return name + '-lettre-motivation.' + ext;
 }
 
+function isAppleMobile() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function downloadPdfBlobFallback(blob, fileName) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+}
+
+function savePdfDocument(doc, fileName) {
+  if (!isAppleMobile()) {
+    doc.save(fileName);
+    return;
+  }
+
+  var blob = doc.output('blob');
+  try {
+    var file = new File([blob], fileName, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      navigator.share({
+        files: [file],
+        title: fileName
+      }).catch(function() {
+        downloadPdfBlobFallback(blob, fileName);
+      });
+      return;
+    }
+  } catch (e) {}
+
+  downloadPdfBlobFallback(blob, fileName);
+}
+
 function ensureLetterReady() {
   var text = (_currentLetter || document.getElementById('letterBody').textContent || '').trim();
   if (!text) {
@@ -1469,7 +1509,7 @@ function downloadLetterPdf() {
 
   y += 7;
   addWrapped(signature, { size: 11, style: 'bold', lineH: 5.5, color: '#0f172a' });
-  doc.save(makeDownloadName('pdf'));
+  savePdfDocument(doc, makeDownloadName('pdf'));
 }
 
 function downloadLetterWord() {
