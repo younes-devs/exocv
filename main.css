@@ -596,7 +596,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   background: linear-gradient(90deg, var(--gold), transparent);
   border-radius: 1px;
 }
-.step-header h1 {
+.step-header h1,
+.step-header h2 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2.4rem; font-weight: 700; color: var(--white);
   line-height: 1.1; margin-bottom: .4rem; letter-spacing: -.02em;
@@ -1618,7 +1619,8 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   }
 
   /* ── Contenu ── */
-  .step-header h1 { font-size: 1.7rem; }
+  .step-header h1,
+  .step-header h2 { font-size: 1.7rem; }
   .step-actions   { flex-direction: column-reverse; gap: .7rem; }
   .step-actions-export { flex-direction: column; }
   .cta-group, #prev6,
@@ -2990,7 +2992,8 @@ html[data-theme="light"] .sb-legal-link:hover { color: var(--gold); }
 html[data-theme="light"] .sb-theme-label { color: rgba(15,23,42,.38); }
 
 /* ── Step content area ── */
-html[data-theme="light"] .step-header h1 { color: #0d1117; }
+html[data-theme="light"] .step-header h1,
+html[data-theme="light"] .step-header h2 { color: #0d1117; }
 html[data-theme="light"] .step-kicker { color: var(--gold); }
 html[data-theme="light"] .step-sub { color: rgba(15,23,42,.5); }
 

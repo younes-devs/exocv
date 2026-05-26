@@ -68,12 +68,13 @@
   <link rel="stylesheet" href="builder-apple.css?v=20260509"/>
   <style>
     .builder-seo {
-      max-width: 1120px;
-      margin: 3rem auto 0;
-      padding: 0 1.5rem 3rem;
+      margin: 0 0 0 220px;
+      padding: 0 3rem 3rem;
       color: var(--text, #f5f7fb);
     }
     .builder-seo-shell {
+      max-width: 1120px;
+      margin: 0 auto;
       border: 1px solid rgba(0,113,227,.22);
       background:
         linear-gradient(180deg, rgba(0,113,227,.10), rgba(0,113,227,.03)),
@@ -228,6 +229,43 @@
       .builder-seo-split,
       .builder-faq {
         grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .builder-seo {
+        margin-left: 0;
+        padding: 1rem 1rem 6.5rem;
+      }
+      .builder-seo-shell {
+        border-radius: 22px;
+      }
+    }
+    @media (max-width: 480px) {
+      .builder-seo {
+        padding: .75rem .85rem 6.25rem;
+      }
+      .builder-seo-shell {
+        padding: 1rem;
+        border-radius: 18px;
+      }
+      .builder-seo h1 {
+        font-size: 1.55rem;
+      }
+      .builder-seo-lead,
+      .builder-seo-card p,
+      .builder-before p,
+      .builder-trust p,
+      .builder-faq-item p,
+      .builder-before ul,
+      .builder-trust ul {
+        font-size: .82rem;
+      }
+      .builder-seo-card,
+      .builder-before,
+      .builder-trust,
+      .builder-faq-item {
+        border-radius: 14px;
+        padding: .9rem;
       }
     }
   </style>
