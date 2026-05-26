@@ -1287,31 +1287,90 @@ function ensureLetterReady() {
 
 function downloadLetterPdf() {
   if (!ensureLetterReady()) return;
-  if (typeof html2pdf === 'undefined') {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
     alert(_t('cover.err.pdf', 'Le téléchargement PDF est indisponible pour le moment.'));
     return;
   }
-  var wrap = document.createElement('div');
-  wrap.style.position = 'fixed';
-  wrap.style.left = '0';
-  wrap.style.top = '0';
-  wrap.style.zIndex = '-1';
-  wrap.style.width = '170mm';
-  wrap.style.background = '#fff';
-  wrap.innerHTML = '<style>' + buildLetterDocCss('pdf') + '</style>' + buildLetterDocHtml();
-  document.body.appendChild(wrap);
 
-  var pdfNode = wrap.querySelector('.letter-doc');
-  html2pdf().set({
-    margin: [18, 20, 18, 20],
-    filename: makeDownloadName('pdf'),
-    image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-    pagebreak: { mode: ['css', 'legacy'] }
-  }).from(pdfNode).save()
-    .then(function() { document.body.removeChild(wrap); })
-    .catch(function() { document.body.removeChild(wrap); });
+  var jsPDF = window.jspdf.jsPDF;
+  var doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+  var marginX = 20;
+  var marginTop = 20;
+  var pageW = doc.internal.pageSize.getWidth();
+  var pageH = doc.internal.pageSize.getHeight();
+  var maxW = pageW - marginX * 2;
+  var y = marginTop;
+  var name = getCandidateName();
+  var contact = getContactLine();
+  var date = formatLetterDate();
+  var recipient = inferRecipient();
+  var subject = _t('cover.doc.subject', 'Objet : Candidature au poste de {position}')
+    .replace('{position}', inferJobTitle());
+  var signature = getCandidateName();
+  var paragraphs = (_currentLetter || document.getElementById('letterBody').textContent || '')
+    .split(/\n{2,}|\r?\n/)
+    .map(function(p) { return p.trim(); })
+    .filter(Boolean)
+    .filter(function(p) {
+      return !/^(objet|subject)\s*:/.test(p.toLowerCase());
+    });
+  if (paragraphs.length && paragraphs[paragraphs.length - 1].toLowerCase() === signature.toLowerCase()) {
+    paragraphs.pop();
+  }
+
+  function ensureSpace(needed) {
+    if (y + needed <= pageH - marginTop) return;
+    doc.addPage();
+    y = marginTop;
+  }
+
+  function addWrapped(text, opts) {
+    opts = opts || {};
+    var size = opts.size || 11;
+    var lineH = opts.lineH || 6;
+    var gap = opts.gap || 0;
+    doc.setFont('helvetica', opts.style || 'normal');
+    doc.setFontSize(size);
+    doc.setTextColor(opts.color || '#111827');
+    var lines = doc.splitTextToSize(String(text || ''), opts.width || maxW);
+    ensureSpace(lines.length * lineH + gap);
+    doc.text(lines, opts.x || marginX, y, { align: opts.align || 'left' });
+    y += lines.length * lineH + gap;
+  }
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(17);
+  doc.setTextColor('#0f172a');
+  doc.text(name, marginX, y);
+  y += 6;
+
+  if (contact) {
+    addWrapped(contact, { size: 9, lineH: 4.5, color: '#475569', gap: 5 });
+  }
+
+  doc.setDrawColor(219, 227, 239);
+  doc.line(marginX, y, pageW - marginX, y);
+  y += 12;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.setTextColor('#334155');
+  doc.text(date, pageW - marginX, y, { align: 'right' });
+  y += 12;
+
+  if (recipient) {
+    addWrapped(recipient, { size: 11, style: 'bold', lineH: 5.5, color: '#1f2937', gap: 4 });
+  }
+
+  addWrapped(subject, { size: 11, style: 'bold', lineH: 5.5, color: '#0f172a', gap: 8 });
+
+  paragraphs.forEach(function(paragraph) {
+    addWrapped(paragraph, { size: 11, lineH: 6.2, color: '#111827', gap: 4 });
+  });
+
+  y += 7;
+  addWrapped(signature, { size: 11, style: 'bold', lineH: 5.5, color: '#0f172a' });
+  doc.save(makeDownloadName('pdf'));
 }
 
 function downloadLetterWord() {
