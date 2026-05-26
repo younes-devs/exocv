@@ -76,7 +76,7 @@
           {
             "@type": "Question",
             "name": "La lettre de motivation est-elle optimisée ATS ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Oui, l'IA intègre les mots-clés de l'offre d'emploi pour que votre lettre passe les filtres ATS des recruteurs automatiques." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui, l'IA aide à reprendre les mots-clés utiles de l'offre d'emploi pour rendre votre lettre plus claire, plus cohérente et mieux alignée avec le poste." }
           }
         ]
       },
@@ -374,15 +374,63 @@
   .btn-new:hover{background:var(--surface-2);color:var(--text)}
 
   /* ── SEO CONTENT SECTION ── */
-  .seo-section{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border-2)}
+  .seo-section{
+    margin-top:3.5rem;
+    padding:clamp(1.2rem,3vw,2rem);
+    border:1px solid rgba(10,132,255,.18);
+    border-radius:24px;
+    background:linear-gradient(180deg,rgba(10,132,255,.08),rgba(255,255,255,.035));
+    box-shadow:0 22px 60px rgba(0,0,0,.18);
+  }
+  .seo-kicker{
+    display:inline-flex;align-items:center;gap:.45rem;margin-bottom:.85rem;
+    font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+    color:#409cff;
+  }
+  .seo-kicker::before{
+    content:"";width:8px;height:8px;border-radius:50%;background:#0a84ff;
+    box-shadow:0 0 0 6px rgba(10,132,255,.14);
+  }
   .seo-section h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:.8rem}
   .seo-section p{font-size:.87rem;color:var(--muted);line-height:1.75;margin-bottom:.9rem}
-  .seo-faq{margin-top:2rem}
-  .seo-faq h2{margin-bottom:1.2rem}
-  .faq-item{border-top:1px solid var(--border-2);padding:1rem 0}
-  .faq-item:last-child{border-bottom:1px solid var(--border-2)}
-  .faq-q{font-size:.88rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
-  .faq-a{font-size:.84rem;color:var(--muted);line-height:1.7}
+  .seo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.4rem 0}
+  .seo-card,.seo-example,.seo-check,.faq-item{
+    border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.045);
+    border-radius:16px;
+    padding:.95rem;
+  }
+  .seo-num{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,#0a84ff,#64b5ff);
+    color:#fff;font-size:.8rem;font-weight:900;margin-bottom:.75rem;
+  }
+  .seo-card h3,.seo-example h3,.seo-check h3,.faq-q{
+    font-size:.9rem;font-weight:800;color:var(--text);margin-bottom:.42rem;
+  }
+  .seo-card p,.seo-example p,.faq-a{font-size:.82rem;color:var(--muted);line-height:1.65;margin:0}
+  .seo-examples{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:1rem 0}
+  .seo-example.after{border-color:rgba(10,132,255,.26);background:linear-gradient(180deg,rgba(10,132,255,.09),rgba(255,255,255,.045))}
+  .seo-check-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:1rem}
+  .seo-check ul{margin:.2rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.82rem;line-height:1.65}
+  .seo-check li + li{margin-top:.28rem}
+  .seo-faq{margin-top:1rem}
+  .seo-faq h2{margin-bottom:.9rem}
+  .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  html[data-theme="light"] .seo-section{background:linear-gradient(180deg,rgba(0,113,227,.08),rgba(0,113,227,.02)),#fff;box-shadow:0 18px 50px rgba(0,41,84,.08);border-color:rgba(0,113,227,.15)}
+  html[data-theme="light"] .seo-card,
+  html[data-theme="light"] .seo-example,
+  html[data-theme="light"] .seo-check,
+  html[data-theme="light"] .faq-item{background:#f8fbff;border-color:rgba(0,113,227,.14)}
+  @media(max-width:760px){
+    .seo-grid,.seo-examples,.seo-check-wrap,.faq-list{grid-template-columns:1fr}
+    .seo-section{border-radius:20px;padding:1.1rem}
+  }
+  @media(max-width:420px){
+    .seo-section{margin-top:2.2rem;padding:.95rem;border-radius:18px}
+    .seo-section h2{font-size:1.28rem}
+    .seo-card,.seo-example,.seo-check,.faq-item{padding:.85rem;border-radius:14px}
+  }
 
   /* ── FOOTER ── */
   .footer{background:var(--ink-2);border-top:1px solid var(--border-2);position:relative}
@@ -646,27 +694,80 @@
 
     <!-- SEO Content -->
     <div class="seo-section">
+      <span class="seo-kicker" data-i18n="cover.seo.kicker">Guide lettre IA</span>
       <h2 data-i18n="cover.seo.h2">Comment rédiger une lettre de motivation efficace ?</h2>
-      <p data-i18n="cover.seo.p1">Une bonne lettre de motivation se distingue par sa concision, sa personnalisation et sa cohérence avec votre CV. ExoCV utilise l'intelligence artificielle pour analyser votre profil et l'offre d'emploi, puis générer une lettre percutante qui met en valeur vos compétences clés.</p>
-      <p data-i18n="cover.seo.p2">Contrairement aux modèles génériques, notre IA intègre les mots-clés de l'offre pour que votre lettre passe les filtres ATS (Applicant Tracking Systems) utilisés par 75% des grandes entreprises. Résultat : votre candidature est lue par un humain.</p>
+      <p data-i18n="cover.seo.p1">Une bonne lettre de motivation est courte, spécifique et liée au poste. Elle ne répète pas tout le CV : elle explique pourquoi votre profil répond au besoin de l'entreprise, avec des exemples concrets et un ton professionnel.</p>
+      <p data-i18n="cover.seo.p2">ExoCV utilise votre CV actif et le texte de l'offre pour proposer une base de lettre plus ciblée. Vous gardez toujours le contrôle : relisez, corrigez les détails, ajoutez une phrase personnelle et vérifiez que chaque information est exacte.</p>
+
+      <div class="seo-grid" aria-label="Méthode de rédaction">
+        <article class="seo-card">
+          <div class="seo-num">1</div>
+          <h3 data-i18n="cover.seo.method1.t">Analysez l'offre</h3>
+          <p data-i18n="cover.seo.method1.d">Repérez les missions, compétences et mots-clés qui reviennent dans l'annonce.</p>
+        </article>
+        <article class="seo-card">
+          <div class="seo-num">2</div>
+          <h3 data-i18n="cover.seo.method2.t">Reliez votre CV</h3>
+          <p data-i18n="cover.seo.method2.d">Sélectionnez deux ou trois expériences qui prouvent votre adéquation avec le poste.</p>
+        </article>
+        <article class="seo-card">
+          <div class="seo-num">3</div>
+          <h3 data-i18n="cover.seo.method3.t">Restez concis</h3>
+          <p data-i18n="cover.seo.method3.d">Gardez une lettre lisible en quelques paragraphes, sans phrases longues ni promesses vagues.</p>
+        </article>
+        <article class="seo-card">
+          <div class="seo-num">4</div>
+          <h3 data-i18n="cover.seo.method4.t">Personnalisez</h3>
+          <p data-i18n="cover.seo.method4.d">Ajoutez une phrase sur l'entreprise, le poste ou le contexte de votre candidature.</p>
+        </article>
+      </div>
+
+      <div class="seo-examples">
+        <article class="seo-example">
+          <h3 data-i18n="cover.seo.before.t">Avant : trop générique</h3>
+          <p data-i18n="cover.seo.before.p">"Je suis motivé, dynamique et disponible. Votre offre m'intéresse beaucoup et je pense pouvoir correspondre au poste."</p>
+        </article>
+        <article class="seo-example after">
+          <h3 data-i18n="cover.seo.after.t">Après : plus ciblé</h3>
+          <p data-i18n="cover.seo.after.p">"Votre besoin en suivi client et coordination commerciale correspond à mon expérience en gestion de demandes, priorisation et communication avec plusieurs équipes."</p>
+        </article>
+      </div>
+
+      <div class="seo-check-wrap">
+        <article class="seo-check">
+          <h3 data-i18n="cover.seo.check.t">À vérifier avant l'envoi</h3>
+          <ul>
+            <li data-i18n="cover.seo.check.1">Le nom de l'entreprise et du poste sont corrects.</li>
+            <li data-i18n="cover.seo.check.2">Les exemples cités existent bien dans votre parcours.</li>
+            <li data-i18n="cover.seo.check.3">Le texte tient sur une page et reste facile à lire.</li>
+            <li data-i18n="cover.seo.check.4">La formule de fin correspond à votre ton.</li>
+          </ul>
+        </article>
+        <article class="seo-check">
+          <h3 data-i18n="cover.seo.privacy.t">Confidentialité et contrôle</h3>
+          <p data-i18n="cover.seo.privacy.p">La génération s'appuie sur les informations nécessaires à la rédaction : votre CV actif et l'offre collée. Ne mettez pas de données sensibles inutiles, et supprimez ou modifiez votre contenu depuis votre espace lorsque vous n'en avez plus besoin.</p>
+        </article>
+      </div>
 
       <div class="seo-faq">
         <h2 data-i18n="cover.faq.title">Questions fréquentes</h2>
-        <div class="faq-item">
-          <div class="faq-q" data-i18n="cover.faq.q1">La lettre est-elle vraiment personnalisée à mon CV ?</div>
-          <div class="faq-a" data-i18n="cover.faq.a1">Oui. L'IA lit votre CV actif (expériences, compétences, formations) et l'offre d'emploi pour rédiger une lettre unique qui correspond exactement à votre profil. Aucun texte générique.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" data-i18n="cover.faq.q2">En combien de temps la lettre est-elle générée ?</div>
-          <div class="faq-a" data-i18n="cover.faq.a2">En général 10 à 30 secondes. La lettre est courte (3-4 paragraphes), professionnelle et directement exploitable. Vous pouvez la copier et la personnaliser avant envoi.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" data-i18n="cover.faq.q3">Est-ce gratuit ?</div>
-          <div class="faq-a" data-i18n="cover.faq.a3">1 génération de lettre est incluse dans le plan gratuit toutes les 24h. Pour des générations illimitées, passez au plan Pro ou Max.</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" data-i18n="cover.faq.q4">Puis-je générer la lettre en arabe ou en anglais ?</div>
-          <div class="faq-a" data-i18n="cover.faq.a4">Oui, vous choisissez la langue : français, anglais, arabe, espagnol ou allemand. L'IA rédige directement dans la langue sélectionnée, même si votre CV est dans une autre langue.</div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="cover.faq.q1">La lettre est-elle vraiment personnalisée à mon CV ?</div>
+            <div class="faq-a" data-i18n="cover.faq.a1">Oui. L'IA s'appuie sur votre CV actif et l'offre d'emploi pour produire une première version cohérente avec votre profil. Vous devez ensuite la relire et l'ajuster.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="cover.faq.q2">En combien de temps la lettre est-elle générée ?</div>
+            <div class="faq-a" data-i18n="cover.faq.a2">En général 10 à 30 secondes. La lettre est courte, professionnelle et prête à être copiée, puis personnalisée avant envoi.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="cover.faq.q3">Est-ce gratuit ?</div>
+            <div class="faq-a" data-i18n="cover.faq.a3">1 génération de lettre est incluse dans le plan gratuit toutes les 24h. Pour des générations illimitées, passez au plan Pro ou Max.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="cover.faq.q4">Puis-je générer la lettre en arabe ou en anglais ?</div>
+            <div class="faq-a" data-i18n="cover.faq.a4">Oui, vous choisissez la langue : français, anglais, arabe, espagnol ou allemand. L'IA rédige directement dans la langue sélectionnée.</div>
+          </div>
         </div>
       </div>
     </div>
