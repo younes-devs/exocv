@@ -97,6 +97,7 @@
   <script src="i18n.js"></script>
   <script src="security-frontend.js"></script>
   <script src="auth.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -1287,12 +1288,12 @@ function ensureLetterReady() {
 
 function downloadLetterPdf() {
   if (!ensureLetterReady()) return;
-  if (!window.jspdf || !window.jspdf.jsPDF) {
+  var jsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+  if (!jsPDF) {
     alert(_t('cover.err.pdf', 'Le téléchargement PDF est indisponible pour le moment.'));
     return;
   }
 
-  var jsPDF = window.jspdf.jsPDF;
   var doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
   var marginX = 20;
   var marginTop = 20;
