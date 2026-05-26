@@ -97,6 +97,7 @@
   <script src="i18n.js"></script>
   <script src="security-frontend.js"></script>
   <script src="auth.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;font-size:16px}
@@ -351,6 +352,12 @@
     background:var(--surface);border:1px solid var(--border);color:var(--muted);transition:all .18s;
   }
   .btn-sm:hover{background:var(--surface-2);color:var(--text)}
+  .btn-sm.primary{
+    background:rgba(10,132,255,.12);
+    border-color:rgba(10,132,255,.28);
+    color:#409cff;
+  }
+  .btn-sm.primary:hover{background:rgba(10,132,255,.18);color:#64b5ff}
   .letter-body{
     background:var(--surface);border:1px solid var(--border);
     border-radius:var(--r2);padding:1.8rem;
@@ -679,6 +686,14 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
             <span data-i18n="cover.result.copy">Copier</span>
           </button>
+          <button class="btn-sm primary" id="btnPdf" onclick="downloadLetterPdf()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="cover.result.pdf">PDF</span>
+          </button>
+          <button class="btn-sm" id="btnWord" onclick="downloadLetterWord()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="cover.result.word">Word</span>
+          </button>
           <button class="btn-sm" onclick="resetForm()">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
             <span data-i18n="cover.result.edit">Modifier l'offre</span>
@@ -967,6 +982,9 @@ document.getElementById('jobDesc').addEventListener('input', function() {
 /* ══ Active CV ══ */
 var _cvData = {};
 var _cvHasData = false;
+var _currentLetter = '';
+var _currentLang = 'fr';
+var _currentJobDesc = '';
 
 function loadActiveCv() {
   var activeId = localStorage.getItem('exocv_active');
@@ -1079,6 +1097,10 @@ async function generateLetter() {
       return;
     }
 
+    _currentLetter = letter;
+    _currentLang = lang;
+    _currentJobDesc = jobDesc;
+
     // Show result
     document.getElementById('letterBody').textContent = letter;
     var langLabels = { fr:'Français', en:'English', ar:'العربية', es:'Español', de:'Deutsch' };
@@ -1110,6 +1132,197 @@ function copyLetter() {
       }, 2200);
     });
   }
+}
+
+/* ══ Download formatted letter ══ */
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function getCvField(name) {
+  if (!_cvData) return '';
+  if (_cvData.fields && _cvData.fields[name]) return _cvData.fields[name];
+  if (_cvData[name]) return _cvData[name];
+  return '';
+}
+
+function getCandidateName() {
+  var firstName = getCvField('firstName');
+  var lastName = getCvField('lastName');
+  return (firstName + ' ' + lastName).trim() || _t('cover.doc.nameFallback', 'Votre nom');
+}
+
+function getContactLine() {
+  var items = [
+    getCvField('email'),
+    getCvField('phone'),
+    getCvField('city'),
+    getCvField('linkedin'),
+    getCvField('website')
+  ].filter(function(item) { return String(item || '').trim(); });
+  return items.join(' · ');
+}
+
+function formatLetterDate() {
+  var lang = _currentLang || 'fr';
+  var locales = { fr: 'fr-FR', en: 'en-US', ar: 'ar-MA', es: 'es-ES', de: 'de-DE' };
+  try {
+    return new Intl.DateTimeFormat(locales[lang] || 'fr-FR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }).format(new Date());
+  } catch (e) {
+    return new Date().toLocaleDateString();
+  }
+}
+
+function inferJobTitle() {
+  var text = _currentJobDesc || '';
+  var patterns = [
+    /(?:poste|intitul[ée]|titre)\s*[:\-]\s*([^\n\r.]+)/i,
+    /(?:job title|position|role)\s*[:\-]\s*([^\n\r.]+)/i,
+    /(?:recrutons|recherche|hiring|looking for)\s+(?:un|une|a|an)?\s*([^\n\r.]+)/i
+  ];
+  for (var i = 0; i < patterns.length; i++) {
+    var match = text.match(patterns[i]);
+    if (match && match[1]) return match[1].trim().slice(0, 90);
+  }
+  var fallback = getCvField('jobTitle');
+  return fallback || _t('cover.doc.positionFallback', 'poste proposé');
+}
+
+function inferRecipient() {
+  var text = _currentJobDesc || '';
+  var patterns = [
+    /(?:entreprise|soci[ée]t[ée]|company|employeur)\s*[:\-]\s*([^\n\r.]+)/i,
+    /(?:recruteur|recruteuse|hiring manager|recruiter)\s*[:\-]\s*([^\n\r.]+)/i
+  ];
+  for (var i = 0; i < patterns.length; i++) {
+    var match = text.match(patterns[i]);
+    if (match && match[1]) return match[1].trim().slice(0, 90);
+  }
+  return '';
+}
+
+function buildLetterDocHtml() {
+  var name = getCandidateName();
+  var contact = getContactLine();
+  var date = formatLetterDate();
+  var recipient = inferRecipient();
+  var jobTitle = inferJobTitle();
+  var subject = _t('cover.doc.subject', 'Objet : Candidature au poste de {position}')
+    .replace('{position}', jobTitle);
+  var signature = getCandidateName();
+  var rawLetter = (_currentLetter || document.getElementById('letterBody').textContent || '')
+    .split(/\n{2,}|\r?\n/)
+    .map(function(p) { return p.trim(); })
+    .filter(Boolean)
+    .filter(function(p) {
+      var line = p.toLowerCase();
+      return !/^(objet|subject)\s*:/.test(line);
+    });
+  if (rawLetter.length && rawLetter[rawLetter.length - 1].toLowerCase() === signature.toLowerCase()) {
+    rawLetter.pop();
+  }
+  var paragraphs = rawLetter;
+
+  var body = paragraphs.map(function(p) {
+    return '<p>' + escapeHtml(p) + '</p>';
+  }).join('');
+
+  return '' +
+    '<section class="letter-doc">' +
+      '<header class="letter-doc-header">' +
+        '<h1>' + escapeHtml(name) + '</h1>' +
+        (contact ? '<div class="letter-contact">' + escapeHtml(contact) + '</div>' : '') +
+      '</header>' +
+      '<div class="letter-date">' + escapeHtml(date) + '</div>' +
+      (recipient ? '<div class="letter-recipient">' + escapeHtml(recipient) + '</div>' : '') +
+      '<div class="letter-subject">' + escapeHtml(subject) + '</div>' +
+      '<div class="letter-content">' + body + '</div>' +
+      '<div class="letter-signature">' + escapeHtml(signature) + '</div>' +
+    '</section>';
+}
+
+function buildLetterDocCss() {
+  return '' +
+    '.letter-doc{width:210mm;min-height:297mm;box-sizing:border-box;padding:23mm 22mm;background:#fff;color:#111827;font-family:Arial,Helvetica,sans-serif;font-size:11.5pt;line-height:1.65;}' +
+    '.letter-doc-header{border-bottom:1px solid #dbe3ef;padding-bottom:10mm;margin-bottom:12mm;}' +
+    '.letter-doc h1{margin:0 0 3mm;font-size:18pt;letter-spacing:0;color:#0f172a;}' +
+    '.letter-contact{font-size:9.5pt;color:#475569;line-height:1.45;}' +
+    '.letter-date{text-align:right;margin-bottom:12mm;color:#334155;}' +
+    '.letter-recipient{margin-bottom:8mm;color:#1f2937;font-weight:600;}' +
+    '.letter-subject{margin:0 0 10mm;font-weight:700;color:#0f172a;}' +
+    '.letter-content p{margin:0 0 5mm;text-align:justify;}' +
+    '.letter-signature{margin-top:14mm;font-weight:700;color:#0f172a;}';
+}
+
+function makeDownloadName(ext) {
+  var name = getCandidateName()
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'lettre-motivation';
+  return name + '-lettre-motivation.' + ext;
+}
+
+function ensureLetterReady() {
+  var text = (_currentLetter || document.getElementById('letterBody').textContent || '').trim();
+  if (!text) {
+    alert(_t('cover.err.empty', 'La génération a échoué. Réessayez.'));
+    return false;
+  }
+  _currentLetter = text;
+  return true;
+}
+
+function downloadLetterPdf() {
+  if (!ensureLetterReady()) return;
+  if (typeof html2pdf === 'undefined') {
+    alert(_t('cover.err.pdf', 'Le téléchargement PDF est indisponible pour le moment.'));
+    return;
+  }
+  var wrap = document.createElement('div');
+  wrap.style.position = 'fixed';
+  wrap.style.left = '-9999px';
+  wrap.style.top = '0';
+  wrap.style.background = '#fff';
+  wrap.innerHTML = '<style>' + buildLetterDocCss() + '</style>' + buildLetterDocHtml();
+  document.body.appendChild(wrap);
+
+  var pdfNode = wrap.querySelector('.letter-doc');
+  html2pdf().set({
+    margin: 0,
+    filename: makeDownloadName('pdf'),
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+  }).from(pdfNode).save()
+    .then(function() { document.body.removeChild(wrap); })
+    .catch(function() { document.body.removeChild(wrap); });
+}
+
+function downloadLetterWord() {
+  if (!ensureLetterReady()) return;
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+    buildLetterDocCss().replace(/210mm/g, '100%').replace(/297mm/g, 'auto') +
+    '</style></head><body>' + buildLetterDocHtml() + '</body></html>';
+  var blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = makeDownloadName('doc');
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
 }
 
 /* ══ Reset form ══ */
