@@ -241,6 +241,52 @@ async function getOrLaunchBrowser() {
   return _browser;
 }
 
+function shouldWatermarkCvExport(user) {
+  return !!user && (user.plan || 'free') === 'free';
+}
+
+async function applyCvExportWatermark(page, enabled) {
+  if (!enabled) return;
+
+  await page.evaluate(() => {
+    const paper = document.querySelector('.cv-paper');
+    if (!paper) return;
+
+    paper.querySelectorAll('.exocv-export-watermark').forEach(node => node.remove());
+
+    const useWhiteWatermark =
+      paper.classList.contains('cv-noir-layout') ||
+      paper.classList.contains('cv-split-layout');
+
+    const currentPosition = window.getComputedStyle(paper).position;
+    if (currentPosition === 'static') {
+      paper.style.setProperty('position', 'relative', 'important');
+    }
+
+    const watermark = document.createElement('div');
+    watermark.className = 'exocv-export-watermark';
+    watermark.textContent = 'exocv';
+
+    Object.assign(watermark.style, {
+      position: 'absolute',
+      right: '18px',
+      bottom: '14px',
+      zIndex: '9999',
+      fontFamily: 'Arial, Helvetica, sans-serif',
+      fontSize: '10px',
+      fontWeight: '700',
+      letterSpacing: '0.08em',
+      lineHeight: '1',
+      textTransform: 'lowercase',
+      color: useWhiteWatermark ? '#ffffff' : '#000000',
+      pointerEvents: 'none',
+      userSelect: 'none'
+    });
+
+    paper.appendChild(watermark);
+  });
+}
+
 app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req, res) => {
   const { html, css, filename, fontUrl } = req.body;
   if (!html) return res.status(400).json({ error: 'Champ html manquant.' });
@@ -355,6 +401,8 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
         document.body.style.setProperty('background-color', '#faf6f0', 'important');
       }
     });
+
+    await applyCvExportWatermark(page, shouldWatermarkCvExport(req.user));
 
     const pdfBuffer = await page.pdf({
       format: 'A4', printBackground: true,
@@ -487,6 +535,8 @@ app.post('/generate-image', imgLimiter, verifyToken, checkExportCooldown, async 
         document.body.style.setProperty('background', '#faf6f0', 'important');
       }
     });
+
+    await applyCvExportWatermark(page, shouldWatermarkCvExport(req.user));
 
     const imgBuffer = await page.screenshot({
       type:            imgFormat,
