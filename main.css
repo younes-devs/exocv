@@ -2217,13 +2217,13 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
   font-weight: 700;
   cursor: pointer;
   letter-spacing: .02em;
-  box-shadow: 0 4px 24px rgba(200,146,42,.35);
-  transition: opacity .2s, transform .15s, box-shadow .2s;
+  box-shadow: none;
+  transition: opacity .2s, transform .15s;
 }
 .btn-unlock:hover {
   opacity: .93;
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(200,146,42,.45);
+  box-shadow: none;
 }
 .btn-unlock:active {
   transform: translateY(0);
