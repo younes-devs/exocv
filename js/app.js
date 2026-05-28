@@ -8,10 +8,6 @@ var TOTAL_STEPS = 7;
 function goToStep(n) {
   if (n < 1 || n > TOTAL_STEPS) return;
 
-  if (n >= 6 && (!Auth.isLoggedIn() || !Auth.isVerified())) {
-    n = 6;
-  }
-
   // Validate before moving forward from step 1
   if (n > 1 && currentStep === 1) {
     if (!validateStep1()) return;
@@ -44,27 +40,27 @@ function goToStep(n) {
   // Synchroniser la bottom nav mobile
   updateMobileNav(n);
 
-  // Steps 6/7 are authenticated: templates first, final preview/export last.
-  if (n >= 6) {
-    if (Auth.isLoggedIn() && Auth.isVerified()) {
-      showStep6Unlocked();
-      if (n === 7) {
-        renderCV();
-        // Sécurité : re-calculer l'échelle après l'animation d'entrée (.42s)
-        // car offsetWidth peut être incorrect si le layout n'est pas encore peint
-        setTimeout(function() {
-          if (typeof fitPreview === 'function') fitPreview();
-        }, 480);
-      }
-    } else {
-      showStep6Lock();
+  if (n === 6) {
+    showStep6Unlocked();
+  }
+
+  if (n === 7) {
+    if (!Auth.isLoggedIn() || !Auth.isVerified()) {
+      showStep7Lock();
+      return;
     }
+    showStep7Unlocked();
+    renderCV();
+    // Sécurité : re-calculer l'échelle après l'animation d'entrée (.42s)
+    // car offsetWidth peut être incorrect si le layout n'est pas encore peint
+    setTimeout(function() {
+      if (typeof fitPreview === 'function') fitPreview();
+    }, 480);
   }
 }
 
 // ══ AUTH GUARD — FINAL STEPS ══════════════════════════════════
 function goToStep6WithAuth() {
-  // Always navigate to step 6 — lock screen will handle the rest.
   goToStep(6);
 }
 
@@ -72,20 +68,29 @@ function goToStep7WithAuth() {
   goToStep(7);
 }
 
-function showStep6Lock() {
-  var lockEl   = document.getElementById('step6Lock');
-  var contentEl = document.getElementById('step6Content');
+function placeStep7Lock() {
+  var lockEl = document.getElementById('step7Lock');
+  var step7 = document.getElementById('step7');
+  var finalEl = document.getElementById('step7Content');
+  if (lockEl && step7 && finalEl && lockEl.parentNode !== step7) {
+    step7.insertBefore(lockEl, finalEl);
+  }
+}
+
+function showStep7Lock() {
+  var lockEl   = document.getElementById('step7Lock');
   var finalEl   = document.getElementById('step7Content');
+  placeStep7Lock();
   if (lockEl)    lockEl.style.display = 'flex';
-  if (contentEl) contentEl.style.display = 'none';
   if (finalEl)   finalEl.style.display = 'none';
-  // Update progress dot — show step 6 as active (reachable) but locked
+  // Update progress dot — show step 7 as active but locked
   document.querySelectorAll('.step-item').forEach(function(item) {
     var s = parseInt(item.dataset.step, 10);
     item.classList.remove('active', 'done');
-    if (s === 6)     item.classList.add('active');
-    else if (s < 6)  item.classList.add('done');
+    if (s === 7)     item.classList.add('active');
+    else if (s < 7)  item.classList.add('done');
   });
+  updateMobileNav(7);
 }
 
 /* ── iOS Safari : forcer le reset du zoom auto ───────────────
@@ -111,41 +116,47 @@ function _resetSafariZoom() {
 }
 
 function showStep6Unlocked() {
+  var contentEl = document.getElementById('step6Content');
+  if (contentEl) contentEl.style.display = 'block';
+  // Mettre à jour la sidebar auth (email, premium status)
+  initHeaderAuth();
+}
+
+function showStep7Unlocked() {
   // Reset tout zoom Safari résiduel AVANT d'afficher le preview
   _resetSafariZoom();
 
-  var lockEl    = document.getElementById('step6Lock');
-  var contentEl = document.getElementById('step6Content');
-  var finalEl   = document.getElementById('step7Content');
-  if (lockEl)    lockEl.style.display = 'none';
-  if (contentEl) contentEl.style.display = 'block';
-  if (finalEl)   finalEl.style.display = 'block';
-  // Mettre à jour la sidebar auth (email, premium status)
+  var lockEl  = document.getElementById('step7Lock');
+  var finalEl = document.getElementById('step7Content');
+  placeStep7Lock();
+  if (lockEl)  lockEl.style.display = 'none';
+  if (finalEl) finalEl.style.display = 'block';
   initHeaderAuth();
-  // Ajuster l'échelle seulement sur l'étape qui affiche réellement le preview.
-  if (currentStep === 7) {
-    setTimeout(function() {
-      if (typeof fitPreview === 'function') fitPreview();
-    }, 50);
-  }
+  setTimeout(function() {
+    if (typeof fitPreview === 'function') fitPreview();
+  }, 50);
 }
 
 function updateStep6UserBadge() {
   // L'email est maintenant affiché dans la sidebar — rien à faire ici
 }
 
-function unlockStep6() {
-  // Store return URL with #step6 hash so DOMContentLoaded can detect it
+function unlockStep7() {
+  // Store return URL with #step7 hash so DOMContentLoaded can detect it
   var base = window.location.origin + window.location.pathname;
-  var returnUrl = base + '#step6';
+  var returnUrl = base + '#step7';
   localStorage.setItem('exocv_return', returnUrl);
   window.location.href = 'login.html?return=' + encodeURIComponent(returnUrl);
+}
+
+function unlockStep6() {
+  unlockStep7();
 }
 
 function logoutFromStep6() {
   if (!window.confirm(t('msgLogoutConfirm'))) return;
   Auth.logout(false);
-  showStep6Lock();
+  goToStep(7);
   showToast(t('msgLoggedOut'), 'ok');
 }
 
@@ -328,10 +339,13 @@ function wireEvents() {
         if (!validateStep1()) return;
       }
 
-      // Steps 6/7 : vérifier auth
-      if (s >= 6) {
+      // Step 6 stays open; step 7 handles the auth lock.
+      if (s === 6) {
         goToStep6WithAuth();
-        if (s === 7 && Auth.isLoggedIn() && Auth.isVerified()) goToStep7WithAuth();
+        return;
+      }
+      if (s === 7) {
+        goToStep7WithAuth();
         return;
       }
 
@@ -645,9 +659,12 @@ function mbnGoTo(n) {
   if (currentStep === 1 && n > 1) {
     if (!validateStep1()) return;
   }
-  if (n >= 6) {
+  if (n === 6) {
     goToStep6WithAuth();
-    if (n === 7 && Auth.isLoggedIn() && Auth.isVerified()) goToStep7WithAuth();
+    return;
+  }
+  if (n === 7) {
+    goToStep7WithAuth();
     return;
   }
   goToStep(n);
@@ -1131,6 +1148,8 @@ function importProfileJSON(file) {
 
 // ══ INIT ══════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', function() {
+  placeStep7Lock();
+
   // Set initial progress bar
   document.getElementById('progressFill').style.width = (1 / TOTAL_STEPS * 100) + '%';
 
@@ -1203,9 +1222,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var savedStep = parseInt(localStorage.getItem('exocv_current_step') || '1', 10);
     if (savedStep > 1 && savedStep <= TOTAL_STEPS) {
       setTimeout(function() {
-        if (savedStep >= 6) {
-          goToStep6WithAuth(); // gère le lock si non connecté
-          if (savedStep === 7 && Auth.isLoggedIn() && Auth.isVerified()) goToStep7WithAuth();
+        if (savedStep === 6) {
+          goToStep6WithAuth();
+        } else if (savedStep === 7) {
+          goToStep7WithAuth();
         } else {
           goToStep(savedStep);
         }
