@@ -294,6 +294,20 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
 .dl-format-pdf .dl-format-name { color: #c4b5fd; }
 .dl-format-pdf .dl-format-desc { color: rgba(167,139,250,.75); }
 
+.dl-watermark-note {
+  display: flex; align-items: flex-start; gap: .55rem;
+  margin-top: .85rem;
+  padding: .72rem .85rem;
+  border: 1px solid rgba(124,58,237,.22);
+  border-radius: 12px;
+  background: rgba(124,58,237,.08);
+  color: #c4b5fd;
+  font-size: .72rem;
+  line-height: 1.45;
+}
+.dl-watermark-note[hidden] { display: none; }
+.dl-watermark-note svg { flex: 0 0 auto; margin-top: .08rem; }
+
 /* Loading state sur card */
 .dl-format-card.loading {
   pointer-events: none; opacity: .65;

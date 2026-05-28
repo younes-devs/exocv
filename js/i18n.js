@@ -78,6 +78,7 @@ var LANG = {
     dlPdfBadge:'Recommandé', dlPdfDesc:'Qualité pro · idéal pour postuler',
     dlJpgDesc:'Partage rapide · WhatsApp, LinkedIn', dlPngDesc:'Haute définition · fond blanc',
     dlWarn:'Votre CV dépasse une page — l\'image exportée sera longue',
+    dlWatermarkNote:'Plan gratuit : le CV téléchargé contient un watermark ExoCV. Passez à Pro pour le retirer.',
     msgImgStart:'⏳ Génération de l\'image...', msgImgDone:'✓ Image téléchargée !', msgImgError:'⚠ Erreur image — réessayez',
     footerText:'Optimisé ATS · Sauvegarde automatique · 13 modèles',
     shareTitle:'Partager mon CV', shareDesc:'Copiez le lien ou partagez directement.',
@@ -278,6 +279,7 @@ var LANG = {
     dlPdfBadge:'Recommended', dlPdfDesc:'Pro quality · ideal for applying',
     dlJpgDesc:'Quick share · WhatsApp, LinkedIn', dlPngDesc:'High resolution · white background',
     dlWarn:'Your CV exceeds one page — the exported image will be tall',
+    dlWatermarkNote:'Free plan: downloaded CVs include an ExoCV watermark. Upgrade to Pro to remove it.',
     msgImgStart:'⏳ Generating image...', msgImgDone:'✓ Image downloaded!', msgImgError:'⚠ Image error — please retry',
     footerText:'ATS-optimized · Auto-save · 13 templates',
     shareTitle:'Share my CV', shareDesc:'Copy the link or share directly.',
@@ -474,6 +476,7 @@ var LANG = {
     dlPdfBadge:'موصى به', dlPdfDesc:'جودة احترافية · مثالي للتقديم',
     dlJpgDesc:'مشاركة سريعة · واتساب، لينكدإن', dlPngDesc:'دقة عالية · خلفية بيضاء',
     dlWarn:'سيرتك الذاتية تتجاوز صفحة واحدة — الصورة ستكون طويلة',
+    dlWatermarkNote:'الخطة المجانية: ستتضمن السيرة الذاتية المحملة علامة ExoCV. انتقل إلى Pro لإزالتها.',
     msgImgStart:'⏳ جاري إنشاء الصورة...', msgImgDone:'✓ تم تحميل الصورة !', msgImgError:'⚠ خطأ في الصورة — أعد المحاولة',
     footerText:'محسّن لأنظمة ATS · حفظ تلقائي · 13 قالبًا',
     shareTitle:'مشاركة سيرتي الذاتية', shareDesc:'انسخ الرابط أو شارك مباشرة.',
@@ -716,7 +719,8 @@ var cvLang = 'fr';
 var customSectionTitles = {};
 
 function t(key) {
-  return (LANG[uiLang] || LANG.fr)[key] || key;
+  var dict = LANG[uiLang] || LANG.fr;
+  return dict[key] || (LANG.en && LANG.en[key]) || LANG.fr[key] || key;
 }
 function tc(key) {
   if (customSectionTitles[key]) return customSectionTitles[key];
@@ -768,7 +772,7 @@ function applyUILang() {
     'i18n-previewTitle','i18n-shareBtn','i18n-shareCta','i18n-pdfCta',
     'i18n-footerText','i18n-shareTitle','i18n-shareDesc',
     'i18n-dlTitle','i18n-dlSub','i18n-dlPdfBadge','i18n-dlPdfDesc',
-    'i18n-dlJpgDesc','i18n-dlPngDesc','i18n-dlWarn',
+    'i18n-dlJpgDesc','i18n-dlPngDesc','i18n-dlWarn','i18n-dlWatermarkNote',
   ];
   // "Plus de personnalisation" button text (span inside <a> — can't use generic loop)
   var advMoreBtnEl = document.getElementById('i18n-advMoreBtn-text');

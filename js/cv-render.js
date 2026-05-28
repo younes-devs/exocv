@@ -923,6 +923,15 @@ function openDownloadModal() {
     warn.hidden = cvEl.scrollHeight <= 1150;
   }
 
+  var watermarkNote = document.getElementById('dlWatermarkNote');
+  if (watermarkNote) {
+    var user = (typeof Auth !== 'undefined' && Auth.getUser) ? Auth.getUser() : null;
+    var plan = user ? (user.plan || 'free') : null;
+    var noteText = document.getElementById('i18n-dlWatermarkNote');
+    if (noteText && typeof t === 'function') noteText.textContent = t('dlWatermarkNote');
+    watermarkNote.hidden = plan !== 'free';
+  }
+
   modal.hidden = false;
   modal.removeAttribute('hidden');
 }
@@ -1617,4 +1626,3 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
   window.showFeedbackPopup = openFeedbackPopup;
 
 })();
-
