@@ -35,10 +35,10 @@
       --ink-2:     #0f1117;
       --ink-3:     #161b28;
       --ink-4:     #1e2438;
-      --gold:      #c8922a;
-      --gold-lt:   #e8b84b;
-      --gold-dim:  rgba(200,146,42,.2);
-      --gold-pale: rgba(200,146,42,.07);
+      --gold:      #0071e3;
+      --gold-lt:   #409cff;
+      --gold-dim:  rgba(0,113,227,.2);
+      --gold-pale: rgba(0,113,227,.07);
       --muted:     #8892b0;
       --text:      #e8eaf0;
       --border:    rgba(255,255,255,.09);
@@ -88,14 +88,14 @@
     .left-orb-1 {
       width: 480px;
       height: 480px;
-      background: rgba(200,146,42,.1);
+      background: rgba(0,113,227,.1);
       top: -80px;
       left: -120px;
     }
     .left-orb-2 {
       width: 320px;
       height: 320px;
-      background: rgba(108,63,197,.1);
+      background: rgba(0,113,227,.1);
       bottom: -40px;
       right: -80px;
       animation-delay: -2s;
@@ -111,8 +111,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(200,146,42,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200,146,42,.035) 1px, transparent 1px);
+        linear-gradient(rgba(0,113,227,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,113,227,.035) 1px, transparent 1px);
       background-size: 52px 52px;
       mask-image: radial-gradient(ellipse 70% 70% at 40% 40%, black 30%, transparent 80%);
     }
@@ -131,7 +131,7 @@
     }
     .left-logo-gem {
       color: var(--gold);
-      filter: drop-shadow(0 0 8px rgba(200,146,42,.6));
+      filter: drop-shadow(0 0 8px rgba(0,113,227,.6));
     }
     .left-logo strong { color: var(--gold-lt); }
 
@@ -232,7 +232,7 @@
       color: rgba(136,146,176,.35);
     }
     .left-bottom a {
-      color: rgba(200,146,42,.5);
+      color: rgba(0,113,227,.5);
       text-decoration: none;
       transition: color .2s;
     }
@@ -406,7 +406,7 @@
     }
     .form-input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(200,146,42,.1);
+      box-shadow: 0 0 0 3px rgba(0,113,227,.1);
     }
     .form-input::placeholder { color: rgba(136,146,176,.3); }
 
@@ -530,7 +530,7 @@
     .btn-auth:hover {
       opacity: .9;
       transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(200,146,42,.35);
+      box-shadow: 0 6px 24px rgba(0,113,227,.35);
     }
     .btn-auth:active { transform: none; }
     .btn-auth:disabled {
@@ -714,10 +714,10 @@
       --ink-2:     #ffffff;
       --ink-3:     #f1f4fa;
       --ink-4:     #e6eaf5;
-      --gold:      #6d28d9;
-      --gold-lt:   #7c3aed;
-      --gold-dim:  rgba(108,63,197,.18);
-      --gold-pale: rgba(108,63,197,.07);
+      --gold:      #0071e3;
+      --gold-lt:   #0077ed;
+      --gold-dim:  rgba(0,113,227,.18);
+      --gold-pale: rgba(0,113,227,.07);
       --muted:     rgba(15,23,42,.45);
       --text:      #0d1117;
       --border:    rgba(15,23,42,.09);
@@ -730,21 +730,21 @@
     }
     html[data-theme="light"] .left::before {
       background:
-        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(108,63,197,.08) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 60% at 0% 100%, rgba(90,50,163,.05) 0%, transparent 60%);
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,113,227,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 0% 100%, rgba(0,113,227,.05) 0%, transparent 60%);
     }
-    html[data-theme="light"] .left-logo strong { color: #6d28d9; }
+    html[data-theme="light"] .left-logo strong { color: #0071e3; }
     html[data-theme="light"] .left-tag {
-      background: rgba(108,63,197,.08);
-      border-color: rgba(108,63,197,.2);
-      color: #6d28d9;
+      background: rgba(0,113,227,.08);
+      border-color: rgba(0,113,227,.2);
+      color: #0071e3;
     }
     html[data-theme="light"] .left-title { color: #0d1117; }
     html[data-theme="light"] .left-sub { color: rgba(15,23,42,.55); }
     html[data-theme="light"] .perk-item { color: rgba(15,23,42,.65); }
     html[data-theme="light"] .perk-check {
-      background: rgba(108,63,197,.1);
-      color: #6d28d9;
+      background: rgba(0,113,227,.1);
+      color: #0071e3;
     }
     html[data-theme="light"] .left-footer { color: rgba(15,23,42,.35); }
     html[data-theme="light"] .right {
@@ -758,14 +758,14 @@
     html[data-theme="light"] .right-header-back {
       color: rgba(15,23,42,.45);
     }
-    html[data-theme="light"] .right-header-back:hover { color: #6d28d9; }
+    html[data-theme="light"] .right-header-back:hover { color: #0071e3; }
     html[data-theme="light"] .tab-btn {
       color: rgba(15,23,42,.45);
       border-bottom-color: transparent;
     }
     html[data-theme="light"] .tab-btn.active {
-      color: #6d28d9;
-      border-bottom-color: #6d28d9;
+      color: #0071e3;
+      border-bottom-color: #0071e3;
     }
     html[data-theme="light"] .field-label { color: rgba(15,23,42,.6); }
     html[data-theme="light"] .field-input {
@@ -774,19 +774,19 @@
       color: #0d1117;
     }
     html[data-theme="light"] .field-input:focus {
-      border-color: #6d28d9;
+      border-color: #0071e3;
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(108,63,197,.1);
+      box-shadow: 0 0 0 3px rgba(0,113,227,.1);
     }
     html[data-theme="light"] .field-input::placeholder { color: rgba(15,23,42,.3); }
     html[data-theme="light"] .field-hint { color: rgba(15,23,42,.4); }
     html[data-theme="light"] .btn-submit {
-      background: linear-gradient(135deg, #6d28d9 0%, #9b6dff 100%);
+      background: linear-gradient(135deg, #0071e3 0%, #409cff 100%);
     }
     html[data-theme="light"] .divider-text { color: rgba(15,23,42,.35); }
     html[data-theme="light"] .divider-line { background: rgba(15,23,42,.1); }
     html[data-theme="light"] .forgot-link { color: rgba(15,23,42,.4); }
-    html[data-theme="light"] .forgot-link:hover { color: #6d28d9; }
+    html[data-theme="light"] .forgot-link:hover { color: #0071e3; }
     html[data-theme="light"] .btn-method {
       background: transparent; border-color: rgba(15,23,42,.12); color: #0d1117;
     }
@@ -809,6 +809,7 @@
       color: #2e7d32;
     }
   </style>
+  <link rel="stylesheet" href="login-apple.css?v=20260528"/>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -1588,12 +1589,12 @@
 .ft-chevron{display:none;transition:transform .25s}
 .footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
-.footer-col-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-col-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom{border-top:1px solid var(--border-2,rgba(255,255,255,.05));max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
 .footer-bottom-links{display:flex;align-items:center;gap:10px}
 .footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
-.footer-bottom-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
 .social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
 .social-btn:hover{transform:translateY(-3px);color:#fff}
@@ -1608,21 +1609,19 @@ html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
 html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
 html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
 html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
-html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-col-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
 html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
-html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
 html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
 html[data-theme="light"] .social-btn:hover{color:#0f172a}
 </style>
-<link rel="stylesheet" href="login-apple.css?v=20260509"/>
-
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
       <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
-        <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
+        <span style="color:var(--gold,#0071e3);font-size:1.1rem">◈</span>
         <span>Exo<b>CV</b></span>
       </a>
       <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
