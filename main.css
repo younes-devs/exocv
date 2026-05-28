@@ -344,11 +344,11 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
   justify-content: center; gap: 0;
 }
 .topbar .step-item {
-  display: flex; align-items: center; gap: .35rem;
-  cursor: pointer; padding: 0 .2rem;
+  display: flex; align-items: center; gap: .28rem;
+  cursor: pointer; padding: 0 .15rem;
 }
 .topbar .step-circle {
-  width: 26px; height: 26px; border-radius: 50%;
+  width: 24px; height: 24px; border-radius: 50%;
   border: 1.5px solid rgba(255,255,255,.15);
   color: rgba(255,255,255,.25); font-size: .66rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
@@ -357,10 +357,10 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-4) transparent; }
 .topbar .step-num   { position: absolute; transition: opacity .2s; }
 .topbar .step-check { position: absolute; opacity: 0; transition: opacity .2s; font-size: .78rem; }
 .topbar .step-label {
-  font-size: .64rem; font-weight: 600; letter-spacing: .07em;
+  font-size: .58rem; font-weight: 600; letter-spacing: .05em;
   text-transform: uppercase; color: rgba(255,255,255,.22); transition: .3s;
 }
-.topbar .step-line { width: 22px; height: 1px; background: rgba(255,255,255,.08); }
+.topbar .step-line { width: 14px; height: 1px; background: rgba(255,255,255,.08); }
 .topbar .step-item.active .step-circle {
   background: var(--gold); border-color: var(--gold); color: var(--ink);
   box-shadow: 0 0 0 4px rgba(200,146,42,.18), 0 0 14px rgba(200,146,42,.25);
@@ -1764,9 +1764,9 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 
 .mbn-item {
   flex: 1; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 3px;
+  align-items: center; justify-content: center; gap: 2px;
   background: none; border: none; cursor: pointer;
-  padding: 6px 2px; border-radius: 10px;
+  padding: 5px 1px; border-radius: 10px;
   transition: background .15s; position: relative;
   font-family: 'Epilogue', sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -1774,7 +1774,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .mbn-item:active { background: rgba(255,255,255,.06); }
 
 .mbn-circle {
-  width: 28px; height: 28px; border-radius: 50%;
+  width: 24px; height: 24px; border-radius: 50%;
   border: 1.5px solid rgba(255,255,255,.18);
   color: rgba(255,255,255,.3); font-size: .68rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
@@ -1784,7 +1784,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(108,63,197,.22);
 .mbn-check { position: absolute; opacity: 0; font-size: .75rem; transition: opacity .2s; }
 
 .mbn-label {
-  font-size: .55rem; font-weight: 600; letter-spacing: .05em;
+  font-size: .48rem; font-weight: 600; letter-spacing: .03em;
   text-transform: uppercase; color: rgba(255,255,255,.25);
   transition: color .2s; white-space: nowrap;
 }

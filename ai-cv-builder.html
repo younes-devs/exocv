@@ -379,7 +379,12 @@
       <span class="step-line"></span>
       <div class="step-item" data-step="6">
         <div class="step-circle"><span class="step-num">6</span><span class="step-check">✓</span></div>
-        <span class="step-label" id="snl6">Aperçu</span>
+        <span class="step-label" id="snl6">Modèle</span>
+      </div>
+      <span class="step-line"></span>
+      <div class="step-item" data-step="7">
+        <div class="step-circle"><span class="step-num">7</span><span class="step-check">✓</span></div>
+        <span class="step-label" id="snl7">Export</span>
       </div>
     </nav>
 
@@ -552,7 +557,7 @@
           <textarea id="jobDesc" class="field-textarea field-textarea--ai" rows="5" placeholder="Copiez-collez ici l'annonce complète ou les principales compétences recherchées…"></textarea>
           <div class="ai-badge" id="jobDescAiBadge">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span id="i18n-badgeAi">Optionnel — active l'amélioration IA au step 6</span>
+            <span id="i18n-badgeAi">Optionnel — active l'amélioration IA au step 7</span>
           </div>
         </div>
       </div>
@@ -660,7 +665,7 @@
     <!-- STEP 5 : Projets, Certifications, Centres d'intérêt -->
     <section class="step" id="step5">
       <div class="step-header">
-        <p class="step-kicker" id="i18n-step5tag">Étape 5 / 6</p>
+        <p class="step-kicker" id="i18n-step5tag">Étape 5 / 7</p>
         <h2 id="i18n-step5title">Projets & Extras</h2>
         <p class="step-sub" id="i18n-step5sub">Valorisez vos réalisations, certifications et centres d'intérêt.</p>
       </div>
@@ -713,15 +718,9 @@
     <section class="step" id="step6">
       <div class="step-header step-header-6">
         <div>
-          <p class="step-kicker" id="i18n-step6tag">Étape 6 / 6</p>
-          <h2 id="i18n-step6title">Aperçu &amp; Export</h2>
-          <p class="step-sub" id="i18n-step6sub">Choisissez un modèle et téléchargez votre CV.</p>
-        </div>
-        <div class="scroll-preview-hint" id="scrollPreviewHint">
-          <span id="i18n-scrollHint">Prévisualisation en bas</span>
-          <span class="hint-arrow">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
-          </span>
+          <p class="step-kicker" id="i18n-step6tag">Étape 6 / 7</p>
+          <h2 id="i18n-step6title">Choisir un modèle</h2>
+          <p class="step-sub" id="i18n-step6sub">Sélectionnez le design qui correspond le mieux à votre profil.</p>
         </div>
       </div>
 
@@ -1117,6 +1116,38 @@
         </div>
       </div>
 
+      <div class="step-actions">
+        <button class="btn-secondary" id="prev6">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span id="i18n-prev6">Précédent</span>
+        </button>
+        <button class="btn-primary" id="next6">
+          <span id="i18n-next6">Suivant</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      </div><!-- /step6Content -->
+    </section>
+
+    <!-- STEP 7 : Aperçu & Export -->
+    <section class="step" id="step7">
+      <div class="step-header step-header-6">
+        <div>
+          <p class="step-kicker" id="i18n-step7tag">Étape 7 / 7</p>
+          <h2 id="i18n-step7title">Aperçu &amp; Export</h2>
+          <p class="step-sub" id="i18n-step7sub">Personnalisez, vérifiez votre CV et téléchargez-le.</p>
+        </div>
+        <div class="scroll-preview-hint" id="scrollPreviewHint">
+          <span id="i18n-scrollHint">Prévisualisation en bas</span>
+          <span class="hint-arrow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div id="step7Content" style="display:none">
+
       <!-- ══ PERSONNALISATION VISUELLE ══ -->
       <div class="custom-panel">
         <div class="custom-panel-head">
@@ -1167,9 +1198,9 @@
 
       <div class="step-actions step-actions-export">
         <div class="cta-group">
-          <button class="btn-secondary" id="prev6">
+          <button class="btn-secondary" id="prev7">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            <span id="i18n-prev6">Précédent</span>
+            <span id="i18n-prev7">Précédent</span>
           </button>
           <button class="btn-share-cta" id="btnShareCta">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -1194,7 +1225,7 @@
         </div>
       </div>
 
-      </div><!-- /step6Content -->
+      </div><!-- /step7Content -->
     </section>
 
     </main>
@@ -1251,7 +1282,7 @@
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation étapes">
 
     <div class="mbn-progress">
-      <div class="mbn-progress-fill" id="mbnProgressFill" style="width:16.6%"></div>
+      <div class="mbn-progress-fill" id="mbnProgressFill" style="width:14.3%"></div>
     </div>
 
     <button class="mbn-item active" data-step="1" onclick="mbnGoTo(1)">
@@ -1276,7 +1307,11 @@
     </button>
     <button class="mbn-item" data-step="6" onclick="mbnGoTo(6)">
       <div class="mbn-circle"><span class="mbn-num">6</span><span class="mbn-check">✓</span></div>
-      <span class="mbn-label" data-i18n="app.mbn.6">Aperçu</span>
+      <span class="mbn-label" data-i18n="app.mbn.6">Modèle</span>
+    </button>
+    <button class="mbn-item" data-step="7" onclick="mbnGoTo(7)">
+      <div class="mbn-circle"><span class="mbn-num">7</span><span class="mbn-check">✓</span></div>
+      <span class="mbn-label" data-i18n="app.mbn.7">Export</span>
     </button>
 
     <!-- Bouton menu "plus" → effacer données -->
@@ -1307,7 +1342,7 @@
         <article class="builder-seo-card">
           <div class="builder-step-num">1</div>
           <h3 data-i18n="app.seo.step1.t">Renseignez votre profil</h3>
-          <p data-i18n="app.seo.step1.d">Ajoutez vos informations, expériences, formations, compétences et projets dans un parcours guidé en six étapes.</p>
+          <p data-i18n="app.seo.step1.d">Ajoutez vos informations, expériences, formations, compétences et projets dans un parcours guidé en sept étapes.</p>
         </article>
         <article class="builder-seo-card">
           <div class="builder-step-num">2</div>
@@ -1817,7 +1852,7 @@ var scoreView = 'before';
 })();
 
 function updateSidebarBadge() {
-  // Badge was in sidebar (removed). Show score button in step 6 instead.
+  // Badge was in sidebar (removed). Show score button in final step instead.
   var current = scoreData.after || scoreData.before;
   if (current) {
     var btn = document.getElementById('btnScoreCta');
