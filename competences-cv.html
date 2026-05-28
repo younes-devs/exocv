@@ -90,7 +90,7 @@
   <script>(function(){var t=localStorage.getItem('exocv-theme');document.documentElement.setAttribute('data-theme',t||'light');})()</script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--ink:#07090f;--ink-2:#0f1117;--ink-3:#161b28;--gold:#c8922a;--gold-lt:#e8b84b;--gold-dim:rgba(200,146,42,.2);--gold-pale:rgba(200,146,42,.07);--purple:#6d28d9;--purple-lt:#9b6dff;--purple-dim:rgba(108,63,197,.2);--purple-pale:rgba(108,63,197,.07);--muted:#8892b0;--text:#e8eaf0;--border:rgba(255,255,255,.09);--border-2:rgba(255,255,255,.05);--r:10px}
+    :root{--ink:#07090f;--ink-2:#0f1117;--ink-3:#161b28;--gold:#0071e3;--gold-lt:#409cff;--gold-dim:rgba(0,113,227,.2);--gold-pale:rgba(0,113,227,.07);--purple:#0071e3;--purple-lt:#409cff;--purple-dim:rgba(0,113,227,.2);--purple-pale:rgba(0,113,227,.07);--muted:#8892b0;--text:#e8eaf0;--border:rgba(255,255,255,.09);--border-2:rgba(255,255,255,.05);--r:10px}
     html{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','Segoe UI',Arial,sans-serif;background:var(--ink);color:var(--text);min-height:100vh}
     body{min-height:100vh;overflow-x:hidden}
     body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(10,132,255,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 80%,rgba(10,132,255,.04) 0%,transparent 60%)}
@@ -119,7 +119,7 @@
     .tip-box{background:rgba(10,132,255,.07);border:1px solid rgba(10,132,255,.2);border-radius:var(--r);padding:1.2rem 1.4rem;margin:1.5rem 0}
     .tip-box p{margin:0;color:var(--text)}
     .tip-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#409cff;margin-bottom:.4rem}
-    .warn-box{background:rgba(200,146,42,.07);border:1px solid rgba(200,146,42,.2);border-radius:var(--r);padding:1.2rem 1.4rem;margin:1.5rem 0}
+    .warn-box{background:rgba(0,113,227,.07);border:1px solid rgba(0,113,227,.2);border-radius:var(--r);padding:1.2rem 1.4rem;margin:1.5rem 0}
     .warn-box p{margin:0;color:var(--text)}
     .warn-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.4rem}
     .cta-block{background:linear-gradient(135deg,rgba(10,132,255,.08),rgba(10,132,255,.03));border:1px solid rgba(10,132,255,.2);border-radius:16px;padding:2.5rem;text-align:center;margin:3rem 0}
@@ -136,7 +136,7 @@
     .badge-list{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
     .badge{display:inline-block;background:rgba(10,132,255,.1);border:1px solid rgba(10,132,255,.2);color:#409cff;font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:20px}
     .badge.green{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.2);color:#34d399}
-    .badge.gold{background:rgba(200,146,42,.08);border-color:rgba(200,146,42,.2);color:var(--gold-lt)}
+    .badge.gold{background:rgba(0,113,227,.08);border-color:rgba(0,113,227,.2);color:var(--gold-lt)}
     .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.5rem 0}
     .skill-card{background:var(--ink-3);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem}
     .skill-card-title{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#409cff;margin-bottom:.8rem}
@@ -145,7 +145,7 @@
     .skill-level{font-size:.72rem;font-weight:600;color:var(--muted);background:rgba(255,255,255,.06);padding:2px 8px;border-radius:10px}
     .skill-level.expert{color:#34d399;background:rgba(52,211,153,.1)}
     .skill-level.avance{color:#409cff;background:rgba(10,132,255,.1)}
-    .skill-level.inter{color:var(--gold-lt);background:rgba(200,146,42,.1)}
+    .skill-level.inter{color:var(--gold-lt);background:rgba(0,113,227,.1)}
     @media(max-width:600px){.topbar{padding:0 1.2rem}.wrap{padding:80px 1.2rem 4rem}.skills-grid{grid-template-columns:1fr}}
     html[data-theme="light"]{--ink:#f4f6fb;--ink-2:#eef1f8;--ink-3:#e4e8f0;--text:#0f172a;--muted:rgba(15,23,42,.5);--border:rgba(15,23,42,.1);--border-2:rgba(15,23,42,.07)}
     html[data-theme="light"] body{background:#f4f6fb}
@@ -891,8 +891,8 @@
           <li><a href="cv-ats-recruteurs.html" data-i18n="footer.art.ats">CV ATS recruteurs</a></li>
           <li><a href="erreurs-cv.html" data-i18n="footer.art.erreurs">Erreurs CV à éviter</a></li>
           <li><a href="cv-sans-experience.html" data-i18n="footer.art.noexp">CV sans expérience</a></li>
-          <li><a href="cv-etudiant.html">CV étudiant</a></li>
-          <li><a href="competences-cv.html">Compétences CV</a></li>
+          <li><a href="cv-etudiant.html" data-i18n="footer.art.student">CV ?tudiant</a></li>
+          <li><a href="competences-cv.html" data-i18n="footer.art.skills">Comp?tences CV</a></li>
           <li><a href="cv-gratuit.html" data-i18n="footer.art.cvgratuit">CV gratuit</a></li>
           <li><a href="comment-faire-un-cv.html" data-i18n="footer.art.commentfaire">Comment faire un CV</a></li>
           <li><a href="lettre-de-motivation-exemple.html" data-i18n="footer.art.lettre">Lettre de motivation</a></li>

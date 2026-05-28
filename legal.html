@@ -59,7 +59,7 @@
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
       --ink:#0c0f1a;--ink-2:#141826;--ink-3:#1c2237;
-      --gold:#c8922a;--gold-dim:rgba(200,146,42,.18);--gold-pale:rgba(200,146,42,.07);
+      --gold:#0071e3;--gold-dim:rgba(0,113,227,.18);--gold-pale:rgba(0,113,227,.07);
       --muted:#8892b0;--text:#e8eaf0;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.06);
     }
     html{font-family:'Epilogue',sans-serif;background:var(--ink);color:var(--text);min-height:100vh;font-size:15px}
@@ -112,18 +112,18 @@
     .legal-footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--border-2);font-size:.78rem;color:var(--muted)}
 
     /* Light mode */
-    html[data-theme="light"]{--ink:#f4f6fb;--ink-2:#ffffff;--ink-3:#f1f4fa;--gold:#6d28d9;--gold-lt:#7c4fd5;--gold-dim:rgba(108,63,197,.18);--gold-pale:rgba(108,63,197,.07);--muted:rgba(15,23,42,.45);--text:#0d1117;--border:rgba(15,23,42,.09);--border-2:rgba(15,23,42,.05)}
+    html[data-theme="light"]{--ink:#f4f6fb;--ink-2:#ffffff;--ink-3:#f1f4fa;--gold:#0071e3;--gold-lt:#7c4fd5;--gold-dim:rgba(0,113,227,.18);--gold-pale:rgba(0,113,227,.07);--muted:rgba(15,23,42,.45);--text:#0d1117;--border:rgba(15,23,42,.09);--border-2:rgba(15,23,42,.05)}
     html[data-theme="light"] body{background:#f4f6fb;color:#0d1117}
     html[data-theme="light"] .header{border-bottom-color:rgba(15,23,42,.07)}
     html[data-theme="light"] .logo{color:#0d1117}
     html[data-theme="light"] .header-back{color:rgba(15,23,42,.45)}
-    html[data-theme="light"] .header-back:hover{color:#6d28d9}
+    html[data-theme="light"] .header-back:hover{color:#0071e3}
     html[data-theme="light"] .legal-nav{background:#ffffff;border-bottom-color:rgba(15,23,42,.09)}
     html[data-theme="light"] .legal-tab{color:rgba(15,23,42,.45)}
     html[data-theme="light"] .legal-tab:hover{color:#0d1117}
-    html[data-theme="light"] .legal-tab.active{color:#6d28d9;border-bottom-color:#6d28d9}
+    html[data-theme="light"] .legal-tab.active{color:#0071e3;border-bottom-color:#0071e3}
     html[data-theme="light"] h2{color:#0d1117;border-bottom-color:rgba(15,23,42,.07)}
-    html[data-theme="light"] h3{color:#6d28d9}
+    html[data-theme="light"] h3{color:#0071e3}
     html[data-theme="light"] p,html[data-theme="light"] ul{color:rgba(15,23,42,.6)}
     html[data-theme="light"] strong{color:#0d1117}
     html[data-theme="light"] th{background:#f1f4fa;color:#0d1117;border-color:rgba(15,23,42,.09)}
@@ -723,12 +723,12 @@ window.addEventListener('exocv-lang-change', function(e) {
 .ft-chevron{display:none;transition:transform .25s}
 .footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
-.footer-col-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-col-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom{border-top:1px solid var(--border-2,rgba(255,255,255,.05));max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
 .footer-bottom-links{display:flex;align-items:center;gap:10px}
 .footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
-.footer-bottom-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
 .social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
 .social-btn:hover{transform:translateY(-3px);color:#fff}
@@ -743,10 +743,10 @@ html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
 html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
 html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
 html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
-html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-col-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
 html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
-html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
 html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
 html[data-theme="light"] .social-btn:hover{color:#0f172a}
@@ -756,7 +756,7 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
   <div class="footer-inner">
     <div class="footer-brand">
       <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
-        <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
+        <span style="color:var(--gold,#0071e3);font-size:1.1rem">◈</span>
         <span>Exo<b>CV</b></span>
       </a>
       <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
@@ -793,8 +793,8 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
           <li><a href="lettre-de-motivation-exemple.html" data-i18n="footer.art.lettre">Lettre de motivation</a></li>
           <li><a href="cv-gratuit.html" data-i18n="footer.art.cvgratuit">CV gratuit</a></li>
           <li><a href="comment-faire-un-cv.html" data-i18n="footer.art.commentfaire">Comment faire un CV</a></li>
-          <li><a href="cv-etudiant.html">CV étudiant</a></li>
-          <li><a href="competences-cv.html">Compétences CV</a></li>
+          <li><a href="cv-etudiant.html" data-i18n="footer.art.student">CV ?tudiant</a></li>
+          <li><a href="competences-cv.html" data-i18n="footer.art.skills">Comp?tences CV</a></li>
         </ul>
       </div>
 

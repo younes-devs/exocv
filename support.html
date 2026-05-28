@@ -104,8 +104,8 @@
 
     :root {
       --ink:   #07090f; --ink-2: #0f1117; --ink-3: #161b28; --ink-4: #1e2438;
-      --gold:  #c8922a; --gold-lt: #e8b84b; --gold-dim: rgba(200,146,42,.2); --gold-pale: rgba(200,146,42,.07);
-      --purple: #6c3fc5; --purple-lt: #9b6dff; --purple-dim: rgba(108,63,197,.2); --purple-pale: rgba(108,63,197,.07);
+      --gold:  #0071e3; --gold-lt: #409cff; --gold-dim: rgba(0,113,227,.2); --gold-pale: rgba(0,113,227,.07);
+      --purple: #6c3fc5; --purple-lt: #409cff; --purple-dim: rgba(0,113,227,.2); --purple-pale: rgba(0,113,227,.07);
       --muted: #8892b0; --text: #e8eaf0;
       --border: rgba(255,255,255,.09); --border-2: rgba(255,255,255,.05);
       --r: 10px; --r2: 16px; --r3: 24px;
@@ -118,12 +118,12 @@
     body::before {
       content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(108,63,197,.12) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 40% at 85% 80%, rgba(200,146,42,.04) 0%, transparent 55%);
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,113,227,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 85% 80%, rgba(0,113,227,.04) 0%, transparent 55%);
     }
     body::after {
       content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image: linear-gradient(rgba(108,63,197,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(108,63,197,.025) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(0,113,227,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,113,227,.025) 1px, transparent 1px);
       background-size: 50px 50px;
       mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent);
     }
@@ -191,7 +191,7 @@
       transition: all .2s; outline: none;
     }
     .search-input::placeholder { color: rgba(255,255,255,.25); }
-    .search-input:focus { border-color: rgba(108,63,197,.5); background: rgba(108,63,197,.05); box-shadow: 0 0 0 3px rgba(108,63,197,.12); }
+    .search-input:focus { border-color: rgba(0,113,227,.5); background: rgba(0,113,227,.05); box-shadow: 0 0 0 3px rgba(0,113,227,.12); }
     .search-kbd {
       position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
       font-size: .65rem; color: var(--muted); background: rgba(255,255,255,.06);
@@ -226,17 +226,17 @@
     }
     .cat-card::before {
       content: ''; position: absolute; inset: 0; border-radius: var(--r2);
-      background: linear-gradient(135deg, var(--cat-color, rgba(108,63,197,.08)) 0%, transparent 60%);
+      background: linear-gradient(135deg, var(--cat-color, rgba(0,113,227,.08)) 0%, transparent 60%);
       opacity: 0; transition: opacity .22s;
     }
-    .cat-card:hover { border-color: var(--cat-border, rgba(108,63,197,.3)); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+    .cat-card:hover { border-color: var(--cat-border, rgba(0,113,227,.3)); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.3); }
     .cat-card:hover::before { opacity: 1; }
     .cat-icon {
       width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      background: var(--cat-icon-bg, rgba(108,63,197,.12));
+      background: var(--cat-icon-bg, rgba(0,113,227,.12));
       color: var(--cat-icon-color, var(--purple-lt));
-      border: 1px solid var(--cat-icon-border, rgba(108,63,197,.2));
+      border: 1px solid var(--cat-icon-border, rgba(0,113,227,.2));
     }
     .cat-body { flex: 1; min-width: 0; }
     .cat-name { font-size: .88rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
@@ -253,7 +253,7 @@
       background: rgba(255,255,255,.05); border: 1px solid var(--border);
       color: var(--muted); cursor: pointer; transition: all .18s;
     }
-    .faq-tab.active, .faq-tab:hover { background: rgba(108,63,197,.12); border-color: rgba(108,63,197,.3); color: var(--purple-lt); }
+    .faq-tab.active, .faq-tab:hover { background: rgba(0,113,227,.12); border-color: rgba(0,113,227,.3); color: var(--purple-lt); }
     .faq-list { display: flex; flex-direction: column; gap: 0; }
     .faq-item { border-bottom: 1px solid var(--border-2); }
     .faq-item:first-child { border-top: 1px solid var(--border-2); }
@@ -298,8 +298,8 @@
       cursor: pointer; transition: all .18s; text-decoration: none;
       display: inline-flex; align-items: center; gap: 6px;
     }
-    .contact-btn.purple { background: rgba(108,63,197,.15); border: 1px solid rgba(108,63,197,.3); color: var(--purple-lt); }
-    .contact-btn.purple:hover { background: rgba(108,63,197,.25); border-color: rgba(108,63,197,.5); }
+    .contact-btn.purple { background: rgba(0,113,227,.15); border: 1px solid rgba(0,113,227,.3); color: var(--purple-lt); }
+    .contact-btn.purple:hover { background: rgba(0,113,227,.25); border-color: rgba(0,113,227,.5); }
     .contact-btn.green { background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25); color: #22c55e; }
     .contact-btn.green:hover { background: rgba(34,197,94,.18); }
     .contact-btn.blue { background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.25); color: #60a5fa; }
@@ -323,8 +323,8 @@
     }
     .finput::placeholder, .ftextarea::placeholder { color: rgba(255,255,255,.2); }
     .finput:focus, .fselect:focus, .ftextarea:focus {
-      border-color: rgba(108,63,197,.5); background: rgba(108,63,197,.05);
-      box-shadow: 0 0 0 3px rgba(108,63,197,.1);
+      border-color: rgba(0,113,227,.5); background: rgba(0,113,227,.05);
+      box-shadow: 0 0 0 3px rgba(0,113,227,.1);
     }
     .fselect { cursor: pointer; appearance: none; }
     .fselect option { background: #0f1117; color: #e8eaf0; }
@@ -338,7 +338,7 @@
       font-family: 'Epilogue', sans-serif; cursor: pointer; transition: all .2s;
       display: flex; align-items: center; gap: 8px;
     }
-    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,63,197,.4); }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,113,227,.4); }
     .form-success {
       display: none; text-align: center; padding: 32px;
       color: #22c55e; font-size: .92rem; font-weight: 600;
@@ -365,7 +365,7 @@
     /* ── LIGHT MODE ── */
     html[data-theme="light"] {
       --ink:#f4f6fb; --ink-2:#ffffff; --ink-3:#f1f4fa; --ink-4:#e6eaf5;
-      --gold:#6d28d9; --gold-lt:#7c3aed;
+      --gold:#0071e3; --gold-lt:#0077ed;
       --gold-dim:rgba(109,40,217,.18); --gold-pale:rgba(109,40,217,.07);
       --muted:#64748b; --text:#0d1117;
       --border:rgba(15,23,42,.09); --border-2:rgba(15,23,42,.05);
@@ -391,10 +391,10 @@
     html[data-theme="light"] .cat-name { color: #0d1117; }
     html[data-theme="light"] .faq-item { border-color: rgba(15,23,42,.07); }
     html[data-theme="light"] .faq-btn { color: #0d1117; }
-    html[data-theme="light"] .faq-btn:hover { color: #6d28d9; }
-    html[data-theme="light"] .faq-item.open .faq-icon { color: #6d28d9; }
+    html[data-theme="light"] .faq-btn:hover { color: #0071e3; }
+    html[data-theme="light"] .faq-item.open .faq-icon { color: #0071e3; }
     html[data-theme="light"] .faq-tab { background: #fff; border-color: rgba(15,23,42,.09); color: rgba(15,23,42,.45); }
-    html[data-theme="light"] .faq-tab.active, html[data-theme="light"] .faq-tab:hover { background: rgba(109,40,217,.07); border-color: rgba(109,40,217,.2); color: #6d28d9; }
+    html[data-theme="light"] .faq-tab.active, html[data-theme="light"] .faq-tab:hover { background: rgba(109,40,217,.07); border-color: rgba(109,40,217,.2); color: #0071e3; }
     html[data-theme="light"] .contact-card { background: #fff; border-color: rgba(15,23,42,.08); }
     html[data-theme="light"] .contact-name { color: #0d1117; }
     html[data-theme="light"] .form-section { background: #fff; border-color: rgba(15,23,42,.08); box-shadow: 0 2px 20px rgba(15,23,42,.06); }
@@ -431,8 +431,8 @@
 <header class="topbar">
   <a class="logo" href="index.html"><img src="logo.png" alt="ExoCV" height="28" style="display:block;width:auto"/>Exo<strong>CV</strong></a>
   <div class="topbar-right">
-    <a class="topbar-link" href="index.html">← Accueil</a>
-    <a class="topbar-link" href="ai-cv-builder.html">Créer un CV</a>
+    <a class="topbar-link" href="index.html" data-i18n="cover.nav.home">Accueil</a>
+    <a class="topbar-link" href="ai-cv-builder.html" data-i18n="nav.create">Créer un CV</a>
     <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Changer le thème">
       <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -486,7 +486,7 @@
     </a>
 
     <a class="cat-card" href="#faq" onclick="filterFaq('compte')"
-       style="--cat-color:rgba(108,63,197,.08);--cat-border:rgba(108,63,197,.3);--cat-icon-bg:rgba(108,63,197,.1);--cat-icon-color:#9b6dff;--cat-icon-border:rgba(108,63,197,.2)">
+       style="--cat-color:rgba(0,113,227,.08);--cat-border:rgba(0,113,227,.3);--cat-icon-bg:rgba(0,113,227,.1);--cat-icon-color:#409cff;--cat-icon-border:rgba(0,113,227,.2)">
       <div class="cat-icon">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
@@ -499,7 +499,7 @@
     </a>
 
     <a class="cat-card" href="#faq" onclick="filterFaq('facturation')"
-       style="--cat-color:rgba(200,146,42,.07);--cat-border:rgba(200,146,42,.3);--cat-icon-bg:rgba(200,146,42,.1);--cat-icon-color:#e8b84b;--cat-icon-border:rgba(200,146,42,.2)">
+       style="--cat-color:rgba(0,113,227,.07);--cat-border:rgba(0,113,227,.3);--cat-icon-bg:rgba(0,113,227,.1);--cat-icon-color:#409cff;--cat-icon-border:rgba(0,113,227,.2)">
       <div class="cat-icon">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
       </div>
@@ -680,8 +680,8 @@
 
   <div class="contact-grid" style="margin-top:20px">
 
-    <div class="contact-card" style="--c-border:rgba(108,63,197,.25)">
-      <div class="contact-icon" style="--c-bg:rgba(108,63,197,.1);--c-border2:rgba(108,63,197,.2);--c-color:#9b6dff">
+    <div class="contact-card" style="--c-border:rgba(0,113,227,.25)">
+      <div class="contact-icon" style="--c-bg:rgba(0,113,227,.1);--c-border2:rgba(0,113,227,.2);--c-color:#409cff">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
       </div>
       <div class="contact-name">Chat en direct</div>
@@ -885,12 +885,12 @@ function submitContactForm() {
 .ft-chevron{display:none;transition:transform .25s}
 .footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
-.footer-col-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-col-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom{border-top:1px solid var(--border-2,rgba(255,255,255,.05));max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
 .footer-bottom-links{display:flex;align-items:center;gap:10px}
 .footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
-.footer-bottom-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
 .social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
 .social-btn:hover{transform:translateY(-3px);color:#fff}
@@ -905,10 +905,10 @@ html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
 html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
 html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
 html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
-html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-col-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
 html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
-html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
 html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
 html[data-theme="light"] .social-btn:hover{color:#0f172a}
@@ -918,7 +918,7 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
   <div class="footer-inner">
     <div class="footer-brand">
       <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
-        <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
+        <span style="color:var(--gold,#0071e3);font-size:1.1rem">◈</span>
         <span>Exo<b>CV</b></span>
       </a>
       <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
@@ -955,8 +955,8 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
           <li><a href="lettre-de-motivation-exemple.html" data-i18n="footer.art.lettre">Lettre de motivation</a></li>
           <li><a href="cv-gratuit.html" data-i18n="footer.art.cvgratuit">CV gratuit</a></li>
           <li><a href="comment-faire-un-cv.html" data-i18n="footer.art.commentfaire">Comment faire un CV</a></li>
-          <li><a href="cv-etudiant.html">CV étudiant</a></li>
-          <li><a href="competences-cv.html">Compétences CV</a></li>
+          <li><a href="cv-etudiant.html" data-i18n="footer.art.student">CV ?tudiant</a></li>
+          <li><a href="competences-cv.html" data-i18n="footer.art.skills">Comp?tences CV</a></li>
         </ul>
       </div>
 
@@ -964,7 +964,7 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
         <button class="footer-col-title" aria-expanded="false" onclick="ftToggle(this)"><span data-i18n="footer.col.plans">Abonnement</span><svg class="ft-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button>
         <ul class="footer-col-links">
           <li><a href="pricing.html" data-i18n="footer.link.free">Gratuit</a></li>
-          <li><a href="pricing.html">Crédit IA — $2</a></li>
+          <li><a href="pricing.html" data-i18n="footer.link.credit">Crédit IA — $2</a></li>
           <li><a href="pricing.html" data-i18n="footer.link.pro">Pro — $7/mois</a></li>
           <li><a href="pricing.html" data-i18n="footer.link.max">Max — $12/mois</a></li>
           <li><a href="pricing.html" data-i18n="footer.link.compare">Comparer les plans</a></li>

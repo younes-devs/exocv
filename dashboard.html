@@ -31,14 +31,14 @@
       --ink-2:       #0f1117;
       --ink-3:       #161b28;
       --ink-4:       #1e2438;
-      --gold:        #c8922a;
-      --gold-lt:     #e8b84b;
-      --gold-dim:    rgba(200,146,42,.2);
-      --gold-pale:   rgba(200,146,42,.07);
+      --gold:        #0071e3;
+      --gold-lt:     #409cff;
+      --gold-dim:    rgba(0,113,227,.2);
+      --gold-pale:   rgba(0,113,227,.07);
       --purple:      #6c3fc5;
-      --purple-lt:   #9b6dff;
-      --purple-dim:  rgba(108,63,197,.2);
-      --purple-pale: rgba(108,63,197,.07);
+      --purple-lt:   #409cff;
+      --purple-dim:  rgba(0,113,227,.2);
+      --purple-pale: rgba(0,113,227,.07);
       --muted:       #8892b0;
       --text:        #e8eaf0;
       --border:      rgba(255,255,255,.09);
@@ -66,8 +66,8 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(108,63,197,.06) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(200,146,42,.05) 0%, transparent 60%);
+        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(0,113,227,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0,113,227,.05) 0%, transparent 60%);
     }
 
     /* ══════════════════════════════════════════════════════════
@@ -216,11 +216,11 @@
     }
     .card.gold-glow {
       border-color: var(--gold-dim);
-      box-shadow: 0 0 40px rgba(200,146,42,.06);
+      box-shadow: 0 0 40px rgba(0,113,227,.06);
     }
     .card.purple-glow {
       border-color: var(--purple-dim);
-      box-shadow: 0 0 40px rgba(108,63,197,.06);
+      box-shadow: 0 0 40px rgba(0,113,227,.06);
     }
     .card.full { grid-column: 1 / -1; }
 
@@ -280,7 +280,7 @@
     .plan-badge.premium, .plan-badge.max {
       background: linear-gradient(135deg, var(--purple), var(--purple-lt));
       color: #fff;
-      box-shadow: 0 4px 16px rgba(108,63,197,.3);
+      box-shadow: 0 4px 16px rgba(0,113,227,.3);
     }
     .plan-dot {
       width: 6px;
@@ -363,7 +363,7 @@
     }
     .form-input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(200,146,42,.1);
+      box-shadow: 0 0 0 3px rgba(0,113,227,.1);
     }
 
     /* Wrapper input avec bouton œil */
@@ -567,7 +567,7 @@
       transition: .3s;
     }
     .toggle input:checked + .toggle-track {
-      background: rgba(108,63,197,.3);
+      background: rgba(0,113,227,.3);
       border-color: var(--purple-lt);
     }
     .toggle input:checked + .toggle-track::before {
@@ -671,7 +671,7 @@
       background: linear-gradient(90deg, var(--purple), var(--gold), var(--gold-lt));
       transition: width .08s linear;
       border-radius: 0 2px 2px 0;
-      box-shadow: 0 0 8px rgba(200,146,42,.4);
+      box-shadow: 0 0 8px rgba(0,113,227,.4);
     }
 
     /* Page stagger entrance */
@@ -702,18 +702,18 @@
       box-shadow: 0 16px 50px rgba(0,0,0,.5);
     }
     .card.gold-glow:hover {
-      border-color: rgba(200,146,42,.28);
-      box-shadow: 0 16px 50px rgba(0,0,0,.5), 0 0 30px rgba(200,146,42,.08);
+      border-color: rgba(0,113,227,.28);
+      box-shadow: 0 16px 50px rgba(0,0,0,.5), 0 0 30px rgba(0,113,227,.08);
     }
     .card.purple-glow:hover {
-      border-color: rgba(108,63,197,.28);
-      box-shadow: 0 16px 50px rgba(0,0,0,.5), 0 0 30px rgba(108,63,197,.08);
+      border-color: rgba(0,113,227,.28);
+      box-shadow: 0 16px 50px rgba(0,0,0,.5), 0 0 30px rgba(0,113,227,.08);
     }
 
     /* Btn-primary shimmer */
     .btn-primary {
       position: relative; overflow: hidden;
-      box-shadow: 0 4px 20px rgba(200,146,42,.25);
+      box-shadow: 0 4px 20px rgba(0,113,227,.25);
     }
     .btn-primary::after {
       content: '';
@@ -727,13 +727,13 @@
     .btn-primary:hover {
       opacity: .92;
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(200,146,42,.4);
+      box-shadow: 0 8px 30px rgba(0,113,227,.4);
     }
 
     /* Btn-purple shimmer */
     .btn-purple {
       position: relative; overflow: hidden;
-      box-shadow: 0 4px 20px rgba(108,63,197,.3);
+      box-shadow: 0 4px 20px rgba(0,113,227,.3);
     }
     .btn-purple::after {
       content: '';
@@ -744,7 +744,7 @@
       animation: dash-shimmer 3.5s .8s ease-in-out infinite;
     }
     .btn-purple:hover {
-      box-shadow: 0 8px 30px rgba(108,63,197,.45);
+      box-shadow: 0 8px 30px rgba(0,113,227,.45);
     }
 
     /* Toggle switch enhanced */
@@ -752,15 +752,15 @@
     .toggle input:checked + .toggle-track {
       background: linear-gradient(135deg, var(--purple), var(--purple-lt));
       border-color: var(--purple);
-      box-shadow: 0 0 12px rgba(108,63,197,.3);
+      box-shadow: 0 0 12px rgba(0,113,227,.3);
     }
     .toggle-track::before { transition: transform .3s cubic-bezier(.34,1.56,.64,1), background .3s; }
     .toggle input:checked + .toggle-track::before { background: #fff; }
 
     /* Form input focus glow */
     .form-input:focus {
-      border-color: rgba(200,146,42,.5);
-      box-shadow: 0 0 0 3px rgba(200,146,42,.1), 0 1px 6px rgba(0,0,0,.3);
+      border-color: rgba(0,113,227,.5);
+      box-shadow: 0 0 0 3px rgba(0,113,227,.1), 0 1px 6px rgba(0,0,0,.3);
       background: var(--ink-4);
     }
 
@@ -770,11 +770,11 @@
     }
     .plan-badge.premium {
       animation: premium-pulse 3s ease-in-out infinite;
-      box-shadow: 0 4px 20px rgba(108,63,197,.35);
+      box-shadow: 0 4px 20px rgba(0,113,227,.35);
     }
     @keyframes premium-pulse {
-      0%, 100% { box-shadow: 0 4px 20px rgba(108,63,197,.35); }
-      50%       { box-shadow: 0 4px 32px rgba(108,63,197,.55); }
+      0%, 100% { box-shadow: 0 4px 20px rgba(0,113,227,.35); }
+      50%       { box-shadow: 0 4px 32px rgba(0,113,227,.55); }
     }
 
     /* Usage fill animated shimmer */
@@ -859,13 +859,13 @@
       --ink-3:       #f1f4fa;
       --ink-4:       #e6eaf5;
       --gold:        #b07219;
-      --gold-lt:     #c8922a;
+      --gold-lt:     #0071e3;
       --gold-dim:    rgba(176,114,25,.18);
       --gold-pale:   rgba(176,114,25,.07);
-      --purple:      #5a32a3;
-      --purple-lt:   #7c52d9;
-      --purple-dim:  rgba(90,50,163,.15);
-      --purple-pale: rgba(90,50,163,.06);
+      --purple:      #006edb;
+      --purple-lt:   #3d9cff;
+      --purple-dim:  rgba(0,113,227,.15);
+      --purple-pale: rgba(0,113,227,.06);
       --muted:       rgba(15,23,42,.45);
       --text:        #0d1117;
       --border:      rgba(15,23,42,.09);
@@ -880,7 +880,7 @@
     }
     html[data-theme="light"] body::before {
       background:
-        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(90,50,163,.05) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 10%, rgba(0,113,227,.05) 0%, transparent 60%),
         radial-gradient(ellipse 50% 40% at 10% 80%, rgba(176,114,25,.04) 0%, transparent 60%);
     }
     html[data-theme="light"] .topbar {
@@ -920,14 +920,14 @@
       box-shadow: 0 8px 30px rgba(176,114,25,.15);
     }
     html[data-theme="light"] .card.purple-glow:hover {
-      box-shadow: 0 8px 30px rgba(90,50,163,.12);
+      box-shadow: 0 8px 30px rgba(0,113,227,.12);
     }
     html[data-theme="light"] .card-label { color: rgba(15,23,42,.5); }
     html[data-theme="light"] .card-sub { color: rgba(15,23,42,.4); }
     html[data-theme="light"] .card-value { color: #0d1117; }
     html[data-theme="light"] .card-icon.gold { background: rgba(176,114,25,.1); color: #b07219; }
     html[data-theme="light"] .card-icon.green { background: rgba(46,125,50,.1); color: #2e7d32; }
-    html[data-theme="light"] .card-icon.purple { background: rgba(90,50,163,.1); color: #5a32a3; }
+    html[data-theme="light"] .card-icon.purple { background: rgba(0,113,227,.1); color: #006edb; }
     html[data-theme="light"] .plan-badge.free {
       background: rgba(15,23,42,.06);
       border-color: rgba(15,23,42,.12);
@@ -939,9 +939,9 @@
       color: #b07219;
     }
     html[data-theme="light"] .plan-badge.premium {
-      background: rgba(90,50,163,.08);
-      border-color: rgba(90,50,163,.2);
-      color: #5a32a3;
+      background: rgba(0,113,227,.08);
+      border-color: rgba(0,113,227,.2);
+      color: #006edb;
     }
     html[data-theme="light"] .section-title { color: #0d1117; }
     html[data-theme="light"] .section-sub { color: rgba(15,23,42,.5); }
@@ -954,7 +954,7 @@
     html[data-theme="light"] .invoice-date,
     html[data-theme="light"] .invoice-desc { color: rgba(15,23,42,.5); }
     html[data-theme="light"] .btn-upgrade {
-      background: linear-gradient(135deg, #b07219 0%, #c8922a 100%);
+      background: linear-gradient(135deg, #b07219 0%, #0071e3 100%);
     }
     html[data-theme="light"] .btn-manage {
       border-color: rgba(15,23,42,.15);
@@ -965,7 +965,7 @@
       color: #b07219;
     }
     html[data-theme="light"] #dash-progress {
-      background: linear-gradient(90deg, #b07219, #c8922a, #7c52d9);
+      background: linear-gradient(90deg, #b07219, #0071e3, #3d9cff);
     }
   </style>
   <link rel="stylesheet" href="dashboard-apple.css?v=20260509"/>
@@ -1809,12 +1809,12 @@
 .ft-chevron{display:none;transition:transform .25s}
 .footer-col-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .footer-col-links a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .15s}
-.footer-col-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-col-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom{border-top:1px solid var(--border-2,rgba(255,255,255,.05));max-width:1200px;margin:0 auto;padding:18px 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .footer-copy{font-size:.76rem;color:rgba(255,255,255,.2)}
 .footer-bottom-links{display:flex;align-items:center;gap:10px}
 .footer-bottom-links a{font-size:.76rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .15s}
-.footer-bottom-links a:hover{color:var(--gold-lt,#e8b84b)}
+.footer-bottom-links a:hover{color:var(--gold-lt,#409cff)}
 .footer-bottom-links span{color:rgba(255,255,255,.15);font-size:.72rem}
 .social-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);transition:all .2s;text-decoration:none;flex-shrink:0}
 .social-btn:hover{transform:translateY(-3px);color:#fff}
@@ -1829,10 +1829,10 @@ html[data-theme="light"] .footer-tagline{color:rgba(15,23,42,.4)}
 html[data-theme="light"] .footer-copy{color:rgba(15,23,42,.35)}
 html[data-theme="light"] .footer-col-title{color:rgba(15,23,42,.5);border-top-color:rgba(15,23,42,.1)}
 html[data-theme="light"] .footer-col-links a{color:rgba(15,23,42,.45)}
-html[data-theme="light"] .footer-col-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-col-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom{border-top-color:rgba(15,23,42,.07)}
 html[data-theme="light"] .footer-bottom-links a{color:rgba(15,23,42,.4)}
-html[data-theme="light"] .footer-bottom-links a:hover{color:#6d28d9}
+html[data-theme="light"] .footer-bottom-links a:hover{color:#0071e3}
 html[data-theme="light"] .footer-bottom-links span{color:rgba(15,23,42,.2)}
 html[data-theme="light"] .social-btn{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1);color:rgba(15,23,42,.4)}
 html[data-theme="light"] .social-btn:hover{color:#0f172a}
@@ -1842,7 +1842,7 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
   <div class="footer-inner">
     <div class="footer-brand">
       <a href="index.html" style="display:flex;align-items:center;gap:.4rem;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:inherit">
-        <span style="color:var(--gold,#c8922a);font-size:1.1rem">◈</span>
+        <span style="color:var(--gold,#0071e3);font-size:1.1rem">◈</span>
         <span>Exo<b>CV</b></span>
       </a>
       <p class="footer-tagline" data-i18n="footer.tagline">Créez des CV qui passent les filtres ATS et impressionnent les recruteurs.</p>
@@ -1879,8 +1879,8 @@ html[data-theme="light"] .social-btn:hover{color:#0f172a}
           <li><a href="lettre-de-motivation-exemple.html" data-i18n="footer.art.lettre">Lettre de motivation</a></li>
           <li><a href="cv-gratuit.html" data-i18n="footer.art.cvgratuit">CV gratuit</a></li>
           <li><a href="comment-faire-un-cv.html" data-i18n="footer.art.commentfaire">Comment faire un CV</a></li>
-          <li><a href="cv-etudiant.html">CV étudiant</a></li>
-          <li><a href="competences-cv.html">Compétences CV</a></li>
+          <li><a href="cv-etudiant.html" data-i18n="footer.art.student">CV ?tudiant</a></li>
+          <li><a href="competences-cv.html" data-i18n="footer.art.skills">Comp?tences CV</a></li>
         </ul>
       </div>
 
