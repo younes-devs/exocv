@@ -712,7 +712,7 @@ function initHeaderAuth() {
     var email = user ? user.email : '';
     var short = email.length > 24 ? email.slice(0, 22) + '…' : email;
     var plan = user ? (user.plan || 'free') : 'free';
-    var planLabel = plan === 'max' ? '<span style="color:var(--purple-lt)">Max ✦</span>'
+    var planLabel = plan === 'max' ? '<span style="color:var(--gold-lt)">Max ✦</span>'
                   : plan === 'pro'  ? '<span style="color:#7dd3fc">Pro ✓</span>'
                   : _t('nav.upgrade');
 
@@ -906,8 +906,8 @@ function buildComparisonView(old, improved) {
     html += '<div style="margin-bottom:.4rem"><div class="ai-compare-section-title">' + lblImprovements + '</div>' +
       '<div style="display:flex;flex-direction:column;gap:.35rem">';
     improved.improvements.forEach(function(item) {
-      html += '<div style="display:flex;gap:.5rem;align-items:flex-start;font-size:.81rem;color:#c8d0e0;padding:.4rem .7rem;background:rgba(155,109,255,.06);border:1px solid rgba(155,109,255,.18);border-radius:7px">' +
-        '<svg style="flex-shrink:0;margin-top:2px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9b6dff" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' +
+      html += '<div style="display:flex;gap:.5rem;align-items:flex-start;font-size:.81rem;color:#c8d0e0;padding:.4rem .7rem;background:rgba(0,113,227,.06);border:1px solid rgba(0,113,227,.18);border-radius:7px">' +
+        '<svg style="flex-shrink:0;margin-top:2px" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' +
         '<span>' + escHtml(item) + '</span></div>';
     });
     html += '</div></div>';
@@ -1270,5 +1270,5 @@ document.addEventListener('DOMContentLoaded', function() {
     window.visualViewport.addEventListener('resize', _debouncedFitPreview);
   }
 
-  console.log('%cExoCV loaded ✓', 'color:#c8922a;font-weight:bold;font-size:13px;');
+  console.log('%cExoCV loaded ✓', 'color:#0071e3;font-weight:bold;font-size:13px;');
 });

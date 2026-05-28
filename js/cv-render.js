@@ -1418,21 +1418,21 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
         'outline:none;transition:border .15s;margin-bottom:16px;}',
       '[data-theme="light"] .exocv-fb-textarea{',
         'background:#f4f5f8;border-color:rgba(0,0,0,.1);color:#111;}',
-      '.exocv-fb-textarea:focus{border-color:rgba(124,58,237,.5);}',
+      '.exocv-fb-textarea:focus{border-color:rgba(0,113,227,.5);}',
       '.exocv-fb-textarea::placeholder{color:var(--muted,#8892b0);opacity:.7;}',
       /* Button */
       '.exocv-fb-btn{',
         'width:100%;padding:11px;border-radius:10px;border:none;',
-        'background:#7c3aed;color:#fff;font-size:.9rem;font-weight:600;',
+        'background:#0071e3;color:#fff;font-size:.9rem;font-weight:600;',
         'cursor:pointer;transition:background .15s,opacity .15s;}',
-      '.exocv-fb-btn:hover{background:#6d28d9;}',
+      '.exocv-fb-btn:hover{background:#0071e3;}',
       '.exocv-fb-btn:disabled{opacity:.6;cursor:not-allowed;}',
       /* Thank-you state */
       '.exocv-fb-thanks{',
         'text-align:center;padding:12px 0 4px;',
         'color:var(--text,#e8eaf0);font-size:.95rem;}',
       '[data-theme="light"] .exocv-fb-thanks{color:#111;}',
-      '.exocv-fb-thanks strong{color:#7c3aed;}'
+      '.exocv-fb-thanks strong{color:#0071e3;}'
     ].join('');
     document.head.appendChild(s);
   }

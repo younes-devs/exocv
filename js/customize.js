@@ -7,11 +7,11 @@
 var CV_COLORS = [
   { id: 'noir',    accent: '#1a1a1a', dark: '#1a1a1a', labelKey: 'colorNoir'    },
   { id: 'blanc',   accent: '#ffffff', dark: '#1e2136', labelKey: 'colorBlanc'   },
-  { id: 'gold',    accent: '#c8922a', dark: '#0b1628', labelKey: 'colorGold'    },
+  { id: 'gold',    accent: '#0071e3', dark: '#0b1628', labelKey: 'colorGold'    },
   { id: 'navy',    accent: '#039dfc', dark: '#1e3a5f', labelKey: 'colorNavy'    },
   { id: 'crimson', accent: '#f03f3f', dark: '#7f1d1d', labelKey: 'colorCrimson' },
   { id: 'emerald', accent: '#00c875', dark: '#064e3b', labelKey: 'colorEmerald' },
-  { id: 'violet',  accent: '#9747ff', dark: '#2e1065', labelKey: 'colorViolet'  },
+  { id: 'violet',  accent: '#409cff', dark: '#0b1628', labelKey: 'colorViolet'  },
   { id: 'rose',    accent: '#ff4d9e', dark: '#831843', labelKey: 'colorRose'    },
   { id: 'teal',    accent: '#00bcd4', dark: '#0c4a6e', labelKey: 'colorTeal'    },
   { id: 'amber',   accent: '#f5a500', dark: '#78350f', labelKey: 'colorAmber'   },

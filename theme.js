@@ -42,14 +42,14 @@
       'cursor:pointer;transition:all .2s;flex-shrink:0;',
     '}',
     '.theme-toggle:hover{',
-      'border-color:rgba(200,146,42,.45);color:#c8922a;background:rgba(200,146,42,.09);',
+      'border-color:rgba(0,113,227,.45);color:#0071e3;background:rgba(0,113,227,.09);',
     '}',
     /* Light mode overrides for the button itself */
     'html[data-theme="light"] .theme-toggle{',
       'border-color:rgba(0,0,0,.1);color:rgba(0,0,0,.38);',
     '}',
     'html[data-theme="light"] .theme-toggle:hover{',
-      'border-color:rgba(176,114,25,.4);color:#b07219;background:rgba(176,114,25,.08);',
+      'border-color:rgba(0,113,227,.4);color:#0071e3;background:rgba(0,113,227,.08);',
     '}',
     /* Icon visibility: dark mode → show sun; light mode → show moon */
     '.theme-toggle .icon-sun{display:flex;}',
