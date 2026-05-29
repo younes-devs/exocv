@@ -35,7 +35,7 @@
       --gold-lt:     #409cff;
       --gold-dim:    rgba(0,113,227,.2);
       --gold-pale:   rgba(0,113,227,.07);
-      --purple:      #6c3fc5;
+      --purple:      #0071e3;
       --purple-lt:   #409cff;
       --purple-dim:  rgba(0,113,227,.2);
       --purple-pale: rgba(0,113,227,.07);
@@ -791,8 +791,8 @@
     .card-value {
       transition: text-shadow .3s;
     }
-    .card.gold-glow .card-value { text-shadow: 0 0 30px rgba(232,184,75,.2); }
-    .card.purple-glow .card-value { text-shadow: 0 0 30px rgba(155,109,255,.2); }
+    .card.gold-glow .card-value { text-shadow: 0 0 30px rgba(0,113,227,.18); }
+    .card.purple-glow .card-value { text-shadow: 0 0 30px rgba(0,113,227,.18); }
 
     /* Notif row hover */
     .notif-row {
@@ -858,10 +858,10 @@
       --ink-2:       #ffffff;
       --ink-3:       #f1f4fa;
       --ink-4:       #e6eaf5;
-      --gold:        #b07219;
+      --gold:        #0071e3;
       --gold-lt:     #0071e3;
-      --gold-dim:    rgba(176,114,25,.18);
-      --gold-pale:   rgba(176,114,25,.07);
+      --gold-dim:    rgba(0,113,227,.18);
+      --gold-pale:   rgba(0,113,227,.07);
       --purple:      #006edb;
       --purple-lt:   #3d9cff;
       --purple-dim:  rgba(0,113,227,.15);
@@ -881,7 +881,7 @@
     html[data-theme="light"] body::before {
       background:
         radial-gradient(ellipse 60% 50% at 80% 10%, rgba(0,113,227,.05) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(176,114,25,.04) 0%, transparent 60%);
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0,113,227,.04) 0%, transparent 60%);
     }
     html[data-theme="light"] .topbar {
       background: rgba(244,246,251,.92);
@@ -893,7 +893,7 @@
     html[data-theme="light"] .logo { color: #0d1117; }
     html[data-theme="light"] .topbar-breadcrumb { color: rgba(15,23,42,.45); }
     html[data-theme="light"] .topbar-link { color: rgba(15,23,42,.45); }
-    html[data-theme="light"] .topbar-link:hover { color: #b07219; }
+    html[data-theme="light"] .topbar-link:hover { color: #0071e3; }
     html[data-theme="light"] .btn-signout {
       border-color: rgba(15,23,42,.12);
       color: rgba(15,23,42,.5);
@@ -903,8 +903,8 @@
       color: #c62828;
       background: rgba(198,40,40,.05);
     }
-    html[data-theme="light"] .page-head-kicker { color: #b07219; }
-    html[data-theme="light"] .page-head-kicker::before { background: #b07219; }
+    html[data-theme="light"] .page-head-kicker { color: #0071e3; }
+    html[data-theme="light"] .page-head-kicker::before { background: #0071e3; }
     html[data-theme="light"] .page-head-title { color: #0d1117; }
     html[data-theme="light"] .page-head-sub { color: rgba(15,23,42,.5); }
     html[data-theme="light"] .card {
@@ -914,10 +914,10 @@
     }
     html[data-theme="light"] .card:hover {
       box-shadow: 0 8px 30px rgba(15,23,42,.1);
-      border-color: rgba(176,114,25,.25);
+      border-color: rgba(0,113,227,.22);
     }
     html[data-theme="light"] .card.gold-glow:hover {
-      box-shadow: 0 8px 30px rgba(176,114,25,.15);
+      box-shadow: 0 8px 30px rgba(0,113,227,.12);
     }
     html[data-theme="light"] .card.purple-glow:hover {
       box-shadow: 0 8px 30px rgba(0,113,227,.12);
@@ -925,7 +925,7 @@
     html[data-theme="light"] .card-label { color: rgba(15,23,42,.5); }
     html[data-theme="light"] .card-sub { color: rgba(15,23,42,.4); }
     html[data-theme="light"] .card-value { color: #0d1117; }
-    html[data-theme="light"] .card-icon.gold { background: rgba(176,114,25,.1); color: #b07219; }
+    html[data-theme="light"] .card-icon.gold { background: rgba(0,113,227,.1); color: #0071e3; }
     html[data-theme="light"] .card-icon.green { background: rgba(46,125,50,.1); color: #2e7d32; }
     html[data-theme="light"] .card-icon.purple { background: rgba(0,113,227,.1); color: #006edb; }
     html[data-theme="light"] .plan-badge.free {
@@ -934,9 +934,9 @@
       color: rgba(15,23,42,.6);
     }
     html[data-theme="light"] .plan-badge.pro {
-      background: rgba(176,114,25,.08);
-      border-color: rgba(176,114,25,.25);
-      color: #b07219;
+      background: rgba(0,113,227,.08);
+      border-color: rgba(0,113,227,.24);
+      color: #0071e3;
     }
     html[data-theme="light"] .plan-badge.premium {
       background: rgba(0,113,227,.08);
@@ -954,23 +954,23 @@
     html[data-theme="light"] .invoice-date,
     html[data-theme="light"] .invoice-desc { color: rgba(15,23,42,.5); }
     html[data-theme="light"] .btn-upgrade {
-      background: linear-gradient(135deg, #b07219 0%, #0071e3 100%);
+      background: linear-gradient(135deg, #0071e3 0%, #409cff 100%);
     }
     html[data-theme="light"] .btn-manage {
       border-color: rgba(15,23,42,.15);
       color: rgba(15,23,42,.6);
     }
     html[data-theme="light"] .btn-manage:hover {
-      border-color: #b07219;
-      color: #b07219;
+      border-color: #0071e3;
+      color: #0071e3;
     }
     html[data-theme="light"] #dash-progress {
-      background: linear-gradient(90deg, #b07219, #0071e3, #3d9cff);
+      background: linear-gradient(90deg, #0071e3, #409cff, #3d9cff);
     }
   </style>
-  <link rel="stylesheet" href="dashboard-apple.css?v=20260509"/>
+  <link rel="stylesheet" href="dashboard-apple.css?v=20260529b"/>
   <script src="theme.js"></script>
-  <script src="i18n.js"></script>
+  <script src="i18n.js?v=20260529b"></script>
 </head>
 <body>
 <div id="dash-progress"></div>
@@ -987,7 +987,8 @@
     </div>
   </div>
   <div class="topbar-right">
-    <a href="ai-cv-builder.html" class="topbar-link" data-i18n="dash.back">← Générateur</a>
+    <a href="mes-cv.html" class="topbar-link" data-i18n="dash.nav.cvs">Mes CV</a>
+    <a href="ai-cv-builder.html" class="topbar-link topbar-link-primary" data-i18n="dash.back">Créer un CV</a>
     <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Mode clair" aria-label="Mode clair">
       <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -1011,6 +1012,59 @@
     <div class="page-head-kicker" data-i18n="dash.kicker">Dashboard</div>
     <h1 class="page-head-title" data-i18n="dash.title">Mon compte</h1>
     <p class="page-head-sub" id="userEmailDisplay" data-i18n="dash.loading">Chargement...</p>
+  </div>
+
+  <div class="quick-actions" aria-label="Actions rapides">
+    <a class="quick-action quick-action-primary" href="ai-cv-builder.html">
+      <span class="quick-action-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-i18n="dash.quick.create">Créer un CV</strong>
+        <small data-i18n="dash.quick.create.sub">Reprendre le builder ATS</small>
+      </span>
+    </a>
+    <a class="quick-action" href="mes-cv.html">
+      <span class="quick-action-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-i18n="dash.quick.cvs">Mes CV</strong>
+        <small data-i18n="dash.quick.cvs.sub">Gérer les versions sauvegardées</small>
+      </span>
+    </a>
+    <a class="quick-action" href="cover-letter.html">
+      <span class="quick-action-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16v16H4z"/>
+          <path d="M8 8h8"/>
+          <path d="M8 12h8"/>
+          <path d="M8 16h5"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-i18n="dash.quick.letter">Lettre</strong>
+        <small data-i18n="dash.quick.letter.sub">Générer une lettre prête à envoyer</small>
+      </span>
+    </a>
+    <a class="quick-action" href="interview-prep.html">
+      <span class="quick-action-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-i18n="dash.quick.interview">Entretien</strong>
+        <small data-i18n="dash.quick.interview.sub">Préparer réponses et suivi</small>
+      </span>
+    </a>
   </div>
 
   <!-- ── Grille de statistiques ── -->
