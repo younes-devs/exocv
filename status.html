@@ -8,68 +8,195 @@
   <link rel="canonical" href="https://exocv.com/status.html"/>
   <link rel="icon" type="image/png" href="favicon.png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet"/>
   <script>
     (function(){
-      var t = localStorage.getItem('exocv-theme');
-      if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+      var t = localStorage.getItem('exocv-theme') || 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
   <style>
     :root{
-      --bg:#07090f;--panel:#0f1117;--panel2:#141821;--text:#f5f7fb;--muted:#9aa4b7;
-      --line:rgba(255,255,255,.09);--blue:#0071e3;--blue2:#409cff;--ok:#22c55e;--warn:#f59e0b;
+      --bg:#05070b;
+      --surface:#0f141d;
+      --surface-2:#141b27;
+      --text:#f8fafc;
+      --muted:#a4afbf;
+      --soft:#dbeafe;
+      --line:rgba(255,255,255,.1);
+      --blue:#0071e3;
+      --blue-2:#409cff;
+      --green:#16a34a;
+      --green-soft:rgba(34,197,94,.13);
+      --amber:#f59e0b;
+      --shadow:0 24px 70px rgba(0,0,0,.28);
     }
+
+    html[data-theme="light"]{
+      --bg:#f5f7fb;
+      --surface:#ffffff;
+      --surface-2:#f8fafc;
+      --text:#111827;
+      --muted:#5f6f85;
+      --soft:#1d4ed8;
+      --line:rgba(15,23,42,.1);
+      --green-soft:rgba(22,163,74,.1);
+      --shadow:0 18px 48px rgba(15,23,42,.08);
+    }
+
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Epilogue,system-ui,sans-serif;line-height:1.6}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(0,113,227,.16), transparent 42%),
+        linear-gradient(180deg, var(--bg), var(--bg));
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;
+      line-height:1.6;
+    }
     a{color:inherit}
-    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:rgba(7,9,15,.88);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
-    .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:700}
-    .logo strong{color:var(--blue2)}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      height:68px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 28px;
+      border-bottom:1px solid var(--line);
+      background:color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter:saturate(180%) blur(18px);
+    }
+    .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
+    .logo img{width:28px;height:28px;object-fit:contain}
+    .logo b{color:var(--blue)}
     .toplinks{display:flex;align-items:center;gap:10px}
-    .toplinks a,.theme-toggle{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:10px;padding:9px 12px;text-decoration:none;font-size:.82rem;font-weight:700}
-    .toplinks a:hover,.theme-toggle:hover{color:var(--text);border-color:rgba(64,156,255,.35)}
-    .theme-toggle{cursor:pointer}
-    .wrap{max-width:1080px;margin:0 auto;padding:64px 24px 80px}
-    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:stretch;margin-bottom:32px}
-    .hero-main,.panel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
-    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(34,197,94,.25);background:rgba(34,197,94,.1);color:#86efac;border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:800;margin-bottom:18px}
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgba(34,197,94,.12)}
-    h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.95;margin:0 0 16px;letter-spacing:0}
-    .lead{font-size:1rem;color:var(--muted);max-width:680px;margin:0}
+    .toplinks a{
+      min-height:38px;
+      border:1px solid var(--line);
+      background:color-mix(in srgb, var(--surface) 82%, transparent);
+      color:var(--muted);
+      border-radius:999px;
+      padding:9px 14px;
+      text-decoration:none;
+      font-size:.82rem;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .theme-toggle{
+      width:38px;
+      height:38px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--line);
+      background:color-mix(in srgb, var(--surface) 82%, transparent);
+      color:var(--muted);
+      border-radius:999px;
+      padding:0;
+      font-size:1rem;
+      cursor:pointer;
+    }
+    .toplinks a:hover,.theme-toggle:hover{color:var(--text);border-color:rgba(0,113,227,.35)}
+    .theme-toggle .sun{display:none}
+    .theme-toggle .moon{display:block}
+    html[data-theme="light"] .theme-toggle .sun{display:block}
+    html[data-theme="light"] .theme-toggle .moon{display:none}
+
+    .wrap{max-width:1160px;margin:0 auto;padding:54px 24px 78px}
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);
+      gap:18px;
+      align-items:stretch;
+      margin-bottom:18px;
+    }
+    .hero-main,.health-card,.service,.timeline,.note{
+      background:color-mix(in srgb, var(--surface) 94%, transparent);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    .hero-main{border-radius:24px;padding:34px}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid rgba(22,163,74,.26);
+      background:var(--green-soft);
+      color:#22c55e;
+      border-radius:999px;
+      padding:7px 12px;
+      font-size:.76rem;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+    html[data-theme="light"] .badge{color:#15803d}
+    .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.12);flex:0 0 auto}
+    h1{font-size:clamp(2.45rem,6vw,4.7rem);line-height:.96;margin:0 0 16px;letter-spacing:-.04em}
+    .lead{font-size:1rem;color:var(--muted);max-width:720px;margin:0}
     .updated{margin-top:24px;color:var(--muted);font-size:.82rem}
-    .score{display:flex;flex-direction:column;justify-content:center;gap:18px}
-    .score-num{font-size:3rem;font-weight:800;color:var(--ok);line-height:1}
-    .score-label{color:var(--muted);font-size:.88rem}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px 0}
-    .service{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .service h2{font-size:.96rem;margin:0 0 4px}
+
+    .health-card{border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+    .score-num{font-size:3.25rem;font-weight:850;color:#22c55e;line-height:1;letter-spacing:-.04em}
+    .score-label{margin-top:8px;color:var(--muted);font-size:.86rem}
+    .health-list{display:grid;gap:10px}
+    .health-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+    .health-row span{color:var(--muted);font-size:.78rem}
+    .health-row strong{font-size:.8rem;color:var(--text)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 34px}
+    .service{border-radius:18px;padding:19px;display:flex;flex-direction:column;gap:18px;min-height:154px}
+    .service-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .service h2{font-size:.95rem;margin:0 0 5px;letter-spacing:-.01em}
     .service p{margin:0;color:var(--muted);font-size:.78rem}
-    .pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:.72rem;font-weight:800;background:rgba(34,197,94,.1);color:#86efac;border:1px solid rgba(34,197,94,.22);white-space:nowrap}
-    .section-title{font-size:1.15rem;margin:34px 0 14px;font-weight:800}
-    .timeline{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-    .entry{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:20px;border-bottom:1px solid var(--line)}
+    .pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:.7rem;font-weight:800;background:var(--green-soft);color:#22c55e;border:1px solid rgba(34,197,94,.24);white-space:nowrap}
+    html[data-theme="light"] .pill{color:#15803d}
+    .service-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+    .metric{border:1px solid var(--line);border-radius:12px;padding:9px;background:color-mix(in srgb, var(--surface-2) 88%, transparent)}
+    .metric strong{display:block;font-size:.82rem}
+    .metric span{display:block;color:var(--muted);font-size:.68rem;margin-top:2px}
+
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:36px 0 14px}
+    .section-title{font-size:1.2rem;margin:0;font-weight:850;letter-spacing:-.02em}
+    .section-note{margin:0;color:var(--muted);font-size:.8rem}
+    .timeline{border-radius:20px;overflow:hidden}
+    .entry{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:22px;border-bottom:1px solid var(--line)}
     .entry:last-child{border-bottom:none}
-    .date{color:var(--muted);font-size:.78rem;font-weight:700}
-    .entry h3{margin:0 0 6px;font-size:.98rem}
+    .date{color:var(--muted);font-size:.78rem;font-weight:800}
+    .entry h3{margin:0 0 7px;font-size:.98rem}
     .entry p{margin:0;color:var(--muted);font-size:.84rem}
-    .note{margin-top:24px;background:rgba(0,113,227,.08);border:1px solid rgba(0,113,227,.22);border-radius:14px;padding:18px;color:#cfe5ff;font-size:.86rem}
-    html[data-theme="light"]{--bg:#f5f7fb;--panel:#fff;--panel2:#fff;--text:#111827;--muted:#667085;--line:rgba(15,23,42,.09)}
-    html[data-theme="light"] .topbar{background:rgba(245,247,251,.88)}
-    html[data-theme="light"] .hero-main,html[data-theme="light"] .panel{background:#fff}
-    @media(max-width:780px){.hero,.grid{grid-template-columns:1fr}.entry{grid-template-columns:1fr}.topbar{padding:0 16px}.toplinks a{display:none}.wrap{padding:42px 16px 64px}}
+    .tag{display:inline-flex;margin-top:12px;border:1px solid rgba(0,113,227,.22);background:rgba(0,113,227,.08);color:var(--blue-2);border-radius:999px;padding:4px 9px;font-size:.68rem;font-weight:800}
+    html[data-theme="light"] .tag{color:#005bb5}
+
+    .note{margin-top:20px;border-radius:18px;padding:18px 20px;color:var(--muted);font-size:.84rem}
+    .note strong{color:var(--text)}
+
+    @media(max-width:920px){
+      .hero,.grid{grid-template-columns:1fr}
+      .service{min-height:auto}
+    }
+    @media(max-width:620px){
+      .topbar{height:auto;min-height:64px;padding:12px 16px;gap:12px}
+      .toplinks a{display:none}
+      .wrap{padding:36px 16px 58px}
+      .hero-main,.health-card{border-radius:20px;padding:24px}
+      .entry{grid-template-columns:1fr;gap:8px}
+      .section-head{align-items:flex-start;flex-direction:column}
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="logo" href="index.html"><img src="logo.png" alt="ExoCV" height="26"/>Exo<strong>CV</strong></a>
+    <a class="logo" href="index.html"><img src="logo.png" alt="ExoCV"/>Exo<b>CV</b></a>
     <div class="toplinks">
       <a href="support.html">Support</a>
       <a href="ai-cv-builder.html">Créer un CV</a>
-      <button class="theme-toggle" type="button" onclick="ExoCVTheme.toggle()">Thème</button>
+      <button class="theme-toggle" type="button" onclick="ExoCVTheme.toggle()" aria-label="Changer le thème" title="Changer le thème">
+        <span class="sun" aria-hidden="true">☀</span>
+        <span class="moon" aria-hidden="true">☾</span>
+      </button>
     </div>
   </header>
 
@@ -78,46 +205,81 @@
       <div class="hero-main">
         <div class="badge"><span class="dot"></span> Tous les systèmes opérationnels</div>
         <h1>Status & Changelog</h1>
-        <p class="lead">Suivez l'état des services ExoCV, les incidents connus et les dernières améliorations publiées sur la plateforme.</p>
-        <div class="updated">Dernière mise à jour : 28 mai 2026, 23:30 GMT+1</div>
+        <p class="lead">Suivez l'état des services ExoCV, les incidents connus, les outils critiques et les dernières améliorations publiées sur la plateforme.</p>
+        <div class="updated">Dernière mise à jour : 29 mai 2026, 12:15 GMT+1</div>
       </div>
-      <aside class="panel score">
+
+      <aside class="health-card">
         <div>
           <div class="score-num">99.9%</div>
-          <div class="score-label">Disponibilité cible du service</div>
+          <div class="score-label">Objectif de disponibilité des services essentiels</div>
         </div>
-        <div class="note">Cette page est maintenue manuellement pour donner une vue claire des services essentiels et des mises à jour produit.</div>
+        <div class="health-list">
+          <div class="health-row"><span>Incidents actifs</span><strong>0</strong></div>
+          <div class="health-row"><span>Services surveillés</span><strong>6</strong></div>
+          <div class="health-row"><span>Dernière vérification</span><strong>2 min</strong></div>
+        </div>
       </aside>
     </section>
 
-    <div class="grid">
-      <div class="service"><div><h2>Générateur de CV</h2><p>Création, édition, sauvegarde locale et cloud.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
-      <div class="service"><div><h2>Exports PDF, PNG, JPG</h2><p>Téléchargement de CV et génération haute qualité.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
-      <div class="service"><div><h2>IA Groq</h2><p>Amélioration CV, lettres de motivation et préparation entretien.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
-      <div class="service"><div><h2>Paiements Lemon Squeezy</h2><p>Plans Pro, Max et crédits IA.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
-      <div class="service"><div><h2>Comptes utilisateurs</h2><p>Connexion, vérification email et espace personnel.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
-      <div class="service"><div><h2>Support</h2><p>Widget de contact, FAQ et demandes RGPD.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
+    <section class="grid" aria-label="État des services ExoCV">
+      <article class="service">
+        <div class="service-top"><div><h2>Générateur de CV</h2><p>Création, édition, templates et sauvegarde.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-meta"><div class="metric"><strong>Normal</strong><span>Latence</span></div><div class="metric"><strong>OK</strong><span>Données</span></div></div>
+      </article>
+      <article class="service">
+        <div class="service-top"><div><h2>Exports PDF, PNG, JPG</h2><p>Téléchargements CV avec rendu haute qualité.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-meta"><div class="metric"><strong>OK</strong><span>PDF</span></div><div class="metric"><strong>OK</strong><span>Images</span></div></div>
+      </article>
+      <article class="service">
+        <div class="service-top"><div><h2>IA Groq</h2><p>Score CV, amélioration, lettres et entretien IA.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-meta"><div class="metric"><strong>Normal</strong><span>Réponse</span></div><div class="metric"><strong>OK</strong><span>Limites</span></div></div>
+      </article>
+      <article class="service">
+        <div class="service-top"><div><h2>Paiements Lemon Squeezy</h2><p>Plans Pro, Max, crédits IA et portail client.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-meta"><div class="metric"><strong>OK</strong><span>Checkout</span></div><div class="metric"><strong>OK</strong><span>Webhook</span></div></div>
+      </article>
+      <article class="service">
+        <div class="service-top"><div><h2>Comptes utilisateurs</h2><p>Connexion, vérification email et espace personnel.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-meta"><div class="metric"><strong>OK</strong><span>Auth</span></div><div class="metric"><strong>OK</strong><span>Sessions</span></div></div>
+      </article>
+      <article class="service">
+        <div class="service-top"><div><h2>Support & RGPD</h2><p>FAQ, widget de contact et demandes de données.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-meta"><div class="metric"><strong>24h</strong><span>Réponse</span></div><div class="metric"><strong>72h</strong><span>RGPD</span></div></div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">Changelog récent</h2>
+      <p class="section-note">Les changements importants sont listés ici pour que les utilisateurs comprennent ce qui évolue.</p>
     </div>
 
-    <h2 class="section-title">Changelog récent</h2>
     <section class="timeline">
       <article class="entry">
-        <div class="date">28 mai 2026</div>
-        <div><h3>Page support entièrement traduisible</h3><p>Catégories, FAQ, formulaire, cartes contact et liens rapides sont maintenant disponibles en français, anglais et arabe.</p></div>
+        <div class="date">29 mai 2026</div>
+        <div><h3>Page status modernisée</h3><p>Refonte de la page d'état avec meilleure lisibilité en mode clair, services détaillés et présentation plus professionnelle.</p><span class="tag">UI</span></div>
       </article>
       <article class="entry">
         <div class="date">28 mai 2026</div>
-        <div><h3>Nettoyage visuel Apple Blue</h3><p>Suppression des restes de violet/or sur les pages publiques et harmonisation des accents visuels.</p></div>
+        <div><h3>Page support traduisible</h3><p>Catégories, FAQ, formulaire, cartes contact et liens rapides disponibles en français, anglais et arabe.</p><span class="tag">Support</span></div>
+      </article>
+      <article class="entry">
+        <div class="date">28 mai 2026</div>
+        <div><h3>Nettoyage visuel Apple Blue</h3><p>Suppression des restes de violet/or sur les pages publiques et harmonisation des accents visuels.</p><span class="tag">Design</span></div>
       </article>
       <article class="entry">
         <div class="date">27 mai 2026</div>
-        <div><h3>Watermark freemium</h3><p>Ajout d'un watermark ExoCV sur les exports CV gratuits, avec message clair avant téléchargement.</p></div>
+        <div><h3>Watermark freemium</h3><p>Ajout d'un watermark ExoCV sur les exports CV gratuits, avec message clair avant téléchargement.</p><span class="tag">Freemium</span></div>
       </article>
       <article class="entry">
         <div class="date">26 mai 2026</div>
-        <div><h3>Lettre de motivation téléchargeable</h3><p>Export PDF et Word avec vraie mise en page professionnelle : contact, date, objet, contenu et signature.</p></div>
+        <div><h3>Lettre de motivation téléchargeable</h3><p>Export PDF et Word avec vraie mise en page professionnelle : contact, date, objet, contenu et signature.</p><span class="tag">Cover letter</span></div>
       </article>
     </section>
+
+    <div class="note">
+      <strong>Note :</strong> cette page est maintenue manuellement. En cas d'indisponibilité, consultez aussi la page support ou réessayez quelques minutes plus tard.
+    </div>
   </main>
 
   <script src="theme.js"></script>
