@@ -702,10 +702,15 @@ function updateMobileNav(n) {
 
 // ══ HEADER AUTH MENU ═════════════════════════════════════════
 
-function initHeaderAuth() {
+function initHeaderAuthLegacy() {
   var wrap = document.getElementById('headerUserMenu');
   if (!wrap) return;
   var _t = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){return k;};
+  function esc(value) {
+    return String(value || '').replace(/[&<>"']/g, function(ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
 
   if (Auth.isLoggedIn() && Auth.isVerified()) {
     var user  = Auth.getUser();
@@ -744,6 +749,58 @@ function initHeaderAuth() {
 }
 
 function toggleHeaderUserMenu() {}  // kept for compatibility
+
+function initHeaderAuth() {
+  var wrap = document.getElementById('headerUserMenu');
+  if (!wrap) return;
+  var _t = window.ExoCVI18n ? window.ExoCVI18n.t.bind(window.ExoCVI18n) : function(k){return k;};
+  function esc(value) {
+    return String(value || '').replace(/[&<>"']/g, function(ch) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+    });
+  }
+
+  if (Auth.isLoggedIn() && Auth.isVerified()) {
+    var user = Auth.getUser();
+    var email = user ? user.email : '';
+    var short = email.length > 24 ? email.slice(0, 22) + '...' : email;
+    var plan = user ? (user.plan || 'free') : 'free';
+    var planLabel = plan === 'max' ? '<span class="sb-plan-label sb-plan-max">Max</span>'
+                  : plan === 'pro' ? '<span class="sb-plan-label sb-plan-pro">Pro</span>'
+                  : '<span class="sb-plan-label sb-plan-free">' + esc(_t('nav.upgrade')) + '</span>';
+
+    wrap.innerHTML =
+      '<div class="sb-user-card">' +
+        '<div class="sb-user-avatar">' + esc((email || '?').charAt(0).toUpperCase()) + '</div>' +
+        '<div class="sb-user-meta">' +
+          '<div class="sb-user-email">' +
+            '<span class="online-dot"></span>' +
+            '<span title="' + esc(email) + '">' + esc(short) + '</span>' +
+          '</div>' +
+          '<div class="sb-user-plan">' + planLabel + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<a href="dashboard.html" class="sb-menu-item">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>' +
+        esc(_t('nav.account')) +
+      '</a>' +
+      '<a href="pricing.html" class="sb-menu-item">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' +
+        planLabel +
+      '</a>' +
+      '<div class="sb-menu-sep"></div>' +
+      '<button class="sb-menu-item danger" onclick="Auth.logout()">' +
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +
+        esc(_t('nav.logout')) +
+      '</button>';
+  } else {
+    wrap.innerHTML =
+      '<a href="login.html" class="sb-login-btn">' +
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
+        esc(_t('auth.btn.login')) +
+      '</a>';
+  }
+}
 
 // ══ LOGIQUE IA ═══════════════════════════════════════════════
 

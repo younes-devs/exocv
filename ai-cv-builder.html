@@ -59,13 +59,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="js/config.js?v=20260429"></script>
   <script src="theme.js?v=20260528"></script>
-  <script src="i18n.js?v=20260528b"></script>
+  <script src="i18n.js?v=20260529e"></script>
   <script src="security-frontend.js?v=20260429"></script>
   <script src="auth.js?v=20260429"></script>
   <script src="cv-sync.js?v=20260429"></script>
   <link rel="stylesheet" href="main.css?v=20260528c"/>
   <link rel="stylesheet" href="profiles.css?v=20260505"/>
-  <link rel="stylesheet" href="builder-apple.css?v=20260528"/>
+  <link rel="stylesheet" href="builder-apple.css?v=20260529e"/>
   <style>
     .builder-seo {
       margin: 0 0 0 220px;
@@ -405,13 +405,19 @@
     <!-- ── SIDEBAR ── -->
     <aside class="sidebar" id="sidebar">
 
-      <!-- CV actif -->
-      <div class="sb-section">
+      <div class="sb-section sb-cv-section">
         <div class="sb-section-label" data-i18n="app.activecv">CV actif</div>
         <a class="sb-cv-btn" id="btnOpenProfiles" href="mes-cv.html" rel="nofollow">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span class="btn-profiles-name" id="activeProfileName">Mon CV</span>
-          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="sb-cv-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+          <span class="sb-cv-meta">
+            <span class="btn-profiles-name" id="activeProfileName">Mon CV</span>
+            <span class="sb-cv-sub" data-i18n="app.mycvs">Mes CVs</span>
+          </span>
+          <span class="sb-cv-chevron">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
         </a>
         <div class="save-badge" id="saveBadge">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -421,8 +427,19 @@
 
       <div class="sb-divider"></div>
 
-      <!-- Interview prep -->
-      <div class="sb-section">
+      <!-- Actions rapides -->
+      <div class="sb-section sb-quick-section">
+        <div class="sb-section-label" data-i18n="app.quick.actions">Actions rapides</div>
+        <div class="sb-quick-grid">
+          <a href="cover-letter.html" class="sb-quick-action">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span data-i18n="app.letter.cta.short">Lettre</span>
+          </a>
+          <button type="button" class="sb-quick-action" onclick="openScoreModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span data-i18n="app.score.cta">Score ATS</span>
+          </button>
+        </div>
         <a href="interview-prep.html" class="sb-menu-item sb-interview-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
           <span data-i18n="app.prep">Préparer mon entretien</span>
@@ -443,7 +460,7 @@
       <div class="sb-divider"></div>
 
       <!-- Thème — juste après le bouton Compte -->
-      <div class="sb-section" style="padding-top:12px;padding-bottom:12px">
+      <div class="sb-section sb-theme-section">
         <div class="sb-theme-row">
           <span class="sb-theme-label" data-i18n="app.theme">Thème</span>
           <button class="theme-toggle" onclick="ExoCVTheme.toggle()" title="Mode clair" aria-label="Mode clair">
@@ -469,7 +486,7 @@
     <!-- STEP 1 : Infos personnelles -->
     <section class="step active" id="step1">
       <div class="step-header">
-        <p class="step-kicker" id="i18n-step1tag">Étape 1 / 5</p>
+        <p class="step-kicker" id="i18n-step1tag" data-i18n="app.step1.tag">Étape 1 / 7</p>
         <h2 id="i18n-step1title">Informations personnelles</h2>
         <p class="step-sub" id="i18n-step1sub">Ces informations apparaîtront en haut de votre CV.</p>
       </div>
@@ -573,7 +590,7 @@
     <!-- STEP 2 : Expériences -->
     <section class="step" id="step2">
       <div class="step-header">
-        <p class="step-kicker" id="i18n-step2tag">Étape 2 / 5</p>
+        <p class="step-kicker" id="i18n-step2tag" data-i18n="app.step2.tag">Étape 2 / 7</p>
         <h2 id="i18n-step2title">Expériences professionnelles</h2>
         <p class="step-sub" id="i18n-step2sub">Du plus récent au plus ancien.</p>
       </div>
@@ -597,7 +614,7 @@
     <!-- STEP 3 : Formation -->
     <section class="step" id="step3">
       <div class="step-header">
-        <p class="step-kicker" id="i18n-step3tag">Étape 3 / 5</p>
+        <p class="step-kicker" id="i18n-step3tag" data-i18n="app.step3.tag">Étape 3 / 7</p>
         <h2 id="i18n-step3title">Formation</h2>
         <p class="step-sub" id="i18n-step3sub">Diplômes, certifications, formations.</p>
       </div>
@@ -621,7 +638,7 @@
     <!-- STEP 4 : Compétences -->
     <section class="step" id="step4">
       <div class="step-header">
-        <p class="step-kicker" id="i18n-step4tag">Étape 4 / 5</p>
+        <p class="step-kicker" id="i18n-step4tag" data-i18n="app.step4.tag">Étape 4 / 7</p>
         <h2 id="i18n-step4title">Compétences & Langues</h2>
         <p class="step-sub" id="i18n-step4sub">Cruciales pour passer les filtres ATS.</p>
       </div>
@@ -665,7 +682,7 @@
     <!-- STEP 5 : Projets, Certifications, Centres d'intérêt -->
     <section class="step" id="step5">
       <div class="step-header">
-        <p class="step-kicker" id="i18n-step5tag">Étape 5 / 7</p>
+        <p class="step-kicker" id="i18n-step5tag" data-i18n="app.step5.tag">Étape 5 / 7</p>
         <h2 id="i18n-step5title">Projets & Extras</h2>
         <p class="step-sub" id="i18n-step5sub">Valorisez vos réalisations, certifications et centres d'intérêt.</p>
       </div>
@@ -718,7 +735,7 @@
     <section class="step" id="step6">
       <div class="step-header step-header-6">
         <div>
-          <p class="step-kicker" id="i18n-step6tag">Étape 6 / 7</p>
+          <p class="step-kicker" id="i18n-step6tag" data-i18n="app.step6.tag">Étape 6 / 7</p>
           <h2 id="i18n-step6title">Choisir un modèle</h2>
           <p class="step-sub" id="i18n-step6sub">Sélectionnez le design qui correspond le mieux à votre profil.</p>
         </div>
@@ -1134,9 +1151,9 @@
     <section class="step" id="step7">
       <div class="step-header step-header-6">
         <div>
-          <p class="step-kicker" id="i18n-step7tag">Étape 7 / 7</p>
-          <h2 id="i18n-step7title">Aperçu &amp; Export</h2>
-          <p class="step-sub" id="i18n-step7sub">Personnalisez, vérifiez votre CV et téléchargez-le.</p>
+          <p class="step-kicker" id="i18n-step7tag" data-i18n="app.step7.tag">Étape 7 / 7</p>
+          <h2 id="i18n-step7title" data-i18n="app.step7.title">Aperçu &amp; Export</h2>
+          <p class="step-sub" id="i18n-step7sub" data-i18n="app.step7.sub">Personnalisez, vérifiez votre CV et téléchargez-le.</p>
         </div>
         <div class="scroll-preview-hint" id="scrollPreviewHint">
           <span id="i18n-scrollHint">Prévisualisation en bas</span>
@@ -1196,32 +1213,38 @@
         </div>
       </div>
 
-      <div class="step-actions step-actions-export">
-        <div class="cta-group">
-          <button class="btn-secondary" id="prev7">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            <span id="i18n-prev7">Précédent</span>
-          </button>
-          <button class="btn-share-cta" id="btnShareCta">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            <span id="i18n-shareCta">Partager</span>
-          </button>
-          <button class="btn-ai-cta" id="btnAiCta" onclick="launchAI()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span id="i18n-aiCta">Améliorer avec l'IA</span>
-          </button>
-          <a class="btn-letter-cta" id="btnLetterCta" href="cover-letter.html">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span id="i18n-letterCta">Lettre de motivation</span>
-          </a>
-          <button class="btn-score-cta" id="btnScoreCta" onclick="openScoreModal()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span data-i18n="app.score.cta">Score mon CV</span>
-          </button>
-          <button class="btn-pdf-cta" id="btnPdfCta">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="i18n-pdfCta">Télécharger</span>
-          </button>
+      <div class="step-actions step-actions-export" aria-label="Actions d'export">
+        <div class="export-actions-shell">
+          <div class="export-actions-left">
+            <button class="btn-secondary" id="prev7">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span id="i18n-prev7">Précédent</span>
+            </button>
+          </div>
+          <div class="export-actions-secondary">
+            <button class="btn-share-cta" id="btnShareCta">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span id="i18n-shareCta" data-i18n="app.share.cta">Partager</span>
+            </button>
+            <a class="btn-letter-cta" id="btnLetterCta" href="cover-letter.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span id="i18n-letterCta" data-i18n="app.letter.cta.short">Lettre</span>
+            </a>
+            <button class="btn-score-cta" id="btnScoreCta" onclick="openScoreModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="app.score.cta">Score ATS</span>
+            </button>
+          </div>
+          <div class="export-actions-primary">
+            <button class="btn-ai-cta" id="btnAiCta" onclick="launchAI()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span id="i18n-aiCta" data-i18n="app.ai.cta.short">Améliorer IA</span>
+            </button>
+            <button class="btn-pdf-cta" id="btnPdfCta">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="i18n-pdfCta" data-i18n="app.download.cta">Télécharger</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1419,7 +1442,7 @@
         <img src="logo.png" alt="ExoCV" height="22" style="display:block;width:auto"/>
         <span class="logo-text" style="font-size:.95rem">Exo<b>CV</b></span>
       </a>
-      <p><span id="i18n-footerText">Optimisé ATS · Sauvegarde automatique · 6 modèles</span> · <a href="legal.html" style="color:var(--muted);text-decoration:none" data-i18n="footer.link.tos">CGU</a> · <a href="privacy-policy.html" style="color:var(--muted);text-decoration:none" data-i18n="footer.link.privacy">Confidentialité</a></p>
+      <p><span id="i18n-footerText">Optimisé ATS · Sauvegarde automatique · 13 modèles</span> · <a href="legal.html" style="color:var(--muted);text-decoration:none" data-i18n="footer.link.tos">CGU</a> · <a href="privacy-policy.html" style="color:var(--muted);text-decoration:none" data-i18n="footer.link.privacy">Confidentialité</a></p>
       <div class="footer-actions">
         <button class="btn-footer-action" id="btnExportJson" data-i18n-title="app.export.json.title" title="Exporter CV en JSON">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1506,13 +1529,13 @@
 </div>
 
   <!-- Scripts — ordre important -->
-  <script src="js/i18n.js?v=20260528b"></script>
+  <script src="js/i18n.js?v=20260529e"></script>
   <script src="js/storage.js?v=20260429"></script>
   <script src="js/profiles.js?v=20260429"></script>
   <script src="js/form.js?v=20260429"></script>
   <script src="js/customize.js?v=20260528"></script>
   <script src="js/cv-render.js?v=20260528b"></script>
-  <script src="js/app.js?v=20260528b"></script>
+  <script src="js/app.js?v=20260529e"></script>
 
 <script src="support.js?v=20260429"></script>
 
