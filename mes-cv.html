@@ -36,7 +36,12 @@
     }
 
     html { font-family: 'Epilogue', sans-serif; background: var(--ink); color: var(--text); min-height: 100vh; }
-    body { min-height: 100vh; display: flex; flex-direction: column; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(10,132,255,.11), transparent 38%),
+        linear-gradient(180deg, var(--ink), var(--ink));
+    }
 
     /* ── TOPBAR ── */
     .topbar {
@@ -64,15 +69,73 @@
     .btn-topbar.primary:hover { opacity: .88; }
 
     /* ── MAIN ── */
-    .main { flex: 1; max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; width: 100%; }
+    .main { flex: 1; max-width: 1220px; margin: 0 auto; padding: 2rem 1.5rem 4rem; width: 100%; }
 
     /* ── PAGE HEADER ── */
-    .page-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+    .workspace-hero {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+      gap: 1rem; margin-bottom: 1rem;
     }
-    .page-title { font-size: 1.55rem; font-weight: 800; }
-    .cv-count { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+    .page-header, .workspace-stats, .library-toolbar {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.16);
+    }
+    html[data-theme="light"] .page-header,
+    html[data-theme="light"] .workspace-stats,
+    html[data-theme="light"] .library-toolbar {
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 18px 42px rgba(15,23,42,.07);
+    }
+    .page-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 1.5rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .4rem;
+      color: var(--blue); background: var(--blue-pale); border: 1px solid var(--blue-dim);
+      border-radius: 999px; padding: .25rem .7rem; font-size: .68rem; font-weight: 800;
+      margin-bottom: .75rem;
+    }
+    .page-title { font-size: clamp(1.75rem, 4vw, 2.65rem); font-weight: 850; letter-spacing: -.04em; line-height: 1; }
+    .page-sub { color: var(--muted); font-size: .86rem; max-width: 620px; margin-top: .75rem; line-height: 1.65; }
+    .cv-count { font-size: .8rem; color: var(--muted); margin-top: .8rem; }
+    .hero-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+    .btn-hero {
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      min-height: 42px; padding: .65rem 1rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 800; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border); background: var(--ink-3); color: var(--text);
+      font-family: inherit; transition: all .18s;
+    }
+    .btn-hero.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-hero:hover { transform: translateY(-1px); border-color: var(--blue-dim); }
+    .workspace-stats { padding: 1.2rem; display: grid; grid-template-columns: 1fr; gap: .75rem; }
+    .stat-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border-2); }
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-row span { color: var(--muted); font-size: .76rem; }
+    .stat-row strong { font-size: .95rem; }
+
+    .library-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: .85rem;
+      padding: .9rem; margin-bottom: 1rem; flex-wrap: wrap;
+    }
+    .search-box { position: relative; flex: 1; min-width: 220px; }
+    .search-box svg { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .library-search {
+      width: 100%; min-height: 42px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--ink-3); color: var(--text); padding: .7rem 1rem .7rem 2.45rem;
+      font-family: inherit; font-size: .82rem; outline: none;
+    }
+    .library-search:focus { border-color: var(--blue-dim); box-shadow: 0 0 0 3px var(--blue-pale); }
+    .filters { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .filter-btn {
+      min-height: 38px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: var(--muted); padding: .55rem .85rem;
+      font-family: inherit; font-size: .75rem; font-weight: 800; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--blue-pale); border-color: var(--blue-dim); color: var(--blue); }
 
     /* ── BANNER (non connecté) ── */
     .cloud-banner {
@@ -98,7 +161,7 @@
     /* ── GRID ── */
     .cv-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 1.1rem;
     }
 
@@ -111,13 +174,13 @@
       gap: .75rem; cursor: pointer;
       background: transparent;
       transition: border-color .18s, background .18s;
-      min-height: 290px;
+      min-height: 332px;
       color: var(--muted);
       font-family: 'Epilogue', sans-serif;
       border: none; /* reset button */
     }
     .card-new-inner {
-      width: 100%; height: 100%; min-height: 290px;
+      width: 100%; height: 100%; min-height: 332px;
       border: 2px dashed var(--border); border-radius: var(--r2);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: .75rem;
@@ -155,6 +218,7 @@
     }
     html[data-theme="light"] .cv-doc-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.1); }
     .cv-doc-card.is-active { box-shadow: 0 0 0 2.5px var(--blue); }
+    .cv-doc-card.is-hidden { display: none; }
 
     /* Pills */
     .active-pill {
@@ -174,7 +238,7 @@
 
     /* ── HERO HEADER (colored gradient zone) ── */
     .doc-hero {
-      height: 160px;
+      height: 168px;
       position: relative;
       display: flex; flex-direction: column; justify-content: flex-end;
       padding: 0 16px 14px;
@@ -236,10 +300,16 @@
 
     /* ── BOTTOM BAR ── */
     .doc-bar {
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-top: 1px solid var(--border);
-      display: flex; align-items: center; gap: 8px;
+      display: grid; gap: 10px;
     }
+    .doc-info-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .doc-info-text { min-width: 0; flex: 1; }
+    .doc-meta-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .doc-name-small { font-size: .8rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .doc-title-small { color: var(--muted); font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .doc-source { color: var(--muted); font-size: .68rem; font-weight: 700; }
     .doc-tpl-badge {
       font-size: .62rem; font-weight: 700;
       padding: .18rem .5rem; border-radius: 5px;
@@ -250,10 +320,10 @@
     /* ── ACTION ROW ── */
     .doc-actions {
       padding: 0 10px 10px;
-      display: flex; gap: 6px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 6px;
     }
     .btn-doc {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
       padding: .48rem .6rem; border-radius: 8px;
       font-size: .74rem; font-weight: 600; cursor: pointer;
       transition: all .15s; border: 1px solid var(--border);
@@ -264,7 +334,8 @@
       background: var(--blue-pale); border-color: var(--blue-dim); color: var(--blue);
     }
     .btn-doc.open:hover { background: var(--blue-dim); }
-    .btn-doc.del { color: var(--muted); flex: 0 0 auto; padding: .48rem .6rem; }
+    .btn-doc.secondary:hover { background: var(--ink-3); border-color: var(--blue-dim); color: var(--blue); }
+    .btn-doc.del { color: var(--muted); padding: .48rem .6rem; }
     .btn-doc.del:hover { border-color: rgba(224,92,92,.4); color: #e05c5c; background: rgba(224,92,92,.07); }
 
     /* ── EMPTY STATE ── */
@@ -335,13 +406,20 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
+      .workspace-hero { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr; gap: 28px; padding: 36px 1.5rem 24px; }
       .footer-cols { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
       .main { padding: 1.5rem 1rem 3rem; }
       .topbar { padding: 0 16px; }
-      .cv-grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+      .workspace-hero { gap: .75rem; }
+      .page-header { padding: 1.2rem; }
+      .hero-actions { width: 100%; }
+      .btn-hero { flex: 1; }
+      .library-toolbar { align-items: stretch; }
+      .search-box { min-width: 100%; }
+      .cv-grid { grid-template-columns: 1fr; gap: .85rem; }
       .footer-inner { padding: 28px 1rem 20px; }
       .footer-cols { grid-template-columns: 1fr; }
       .footer-col-title { cursor: pointer; border-top: 1px solid var(--border-2); padding: 12px 0; }
@@ -444,12 +522,28 @@
   <main class="main">
 
     <!-- Header -->
+    <section class="workspace-hero">
     <div class="page-header">
       <div>
+        <span class="eyebrow" data-i18n="mcv.workspace">Espace CV</span>
         <h1 class="page-title" data-i18n="mcv.title">Mes CVs</h1>
+        <p class="page-sub" data-i18n="mcv.sub">Gérez vos versions de CV, choisissez le document actif et reprenez la création en un clic.</p>
         <div class="cv-count" id="cvCount">—</div>
       </div>
+      <div class="hero-actions">
+        <button class="btn-hero primary" type="button" onclick="createNewCv()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="mcv.new">Nouveau CV</span>
+        </button>
+      </div>
     </div>
+
+    <aside class="workspace-stats">
+      <div class="stat-row"><span data-i18n="mcv.stat.total">CV enregistrés</span><strong id="statTotal">0</strong></div>
+      <div class="stat-row"><span data-i18n="mcv.stat.active">CV actif</span><strong id="statActive">—</strong></div>
+      <div class="stat-row"><span data-i18n="mcv.stat.updated">Dernière modification</span><strong id="statUpdated">—</strong></div>
+    </aside>
+    </section>
 
     <!-- Bannière connexion -->
     <div class="cloud-banner" id="cloudBanner" style="display:none">
@@ -459,6 +553,19 @@
         <span data-i18n="mcv.banner.sub">Connectez-vous pour accéder à vos CVs depuis n'importe où.</span>
       </div>
       <a class="btn-login-banner" href="auth.html" data-i18n="mcv.banner.cta">Se connecter</a>
+    </div>
+
+    <div class="library-toolbar">
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="library-search" id="cvSearch" type="search" autocomplete="off" placeholder="Rechercher un CV, un métier, un template..." data-i18n-placeholder="mcv.search"/>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filtres CV">
+        <button class="filter-btn active" type="button" onclick="setCvFilter('all', this)" data-i18n="mcv.filter.all">Tous</button>
+        <button class="filter-btn" type="button" onclick="setCvFilter('active', this)" data-i18n="mcv.filter.active">Actif</button>
+        <button class="filter-btn" type="button" onclick="setCvFilter('local', this)" data-i18n="mcv.filter.local">Local</button>
+        <button class="filter-btn" type="button" onclick="setCvFilter('cloud', this)" data-i18n="mcv.filter.cloud">Cloud</button>
+      </div>
     </div>
 
     <!-- Grille unique -->
@@ -671,6 +778,8 @@
 
   /* ══ Auth ══ */
   var isLoggedIn = (typeof Auth !== 'undefined') && Auth.isLoggedIn && Auth.isLoggedIn() && Auth.isVerified && Auth.isVerified();
+  var currentFilter = 'all';
+  var currentSearch = '';
 
   /* ══ Topbar ══ */
   if (isLoggedIn) {
@@ -700,6 +809,17 @@
     try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '[]'); } catch(e) { return []; }
   }
   function getActiveId() { return localStorage.getItem(ACTIVE_KEY) || null; }
+  function getProfileData(id) {
+    try { return JSON.parse(localStorage.getItem('exocv_profile_' + id) || '{}'); } catch(e) { return {}; }
+  }
+  function getCvSearchText(cv) {
+    var data = getProfileData(cv.id);
+    var fields = data.fields || {};
+    return [
+      cv.name, cv.preview, cv.tpl, cv.source,
+      fields.firstName, fields.lastName, fields.jobTitle, fields.email, fields.city
+    ].join(' ').toLowerCase();
+  }
 
   /* ══ Date helper ══ */
   function fmtDate(ts) {
@@ -716,6 +836,40 @@
   function openCv(id) {
     localStorage.setItem(ACTIVE_KEY, id);
     window.location.href = 'ai-cv-builder.html';
+  }
+
+  function setActiveCv(id, btn) {
+    localStorage.setItem(ACTIVE_KEY, id);
+    document.querySelectorAll('.cv-doc-card').forEach(function(card) {
+      card.classList.toggle('is-active', card.dataset.id === id);
+    });
+    if (btn) btn.textContent = _t('mcv.card.active','Actif');
+    applyCvFilters();
+  }
+
+  function duplicateCv(id) {
+    var list = getAllProfiles();
+    var source = list.find(function(p) { return p.id === id; });
+    if (!source) return;
+    var newId = 'cv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    var copy = Object.assign({}, source, {
+      id: newId,
+      name: (source.name || 'CV') + ' copie',
+      preview: source.preview || source.name || 'CV',
+      updatedAt: Date.now()
+    });
+    list.unshift(copy);
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
+
+    var raw = localStorage.getItem('exocv_profile_' + id);
+    if (raw) localStorage.setItem('exocv_profile_' + newId, raw);
+    var photo = localStorage.getItem('exocv_profile_' + id + '_photo');
+    if (photo) localStorage.setItem('exocv_profile_' + newId + '_photo', photo);
+    var thumb = localStorage.getItem('exocv_profile_' + id + '_thumb_img');
+    if (thumb) localStorage.setItem('exocv_profile_' + newId + '_thumb_img', thumb);
+
+    localStorage.setItem(ACTIVE_KEY, newId);
+    render();
   }
 
   /* ══ Créer un nouveau CV vide ══ */
@@ -738,6 +892,8 @@
     localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
     localStorage.removeItem('exocv_profile_' + id);
     localStorage.removeItem('exocv_profile_' + id + '_photo');
+    localStorage.removeItem('exocv_profile_' + id + '_thumb_img');
+    if (getActiveId() === id && list.length) localStorage.setItem(ACTIVE_KEY, list[0].id);
     // Supprimer en cloud si connecté
     if (isCloud && isLoggedIn && typeof EXOCV_API !== 'undefined') {
       fetch(EXOCV_API + '/cv/' + id, {
@@ -747,7 +903,7 @@
     }
     var card = btn.closest('.cv-doc-card');
     if (card) card.remove();
-    updateCount();
+    applyCvFilters();
   }
 
   /* ══ Construire une carte document ══ */
@@ -774,6 +930,10 @@
 
     var card = document.createElement('div');
     card.className = 'cv-doc-card' + (isActive ? ' is-active' : '');
+    card.dataset.id = cv.id;
+    card.dataset.source = isCloud ? 'cloud' : 'local';
+    card.dataset.active = isActive ? '1' : '0';
+    card.dataset.search = getCvSearchText(Object.assign({}, cv, { source: isCloud ? 'cloud' : 'local' }));
     card.onclick = function(e) {
       if (!e.target.closest('.btn-doc')) openCv(cv.id);
     };
@@ -811,8 +971,17 @@
       heroContent +
       /* Barre info */
       '<div class="doc-bar">' +
-        '<span class="doc-tpl-badge" style="background:' + colorLt + ';color:' + color + ';border:1px solid ' + colorLine + '">' + escHtml(tplLabel) + '</span>' +
-        '<span class="doc-date">' + escHtml(dateStr) + '</span>' +
+        '<div class="doc-info-main">' +
+          '<span class="doc-tpl-badge" style="background:' + colorLt + ';color:' + color + ';border:1px solid ' + colorLine + '">' + escHtml(tplLabel) + '</span>' +
+          '<div class="doc-info-text">' +
+            '<div class="doc-name-small">' + escHtml(dispName) + '</div>' +
+            '<div class="doc-title-small">' + escHtml(dispTitle || (isNew ? _t('mcv.card.draft','Brouillon') : _t('mcv.card.noTitle','Sans titre'))) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="doc-meta-line">' +
+          '<span class="doc-source">' + (isCloud ? _t('mcv.badge.cloud','Cloud') : _t('mcv.badge.local','Local')) + '</span>' +
+          '<span class="doc-date">' + escHtml(dateStr) + '</span>' +
+        '</div>' +
       '</div>' +
 
       /* Actions */
@@ -821,6 +990,12 @@
           '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><polyline points="16 2 22 2 22 8"/><line x1="11" y1="13" x2="22" y2="2"/></svg>' +
           _t('mcv.card.edit','Modifier') +
         '</button>' +
+        '<button class="btn-doc secondary" onclick="setActiveCv(\'' + cv.id + '\',this)">' +
+          _t(isActive ? 'mcv.card.active' : 'mcv.card.use','Actif') +
+        '</button>' +
+        (isCloud ? '' : '<button class="btn-doc secondary" onclick="duplicateCv(\'' + cv.id + '\')">' +
+          _t('mcv.card.duplicate','Dupliquer') +
+        '</button>') +
         '<button class="btn-doc del" onclick="deleteCv(\'' + cv.id + '\',' + isCloud + ',this)">' +
           '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>' +
         '</button>' +
@@ -862,7 +1037,38 @@
   /* ══ Mettre à jour le compteur ══ */
   function updateCount() {
     var n = document.querySelectorAll('.cv-doc-card').length;
-    document.getElementById('cvCount').textContent = n + ' CV' + (n > 1 ? 's' : '');
+    var visible = document.querySelectorAll('.cv-doc-card:not(.is-hidden)').length;
+    var active = document.querySelector('.cv-doc-card.is-active');
+    var latest = 0;
+    getAllProfiles().forEach(function(cv) { latest = Math.max(latest, cv.updatedAt || 0); });
+    document.getElementById('cvCount').textContent = visible + '/' + n + ' CV';
+    var totalEl = document.getElementById('statTotal');
+    var activeEl = document.getElementById('statActive');
+    var updatedEl = document.getElementById('statUpdated');
+    if (totalEl) totalEl.textContent = String(n);
+    if (activeEl) activeEl.textContent = active ? (active.querySelector('.doc-name-small') || {}).textContent || _t('mcv.card.active','Actif') : '—';
+    if (updatedEl) updatedEl.textContent = latest ? fmtDate(latest) : '—';
+  }
+
+  function setCvFilter(filter, btn) {
+    currentFilter = filter || 'all';
+    document.querySelectorAll('.filter-btn').forEach(function(el) { el.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    applyCvFilters();
+  }
+
+  function applyCvFilters() {
+    currentSearch = (document.getElementById('cvSearch') || {}).value || '';
+    var q = currentSearch.toLowerCase().trim();
+    document.querySelectorAll('.cv-doc-card').forEach(function(card) {
+      var matchFilter =
+        currentFilter === 'all' ||
+        (currentFilter === 'active' && card.classList.contains('is-active')) ||
+        (currentFilter === card.dataset.source);
+      var matchSearch = !q || (card.dataset.search || '').indexOf(q) !== -1;
+      card.classList.toggle('is-hidden', !(matchFilter && matchSearch));
+    });
+    applyCvFilters();
   }
 
   /* ══ Rendu principal ══ */
@@ -883,7 +1089,7 @@
         '<h3>' + _t('mcv.empty.title','Aucun CV sur cet appareil') + '</h3>' +
         '<p>' + _t('mcv.empty.sub','Créez votre premier CV en cliquant sur "+ Nouveau CV".') + '</p>';
       grid.appendChild(empty);
-      updateCount();
+      applyCvFilters();
       return;
     }
 
@@ -922,12 +1128,14 @@
         };
         grid.appendChild(buildDocCard(adapted, adapted.id === activeId, true));
       });
-      updateCount();
+      applyCvFilters();
     })
     .catch(function(){ grid.removeChild(loadEl); });
   }
 
   /* ══ Init ══ */
+  var searchInput = document.getElementById('cvSearch');
+  if (searchInput) searchInput.addEventListener('input', applyCvFilters);
   render();
   </script>
 </body>
