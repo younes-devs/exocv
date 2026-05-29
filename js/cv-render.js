@@ -1500,6 +1500,15 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
     return (typeof t === 'function') ? (t(key) || fb) : fb;
   }
 
+  function sanitizeFeedbackComment(value) {
+    return String(value || '')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .replace(/[<>]/g, '')
+      .replace(/\s{3,}/g, '  ')
+      .trim()
+      .slice(0, 1000);
+  }
+
   /* ── Ouvre le popup ──────────────────────────────────── */
   function openFeedbackPopup(format) {
     if (!canShowFeedback()) return;
@@ -1566,7 +1575,8 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
   function submitFeedback(overlay, format) {
     var sendBtn  = overlay.querySelector('#exocvFbSend');
     var textarea = overlay.querySelector('#exocvFbComment');
-    var comment  = textarea ? textarea.value.trim() : '';
+    var comment  = sanitizeFeedbackComment(textarea ? textarea.value : '');
+    if (textarea) textarea.value = comment;
 
     if (!selectedRating && !comment) {
       // Secousse légère pour indiquer qu'il faut au moins un champ
@@ -1588,7 +1598,7 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
     if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = fbT('feedback.btn.sending', 'Envoi…'); }
 
     var payload = { format: format || null };
-    if (selectedRating) payload.rating  = selectedRating;
+    if (selectedRating) payload.rating  = Math.max(1, Math.min(5, Number(selectedRating) || 0));
     if (comment)        payload.comment = comment;
 
     var headers = { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
@@ -1610,15 +1620,29 @@ function exportPDFFallback(cvEl, name, scaler, btnCta, btnTb) {
   function showThanks(overlay) {
     var card = overlay.querySelector('.exocv-fb-card');
     if (!card) { closeFeedbackPopup(overlay); return; }
-    card.innerHTML = [
-      '<div class="exocv-fb-thanks">',
-        '<div style="font-size:2.2rem;margin-bottom:10px;">🙏</div>',
-        '<strong>' + fbT('feedback.thanks.title', 'Merci pour votre retour !') + '</strong>',
-        '<p style="margin-top:6px;font-size:.82rem;color:var(--muted,#8892b0)">' +
-          fbT('feedback.thanks.sub', 'Votre avis nous aide à améliorer ExoCV.') +
-        '</p>',
-      '</div>'
-    ].join('');
+    card.textContent = '';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'exocv-fb-thanks';
+
+    var icon = document.createElement('div');
+    icon.style.fontSize = '2.2rem';
+    icon.style.marginBottom = '10px';
+    icon.textContent = 'Merci';
+
+    var title = document.createElement('strong');
+    title.textContent = fbT('feedback.thanks.title', 'Merci pour votre retour !');
+
+    var sub = document.createElement('p');
+    sub.style.marginTop = '6px';
+    sub.style.fontSize = '.82rem';
+    sub.style.color = 'var(--muted,#8892b0)';
+    sub.textContent = fbT('feedback.thanks.sub', 'Votre avis nous aide a ameliorer ExoCV.');
+
+    wrap.appendChild(icon);
+    wrap.appendChild(title);
+    wrap.appendChild(sub);
+    card.appendChild(wrap);
     setTimeout(function() { closeFeedbackPopup(overlay); }, 2200);
   }
 

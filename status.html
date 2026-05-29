@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Status & Changelog ExoCV | État du service</title>
+  <meta name="description" content="État des services ExoCV, disponibilité du générateur de CV, export PDF, IA, paiements et dernières mises à jour produit."/>
+  <link rel="canonical" href="https://exocv.com/status.html"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet"/>
+  <script>
+    (function(){
+      var t = localStorage.getItem('exocv-theme');
+      if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root{
+      --bg:#07090f;--panel:#0f1117;--panel2:#141821;--text:#f5f7fb;--muted:#9aa4b7;
+      --line:rgba(255,255,255,.09);--blue:#0071e3;--blue2:#409cff;--ok:#22c55e;--warn:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Epilogue,system-ui,sans-serif;line-height:1.6}
+    a{color:inherit}
+    .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:rgba(7,9,15,.88);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+    .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:700}
+    .logo strong{color:var(--blue2)}
+    .toplinks{display:flex;align-items:center;gap:10px}
+    .toplinks a,.theme-toggle{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:10px;padding:9px 12px;text-decoration:none;font-size:.82rem;font-weight:700}
+    .toplinks a:hover,.theme-toggle:hover{color:var(--text);border-color:rgba(64,156,255,.35)}
+    .theme-toggle{cursor:pointer}
+    .wrap{max-width:1080px;margin:0 auto;padding:64px 24px 80px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:stretch;margin-bottom:32px}
+    .hero-main,.panel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(34,197,94,.25);background:rgba(34,197,94,.1);color:#86efac;border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:800;margin-bottom:18px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgba(34,197,94,.12)}
+    h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.95;margin:0 0 16px;letter-spacing:0}
+    .lead{font-size:1rem;color:var(--muted);max-width:680px;margin:0}
+    .updated{margin-top:24px;color:var(--muted);font-size:.82rem}
+    .score{display:flex;flex-direction:column;justify-content:center;gap:18px}
+    .score-num{font-size:3rem;font-weight:800;color:var(--ok);line-height:1}
+    .score-label{color:var(--muted);font-size:.88rem}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px 0}
+    .service{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .service h2{font-size:.96rem;margin:0 0 4px}
+    .service p{margin:0;color:var(--muted);font-size:.78rem}
+    .pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:.72rem;font-weight:800;background:rgba(34,197,94,.1);color:#86efac;border:1px solid rgba(34,197,94,.22);white-space:nowrap}
+    .section-title{font-size:1.15rem;margin:34px 0 14px;font-weight:800}
+    .timeline{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+    .entry{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:20px;border-bottom:1px solid var(--line)}
+    .entry:last-child{border-bottom:none}
+    .date{color:var(--muted);font-size:.78rem;font-weight:700}
+    .entry h3{margin:0 0 6px;font-size:.98rem}
+    .entry p{margin:0;color:var(--muted);font-size:.84rem}
+    .note{margin-top:24px;background:rgba(0,113,227,.08);border:1px solid rgba(0,113,227,.22);border-radius:14px;padding:18px;color:#cfe5ff;font-size:.86rem}
+    html[data-theme="light"]{--bg:#f5f7fb;--panel:#fff;--panel2:#fff;--text:#111827;--muted:#667085;--line:rgba(15,23,42,.09)}
+    html[data-theme="light"] .topbar{background:rgba(245,247,251,.88)}
+    html[data-theme="light"] .hero-main,html[data-theme="light"] .panel{background:#fff}
+    @media(max-width:780px){.hero,.grid{grid-template-columns:1fr}.entry{grid-template-columns:1fr}.topbar{padding:0 16px}.toplinks a{display:none}.wrap{padding:42px 16px 64px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html"><img src="logo.png" alt="ExoCV" height="26"/>Exo<strong>CV</strong></a>
+    <div class="toplinks">
+      <a href="support.html">Support</a>
+      <a href="ai-cv-builder.html">Créer un CV</a>
+      <button class="theme-toggle" type="button" onclick="ExoCVTheme.toggle()">Thème</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="badge"><span class="dot"></span> Tous les systèmes opérationnels</div>
+        <h1>Status & Changelog</h1>
+        <p class="lead">Suivez l'état des services ExoCV, les incidents connus et les dernières améliorations publiées sur la plateforme.</p>
+        <div class="updated">Dernière mise à jour : 28 mai 2026, 23:30 GMT+1</div>
+      </div>
+      <aside class="panel score">
+        <div>
+          <div class="score-num">99.9%</div>
+          <div class="score-label">Disponibilité cible du service</div>
+        </div>
+        <div class="note">Cette page est maintenue manuellement pour donner une vue claire des services essentiels et des mises à jour produit.</div>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <div class="service"><div><h2>Générateur de CV</h2><p>Création, édition, sauvegarde locale et cloud.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
+      <div class="service"><div><h2>Exports PDF, PNG, JPG</h2><p>Téléchargement de CV et génération haute qualité.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
+      <div class="service"><div><h2>IA Groq</h2><p>Amélioration CV, lettres de motivation et préparation entretien.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
+      <div class="service"><div><h2>Paiements Lemon Squeezy</h2><p>Plans Pro, Max et crédits IA.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
+      <div class="service"><div><h2>Comptes utilisateurs</h2><p>Connexion, vérification email et espace personnel.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
+      <div class="service"><div><h2>Support</h2><p>Widget de contact, FAQ et demandes RGPD.</p></div><span class="pill"><span class="dot"></span> Opérationnel</span></div>
+    </div>
+
+    <h2 class="section-title">Changelog récent</h2>
+    <section class="timeline">
+      <article class="entry">
+        <div class="date">28 mai 2026</div>
+        <div><h3>Page support entièrement traduisible</h3><p>Catégories, FAQ, formulaire, cartes contact et liens rapides sont maintenant disponibles en français, anglais et arabe.</p></div>
+      </article>
+      <article class="entry">
+        <div class="date">28 mai 2026</div>
+        <div><h3>Nettoyage visuel Apple Blue</h3><p>Suppression des restes de violet/or sur les pages publiques et harmonisation des accents visuels.</p></div>
+      </article>
+      <article class="entry">
+        <div class="date">27 mai 2026</div>
+        <div><h3>Watermark freemium</h3><p>Ajout d'un watermark ExoCV sur les exports CV gratuits, avec message clair avant téléchargement.</p></div>
+      </article>
+      <article class="entry">
+        <div class="date">26 mai 2026</div>
+        <div><h3>Lettre de motivation téléchargeable</h3><p>Export PDF et Word avec vraie mise en page professionnelle : contact, date, objet, contenu et signature.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="support.js"></script>
+</body>
+</html>

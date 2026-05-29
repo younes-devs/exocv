@@ -594,7 +594,7 @@
           <div class="cv-card-name" id="cvName">—</div>
         </div>
       </div>
-      <a href="ai-cv-builder.html" class="btn-cv-link" id="btnChangeCv">
+      <a href="mes-cv.html" class="btn-cv-link" id="btnChangeCv">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
         <span data-i18n="cover.cv.change">Changer de CV</span>
       </a>
@@ -1552,9 +1552,14 @@ async function downloadLetterWord() {
   if (!ensureLetterReady()) return;
   var allowed = await registerCoverLetterExport('word');
   if (!allowed) return;
-  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
-    buildLetterDocCss('word').replace(/210mm/g, '100%').replace(/297mm/g, 'auto') +
-    '</style></head><body>' + buildLetterDocHtml() + '</body></html>';
+  var docCss = buildLetterDocCss('word').replace(/210mm/g, '100%').replace(/297mm/g, 'auto');
+  var html = [
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><style>',
+    docCss,
+    '</sty' + 'le></head><body>',
+    buildLetterDocHtml(),
+    '</bo' + 'dy></ht' + 'ml>'
+  ].join('');
   var blob = new Blob(['\ufeff', html], { type: 'application/msword' });
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
