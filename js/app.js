@@ -4,6 +4,10 @@
 var currentStep = 1;
 var TOTAL_STEPS = 7;
 
+function syncBuilderSeoVisibility(step) {
+  document.body.classList.toggle('builder-seo-visible', step === 7);
+}
+
 // ══ NAVIGATION ════════════════════════════════════════════════
 function goToStep(n) {
   if (n < 1 || n > TOTAL_STEPS) return;
@@ -34,6 +38,7 @@ function goToStep(n) {
   document.getElementById('progressFill').style.width = (n / TOTAL_STEPS * 100) + '%';
 
   currentStep = n;
+  syncBuilderSeoVisibility(n);
   localStorage.setItem('exocv_current_step', n);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -1206,6 +1211,7 @@ function importProfileJSON(file) {
 // ══ INIT ══════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', function() {
   placeStep7Lock();
+  syncBuilderSeoVisibility(currentStep);
 
   // Set initial progress bar
   document.getElementById('progressFill').style.width = (1 / TOTAL_STEPS * 100) + '%';

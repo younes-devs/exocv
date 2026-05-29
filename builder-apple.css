@@ -1628,6 +1628,10 @@ body.sidebar-open #exocv-support-fab {
   display: none !important;
 }
 
+body:not(.builder-seo-visible) .builder-seo {
+  display: none !important;
+}
+
 @media (max-width: 900px) {
   .sidebar {
     padding-top: 12px !important;
