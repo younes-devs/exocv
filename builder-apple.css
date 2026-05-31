@@ -1205,7 +1205,7 @@ html[data-theme="light"] .btn-pdf-cta:hover {
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   #step7Content {
     padding-bottom: 34px !important;
   }
@@ -1213,32 +1213,72 @@ html[data-theme="light"] .btn-pdf-cta:hover {
   .step-actions-export {
     position: static !important;
     inset: auto !important;
-    margin: 16px 0 14px !important;
-    padding: 10px !important;
-    border-radius: 20px !important;
+    margin: 16px 0 18px !important;
+    padding: 12px !important;
+    border-radius: 22px !important;
   }
 
   .step-actions-export button,
   .step-actions-export a {
-    min-height: 42px !important;
-    font-size: .78rem !important;
+    min-height: 46px !important;
+    font-size: .82rem !important;
+  }
+
+  .export-actions-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
   }
 
   .export-actions-primary {
-    grid-template-columns: 1fr 1.15fr !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .btn-pdf-cta {
+    order: 1 !important;
+    min-height: 52px !important;
+    width: 100% !important;
+    font-size: .94rem !important;
+  }
+
+  .btn-ai-cta {
+    order: 2 !important;
+    min-height: 48px !important;
+    width: 100% !important;
+  }
+
+  .export-actions-secondary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
   }
 
   .btn-share-cta,
   .btn-letter-cta,
   .btn-score-cta {
-    padding-inline: 12px !important;
+    min-height: 52px !important;
+    padding: 7px 5px !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    font-size: .7rem !important;
+    line-height: 1.1 !important;
   }
 
+  .btn-share-cta svg,
+  .btn-letter-cta svg,
+  .btn-score-cta svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .btn-share-cta span,
   .btn-score-cta span,
   .btn-letter-cta span {
-    max-width: 72px !important;
+    max-width: 100% !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
+    white-space: nowrap !important;
   }
 }
 
