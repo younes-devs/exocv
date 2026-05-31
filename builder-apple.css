@@ -1236,6 +1236,19 @@ html[data-theme="light"] .btn-pdf-cta:hover {
     gap: 8px !important;
   }
 
+  .export-actions-left {
+    order: 3 !important;
+    display: flex !important;
+    width: 100% !important;
+  }
+
+  #prev7 {
+    width: 100% !important;
+    min-height: 46px !important;
+    justify-content: center !important;
+    padding-inline: 14px !important;
+  }
+
   .btn-pdf-cta {
     order: 1 !important;
     min-height: 52px !important;
