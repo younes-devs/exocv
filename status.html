@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Status & Changelog ExoCV | État du service</title>
-  <meta name="description" content="État des services ExoCV, disponibilité du générateur de CV, export PDF, IA, paiements et dernières mises à jour produit."/>
+  <title>Status & Changelog ExoCV | Etat du service</title>
+  <meta name="description" content="Etat des services ExoCV, disponibilite du generateur de CV, export PDF, IA, paiements et dernieres mises a jour produit."/>
   <link rel="canonical" href="https://exocv.com/status.html"/>
   <link rel="icon" type="image/png" href="favicon.png"/>
   <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
@@ -21,123 +21,79 @@
       --surface-2:#141b27;
       --text:#f8fafc;
       --muted:#a4afbf;
-      --soft:#dbeafe;
       --line:rgba(255,255,255,.1);
       --blue:#0071e3;
       --blue-2:#409cff;
-      --green:#16a34a;
       --green-soft:rgba(34,197,94,.13);
-      --amber:#f59e0b;
       --shadow:0 24px 70px rgba(0,0,0,.28);
     }
-
     html[data-theme="light"]{
       --bg:#f5f7fb;
       --surface:#ffffff;
       --surface-2:#f8fafc;
       --text:#111827;
       --muted:#5f6f85;
-      --soft:#1d4ed8;
       --line:rgba(15,23,42,.1);
       --green-soft:rgba(22,163,74,.1);
       --shadow:0 18px 48px rgba(15,23,42,.08);
     }
-
     *{box-sizing:border-box}
     body{
       margin:0;
       min-height:100vh;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(0,113,227,.16), transparent 42%),
-        linear-gradient(180deg, var(--bg), var(--bg));
+      background:radial-gradient(circle at 50% -10%, rgba(0,113,227,.16), transparent 42%),linear-gradient(180deg,var(--bg),var(--bg));
       color:var(--text);
       font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;
       line-height:1.6;
     }
     a{color:inherit}
-
     .topbar{
       position:sticky;
       top:0;
       z-index:10;
-      height:68px;
+      min-height:68px;
       display:flex;
       align-items:center;
       justify-content:space-between;
+      gap:18px;
       padding:0 28px;
       border-bottom:1px solid var(--line);
-      background:color-mix(in srgb, var(--bg) 86%, transparent);
+      background:color-mix(in srgb,var(--bg) 86%,transparent);
       backdrop-filter:saturate(180%) blur(18px);
     }
     .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
     .logo img{width:28px;height:28px;object-fit:contain}
     .logo b{color:var(--blue)}
     .toplinks{display:flex;align-items:center;gap:10px}
-    .toplinks a{
+    .toplinks a,.theme-toggle{
       min-height:38px;
       border:1px solid var(--line);
-      background:color-mix(in srgb, var(--surface) 82%, transparent);
+      background:color-mix(in srgb,var(--surface) 82%,transparent);
       color:var(--muted);
       border-radius:999px;
-      padding:9px 14px;
       text-decoration:none;
       font-size:.82rem;
       font-weight:700;
       cursor:pointer;
     }
-    .theme-toggle{
-      width:38px;
-      height:38px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      border:1px solid var(--line);
-      background:color-mix(in srgb, var(--surface) 82%, transparent);
-      color:var(--muted);
-      border-radius:999px;
-      padding:0;
-      font-size:1rem;
-      cursor:pointer;
-    }
+    .toplinks a{padding:9px 14px}
+    .theme-toggle{width:38px;display:inline-flex;align-items:center;justify-content:center;padding:0;font-size:1rem}
     .toplinks a:hover,.theme-toggle:hover{color:var(--text);border-color:rgba(0,113,227,.35)}
     .theme-toggle .sun{display:none}
     .theme-toggle .moon{display:block}
     html[data-theme="light"] .theme-toggle .sun{display:block}
     html[data-theme="light"] .theme-toggle .moon{display:none}
-
+    .status-lang{display:inline-flex;align-items:center}
     .wrap{max-width:1160px;margin:0 auto;padding:54px 24px 78px}
-    .hero{
-      display:grid;
-      grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);
-      gap:18px;
-      align-items:stretch;
-      margin-bottom:18px;
-    }
-    .hero-main,.health-card,.service,.timeline,.note{
-      background:color-mix(in srgb, var(--surface) 94%, transparent);
-      border:1px solid var(--line);
-      box-shadow:var(--shadow);
-    }
+    .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;align-items:stretch;margin-bottom:18px}
+    .hero-main,.health-card,.service,.timeline,.note{background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--line);box-shadow:var(--shadow)}
     .hero-main{border-radius:24px;padding:34px}
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      border:1px solid rgba(22,163,74,.26);
-      background:var(--green-soft);
-      color:#22c55e;
-      border-radius:999px;
-      padding:7px 12px;
-      font-size:.76rem;
-      font-weight:800;
-      margin-bottom:20px;
-    }
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(22,163,74,.26);background:var(--green-soft);color:#22c55e;border-radius:999px;padding:7px 12px;font-size:.76rem;font-weight:800;margin-bottom:20px}
     html[data-theme="light"] .badge{color:#15803d}
     .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.12);flex:0 0 auto}
     h1{font-size:clamp(2.45rem,6vw,4.7rem);line-height:.96;margin:0 0 16px;letter-spacing:-.04em}
     .lead{font-size:1rem;color:var(--muted);max-width:720px;margin:0}
     .updated{margin-top:24px;color:var(--muted);font-size:.82rem}
-
     .health-card{border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
     .score-num{font-size:3.25rem;font-weight:850;color:#22c55e;line-height:1;letter-spacing:-.04em}
     .score-label{margin-top:8px;color:var(--muted);font-size:.86rem}
@@ -145,7 +101,6 @@
     .health-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
     .health-row span{color:var(--muted);font-size:.78rem}
     .health-row strong{font-size:.8rem;color:var(--text)}
-
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 34px}
     .service{border-radius:18px;padding:19px;display:flex;flex-direction:column;gap:18px;min-height:154px}
     .service-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
@@ -154,10 +109,9 @@
     .pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:.7rem;font-weight:800;background:var(--green-soft);color:#22c55e;border:1px solid rgba(34,197,94,.24);white-space:nowrap}
     html[data-theme="light"] .pill{color:#15803d}
     .service-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-    .metric{border:1px solid var(--line);border-radius:12px;padding:9px;background:color-mix(in srgb, var(--surface-2) 88%, transparent)}
+    .metric{border:1px solid var(--line);border-radius:12px;padding:9px;background:color-mix(in srgb,var(--surface-2) 88%,transparent)}
     .metric strong{display:block;font-size:.82rem}
     .metric span{display:block;color:var(--muted);font-size:.68rem;margin-top:2px}
-
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:36px 0 14px}
     .section-title{font-size:1.2rem;margin:0;font-weight:850;letter-spacing:-.02em}
     .section-note{margin:0;color:var(--muted);font-size:.8rem}
@@ -169,16 +123,11 @@
     .entry p{margin:0;color:var(--muted);font-size:.84rem}
     .tag{display:inline-flex;margin-top:12px;border:1px solid rgba(0,113,227,.22);background:rgba(0,113,227,.08);color:var(--blue-2);border-radius:999px;padding:4px 9px;font-size:.68rem;font-weight:800}
     html[data-theme="light"] .tag{color:#005bb5}
-
     .note{margin-top:20px;border-radius:18px;padding:18px 20px;color:var(--muted);font-size:.84rem}
     .note strong{color:var(--text)}
-
-    @media(max-width:920px){
-      .hero,.grid{grid-template-columns:1fr}
-      .service{min-height:auto}
-    }
+    @media(max-width:920px){.hero,.grid{grid-template-columns:1fr}.service{min-height:auto}}
     @media(max-width:620px){
-      .topbar{height:auto;min-height:64px;padding:12px 16px;gap:12px}
+      .topbar{padding:12px 16px;gap:12px}
       .toplinks a{display:none}
       .wrap{padding:36px 16px 58px}
       .hero-main,.health-card{border-radius:20px;padding:24px}
@@ -191,9 +140,10 @@
   <header class="topbar">
     <a class="logo" href="index.html"><img src="logo.png" alt="ExoCV"/>Exo<b>CV</b></a>
     <div class="toplinks">
-      <a href="support.html">Support</a>
-      <a href="ai-cv-builder.html">Créer un CV</a>
-      <button class="theme-toggle" type="button" onclick="ExoCVTheme.toggle()" aria-label="Changer le thème" title="Changer le thème">
+      <a href="support.html" data-i18n="footer.link.support">Support</a>
+      <a href="ai-cv-builder.html" data-i18n="nav.create">Créer un CV</a>
+      <div class="footer-bottom status-lang"></div>
+      <button class="theme-toggle" type="button" onclick="ExoCVTheme.toggle()" aria-label="Changer le theme" title="Changer le theme" data-i18n-title="status.theme.title">
         <span class="sun" aria-hidden="true">☀</span>
         <span class="moon" aria-hidden="true">☾</span>
       </button>
@@ -203,86 +153,86 @@
   <main class="wrap">
     <section class="hero">
       <div class="hero-main">
-        <div class="badge"><span class="dot"></span> Tous les systèmes opérationnels</div>
-        <h1>Status & Changelog</h1>
-        <p class="lead">Suivez l'état des services ExoCV, les incidents connus, les outils critiques et les dernières améliorations publiées sur la plateforme.</p>
-        <div class="updated">Dernière mise à jour : 29 mai 2026, 12:15 GMT+1</div>
+        <div class="badge"><span class="dot"></span> <span data-i18n="status.badge">Tous les systèmes opérationnels</span></div>
+        <h1 data-i18n="status.hero.title">Status & Changelog</h1>
+        <p class="lead" data-i18n="status.hero.lead">Suivez l'état des services ExoCV, les incidents connus, les outils critiques et les dernières améliorations publiées sur la plateforme.</p>
+        <div class="updated" data-i18n="status.updated">Dernière mise à jour : 29 mai 2026, 12:15 GMT+1</div>
       </div>
-
       <aside class="health-card">
         <div>
           <div class="score-num">99.9%</div>
-          <div class="score-label">Objectif de disponibilité des services essentiels</div>
+          <div class="score-label" data-i18n="status.uptime.label">Objectif de disponibilité des services essentiels</div>
         </div>
         <div class="health-list">
-          <div class="health-row"><span>Incidents actifs</span><strong>0</strong></div>
-          <div class="health-row"><span>Services surveillés</span><strong>6</strong></div>
-          <div class="health-row"><span>Dernière vérification</span><strong>2 min</strong></div>
+          <div class="health-row"><span data-i18n="status.health.incidents">Incidents actifs</span><strong>0</strong></div>
+          <div class="health-row"><span data-i18n="status.health.services">Services surveillés</span><strong>6</strong></div>
+          <div class="health-row"><span data-i18n="status.health.checked">Dernière vérification</span><strong data-i18n="status.health.time">2 min</strong></div>
         </div>
       </aside>
     </section>
 
-    <section class="grid" aria-label="État des services ExoCV">
+    <section class="grid" aria-label="Etat des services ExoCV">
       <article class="service">
-        <div class="service-top"><div><h2>Générateur de CV</h2><p>Création, édition, templates et sauvegarde.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
-        <div class="service-meta"><div class="metric"><strong>Normal</strong><span>Latence</span></div><div class="metric"><strong>OK</strong><span>Données</span></div></div>
+        <div class="service-top"><div><h2 data-i18n="status.service.builder.t">Générateur de CV</h2><p data-i18n="status.service.builder.d">Création, édition, templates et sauvegarde.</p></div><span class="pill"><span class="dot"></span> <span data-i18n="status.stable">Stable</span></span></div>
+        <div class="service-meta"><div class="metric"><strong data-i18n="status.normal">Normal</strong><span data-i18n="status.metric.latency">Latence</span></div><div class="metric"><strong>OK</strong><span data-i18n="status.metric.data">Données</span></div></div>
       </article>
       <article class="service">
-        <div class="service-top"><div><h2>Exports PDF, PNG, JPG</h2><p>Téléchargements CV avec rendu haute qualité.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
-        <div class="service-meta"><div class="metric"><strong>OK</strong><span>PDF</span></div><div class="metric"><strong>OK</strong><span>Images</span></div></div>
+        <div class="service-top"><div><h2 data-i18n="status.service.export.t">Exports PDF, PNG, JPG</h2><p data-i18n="status.service.export.d">Téléchargements CV avec rendu haute qualité.</p></div><span class="pill"><span class="dot"></span> <span data-i18n="status.stable">Stable</span></span></div>
+        <div class="service-meta"><div class="metric"><strong>OK</strong><span>PDF</span></div><div class="metric"><strong>OK</strong><span data-i18n="status.metric.images">Images</span></div></div>
       </article>
       <article class="service">
-        <div class="service-top"><div><h2>IA Groq</h2><p>Score CV, amélioration, lettres et entretien IA.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
-        <div class="service-meta"><div class="metric"><strong>Normal</strong><span>Réponse</span></div><div class="metric"><strong>OK</strong><span>Limites</span></div></div>
+        <div class="service-top"><div><h2 data-i18n="status.service.ai.t">IA Groq</h2><p data-i18n="status.service.ai.d">Score CV, amélioration, lettres et entretien IA.</p></div><span class="pill"><span class="dot"></span> <span data-i18n="status.stable">Stable</span></span></div>
+        <div class="service-meta"><div class="metric"><strong data-i18n="status.normal">Normal</strong><span data-i18n="status.metric.response">Réponse</span></div><div class="metric"><strong>OK</strong><span data-i18n="status.metric.limits">Limites</span></div></div>
       </article>
       <article class="service">
-        <div class="service-top"><div><h2>Paiements Lemon Squeezy</h2><p>Plans Pro, Max, crédits IA et portail client.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-top"><div><h2 data-i18n="status.service.payments.t">Paiements Lemon Squeezy</h2><p data-i18n="status.service.payments.d">Plans Pro, Max, crédits IA et portail client.</p></div><span class="pill"><span class="dot"></span> <span data-i18n="status.stable">Stable</span></span></div>
         <div class="service-meta"><div class="metric"><strong>OK</strong><span>Checkout</span></div><div class="metric"><strong>OK</strong><span>Webhook</span></div></div>
       </article>
       <article class="service">
-        <div class="service-top"><div><h2>Comptes utilisateurs</h2><p>Connexion, vérification email et espace personnel.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
+        <div class="service-top"><div><h2 data-i18n="status.service.accounts.t">Comptes utilisateurs</h2><p data-i18n="status.service.accounts.d">Connexion, vérification email et espace personnel.</p></div><span class="pill"><span class="dot"></span> <span data-i18n="status.stable">Stable</span></span></div>
         <div class="service-meta"><div class="metric"><strong>OK</strong><span>Auth</span></div><div class="metric"><strong>OK</strong><span>Sessions</span></div></div>
       </article>
       <article class="service">
-        <div class="service-top"><div><h2>Support & RGPD</h2><p>FAQ, widget de contact et demandes de données.</p></div><span class="pill"><span class="dot"></span> Stable</span></div>
-        <div class="service-meta"><div class="metric"><strong>24h</strong><span>Réponse</span></div><div class="metric"><strong>72h</strong><span>RGPD</span></div></div>
+        <div class="service-top"><div><h2 data-i18n="status.service.support.t">Support & RGPD</h2><p data-i18n="status.service.support.d">FAQ, widget de contact et demandes de données.</p></div><span class="pill"><span class="dot"></span> <span data-i18n="status.stable">Stable</span></span></div>
+        <div class="service-meta"><div class="metric"><strong>24h</strong><span data-i18n="status.metric.response">Réponse</span></div><div class="metric"><strong>72h</strong><span>RGPD</span></div></div>
       </article>
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">Changelog récent</h2>
-      <p class="section-note">Les changements importants sont listés ici pour que les utilisateurs comprennent ce qui évolue.</p>
+      <h2 class="section-title" data-i18n="status.changelog.title">Changelog récent</h2>
+      <p class="section-note" data-i18n="status.changelog.note">Les changements importants sont listés ici pour que les utilisateurs comprennent ce qui évolue.</p>
     </div>
 
     <section class="timeline">
       <article class="entry">
-        <div class="date">29 mai 2026</div>
-        <div><h3>Page status modernisée</h3><p>Refonte de la page d'état avec meilleure lisibilité en mode clair, services détaillés et présentation plus professionnelle.</p><span class="tag">UI</span></div>
+        <div class="date" data-i18n="status.date.0529">29 mai 2026</div>
+        <div><h3 data-i18n="status.change.1.t">Page status modernisée</h3><p data-i18n="status.change.1.d">Refonte de la page d'état avec meilleure lisibilité en mode clair, services détaillés et présentation plus professionnelle.</p><span class="tag">UI</span></div>
       </article>
       <article class="entry">
-        <div class="date">28 mai 2026</div>
-        <div><h3>Page support traduisible</h3><p>Catégories, FAQ, formulaire, cartes contact et liens rapides disponibles en français, anglais et arabe.</p><span class="tag">Support</span></div>
+        <div class="date" data-i18n="status.date.0528">28 mai 2026</div>
+        <div><h3 data-i18n="status.change.2.t">Page support traduisible</h3><p data-i18n="status.change.2.d">Catégories, FAQ, formulaire, cartes contact et liens rapides disponibles en français, anglais et arabe.</p><span class="tag">Support</span></div>
       </article>
       <article class="entry">
-        <div class="date">28 mai 2026</div>
-        <div><h3>Nettoyage visuel Apple Blue</h3><p>Suppression des restes de violet/or sur les pages publiques et harmonisation des accents visuels.</p><span class="tag">Design</span></div>
+        <div class="date" data-i18n="status.date.0528">28 mai 2026</div>
+        <div><h3 data-i18n="status.change.3.t">Nettoyage visuel Apple Blue</h3><p data-i18n="status.change.3.d">Suppression des restes de violet/or sur les pages publiques et harmonisation des accents visuels.</p><span class="tag">Design</span></div>
       </article>
       <article class="entry">
-        <div class="date">27 mai 2026</div>
-        <div><h3>Watermark freemium</h3><p>Ajout d'un watermark ExoCV sur les exports CV gratuits, avec message clair avant téléchargement.</p><span class="tag">Freemium</span></div>
+        <div class="date" data-i18n="status.date.0527">27 mai 2026</div>
+        <div><h3 data-i18n="status.change.4.t">Watermark freemium</h3><p data-i18n="status.change.4.d">Ajout d'un watermark ExoCV sur les exports CV gratuits, avec message clair avant téléchargement.</p><span class="tag">Freemium</span></div>
       </article>
       <article class="entry">
-        <div class="date">26 mai 2026</div>
-        <div><h3>Lettre de motivation téléchargeable</h3><p>Export PDF et Word avec vraie mise en page professionnelle : contact, date, objet, contenu et signature.</p><span class="tag">Cover letter</span></div>
+        <div class="date" data-i18n="status.date.0526">26 mai 2026</div>
+        <div><h3 data-i18n="status.change.5.t">Lettre de motivation téléchargeable</h3><p data-i18n="status.change.5.d">Export PDF et Word avec vraie mise en page professionnelle : contact, date, objet, contenu et signature.</p><span class="tag">Cover letter</span></div>
       </article>
     </section>
 
     <div class="note">
-      <strong>Note :</strong> cette page est maintenue manuellement. En cas d'indisponibilité, consultez aussi la page support ou réessayez quelques minutes plus tard.
+      <strong data-i18n="status.note.label">Note :</strong> <span data-i18n="status.note.text">cette page est maintenue manuellement. En cas d'indisponibilité, consultez aussi la page support ou réessayez quelques minutes plus tard.</span>
     </div>
   </main>
 
   <script src="theme.js"></script>
+  <script src="i18n.js"></script>
   <script src="support.js"></script>
 </body>
 </html>
