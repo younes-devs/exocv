@@ -246,13 +246,12 @@ function shouldWatermarkCvExport(user) {
 }
 
 async function applyCvExportWatermark(page, enabled) {
-  if (!enabled) return;
-
-  await page.evaluate(() => {
+  await page.evaluate((shouldAddWatermark) => {
     const paper = document.querySelector('.cv-paper');
     if (!paper) return;
 
     paper.querySelectorAll('.exocv-export-watermark').forEach(node => node.remove());
+    if (!shouldAddWatermark) return;
 
     const useWhiteWatermark =
       paper.classList.contains('cv-noir-layout') ||
@@ -284,7 +283,7 @@ async function applyCvExportWatermark(page, enabled) {
     });
 
     paper.appendChild(watermark);
-  });
+  }, !!enabled);
 }
 
 app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req, res) => {

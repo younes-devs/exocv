@@ -1095,7 +1095,7 @@ function exportImage(format) {
       } catch(e) {}
 
       var payload = {
-        html:     cvEl.outerHTML,
+        html:     getCleanCvExportHtml(cvEl),
         css:      cssText,
         fontUrl:  fontUrl,
         filename: name,
@@ -1162,6 +1162,17 @@ function exportImage(format) {
 // ── PDF EXPORT via Puppeteer backend ─────────────────────────
 var _API_BASE   = EXOCV_API;
 var PDF_SERVER = _API_BASE + '/generate-pdf';
+
+function getCleanCvExportHtml(cvEl) {
+  if (!cvEl) return '';
+  var clone = cvEl.cloneNode(true);
+  try {
+    clone.querySelectorAll('.exocv-export-watermark').forEach(function(node) {
+      node.remove();
+    });
+  } catch(e) {}
+  return clone.outerHTML;
+}
 
 function exportPDF() {
   // Re-render pour avoir le CV à jour
@@ -1253,7 +1264,7 @@ function exportPDF() {
 
       // Préparer le payload
       var payload = {
-        html:     cvEl.outerHTML,
+        html:     getCleanCvExportHtml(cvEl),
         css:      cssText,
         fontUrl:  fontUrl,
         filename: name
