@@ -1254,9 +1254,10 @@ document.addEventListener('DOMContentLoaded', function() {
   updateActiveProfileName();
 
   // ── Return from advanced customization page ──
-  if (localStorage.getItem('exocv_adv_return') === '1') {
-    localStorage.removeItem('exocv_adv_return');
-    var advState = localStorage.getItem('exocv_adv_state');
+  var advReturnKey = (typeof getAdvancedReturnKey === 'function') ? getAdvancedReturnKey() : 'exocv_adv_return';
+  if (localStorage.getItem(advReturnKey) === '1') {
+    localStorage.removeItem(advReturnKey);
+    var advState = localStorage.getItem((typeof getAdvancedStateKey === 'function') ? getAdvancedStateKey() : 'exocv_adv_state');
     if (advState) {
       try {
         var parsed = JSON.parse(advState);
@@ -1273,6 +1274,12 @@ document.addEventListener('DOMContentLoaded', function() {
         /* Restore color/font */
         if (parsed.customize && typeof restoreCustomizeState === 'function') {
           restoreCustomizeState(parsed.customize);
+        }
+        if (typeof saveCurrentProfile === 'function') {
+          saveCurrentProfile();
+        }
+        if (typeof CVSync !== 'undefined') {
+          setTimeout(function() { CVSync.push(); }, 500);
         }
       } catch(e) {}
     }

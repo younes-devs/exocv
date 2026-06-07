@@ -370,14 +370,16 @@ function advApplySettings() {
    SAVE SETTINGS
 ══════════════════════════════════════════════ */
 function advSave() {
-  localStorage.setItem('exocv_adv_settings', JSON.stringify(_advSettings));
-  var raw = localStorage.getItem('exocv_adv_state');
+  var activeIdForKeys = (typeof getAdvancedActiveProfileId === 'function') ? getAdvancedActiveProfileId() : '';
+  localStorage.setItem(getAdvancedSettingsKey(activeIdForKeys), JSON.stringify(_advSettings));
+  var raw = localStorage.getItem(getAdvancedStateKey(activeIdForKeys));
   if (raw) {
     try {
       var state = JSON.parse(raw);
+      state.activeId = activeIdForKeys;
       state.customize = getCustomizeState();
       state.tpl = _advTemplate;
-      localStorage.setItem('exocv_adv_state', JSON.stringify(state));
+      localStorage.setItem(getAdvancedStateKey(activeIdForKeys), JSON.stringify(state));
     } catch(e) {}
   }
   /* Also persist to active profile so the builder loads fresh values on return */
@@ -654,7 +656,7 @@ function advReset() {
     density: 'normal', photoShape: 'round', divider: 'thin',
     fontSize: 'normal', langStyle: 'text', sectionIcons: true, sectionOrder: null, dateFormat: 'short'
   };
-  localStorage.removeItem('exocv_adv_settings');
+  localStorage.removeItem(getAdvancedSettingsKey());
   /* Re-wire all controls */
   wireOptions('densityOptions',  'density');
   wireOptions('photoOptions',    'photoShape');
@@ -820,7 +822,7 @@ function advMarkPreviewDirty() {
 ══════════════════════════════════════════════ */
 function advGoBack() {
   advSave();
-  localStorage.setItem('exocv_adv_return', '1');
+  localStorage.setItem(getAdvancedReturnKey(), '1');
   window.location.href = 'ai-cv-builder.html';
 }
 
@@ -844,6 +846,39 @@ function advIsAuthed() {
   return typeof Auth !== 'undefined' && Auth.isLoggedIn() && Auth.isVerified();
 }
 
+function advProfileSnapshot() {
+  try {
+    var activeId = getAdvancedActiveProfileId();
+    if (!activeId || !window.ExoCVStorage || !window.ExoCVStorage.profileKey) return null;
+    var raw = localStorage.getItem(window.ExoCVStorage.profileKey(activeId));
+    if (!raw) return null;
+    var data = JSON.parse(raw);
+    var photo = window.ExoCVStorage.profilePhotoKey
+      ? localStorage.getItem(window.ExoCVStorage.profilePhotoKey(activeId))
+      : null;
+    return {
+      activeId: activeId,
+      data: Object.assign({}, data.fields || {}, {
+        exps: data.exps || [],
+        edus: data.edus || [],
+        skills: data.skills || [],
+        soft: data.soft || [],
+        langs: data.langs || [],
+        projs: data.projs || [],
+        certs: data.certs || [],
+        hobbies: data.hobbies || [],
+        photo: data.usePhoto ? photo : null
+      }),
+      tpl: data.tpl || 'classic',
+      cvLang: data.cvLang || 'fr',
+      uiLang: data.uiLang || (typeof uiLang !== 'undefined' ? uiLang : 'fr'),
+      customize: data.customize || null
+    };
+  } catch(e) {
+    return null;
+  }
+}
+
 /* ══════════════════════════════════════════════
    INIT
 ══════════════════════════════════════════════ */
@@ -853,21 +888,38 @@ document.addEventListener('DOMContentLoaded', function() {
   if (!advIsAuthed()) { advShowLock(); return; }
 
   /* ── Load CV state ── */
-  var raw = localStorage.getItem('exocv_adv_state');
+  var activeIdForKeys = getAdvancedActiveProfileId();
+  var raw = localStorage.getItem(getAdvancedStateKey(activeIdForKeys));
   if (raw) {
     try {
       var state = JSON.parse(raw);
-      _advCVData   = state.data   || null;
-      _advTemplate = state.tpl    || 'classic';
-      cvLang       = state.cvLang || 'fr';
-      if (state.uiLang && LANG[state.uiLang]) {
-        uiLang = state.uiLang;
-        localStorage.setItem('exocv-ui-lang', uiLang);
-      }
-      if (state.customize && typeof restoreCustomizeState === 'function') {
-        restoreCustomizeState(state.customize);
+      if (state && (!state.activeId || state.activeId === activeIdForKeys)) {
+        _advCVData   = state.data   || null;
+        _advTemplate = state.tpl    || 'classic';
+        cvLang       = state.cvLang || 'fr';
+        if (state.uiLang && LANG[state.uiLang]) {
+          uiLang = state.uiLang;
+          localStorage.setItem('exocv-ui-lang', uiLang);
+        }
+        if (state.customize && typeof restoreCustomizeState === 'function') {
+          restoreCustomizeState(state.customize);
+        }
       }
     } catch(e) {}
+  }
+
+  if (!_advCVData) {
+    var profileState = advProfileSnapshot();
+    if (profileState) {
+      _advCVData = profileState.data || null;
+      _advTemplate = profileState.tpl || 'classic';
+      cvLang = profileState.cvLang || 'fr';
+      if (profileState.uiLang && LANG[profileState.uiLang]) uiLang = profileState.uiLang;
+      if (profileState.customize && typeof restoreCustomizeState === 'function') {
+        restoreCustomizeState(profileState.customize);
+      }
+      localStorage.setItem(getAdvancedStateKey(activeIdForKeys), JSON.stringify(profileState));
+    }
   }
 
   /* ── Override template + photo from active profile (always freshest) ── */
@@ -909,20 +961,20 @@ document.addEventListener('DOMContentLoaded', function() {
   /* ── One-time migration: clear sectionOrder saved by buggy old code ──
      Before fix, order was saved on every tap/click (not just real drags).
      We clear it once so the CV renders in its natural order. */
-  if (!localStorage.getItem('exocv_adv_so_v3')) {
+  if (!localStorage.getItem(getAdvancedMigrationKey())) {
     try {
-      var _migRaw = localStorage.getItem('exocv_adv_settings');
+      var _migRaw = localStorage.getItem(getAdvancedSettingsKey());
       if (_migRaw) {
         var _migS = JSON.parse(_migRaw);
         delete _migS.sectionOrder;
-        localStorage.setItem('exocv_adv_settings', JSON.stringify(_migS));
+        localStorage.setItem(getAdvancedSettingsKey(), JSON.stringify(_migS));
       }
     } catch(e) {}
-    localStorage.setItem('exocv_adv_so_v3', '1');
+    localStorage.setItem(getAdvancedMigrationKey(), '1');
   }
 
   /* ── Load advanced settings ── */
-  var advRaw = localStorage.getItem('exocv_adv_settings');
+  var advRaw = localStorage.getItem(getAdvancedSettingsKey());
   if (advRaw) {
     try { _advSettings = Object.assign(_advSettings, JSON.parse(advRaw)); } catch(e) {}
   }

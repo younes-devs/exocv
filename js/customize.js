@@ -287,7 +287,7 @@ function renderFontPicker() {
 }
 
 /* ══════════════════════════════════════════════
-   ADVANCED STYLES — read from exocv_adv_settings
+   ADVANCED STYLES — read from the active profile scoped advanced settings
    Applied on builder AND advanced page after every renderCV()
 ══════════════════════════════════════════════ */
 var _ADV_SEC_DEFS = [
@@ -316,7 +316,7 @@ var _ADV_ICONS_MAP = {
 function applyAdvancedStyles() {
   var old = document.getElementById('cv-adv-style');
   if (old) old.parentNode.removeChild(old);
-  var raw = localStorage.getItem('exocv_adv_settings');
+  var raw = localStorage.getItem(getAdvancedSettingsKey());
   if (!raw) return;
   var s = {};
   try { s = JSON.parse(raw); } catch(e) { return; }
@@ -470,15 +470,50 @@ function _advApplySectionOrderDOM(order) {
 ══════════════════════════════════════════════ */
 function openAdvancedCustomize() {
   var data = (typeof collectCVData === 'function') ? collectCVData() : {};
+  var activeId = getAdvancedActiveProfileId();
   var state = {
+    activeId: activeId,
     data: data,
     tpl: (typeof currentTemplate !== 'undefined') ? currentTemplate : 'classic',
     cvLang: (typeof cvLang !== 'undefined') ? cvLang : 'fr',
     uiLang: (typeof uiLang !== 'undefined') ? uiLang : 'fr',
     customize: getCustomizeState()
   };
-  localStorage.setItem('exocv_adv_state', JSON.stringify(state));
+  localStorage.setItem(getAdvancedStateKey(activeId), JSON.stringify(state));
   /* Navigation handled by the <a href> on the button */
+}
+
+function getAdvancedActiveProfileId() {
+  try {
+    if (window.ExoCVStorage && window.ExoCVStorage.activeKey) {
+      return localStorage.getItem(window.ExoCVStorage.activeKey()) || '';
+    }
+  } catch(e) {}
+  return '';
+}
+
+function getAdvancedScopedKey(name, profileId) {
+  var id = profileId || getAdvancedActiveProfileId() || 'draft';
+  if (window.ExoCVStorage && window.ExoCVStorage.key) {
+    return window.ExoCVStorage.key(name + '_' + id);
+  }
+  return 'exocv_guest_' + name + '_' + id;
+}
+
+function getAdvancedStateKey(profileId) {
+  return getAdvancedScopedKey('adv_state', profileId);
+}
+
+function getAdvancedSettingsKey(profileId) {
+  return getAdvancedScopedKey('adv_settings', profileId);
+}
+
+function getAdvancedReturnKey(profileId) {
+  return getAdvancedScopedKey('adv_return', profileId);
+}
+
+function getAdvancedMigrationKey(profileId) {
+  return getAdvancedScopedKey('adv_so_v3', profileId);
 }
 
 /* ══════════════════════════════════════════════
@@ -495,12 +530,18 @@ function initCustomize() {
    SAVE / RESTORE customization
 ══════════════════════════════════════════════ */
 function getCustomizeState() {
+  var advancedSettings = null;
+  try {
+    var advRaw = localStorage.getItem(getAdvancedSettingsKey());
+    advancedSettings = advRaw ? JSON.parse(advRaw) : null;
+  } catch(e) {}
   return {
     colorId:      cvColorId,
     accentColor:  cvAccentColor,
     darkColor:    cvDarkColor,
     fontId:       cvFontId,
     fontFamily:   cvFontFamily,
+    advancedSettings: advancedSettings,
     sectionTitles: (typeof customSectionTitles !== 'undefined')
                     ? JSON.parse(JSON.stringify(customSectionTitles))
                     : {}
@@ -514,6 +555,9 @@ function restoreCustomizeState(state) {
   if (state.darkColor)   cvDarkColor   = state.darkColor;
   if (state.fontId)      cvFontId      = state.fontId;
   if (state.fontFamily)  cvFontFamily  = state.fontFamily;
+  if (state.advancedSettings) {
+    try { localStorage.setItem(getAdvancedSettingsKey(), JSON.stringify(state.advancedSettings)); } catch(e) {}
+  }
   if (state.sectionTitles && typeof customSectionTitles !== 'undefined') {
     customSectionTitles = state.sectionTitles;
   }
@@ -521,6 +565,7 @@ function restoreCustomizeState(state) {
   var fnt = CV_FONTS.find(function(f) { return f.id === cvFontId; });
   if (fnt) loadFont(fnt);
   applyCustomStyles();
+  if (typeof applyAdvancedStyles === 'function') applyAdvancedStyles();
   renderColorPalette();
   renderFontPicker();
 }
