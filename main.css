@@ -1066,7 +1066,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(0,113,227,.22); 
     linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
   background-size: 20px 20px;
-  width: 100%; max-width: 900px; box-sizing: border-box;
+  width: 100%; max-width: none; box-sizing: border-box;
   min-height: 200px;
   /* height set dynamically by JS */
 

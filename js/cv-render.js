@@ -849,9 +849,10 @@ function fitPreview() {
          et surestime la place disponible → ratio trop grand.
      Desktop : stage.offsetWidth - padding*2
   ─────────────────────────────────────────────────────────────── */
+  var stageW = stage.clientWidth || stage.offsetWidth || 0;
   var availW = isMobile
-    ? (stage.clientWidth - 16)
-    : (stage.offsetWidth - padding * 2);
+    ? (stageW - 16)
+    : (stageW - padding * 2);
 
   /* Layout pas encore calculé (ex: step6Content venait d'être
      mis en display:block) → réessayer dans 150 ms */
@@ -883,13 +884,14 @@ function fitPreview() {
   var scaledH = Math.round(PAPER_H * ratio);
 
   /* Centrage horizontal — basé sur la vraie largeur du stage */
-  var stageW  = isMobile ? stage.clientWidth : stage.offsetWidth;
   var offsetL = Math.round((stageW - scaledW) / 2);
   if (offsetL < 0) offsetL = 0;
 
   var isRtl = document.documentElement.dir === 'rtl' || document.body.classList.contains('rtl');
 
   scaler.style.display         = 'inline-block';
+  scaler.style.width           = PAPER_W + 'px';
+  scaler.style.height          = PAPER_H + 'px';
   scaler.style.transform       = 'scale(' + ratio + ')';
   scaler.style.transformOrigin = isRtl ? 'top right' : 'top left';
   scaler.style.marginLeft      = isRtl ? '0'         : offsetL + 'px';
