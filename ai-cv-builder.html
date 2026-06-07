@@ -1860,21 +1860,34 @@ async function generateLetterApp() {
 var scoreData = { before: null, after: null };
 var scoreView = 'before';
 
+function scoreStorageKey(name) {
+  var activeId = '';
+  try {
+    if (window.ExoCVStorage && window.ExoCVStorage.activeKey) {
+      activeId = localStorage.getItem(window.ExoCVStorage.activeKey()) || '';
+    }
+  } catch(e) {}
+  if (window.ExoCVStorage && window.ExoCVStorage.key) {
+    return window.ExoCVStorage.key('cvScore_' + name + '_' + (activeId || 'draft'));
+  }
+  return 'exocv_guest_cvScore_' + name + '_' + (activeId || 'draft');
+}
+
 (function initScore() {
   try {
-    var b = localStorage.getItem('cvScore_before');
-    var a = localStorage.getItem('cvScore_after');
+    var b = localStorage.getItem(scoreStorageKey('before'));
+    var a = localStorage.getItem(scoreStorageKey('after'));
     var pb = b ? JSON.parse(b) : null;
     var pa = a ? JSON.parse(a) : null;
     // Valider : ignorer les données sans score numérique valide (cache corrompu)
     if (pb && typeof pb.score === 'number' && pb.score > 0) scoreData.before = pb;
-    else if (b) localStorage.removeItem('cvScore_before'); // purge données invalides
+    else if (b) localStorage.removeItem(scoreStorageKey('before')); // purge données invalides
     if (pa && typeof pa.score === 'number' && pa.score > 0) scoreData.after = pa;
-    else if (a) localStorage.removeItem('cvScore_after');
+    else if (a) localStorage.removeItem(scoreStorageKey('after'));
     updateSidebarBadge();
   } catch(e) {
-    localStorage.removeItem('cvScore_before');
-    localStorage.removeItem('cvScore_after');
+    localStorage.removeItem(scoreStorageKey('before'));
+    localStorage.removeItem(scoreStorageKey('after'));
   }
 })();
 
@@ -1954,11 +1967,11 @@ async function fetchScore(isRescore) {
 
     if (!scoreData.before || !isRescore) {
       scoreData.before = d;
-      localStorage.setItem('cvScore_before', JSON.stringify(d));
+      localStorage.setItem(scoreStorageKey('before'), JSON.stringify(d));
       scoreView = 'before';
     } else {
       scoreData.after = d;
-      localStorage.setItem('cvScore_after', JSON.stringify(d));
+      localStorage.setItem(scoreStorageKey('after'), JSON.stringify(d));
       scoreView = 'after';
       document.getElementById('scoreCompareBar').style.display = 'flex';
     }

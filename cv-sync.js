@@ -100,6 +100,19 @@ var CVSync = (function() {
     return { profiles: profiles, data: data, photos: photos };
   }
 
+  function syncWithKeepalive() {
+    var local = collectLocalData();
+    if (!local || !local.profiles.length || !isConnected()) return;
+    try {
+      fetch(API_BASE + '/cv/sync', {
+        method: 'POST',
+        headers: headers(),
+        body: JSON.stringify(local),
+        keepalive: true
+      }).catch(function() {});
+    } catch(e) {}
+  }
+
   /* ── Sync vers cloud (push) ──────────────────── */
   async function pushToCloud() {
     if (!isConnected() || isSyncing) return false;
@@ -255,18 +268,10 @@ var CVSync = (function() {
       }
     }, SYNC_INTERVAL_MS);
 
-    // Sync avant fermeture de la page
-    window.addEventListener('beforeunload', function() {
-      var local = collectLocalData();
-      if (local && local.profiles.length && isConnected()) {
-        // Utiliser sendBeacon pour une dernière sync fiable
-        var payload = JSON.stringify(local);
-        if (navigator.sendBeacon) {
-          var blob = new Blob([payload], { type: 'application/json' });
-          navigator.sendBeacon(API_BASE + '/cv/sync', blob);
-        }
-      }
-    });
+    // Sync avant fermeture de la page. fetch keepalive garde les headers
+    // Authorization, contrairement a sendBeacon.
+    window.addEventListener('pagehide', syncWithKeepalive);
+    window.addEventListener('beforeunload', syncWithKeepalive);
   }
 
   /* ── Init ───────────────────────────────────── */
@@ -307,12 +312,13 @@ var CVSync = (function() {
 
     // Pull d'abord (récupérer les CV du cloud sur cet appareil)
     var currentScope = store().scope ? store().scope() : 'guest';
-    var replaceLocal = localStorage.getItem(cloudLoadedScopeKey()) !== currentScope;
+    var replaceLocal = true;
     if (replaceLocal) isNewDevice = true;
     var restored = await pullFromCloud({ replaceLocal: replaceLocal });
-    if (replaceLocal && restored === false) {
-      clearLocalProfilesForCurrentScope();
-      restored = 0;
+    if (restored === false) {
+      showSyncBadge('error');
+      startAutoSync();
+      return;
     }
     if (restored !== false) {
       localStorage.setItem(cloudLoadedScopeKey(), currentScope);

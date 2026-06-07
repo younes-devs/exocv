@@ -4,6 +4,17 @@
 var currentStep = 1;
 var TOTAL_STEPS = 7;
 
+function builderScopedKey(name) {
+  if (window.ExoCVStorage && window.ExoCVStorage.key) {
+    return window.ExoCVStorage.key(name);
+  }
+  return 'exocv_guest_' + name;
+}
+
+function builderStepKey() {
+  return builderScopedKey('current_step');
+}
+
 function syncBuilderSeoVisibility(step) {
   document.body.classList.toggle('builder-seo-visible', step === 7);
 }
@@ -39,7 +50,7 @@ function goToStep(n) {
 
   currentStep = n;
   syncBuilderSeoVisibility(n);
-  localStorage.setItem('exocv_current_step', n);
+  localStorage.setItem(builderStepKey(), n);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
   // Synchroniser la bottom nav mobile
@@ -1294,7 +1305,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(function() { goToStep(returnStep); }, 150);
   } else {
     // ── Restaurer la dernière étape après actualisation ──
-    var savedStep = parseInt(localStorage.getItem('exocv_current_step') || '1', 10);
+    var savedStep = parseInt(localStorage.getItem(builderStepKey()) || '1', 10);
     if (savedStep > 1 && savedStep <= TOTAL_STEPS) {
       setTimeout(function() {
         if (savedStep === 6) {
