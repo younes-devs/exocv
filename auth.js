@@ -149,6 +149,7 @@ var ExoCVStorage = window.ExoCVStorage || (function() {
   }
   function migrateLegacyProfilesOnce() {
     try {
+      if (typeof Auth !== 'undefined' && Auth.isLoggedIn && Auth.isLoggedIn()) return;
       var migrationKey = 'exocv_profiles_scoped_migrated';
       if (localStorage.getItem(migrationKey)) return;
       if (localStorage.getItem(key('profiles'))) return;

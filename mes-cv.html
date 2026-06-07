@@ -733,6 +733,7 @@
     return window.ExoCVStorage || {
       profilesKey: function() { return 'exocv_guest_profiles'; },
       activeKey: function() { return 'exocv_guest_active'; },
+      scope: function() { return 'guest'; },
       profileKey: function(id) { return 'exocv_guest_profile_' + id; },
       profilePhotoKey: function(id) { return 'exocv_guest_profile_' + id + '_photo'; },
       profileThumbKey: function(id) { return 'exocv_guest_profile_' + id + '_thumb_img'; }
@@ -821,6 +822,72 @@
   function getActiveId() { return localStorage.getItem(cvStore().activeKey()) || null; }
   function getProfileData(id) {
     try { return JSON.parse(localStorage.getItem(cvStore().profileKey(id)) || '{}'); } catch(e) { return {}; }
+  }
+  function clearScopedProfiles() {
+    try {
+      getAllProfiles().forEach(function(cv) {
+        if (!cv || !cv.id) return;
+        localStorage.removeItem(cvStore().profileKey(cv.id));
+        localStorage.removeItem(cvStore().profilePhotoKey(cv.id));
+        localStorage.removeItem(cvStore().profileThumbKey(cv.id));
+      });
+      localStorage.removeItem(cvStore().profilesKey());
+      localStorage.removeItem(cvStore().activeKey());
+    } catch(e) {}
+  }
+  function saveCloudProfilesToLocal(cloudProfiles, replaceLocal) {
+    if (replaceLocal) clearScopedProfiles();
+    var local = getAllProfiles();
+    var byId = {};
+    local.forEach(function(p) { if (p && p.id) byId[p.id] = p; });
+
+    cloudProfiles.forEach(function(cv) {
+      if (!cv || !cv.localId) return;
+      var localId = cv.localId;
+      var updatedAt = cv.updatedAt ? new Date(cv.updatedAt).getTime() : Date.now();
+      byId[localId] = Object.assign({}, byId[localId] || {}, {
+        id: localId,
+        name: cv.name || 'Mon CV',
+        star: !!cv.star,
+        tpl: cv.tpl || 'classic',
+        preview: cv.preview || cv.name || 'Nouveau CV',
+        thumb: cv.thumb || '?',
+        updatedAt: updatedAt
+      });
+      if (cv.data) {
+        try { localStorage.setItem(cvStore().profileKey(localId), JSON.stringify(cv.data)); } catch(e) {}
+      }
+      if (cv.photo) {
+        try { localStorage.setItem(cvStore().profilePhotoKey(localId), cv.photo); } catch(e) {}
+      }
+    });
+
+    var merged = Object.keys(byId).map(function(id) { return byId[id]; })
+      .sort(function(a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    localStorage.setItem(cvStore().profilesKey(), JSON.stringify(merged));
+    var activeId = localStorage.getItem(cvStore().activeKey());
+    var activeOk = activeId && merged.some(function(cv) { return cv.id === activeId; });
+    if (!activeOk) {
+      if (merged.length) localStorage.setItem(cvStore().activeKey(), merged[0].id);
+      else localStorage.removeItem(cvStore().activeKey());
+    }
+  }
+  async function hydrateCloudProfiles() {
+    if (!isLoggedIn || typeof Auth === 'undefined') return;
+    var currentScope = cvStore().scope ? cvStore().scope() : 'guest';
+    var scopeKey = 'exocv_cloud_loaded_scope';
+    var replaceLocal = localStorage.getItem(scopeKey) !== currentScope;
+    try {
+      var res = await fetch((typeof EXOCV_API !== 'undefined' ? EXOCV_API : '') + '/cv/restore/all', {
+        headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
+      });
+      var data = await res.json();
+      if (!data.ok || !Array.isArray(data.profiles)) throw new Error('restore failed');
+      saveCloudProfilesToLocal(data.profiles, replaceLocal);
+      localStorage.setItem(scopeKey, currentScope);
+    } catch(e) {
+      if (replaceLocal) clearScopedProfiles();
+    }
   }
   function getCvSearchText(cv) {
     var data = getProfileData(cv.id);
@@ -1110,43 +1177,13 @@
     });
 
     updateCount();
-
-    // CVs cloud si connecté
-    if (!isLoggedIn) return;
-    var loadEl = document.createElement('div');
-    loadEl.className = 'loading-state';
-    loadEl.style.cssText = 'grid-column:1/-1;padding:1.5rem';
-    loadEl.innerHTML = '<svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
-    grid.appendChild(loadEl);
-
-    var localIds = local.map(function(p){ return p.id; });
-
-    fetch((typeof EXOCV_API !== 'undefined' ? EXOCV_API : '') + '/cv/all', {
-      headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(d) {
-      grid.removeChild(loadEl);
-      if (!d.ok || !d.profiles) return;
-      // N'afficher que les CVs cloud qui ne sont pas déjà en local
-      d.profiles.forEach(function(cv) {
-        if (localIds.indexOf(cv.localId) !== -1) return; // déjà affiché
-        var adapted = {
-          id: cv.localId, name: cv.name, preview: cv.name,
-          thumb: cv.thumb, tpl: cv.tpl, star: cv.star,
-          updatedAt: cv.updatedAt ? new Date(cv.updatedAt).getTime() : null
-        };
-        grid.appendChild(buildDocCard(adapted, adapted.id === activeId, true));
-      });
-      applyCvFilters();
-    })
-    .catch(function(){ grid.removeChild(loadEl); });
+    applyCvFilters();
   }
 
   /* ══ Init ══ */
   var searchInput = document.getElementById('cvSearch');
   if (searchInput) searchInput.addEventListener('input', applyCvFilters);
-  render();
+  hydrateCloudProfiles().finally(render);
 </script>
 </body>
 </html>

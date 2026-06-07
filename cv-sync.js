@@ -25,14 +25,35 @@ var CVSync = (function() {
     return window.ExoCVStorage || {
       profilesKey: function() { return 'exocv_guest_profiles'; },
       activeKey: function() { return 'exocv_guest_active'; },
+      scope: function() { return 'guest'; },
       key: function(name) { return 'exocv_guest_' + name; },
       profileKey: function(id) { return 'exocv_guest_profile_' + id; },
-      profilePhotoKey: function(id) { return 'exocv_guest_profile_' + id + '_photo'; }
+      profilePhotoKey: function(id) { return 'exocv_guest_profile_' + id + '_photo'; },
+      profileThumbKey: function(id) { return 'exocv_guest_profile_' + id + '_thumb_img'; }
     };
   }
 
   function lastSyncKey() {
     return store().key ? store().key('last_sync') : 'exocv_guest_last_sync';
+  }
+
+  function cloudLoadedScopeKey() {
+    return 'exocv_cloud_loaded_scope';
+  }
+
+  function clearLocalProfilesForCurrentScope() {
+    try {
+      var raw = localStorage.getItem(store().profilesKey());
+      var list = raw ? JSON.parse(raw) : [];
+      list.forEach(function(meta) {
+        if (!meta || !meta.id) return;
+        localStorage.removeItem(store().profileKey(meta.id));
+        localStorage.removeItem(store().profilePhotoKey(meta.id));
+        if (store().profileThumbKey) localStorage.removeItem(store().profileThumbKey(meta.id));
+      });
+      localStorage.removeItem(store().profilesKey());
+      localStorage.removeItem(store().activeKey());
+    } catch(e) {}
   }
 
   function headers() {
@@ -115,16 +136,18 @@ var CVSync = (function() {
   }
 
   /* ── Restauration depuis cloud (pull) ───────── */
-  async function pullFromCloud() {
+  async function pullFromCloud(options) {
     if (!isConnected()) return false;
+    options = options || {};
 
     try {
       var res  = await fetch(API_BASE + '/cv/restore/all', { headers: headers() });
       var data = await res.json();
 
-      if (!data.ok || !data.profiles || !data.profiles.length) return false;
+      if (!data.ok || !Array.isArray(data.profiles)) return false;
 
       var cloudProfiles = data.profiles;
+      if (options.replaceLocal) clearLocalProfilesForCurrentScope();
 
       // Profils locaux actuels
       var localRaw  = localStorage.getItem(store().profilesKey());
@@ -188,6 +211,16 @@ var CVSync = (function() {
 
       // Sauvegarder la liste fusionnée
       localStorage.setItem(store().profilesKey(), JSON.stringify(merged));
+      if (merged.length) {
+        var currentActive = localStorage.getItem(store().activeKey());
+        var activeExists = currentActive && merged.some(function(p) { return p.id === currentActive; });
+        if (!activeExists) {
+          merged.sort(function(a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+          localStorage.setItem(store().activeKey(), merged[0].id);
+        }
+      } else {
+        localStorage.removeItem(store().activeKey());
+      }
 
       return restored;
     } catch(e) {
@@ -273,7 +306,17 @@ var CVSync = (function() {
     } catch(e) {}
 
     // Pull d'abord (récupérer les CV du cloud sur cet appareil)
-    var restored = await pullFromCloud();
+    var currentScope = store().scope ? store().scope() : 'guest';
+    var replaceLocal = localStorage.getItem(cloudLoadedScopeKey()) !== currentScope;
+    if (replaceLocal) isNewDevice = true;
+    var restored = await pullFromCloud({ replaceLocal: replaceLocal });
+    if (replaceLocal && restored === false) {
+      clearLocalProfilesForCurrentScope();
+      restored = 0;
+    }
+    if (restored !== false) {
+      localStorage.setItem(cloudLoadedScopeKey(), currentScope);
+    }
 
     if (restored > 0 && typeof renderProfilesList === 'function') {
       renderProfilesList();
@@ -302,6 +345,18 @@ var CVSync = (function() {
           }
         } catch(e) { console.warn('CVSync auto-load error:', e); }
       }
+    }
+
+    if (replaceLocal && restored === 0 && typeof createNewProfile === 'function' && typeof restoreProfile === 'function') {
+      try {
+        var hasProfiles = JSON.parse(localStorage.getItem(store().profilesKey()) || '[]').length > 0;
+        if (!hasProfiles) {
+          var blankId = createNewProfile('Mon CV');
+          restoreProfile(blankId);
+          if (typeof updateActiveProfileName === 'function') updateActiveProfileName();
+          if (typeof renderProfilesList === 'function') renderProfilesList();
+        }
+      } catch(e) {}
     }
 
     // Démarrer la sync auto

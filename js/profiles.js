@@ -332,6 +332,7 @@ function createNewProfile(name) {
 ══════════════════════════════════════════════ */
 function migrateLegacyProfilesOnce() {
   try {
+    if (typeof Auth !== 'undefined' && Auth.isLoggedIn && Auth.isLoggedIn()) return;
     var store = profileStore();
     if (localStorage.getItem(store.profilesKey())) return;
     if (localStorage.getItem(LEGACY_MIGRATION_KEY)) return;
