@@ -1536,7 +1536,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(0,113,227,.22); 
 .cv-studio-layout .cv-section { margin-bottom: 18px; }
 .cv-studio-layout .cv-section-title { font-size: 7.4pt; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; color: #0f172a; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1.5px solid rgba(0,113,227,.28); }
 .cv-studio-summary { background: linear-gradient(135deg, rgba(0,113,227,.08), rgba(0,113,227,.02)); border-left: 4px solid var(--cv-accent, #0071e3); padding: 12px 14px; border-radius: 8px; }
-.cv-studio-layout .cv-summary { font-size: 9.2pt; color: #374151; line-height: 1.68; }
+.cv-studio-layout .cv-summary { font-size: 9.2pt; color: #374151; line-height: 1.68; overflow-wrap: anywhere; word-break: break-word; }
 .cv-studio-layout .cv-entry { margin-bottom: 13px; padding-bottom: 13px; border-bottom: 1px solid #eef1f5; }
 .cv-studio-layout .cv-entry:last-child { border-bottom: none; padding-bottom: 0; }
 .cv-studio-layout .cv-entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -1564,7 +1564,7 @@ html[data-theme="light"] .tags-add-btn:hover { background: rgba(0,113,227,.22); 
 .cv-signature-layout .cv-section { margin-bottom: 19px; }
 .cv-signature-layout .cv-section-title { position: relative; font-size: 7.4pt; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; color: #111827; margin-bottom: 11px; padding-left: 12px; line-height: 1.4; }
 .cv-signature-layout .cv-section-title::before { content: ""; position: absolute; left: 0; top: 1px; bottom: 1px; width: 4px; border-radius: 4px; background: var(--cv-accent, #0071e3); }
-.cv-signature-layout .cv-summary { font-size: 9.2pt; color: #475569; line-height: 1.72; }
+.cv-signature-layout .cv-summary { font-size: 9.2pt; color: #475569; line-height: 1.72; overflow-wrap: anywhere; word-break: break-word; }
 .cv-signature-layout .cv-entry { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #eef2f7; }
 .cv-signature-layout .cv-entry:last-child { border-bottom: none; padding-bottom: 0; }
 .cv-signature-layout .cv-entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }

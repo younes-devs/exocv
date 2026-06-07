@@ -1240,6 +1240,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Init profile system (migrates old data if needed)
   var activeId = initProfiles();
+  var requestedProfileId = (typeof consumeOpenProfileIntent === 'function') ? consumeOpenProfileIntent() : null;
+  if (requestedProfileId) activeId = requestedProfileId;
 
   // Try to restore active profile
   var restored = restoreProfile(activeId);

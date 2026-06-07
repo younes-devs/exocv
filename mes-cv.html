@@ -823,6 +823,67 @@
   function getProfileData(id) {
     try { return JSON.parse(localStorage.getItem(cvStore().profileKey(id)) || '{}'); } catch(e) { return {}; }
   }
+  function normalizeCvSnapshot(data) {
+    if (!data || typeof data !== 'object') return null;
+    if (data.data && data.data.fields) data = data.data;
+    if (!data.fields && (
+      data.firstName || data.lastName || data.jobTitle || data.email || data.summary ||
+      data.exps || data.edus || data.skills || data.langs
+    )) {
+      data = {
+        version: 5,
+        uiLang: data.uiLang,
+        cvLang: data.cvLang,
+        tpl: data.tpl,
+        usePhoto: data.usePhoto,
+        fields: {
+          firstName: data.firstName || '',
+          lastName: data.lastName || '',
+          jobTitle: data.jobTitle || '',
+          email: data.email || '',
+          phone: data.phone || '',
+          city: data.city || '',
+          country: data.country || '',
+          linkedin: data.linkedin || '',
+          website: data.website || '',
+          summary: data.summary || ''
+        },
+        exps: data.exps || data.experiences || [],
+        edus: data.edus || data.education || [],
+        skills: data.skills || [],
+        soft: data.soft || [],
+        langs: data.langs || data.languages || [],
+        projs: data.projs || data.projects || [],
+        certs: data.certs || data.certifications || [],
+        hobbies: data.hobbies || [],
+        customize: data.customize || null
+      };
+    }
+    return Object.assign({
+      version: 5,
+      fields: {},
+      exps: [],
+      edus: [],
+      langs: [],
+      skills: [],
+      soft: [],
+      projs: [],
+      certs: [],
+      hobbies: []
+    }, data);
+  }
+  function rememberCvOpenIntent(id, profile, data) {
+    try {
+      var payload = {
+        id: id,
+        scope: cvStore().scope ? cvStore().scope() : 'guest',
+        ts: Date.now(),
+        profile: profile || null,
+        data: normalizeCvSnapshot(data)
+      };
+      sessionStorage.setItem('exocv_open_cv_intent', JSON.stringify(payload));
+    } catch(e) {}
+  }
   var cloudCvIds = null;
   function collectLocalDataForCloud() {
     var profiles = getAllProfiles();
@@ -949,8 +1010,44 @@
   }
 
   /* ══ Ouvrir un CV ══ */
-  function openCv(id) {
+  async function openCv(id) {
     localStorage.setItem(cvStore().activeKey(), id);
+    var list = getAllProfiles();
+    var meta = list.find(function(cv) { return cv && cv.id === id; }) || null;
+    var localData = normalizeCvSnapshot(getProfileData(id));
+    var hasLocalFields = !!(localData && localData.fields && Object.keys(localData.fields).some(function(k) {
+      return !!localData.fields[k];
+    }));
+
+    if (isLoggedIn && typeof Auth !== 'undefined' && (!hasLocalFields || (cloudCvIds && cloudCvIds[id]))) {
+      try {
+        var res = await fetch((typeof EXOCV_API !== 'undefined' ? EXOCV_API : '') + '/cv/' + encodeURIComponent(id), {
+          headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        var json = await res.json();
+        if (json && json.ok && json.profile) {
+          var cloud = json.profile;
+          meta = Object.assign({}, meta || {}, {
+            id: id,
+            name: cloud.name || (meta && meta.name) || 'Mon CV',
+            star: !!cloud.star,
+            tpl: cloud.tpl || (meta && meta.tpl) || 'classic',
+            preview: cloud.preview || (meta && meta.preview) || 'Nouveau CV',
+            thumb: cloud.thumb || (meta && meta.thumb) || '?',
+            updatedAt: cloud.updatedAt ? new Date(cloud.updatedAt).getTime() : Date.now()
+          });
+          localData = normalizeCvSnapshot(cloud.data) || localData;
+          if (localData) localStorage.setItem(cvStore().profileKey(id), JSON.stringify(localData));
+          if (cloud.photo) localStorage.setItem(cvStore().profilePhotoKey(id), cloud.photo);
+          var idx = list.findIndex(function(cv) { return cv && cv.id === id; });
+          if (idx >= 0) list[idx] = meta;
+          else list.unshift(meta);
+          localStorage.setItem(cvStore().profilesKey(), JSON.stringify(list));
+        }
+      } catch(e) {}
+    }
+
+    rememberCvOpenIntent(id, meta, localData);
     window.location.href = 'ai-cv-builder.html';
   }
 

@@ -51,6 +51,56 @@ function saveProfileData(id, data) {
   } catch(e) { console.warn('ExoCV profile save error', e); }
 }
 
+function normalizeProfileSnapshot(data) {
+  if (!data || typeof data !== 'object') return null;
+  if (data.data && data.data.fields) data = data.data;
+  if (!data.fields && (
+    data.firstName || data.lastName || data.jobTitle || data.email || data.summary ||
+    data.exps || data.edus || data.skills || data.langs
+  )) {
+    data = {
+      version: 5,
+      uiLang: data.uiLang,
+      cvLang: data.cvLang,
+      tpl: data.tpl,
+      usePhoto: data.usePhoto,
+      fields: {
+        firstName: data.firstName || '',
+        lastName: data.lastName || '',
+        jobTitle: data.jobTitle || '',
+        email: data.email || '',
+        phone: data.phone || '',
+        city: data.city || '',
+        country: data.country || '',
+        linkedin: data.linkedin || '',
+        website: data.website || '',
+        summary: data.summary || ''
+      },
+      exps: data.exps || data.experiences || [],
+      edus: data.edus || data.education || [],
+      skills: data.skills || [],
+      soft: data.soft || [],
+      langs: data.langs || data.languages || [],
+      projs: data.projs || data.projects || [],
+      certs: data.certs || data.certifications || [],
+      hobbies: data.hobbies || [],
+      customize: data.customize || null
+    };
+  }
+  return Object.assign({
+    version: 5,
+    fields: {},
+    exps: [],
+    edus: [],
+    langs: [],
+    skills: [],
+    soft: [],
+    projs: [],
+    certs: [],
+    hobbies: []
+  }, data);
+}
+
 function deleteProfileData(id) {
   localStorage.removeItem(profileStore().profileKey(id));
   localStorage.removeItem(profileStore().profilePhotoKey(id));
@@ -68,6 +118,46 @@ function getActiveId() {
 function setActiveId(id) {
   activeProfileId = id;
   localStorage.setItem(profileStore().activeKey(), id);
+}
+
+function consumeOpenProfileIntent() {
+  var raw = null;
+  try { raw = sessionStorage.getItem('exocv_open_cv_intent'); } catch(e) {}
+  if (!raw) return null;
+
+  try {
+    var intent = JSON.parse(raw);
+    try { sessionStorage.removeItem('exocv_open_cv_intent'); } catch(e2) {}
+    var store = profileStore();
+    var currentScope = store.scope ? store.scope() : 'guest';
+    if (!intent || !intent.id || intent.scope !== currentScope) return null;
+    if (intent.ts && Date.now() - intent.ts > 5 * 60 * 1000) return null;
+
+    var data = normalizeProfileSnapshot(intent.data);
+    if (data) saveProfileData(intent.id, data);
+
+    var list = getAllProfiles();
+    var meta = intent.profile || {};
+    var idx = list.findIndex(function(p) { return p && p.id === intent.id; });
+    var fallbackPreview = idx >= 0 ? list[idx].preview : 'Nouveau CV';
+    var nextMeta = Object.assign({}, idx >= 0 ? list[idx] : {}, {
+      id: intent.id,
+      name: meta.name || (idx >= 0 ? list[idx].name : 'Mon CV'),
+      star: typeof meta.star === 'boolean' ? meta.star : (idx >= 0 ? !!list[idx].star : false),
+      tpl: meta.tpl || (data && data.tpl) || (idx >= 0 ? list[idx].tpl : 'classic'),
+      preview: meta.preview || (data ? buildPreviewName(data) : fallbackPreview),
+      thumb: meta.thumb || (data ? buildThumb(data) : (idx >= 0 ? list[idx].thumb : '?')),
+      updatedAt: meta.updatedAt || Date.now()
+    });
+    if (idx >= 0) list[idx] = nextMeta;
+    else list.unshift(nextMeta);
+    saveAllProfiles(list);
+    setActiveId(intent.id);
+    return intent.id;
+  } catch(e) {
+    try { sessionStorage.removeItem('exocv_open_cv_intent'); } catch(e2) {}
+    return null;
+  }
 }
 
 /* ══════════════════════════════════════════════
@@ -131,7 +221,7 @@ function snapshotCurrent() {
    RESTORE A PROFILE INTO THE FORM
 ══════════════════════════════════════════════ */
 function restoreProfile(id) {
-  var data = getProfileData(id);
+  var data = normalizeProfileSnapshot(getProfileData(id));
   if (!data) return false;
 
   // Clear all dynamic lists
