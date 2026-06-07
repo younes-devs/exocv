@@ -35,7 +35,7 @@ var cvColorId     = 'noir';
 var cvFontId      = 'epilogue';
 
 /* Default color per template — always applied when switching template */
-var CV_TEMPLATE_DEFAULTS = { 'noir': 'blanc', 'modern': 'blanc', 'split': 'blanc' };
+var CV_TEMPLATE_DEFAULTS = { 'noir': 'blanc', 'modern': 'blanc', 'split': 'blanc', 'studio': 'gold', 'signature': 'gold' };
 var CV_GLOBAL_DEFAULT    = 'noir';
 
 /* Apply a color preset by id */
@@ -169,6 +169,21 @@ function applyCustomStyles() {
     '.cv-grid-layout .cv-entry-org { color: var(--cv-accent) !important; }',
     '.cv-grid-layout .cv-lang-level { color: var(--cv-accent) !important; }',
     '.cv-grid-layout .cv-tag { background: ' + hexToRgba(cvAccentColor,.08) + ' !important; color: var(--cv-dark) !important; }',
+
+    /* ─ Studio ─ */
+    '.cv-studio-rail { background: linear-gradient(180deg, var(--cv-accent) 0%, var(--cv-dark) 100%) !important; }',
+    '.cv-studio-layout .cv-jobtitle, .cv-studio-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+    '.cv-studio-layout .cv-entry-date { background: var(--cv-accent) !important; }',
+    '.cv-studio-summary { border-left-color: var(--cv-accent) !important; background: ' + hexToRgba(cvAccentColor,.08) + ' !important; }',
+    '.cv-studio-aside { background: ' + hexToRgba(cvAccentColor,.06) + ' !important; border-color: ' + hexToRgba(cvAccentColor,.16) + ' !important; }',
+    '.cv-studio-layout .cv-bullet, .cv-studio-layout .cv-tag, .cv-studio-layout .cv-lang-item { border-color: ' + hexToRgba(cvAccentColor,.18) + ' !important; }',
+
+    /* ─ Signature ─ */
+    '.cv-signature-layout .cv-header { background: var(--cv-dark) !important; }',
+    '.cv-signature-mark { background: var(--cv-accent) !important; }',
+    '.cv-signature-layout .cv-section-title::before { background: var(--cv-accent) !important; }',
+    '.cv-signature-layout .cv-entry-date, .cv-signature-layout .cv-lang-level { color: var(--cv-accent) !important; }',
+    '.cv-signature-layout .cv-bullet, .cv-signature-layout .cv-tag, .cv-signature-layout .cv-lang-item { border-left-color: ' + hexToRgba(cvAccentColor,.34) + ' !important; }',
 
     /* ─ FONT applied to all cv-paper ─ */
     '.cv-paper, .cv-paper * { font-family: ' + cvFontFamily + ' !important; }',

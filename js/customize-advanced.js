@@ -127,6 +127,8 @@ function advRender() {
     case 'noir':      html = renderNoir(d);      break;
     case 'terra':     html = renderTerra(d);     break;
     case 'grid':      html = renderGrid(d);      break;
+    case 'studio':    html = renderStudio(d);    break;
+    case 'signature': html = renderSignature(d); break;
     case 'classic':
     default:          html = renderClassic(d);   break;
   }
@@ -240,7 +242,7 @@ function _getSectionKeyForEl(sectionEl) {
 
 /* Templates with a fixed sidebar — sections in sidebar are .cv-sb-section,
    not .cv-section, so only the main column is reorderable */
-var ADV_SIDEBAR_TPLS = ['modern', 'split'];
+var ADV_SIDEBAR_TPLS = ['modern', 'split', 'studio', 'signature'];
 
 function _isSidebarTemplate() {
   return ADV_SIDEBAR_TPLS.indexOf(_advTemplate) >= 0;
@@ -357,7 +359,7 @@ function advApplySettings() {
   /* Dark-background templates → white rings */
   css.push('.cv-modern-layout .cv-lang-ring-wrap,.cv-split-layout .cv-lang-ring-wrap,.cv-noir-layout .cv-lang-ring-wrap{color:#fff!important}');
   /* Light-background templates → neutral dark rings (override any gold/accent color) */
-  css.push('.cv-classic .cv-lang-ring-wrap,.cv-minimal-layout .cv-lang-ring-wrap,.cv-executive .cv-lang-ring-wrap,.cv-tech-layout .cv-lang-ring-wrap,.cv-timeline-layout .cv-lang-ring-wrap,.cv-elegant .cv-lang-ring-wrap,.cv-bold-layout .cv-lang-ring-wrap,.cv-compact-layout .cv-lang-ring-wrap,.cv-terra-layout .cv-lang-ring-wrap,.cv-grid-layout .cv-lang-ring-wrap{color:#2d2d2d!important}');
+  css.push('.cv-classic .cv-lang-ring-wrap,.cv-minimal-layout .cv-lang-ring-wrap,.cv-executive .cv-lang-ring-wrap,.cv-tech-layout .cv-lang-ring-wrap,.cv-timeline-layout .cv-lang-ring-wrap,.cv-elegant .cv-lang-ring-wrap,.cv-bold-layout .cv-lang-ring-wrap,.cv-compact-layout .cv-lang-ring-wrap,.cv-terra-layout .cv-lang-ring-wrap,.cv-grid-layout .cv-lang-ring-wrap,.cv-studio-layout .cv-lang-ring-wrap,.cv-signature-layout .cv-lang-ring-wrap{color:#2d2d2d!important}');
 
   if (!css.length) return;
   var style = document.createElement('style');
@@ -427,11 +429,13 @@ function wireOptions(containerId, settingKey) {
 var ADV_TEMPLATES = [
   { id:'classic',   label:'Classic'   },
   { id:'modern',    label:'Modern'    },
+  { id:'studio',    label:'Studio'    },
   { id:'minimal',   label:'Minimal'   },
   { id:'executive', label:'Executive' },
   { id:'tech',      label:'Tech'      },
   { id:'timeline',  label:'Timeline'  },
   { id:'elegant',   label:'Elegant'   },
+  { id:'signature', label:'Signature' },
   { id:'bold',      label:'Bold'      },
   { id:'compact',   label:'Compact'   },
   { id:'split',     label:'Split'     },

@@ -760,6 +760,84 @@ function renderGrid(d) {
   '</div>';
 }
 
+// ── TEMPLATE: STUDIO ─────────────────────────────────────────
+function renderStudio(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+
+  var aside =
+    '<aside class="cv-studio-aside">' +
+      renderBulletSkillSection(d) +
+      renderLangSection(d) +
+      renderBulletHobbiesSection(d) +
+    '</aside>';
+
+  var main =
+    '<main class="cv-studio-main">' +
+      (d.summary ? '<section class="cv-section cv-studio-summary"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-studio', present) +
+      renderEduSection(d, 'cv-studio') +
+      renderProjSection(d) +
+      renderCertSection(d) +
+    '</main>';
+
+  return '<div class="cv-paper cv-studio-layout' + rtl + '">' +
+    '<div class="cv-studio-rail"></div>' +
+    '<div class="cv-studio-inner">' +
+      '<header class="cv-header">' +
+        '<div class="cv-studio-headline">' +
+          '<div class="cv-studio-titleblock">' +
+            '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+            (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+          '</div>' +
+          (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+        '</div>' +
+        (contacts.length ? '<div class="cv-contacts">' + renderContactsATS(contacts) + '</div>' : '') +
+      '</header>' +
+      '<div class="cv-studio-body">' + main + aside + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+// ── TEMPLATE: SIGNATURE ──────────────────────────────────────
+function renderSignature(d) {
+  var rtl = cvLang === 'ar' ? ' rtl' : '';
+  var present = tc('cvPresent');
+  var contacts = buildContacts(d);
+  var initial = ((d.firstName || d.lastName || 'E').trim().charAt(0) || 'E').toUpperCase();
+
+  var side =
+    '<aside class="cv-signature-side">' +
+      (contacts.length ? '<section class="cv-section cv-signature-contact"><h2 class="cv-section-title">' + tc('cvContact') + '</h2>' +
+        contacts.map(function(c) { return '<div class="cv-contact-item"><span aria-hidden="true">' + ICONS[c.icon] + '</span> ' + c.text + '</div>'; }).join('') + '</section>' : '') +
+      renderBulletSkillSection(d) +
+      renderLangSection(d) +
+      renderBulletHobbiesSection(d) +
+    '</aside>';
+
+  var main =
+    '<main class="cv-signature-main">' +
+      (d.summary ? '<section class="cv-section"><h2 class="cv-section-title">' + tc('cvSum') + '</h2><p class="cv-summary">' + d.summary + '</p></section>' : '') +
+      renderExpSection(d, 'cv-signature', present) +
+      renderEduSection(d, 'cv-signature') +
+      renderProjSection(d) +
+      renderCertSection(d) +
+    '</main>';
+
+  return '<div class="cv-paper cv-signature-layout' + rtl + '">' +
+    '<header class="cv-header">' +
+      '<div class="cv-signature-mark">' + initial + '</div>' +
+      '<div class="cv-signature-headtext">' +
+        '<h1 class="cv-name">' + (d.firstName || '') + ' ' + (d.lastName || '') + '</h1>' +
+        (d.jobTitle ? '<p class="cv-jobtitle">' + d.jobTitle + '</p>' : '') +
+      '</div>' +
+      (d.photo ? '<img class="cv-photo" src="' + d.photo + '" alt="Photo"/>' : '') +
+    '</header>' +
+    '<div class="cv-signature-body">' + main + side + '</div>' +
+  '</div>';
+}
+
 // ── PREVIEW : zoom utilisateur ───────────────────────────────
 var _previewUserZoom = 0;  // paliers ±1, chacun = ±0.08 du ratio auto
 
@@ -802,6 +880,8 @@ function renderCV() {
     case 'noir':      html = renderNoir(d);      break;
     case 'terra':     html = renderTerra(d);     break;
     case 'grid':      html = renderGrid(d);      break;
+    case 'studio':    html = renderStudio(d);    break;
+    case 'signature': html = renderSignature(d); break;
     case 'classic':
     default:          html = renderClassic(d);   break;
   }

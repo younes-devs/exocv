@@ -487,11 +487,11 @@ function wireEvents() {
   (function() {
     var PROFILE_TPLS = {
       student:    ['classic','minimal','timeline','modern','tech'],
-      junior:     ['classic','modern','minimal','tech','timeline','bold'],
-      senior:     ['executive','compact','classic','elegant','split'],
-      techdev:    ['tech','minimal','grid','modern','compact'],
-      creative:   ['elegant','noir','terra','bold','grid','timeline'],
-      commercial: ['bold','split','modern','classic','terra','compact'],
+      junior:     ['classic','studio','modern','minimal','tech','timeline','bold'],
+      senior:     ['executive','compact','classic','elegant','split','signature'],
+      techdev:    ['tech','minimal','grid','studio','modern','compact'],
+      creative:   ['signature','elegant','noir','terra','bold','grid','timeline'],
+      commercial: ['bold','signature','split','modern','studio','classic','terra','compact'],
       career:     ['classic','minimal','executive','timeline','compact']
     };
 
