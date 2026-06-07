@@ -823,6 +823,7 @@
   function getProfileData(id) {
     try { return JSON.parse(localStorage.getItem(cvStore().profileKey(id)) || '{}'); } catch(e) { return {}; }
   }
+  var cloudCvIds = null;
   function clearScopedProfiles() {
     try {
       getAllProfiles().forEach(function(cv) {
@@ -864,6 +865,10 @@
 
     var merged = Object.keys(byId).map(function(id) { return byId[id]; })
       .sort(function(a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    cloudCvIds = {};
+    cloudProfiles.forEach(function(cv) {
+      if (cv && cv.localId) cloudCvIds[cv.localId] = true;
+    });
     localStorage.setItem(cvStore().profilesKey(), JSON.stringify(merged));
     var activeId = localStorage.getItem(cvStore().activeKey());
     var activeOk = activeId && merged.some(function(cv) { return cv.id === activeId; });
@@ -883,10 +888,11 @@
       });
       var data = await res.json();
       if (!data.ok || !Array.isArray(data.profiles)) throw new Error('restore failed');
-      saveCloudProfilesToLocal(data.profiles, replaceLocal);
+      saveCloudProfilesToLocal(data.profiles, true);
       localStorage.setItem(scopeKey, currentScope);
     } catch(e) {
-      if (replaceLocal) clearScopedProfiles();
+      cloudCvIds = {};
+      clearScopedProfiles();
     }
   }
   function getCvSearchText(cv) {
@@ -1152,6 +1158,9 @@
   function render() {
     var grid    = document.getElementById('cvGrid');
     var local   = getAllProfiles();
+    if (isLoggedIn && cloudCvIds) {
+      local = local.filter(function(cv) { return cv && cloudCvIds[cv.id]; });
+    }
     var activeId = getActiveId();
     grid.innerHTML = '';
 
@@ -1173,7 +1182,7 @@
     // CVs locaux
     local.sort(function(a,b){ return (b.updatedAt||0) - (a.updatedAt||0); });
     local.forEach(function(cv) {
-      grid.appendChild(buildDocCard(cv, cv.id === activeId, false));
+      grid.appendChild(buildDocCard(cv, cv.id === activeId, isLoggedIn));
     });
 
     updateCount();
