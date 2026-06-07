@@ -1176,7 +1176,12 @@ function importProfileJSON(file) {
 
       // Photo
       if (obj.photo) {
-        try { localStorage.setItem('exocv_profile_' + newId + '_photo', obj.photo); } catch(e2) {}
+        try {
+          var photoKey = (window.ExoCVStorage && window.ExoCVStorage.profilePhotoKey)
+            ? window.ExoCVStorage.profilePhotoKey(newId)
+            : 'exocv_guest_profile_' + newId + '_photo';
+          localStorage.setItem(photoKey, obj.photo);
+        } catch(e2) {}
       }
 
       // Mettre à jour le template dans la meta

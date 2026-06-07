@@ -382,8 +382,12 @@ function advSave() {
   }
   /* Also persist to active profile so the builder loads fresh values on return */
   try {
-    var activeId = localStorage.getItem('exocv_active');
-    var key = activeId ? 'exocv_profile_' + activeId : 'exocv_v4';
+    var activeId = (window.ExoCVStorage && window.ExoCVStorage.activeKey)
+      ? localStorage.getItem(window.ExoCVStorage.activeKey())
+      : localStorage.getItem('exocv_guest_active');
+    var key = activeId && window.ExoCVStorage && window.ExoCVStorage.profileKey
+      ? window.ExoCVStorage.profileKey(activeId)
+      : 'exocv_v4';
     var profRaw = localStorage.getItem(key);
     if (profRaw) {
       var prof = JSON.parse(profRaw);
@@ -867,13 +871,19 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   /* ── Override template + photo from active profile (always freshest) ── */
-  /* The builder saves to exocv_profile_{id} on every change — this ensures
+  /* The builder saves to the active scoped profile on every change — this ensures
      template, customize and photo selected in the builder are always
      reflected here, even via browser back/refresh */
   try {
-    var activeId = localStorage.getItem('exocv_active');
-    var profileKey = activeId ? 'exocv_profile_' + activeId : 'exocv_v4';
-    var photoKey   = profileKey + '_photo';
+    var activeId = (window.ExoCVStorage && window.ExoCVStorage.activeKey)
+      ? localStorage.getItem(window.ExoCVStorage.activeKey())
+      : localStorage.getItem('exocv_guest_active');
+    var profileKey = activeId && window.ExoCVStorage && window.ExoCVStorage.profileKey
+      ? window.ExoCVStorage.profileKey(activeId)
+      : 'exocv_v4';
+    var photoKey = activeId && window.ExoCVStorage && window.ExoCVStorage.profilePhotoKey
+      ? window.ExoCVStorage.profilePhotoKey(activeId)
+      : profileKey + '_photo';
 
     var cvRaw = localStorage.getItem(profileKey);
     if (cvRaw) {

@@ -4,6 +4,7 @@
 var AUTH_TOKEN_KEY  = 'exocv_jwt';
 var AUTH_USER_KEY   = 'exocv_user';
 var AUTH_RETURN_KEY = 'exocv_return';
+var AUTH_SCOPE_KEY  = 'exocv_auth_scope';
 // ── CONFIG ────────────────────────────────────────────────────
 // Utilise EXOCV_API (js/config.js) si disponible, sinon fallback localhost
 var API_BASE = (typeof EXOCV_API !== 'undefined')
@@ -24,6 +25,13 @@ var Auth = {
       var raw = localStorage.getItem(AUTH_USER_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch(e) { return null; }
+  },
+
+  getStorageScope: function(user) {
+    user = user || Auth.getUser();
+    var raw = user && (user.id || user._id || user.email || user.username);
+    if (!raw) return 'guest';
+    return 'u_' + String(raw).toLowerCase().replace(/[^a-z0-9_-]/g, '_');
   },
 
   isLoggedIn: function() {
@@ -48,6 +56,7 @@ var Auth = {
   saveSession: function(token, user) {
     localStorage.setItem(AUTH_TOKEN_KEY, token);
     localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+    localStorage.setItem(AUTH_SCOPE_KEY, Auth.getStorageScope(user));
   },
 
   logout: function(redirect) {
@@ -124,3 +133,56 @@ var Auth = {
     }
   }
 };
+
+var ExoCVStorage = window.ExoCVStorage || (function() {
+  function scope() {
+    try {
+      return (typeof Auth !== 'undefined' && Auth.getStorageScope)
+        ? Auth.getStorageScope()
+        : 'guest';
+    } catch(e) {
+      return 'guest';
+    }
+  }
+  function key(name) {
+    return 'exocv_' + scope() + '_' + name;
+  }
+  function migrateLegacyProfilesOnce() {
+    try {
+      var migrationKey = 'exocv_profiles_scoped_migrated';
+      if (localStorage.getItem(migrationKey)) return;
+      if (localStorage.getItem(key('profiles'))) return;
+
+      var raw = localStorage.getItem('exocv_profiles');
+      if (!raw) return;
+      var list = JSON.parse(raw);
+      if (!Array.isArray(list) || !list.length) return;
+
+      localStorage.setItem(key('profiles'), JSON.stringify(list));
+      list.forEach(function(meta) {
+        if (!meta || !meta.id) return;
+        var data = localStorage.getItem('exocv_profile_' + meta.id);
+        var photo = localStorage.getItem('exocv_profile_' + meta.id + '_photo');
+        var thumb = localStorage.getItem('exocv_profile_' + meta.id + '_thumb_img');
+        if (data) localStorage.setItem(key('profile_' + meta.id), data);
+        if (photo) localStorage.setItem(key('profile_' + meta.id + '_photo'), photo);
+        if (thumb) localStorage.setItem(key('profile_' + meta.id + '_thumb_img'), thumb);
+      });
+
+      var active = localStorage.getItem('exocv_active');
+      if (active) localStorage.setItem(key('active'), active);
+      localStorage.setItem(migrationKey, scope());
+    } catch(e) {}
+  }
+  return {
+    scope: scope,
+    key: key,
+    migrateLegacyProfilesOnce: migrateLegacyProfilesOnce,
+    profilesKey: function() { return key('profiles'); },
+    activeKey: function() { return key('active'); },
+    profileKey: function(id) { return key('profile_' + id); },
+    profilePhotoKey: function(id) { return key('profile_' + id + '_photo'); },
+    profileThumbKey: function(id) { return key('profile_' + id + '_thumb_img'); }
+  };
+})();
+window.ExoCVStorage = ExoCVStorage;

@@ -13,13 +13,26 @@ var CVSync = (function() {
         ? 'http://localhost:3000' : window.location.origin);
 
   var SYNC_INTERVAL_MS = 2 * 60 * 1000;   // sync auto toutes les 2 min si actif
-  var LAST_SYNC_KEY    = 'exocv_last_sync';
   var syncTimer        = null;
   var isSyncing        = false;
 
   /* ── Helpers ────────────────────────────────── */
   function isConnected() {
     return typeof Auth !== 'undefined' && Auth.isLoggedIn() && Auth.isVerified();
+  }
+
+  function store() {
+    return window.ExoCVStorage || {
+      profilesKey: function() { return 'exocv_guest_profiles'; },
+      activeKey: function() { return 'exocv_guest_active'; },
+      key: function(name) { return 'exocv_guest_' + name; },
+      profileKey: function(id) { return 'exocv_guest_profile_' + id; },
+      profilePhotoKey: function(id) { return 'exocv_guest_profile_' + id + '_photo'; }
+    };
+  }
+
+  function lastSyncKey() {
+    return store().key ? store().key('last_sync') : 'exocv_guest_last_sync';
   }
 
   function headers() {
@@ -49,16 +62,16 @@ var CVSync = (function() {
     var photos   = {};
 
     try {
-      var raw = localStorage.getItem('exocv_profiles');
+      var raw = localStorage.getItem(store().profilesKey());
       if (!raw) return null;
       profiles = JSON.parse(raw);
     } catch(e) { return null; }
 
     profiles.forEach(function(meta) {
       try {
-        var d = localStorage.getItem('exocv_profile_' + meta.id);
+        var d = localStorage.getItem(store().profileKey(meta.id));
         if (d) data[meta.id] = JSON.parse(d);
-        var p = localStorage.getItem('exocv_profile_' + meta.id + '_photo');
+        var p = localStorage.getItem(store().profilePhotoKey(meta.id));
         if (p) photos[meta.id] = p;
       } catch(e) {}
     });
@@ -85,7 +98,7 @@ var CVSync = (function() {
       var data = await res.json();
 
       if (data.ok) {
-        localStorage.setItem(LAST_SYNC_KEY, Date.now().toString());
+        localStorage.setItem(lastSyncKey(), Date.now().toString());
         showSyncBadge('synced');
         setTimeout(function() { showSyncBadge(''); }, 3000);
         return true;
@@ -114,7 +127,7 @@ var CVSync = (function() {
       var cloudProfiles = data.profiles;
 
       // Profils locaux actuels
-      var localRaw  = localStorage.getItem('exocv_profiles');
+      var localRaw  = localStorage.getItem(store().profilesKey());
       var localList = localRaw ? JSON.parse(localRaw) : [];
 
       var merged    = [...localList];
@@ -141,12 +154,12 @@ var CVSync = (function() {
           // Restaurer les données
           if (cp.data) {
             try {
-              localStorage.setItem('exocv_profile_' + localId, JSON.stringify(cp.data));
+              localStorage.setItem(store().profileKey(localId), JSON.stringify(cp.data));
             } catch(e) {}
           }
           if (cp.photo) {
             try {
-              localStorage.setItem('exocv_profile_' + localId + '_photo', cp.photo);
+              localStorage.setItem(store().profilePhotoKey(localId), cp.photo);
             } catch(e) {}
           }
           restored++;
@@ -167,14 +180,14 @@ var CVSync = (function() {
               merged[idx].thumb     = cp.thumb;
             }
             if (cp.data) {
-              try { localStorage.setItem('exocv_profile_' + localId, JSON.stringify(cp.data)); } catch(e) {}
+              try { localStorage.setItem(store().profileKey(localId), JSON.stringify(cp.data)); } catch(e) {}
             }
           }
         }
       });
 
       // Sauvegarder la liste fusionnée
-      localStorage.setItem('exocv_profiles', JSON.stringify(merged));
+      localStorage.setItem(store().profilesKey(), JSON.stringify(merged));
 
       return restored;
     } catch(e) {
@@ -234,10 +247,10 @@ var CVSync = (function() {
     injectSyncBadge();
 
     // Capturer l'état local AVANT le pull pour détecter un appareil vierge
-    var preActiveId = localStorage.getItem('exocv_active');
+    var preActiveId = localStorage.getItem(store().activeKey());
     var isNewDevice = false;
     try {
-      var preListRaw = localStorage.getItem('exocv_profiles');
+      var preListRaw = localStorage.getItem(store().profilesKey());
       var preList    = preListRaw ? JSON.parse(preListRaw) : [];
 
       if (preList.length === 0) {
@@ -245,7 +258,7 @@ var CVSync = (function() {
       } else if (preList.length === 1 && preActiveId) {
         // 1 seul profil — vérifier s'il est vide (auto-créé au démarrage)
         try {
-          var preDataRaw = localStorage.getItem('exocv_profile_' + preActiveId);
+          var preDataRaw = localStorage.getItem(store().profileKey(preActiveId));
           var preData    = preDataRaw ? JSON.parse(preDataRaw) : null;
           if (preData) {
             var f = preData.fields || {};
@@ -269,7 +282,7 @@ var CVSync = (function() {
       // Sur appareil vierge : charger automatiquement le CV le plus récent du cloud
       if (isNewDevice && typeof loadProfileAndClose === 'function') {
         try {
-          var allProfiles = JSON.parse(localStorage.getItem('exocv_profiles') || '[]');
+          var allProfiles = JSON.parse(localStorage.getItem(store().profilesKey()) || '[]');
           // Exclure le profil vierge auto-créé, trier par date décroissante
           var candidates = allProfiles
             .filter(function(p) { return p.id !== preActiveId; })

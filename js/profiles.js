@@ -8,40 +8,53 @@
 */
 'use strict';
 
-var PROFILES_KEY = 'exocv_profiles';
-var ACTIVE_KEY   = 'exocv_active';
+var LEGACY_PROFILES_KEY = 'exocv_profiles';
+var LEGACY_ACTIVE_KEY   = 'exocv_active';
+var LEGACY_MIGRATION_KEY = 'exocv_profiles_scoped_migrated';
 var activeProfileId = null;
+
+function profileStore() {
+  return window.ExoCVStorage || {
+    scope: function() { return 'guest'; },
+    profilesKey: function() { return 'exocv_guest_profiles'; },
+    activeKey: function() { return 'exocv_guest_active'; },
+    profileKey: function(id) { return 'exocv_guest_profile_' + id; },
+    profilePhotoKey: function(id) { return 'exocv_guest_profile_' + id + '_photo'; },
+    profileThumbKey: function(id) { return 'exocv_guest_profile_' + id + '_thumb_img'; }
+  };
+}
 
 /* ══════════════════════════════════════════════
    PROFILE META HELPERS
 ══════════════════════════════════════════════ */
 function getAllProfiles() {
   try {
-    var raw = localStorage.getItem(PROFILES_KEY);
+    var raw = localStorage.getItem(profileStore().profilesKey());
     return raw ? JSON.parse(raw) : [];
   } catch(e) { return []; }
 }
 
 function saveAllProfiles(list) {
-  localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
+  localStorage.setItem(profileStore().profilesKey(), JSON.stringify(list));
 }
 
 function getProfileData(id) {
   try {
-    var raw = localStorage.getItem('exocv_profile_' + id);
+    var raw = localStorage.getItem(profileStore().profileKey(id));
     return raw ? JSON.parse(raw) : null;
   } catch(e) { return null; }
 }
 
 function saveProfileData(id, data) {
   try {
-    localStorage.setItem('exocv_profile_' + id, JSON.stringify(data));
+    localStorage.setItem(profileStore().profileKey(id), JSON.stringify(data));
   } catch(e) { console.warn('ExoCV profile save error', e); }
 }
 
 function deleteProfileData(id) {
-  localStorage.removeItem('exocv_profile_' + id);
-  localStorage.removeItem('exocv_profile_' + id + '_photo');
+  localStorage.removeItem(profileStore().profileKey(id));
+  localStorage.removeItem(profileStore().profilePhotoKey(id));
+  localStorage.removeItem(profileStore().profileThumbKey(id));
 }
 
 function generateId() {
@@ -49,12 +62,12 @@ function generateId() {
 }
 
 function getActiveId() {
-  return localStorage.getItem(ACTIVE_KEY) || null;
+  return localStorage.getItem(profileStore().activeKey()) || null;
 }
 
 function setActiveId(id) {
   activeProfileId = id;
-  localStorage.setItem(ACTIVE_KEY, id);
+  localStorage.setItem(profileStore().activeKey(), id);
 }
 
 /* ══════════════════════════════════════════════
@@ -161,7 +174,7 @@ function restoreProfile(id) {
   document.getElementById('togglePhoto').checked = false;
   showPhotoArea(false);
   if (data.usePhoto) {
-    var photo = localStorage.getItem('exocv_profile_' + id + '_photo');
+    var photo = localStorage.getItem(profileStore().profilePhotoKey(id));
     if (photo) {
       photoDataUrl = photo;
       document.getElementById('togglePhoto').checked = true;
@@ -237,10 +250,10 @@ function saveCurrentProfile() {
 
   // Photo
   if (photoDataUrl) {
-    try { localStorage.setItem('exocv_profile_' + activeProfileId + '_photo', photoDataUrl); }
+    try { localStorage.setItem(profileStore().profilePhotoKey(activeProfileId), photoDataUrl); }
     catch(e) {}
   } else {
-    localStorage.removeItem('exocv_profile_' + activeProfileId + '_photo');
+    localStorage.removeItem(profileStore().profilePhotoKey(activeProfileId));
   }
 
   // Update meta
@@ -289,7 +302,7 @@ function capturePreviewThumb(profileId) {
     try {
       // JPEG à 80% qualité ≈ 15-30KB
       var dataUrl = canvas.toDataURL('image/jpeg', 0.80);
-      localStorage.setItem('exocv_profile_' + profileId + '_thumb_img', dataUrl);
+      localStorage.setItem(profileStore().profileThumbKey(profileId), dataUrl);
     } catch(e) {}
   }).catch(function() {});
 }
@@ -317,7 +330,37 @@ function createNewProfile(name) {
 /* ══════════════════════════════════════════════
    INIT ON FIRST LOAD
 ══════════════════════════════════════════════ */
+function migrateLegacyProfilesOnce() {
+  try {
+    var store = profileStore();
+    if (localStorage.getItem(store.profilesKey())) return;
+    if (localStorage.getItem(LEGACY_MIGRATION_KEY)) return;
+
+    var raw = localStorage.getItem(LEGACY_PROFILES_KEY);
+    if (!raw) return;
+    var list = JSON.parse(raw);
+    if (!Array.isArray(list) || !list.length) return;
+
+    localStorage.setItem(store.profilesKey(), JSON.stringify(list));
+    list.forEach(function(meta) {
+      if (!meta || !meta.id) return;
+      var data = localStorage.getItem('exocv_profile_' + meta.id);
+      var photo = localStorage.getItem('exocv_profile_' + meta.id + '_photo');
+      var thumb = localStorage.getItem('exocv_profile_' + meta.id + '_thumb_img');
+      if (data) localStorage.setItem(store.profileKey(meta.id), data);
+      if (photo) localStorage.setItem(store.profilePhotoKey(meta.id), photo);
+      if (thumb) localStorage.setItem(store.profileThumbKey(meta.id), thumb);
+    });
+
+    var active = localStorage.getItem(LEGACY_ACTIVE_KEY);
+    if (active) localStorage.setItem(store.activeKey(), active);
+    localStorage.setItem(LEGACY_MIGRATION_KEY, store.scope ? store.scope() : 'done');
+  } catch(e) {}
+}
+
 function initProfiles() {
+  migrateLegacyProfilesOnce();
+
   // Migrate old single-CV data (exocv_v4) if exists
   var oldData = null;
   try {
@@ -351,7 +394,7 @@ function initProfiles() {
       saveProfileData(id, oldData);
       var oldPhoto = localStorage.getItem('exocv_v4_photo');
       if (oldPhoto) {
-        try { localStorage.setItem('exocv_profile_' + id + '_photo', oldPhoto); } catch(e) {}
+        try { localStorage.setItem(profileStore().profilePhotoKey(id), oldPhoto); } catch(e) {}
       }
       localStorage.removeItem('exocv_v4');
       localStorage.removeItem('exocv_v4_photo');
@@ -586,9 +629,9 @@ function duplicateProfile(id) {
   saveProfileData(newId, data);
 
   // Copy photo if exists
-  var photo = localStorage.getItem('exocv_profile_' + id + '_photo');
+  var photo = localStorage.getItem(profileStore().profilePhotoKey(id));
   if (photo) {
-    try { localStorage.setItem('exocv_profile_' + newId + '_photo', photo); } catch(e) {}
+    try { localStorage.setItem(profileStore().profilePhotoKey(newId), photo); } catch(e) {}
   }
   renderProfilesList();
   showToast(t('msgCvDuplicated'), 'ok');
