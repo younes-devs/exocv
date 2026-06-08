@@ -241,9 +241,10 @@ async function getOrLaunchBrowser() {
   return _browser;
 }
 
-function shouldWatermarkCvExport(user) {
-  const plan = String(user && user.plan ? user.plan : 'free').trim().toLowerCase();
-  return plan !== 'pro' && plan !== 'max';
+function shouldWatermarkCvExport(req) {
+  const dbPlan = String(req && req.user && req.user.plan ? req.user.plan : 'free').trim().toLowerCase();
+  const tokenPlan = String(req && req.authPlan ? req.authPlan : '').trim().toLowerCase();
+  return !['pro', 'max'].includes(dbPlan) && !['pro', 'max'].includes(tokenPlan);
 }
 
 async function applyCvExportWatermark(page, enabled) {
@@ -402,7 +403,7 @@ app.post('/generate-pdf', pdfLimiter, verifyToken, checkPdfCooldown, async (req,
       }
     });
 
-    await applyCvExportWatermark(page, shouldWatermarkCvExport(req.user));
+    await applyCvExportWatermark(page, shouldWatermarkCvExport(req));
 
     const pdfBuffer = await page.pdf({
       format: 'A4', printBackground: true,
@@ -536,7 +537,7 @@ app.post('/generate-image', imgLimiter, verifyToken, checkExportCooldown, async 
       }
     });
 
-    await applyCvExportWatermark(page, shouldWatermarkCvExport(req.user));
+    await applyCvExportWatermark(page, shouldWatermarkCvExport(req));
 
     const imgBuffer = await page.screenshot({
       type:            imgFormat,

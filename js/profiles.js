@@ -153,6 +153,13 @@ function consumeOpenProfileIntent() {
     else list.unshift(nextMeta);
     saveAllProfiles(list);
     setActiveId(intent.id);
+    try {
+      sessionStorage.setItem('exocv_open_cv_lock', JSON.stringify({
+        id: intent.id,
+        scope: currentScope,
+        ts: Date.now()
+      }));
+    } catch(e3) {}
     return intent.id;
   } catch(e) {
     try { sessionStorage.removeItem('exocv_open_cv_intent'); } catch(e2) {}

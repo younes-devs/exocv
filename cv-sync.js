@@ -287,6 +287,16 @@ var CVSync = (function() {
     // Capturer l'état local AVANT le pull pour détecter un appareil vierge
     var preActiveId = localStorage.getItem(store().activeKey());
     var isNewDevice = false;
+    var explicitOpenId = null;
+    try {
+      var lockRaw = sessionStorage.getItem('exocv_open_cv_lock');
+      var lock = lockRaw ? JSON.parse(lockRaw) : null;
+      var lockScope = store().scope ? store().scope() : 'guest';
+      if (lock && lock.id && lock.scope === lockScope && (!lock.ts || Date.now() - lock.ts < 5 * 60 * 1000)) {
+        explicitOpenId = lock.id;
+        preActiveId = lock.id;
+      }
+    } catch(e) {}
     try {
       var preListRaw = localStorage.getItem(store().profilesKey());
       var preList    = preListRaw ? JSON.parse(preListRaw) : [];
@@ -313,7 +323,7 @@ var CVSync = (function() {
     // Pull d'abord (récupérer les CV du cloud sur cet appareil)
     var currentScope = store().scope ? store().scope() : 'guest';
     var replaceLocal = true;
-    if (replaceLocal) isNewDevice = true;
+    if (replaceLocal && !explicitOpenId) isNewDevice = true;
     var restored = await pullFromCloud({ replaceLocal: replaceLocal });
     if (restored === false) {
       showSyncBadge('error');
@@ -329,7 +339,18 @@ var CVSync = (function() {
       showToast && showToast('☁ ' + restored + ' CV récupéré' + (restored > 1 ? 's' : '') + ' depuis le cloud', 'ok');
 
       // Sur appareil vierge : charger automatiquement le CV le plus récent du cloud
-      if (isNewDevice && typeof loadProfileAndClose === 'function') {
+      if (explicitOpenId && typeof restoreProfile === 'function') {
+        try {
+          localStorage.setItem(store().activeKey(), explicitOpenId);
+          if (restoreProfile(explicitOpenId)) {
+            if (typeof updateActiveProfileName === 'function') updateActiveProfileName();
+            if (typeof renderCV === 'function') renderCV();
+            try { sessionStorage.removeItem('exocv_open_cv_lock'); } catch(e2) {}
+          }
+        } catch(e) { console.warn('CVSync explicit-open restore error:', e); }
+      }
+
+      if (!explicitOpenId && isNewDevice && typeof loadProfileAndClose === 'function') {
         try {
           var allProfiles = JSON.parse(localStorage.getItem(store().profilesKey()) || '[]');
           // Exclure le profil vierge auto-créé, trier par date décroissante

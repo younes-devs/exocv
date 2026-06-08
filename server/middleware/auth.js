@@ -37,6 +37,7 @@ async function verifyToken(req, res, next) {
 
     const token   = header.slice(7).trim();
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.authPlan = decoded.plan || null;
 
     // Vérifier que le user existe toujours en base
     const user = await User.findById(decoded.id);
