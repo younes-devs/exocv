@@ -59,6 +59,27 @@ router.get('/all', verifyToken, requireVerified, async (req, res) => {
 });
 
 /* ══════════════════════════════════════════════════════════════
+   GET /cv/restore/all
+   → Télécharge tous les CV du cloud pour restauration locale
+   → Doit rester AVANT /cv/:localId, sinon "restore" est lu comme un id
+══════════════════════════════════════════════════════════════ */
+router.get('/restore/all', verifyToken, requireVerified, async (req, res) => {
+  try {
+    // Exclure les photos du restore/all — elles sont lourdes (base64) et déjà en localStorage
+    // La photo est récupérée séparément via GET /cv/:localId si besoin
+    const profiles = await ExoCVfile.find(
+      { userId: req.user._id },
+      { photo: 0 }
+    ).sort({ updatedAt: -1 }).lean();
+
+    res.json({ ok: true, profiles });
+  } catch (err) {
+    console.error('CV restore error:', err.message);
+    res.status(500).json({ error: 'Erreur lors de la restauration.' });
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
    GET /cv/:localId
    → Retourne un CV complet avec ses données (pour restauration)
 ══════════════════════════════════════════════════════════════ */
@@ -180,27 +201,6 @@ router.delete('/:localId', verifyToken, requireVerified, async (req, res) => {
   } catch (err) {
     console.error('CV delete error:', err.message);
     res.status(500).json({ error: 'Erreur lors de la suppression.' });
-  }
-});
-
-/* ══════════════════════════════════════════════════════════════
-   GET /cv/restore/all
-   → Télécharge tous les CV du cloud pour restauration locale
-   → Utilisé quand l'user se connecte sur un nouvel appareil
-══════════════════════════════════════════════════════════════ */
-router.get('/restore/all', verifyToken, requireVerified, async (req, res) => {
-  try {
-    // Exclure les photos du restore/all — elles sont lourdes (base64) et déjà en localStorage
-    // La photo est récupérée séparément via GET /cv/:localId si besoin
-    const profiles = await ExoCVfile.find(
-      { userId: req.user._id },
-      { photo: 0 }
-    ).sort({ updatedAt: -1 }).lean();
-
-    res.json({ ok: true, profiles });
-  } catch (err) {
-    console.error('CV restore error:', err.message);
-    res.status(500).json({ error: 'Erreur lors de la restauration.' });
   }
 });
 

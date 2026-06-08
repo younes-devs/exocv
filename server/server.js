@@ -242,7 +242,8 @@ async function getOrLaunchBrowser() {
 }
 
 function shouldWatermarkCvExport(user) {
-  return !!user && (user.plan || 'free') === 'free';
+  const plan = String(user && user.plan ? user.plan : 'free').trim().toLowerCase();
+  return plan !== 'pro' && plan !== 'max';
 }
 
 async function applyCvExportWatermark(page, enabled) {
