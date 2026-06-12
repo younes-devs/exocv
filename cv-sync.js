@@ -322,7 +322,7 @@ var CVSync = (function() {
 
     // Pull d'abord (récupérer les CV du cloud sur cet appareil)
     var currentScope = store().scope ? store().scope() : 'guest';
-    var replaceLocal = true;
+    var replaceLocal = !explicitOpenId;
     if (replaceLocal && !explicitOpenId) isNewDevice = true;
     var restored = await pullFromCloud({ replaceLocal: replaceLocal });
     if (restored === false) {

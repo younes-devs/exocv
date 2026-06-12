@@ -1224,6 +1224,27 @@ function importProfileJSON(file) {
   reader.readAsText(file);
 }
 
+function consumeAdvancedReturnIntent(activeId) {
+  var raw = null;
+  try { raw = sessionStorage.getItem('exocv_adv_return_intent'); } catch(e) {}
+  if (!raw) return activeId;
+
+  try {
+    var intent = JSON.parse(raw);
+    var scope = (window.ExoCVStorage && window.ExoCVStorage.scope) ? window.ExoCVStorage.scope() : 'guest';
+    var isFresh = !intent.ts || Date.now() - intent.ts < 5 * 60 * 1000;
+    var list = (typeof getAllProfiles === 'function') ? getAllProfiles() : [];
+    var exists = intent.id && list.some(function(p) { return p && p.id === intent.id; });
+    if (intent.scope === scope && isFresh && exists) {
+      if (typeof setActiveId === 'function') setActiveId(intent.id);
+      return intent.id;
+    }
+  } catch(e) {}
+
+  try { sessionStorage.removeItem('exocv_adv_return_intent'); } catch(e2) {}
+  return activeId;
+}
+
 // ══ INIT ══════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', function() {
   placeStep7Lock();
@@ -1240,6 +1261,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Init profile system (migrates old data if needed)
   var activeId = initProfiles();
+  activeId = consumeAdvancedReturnIntent(activeId);
   var requestedProfileId = (typeof consumeOpenProfileIntent === 'function') ? consumeOpenProfileIntent() : null;
   if (requestedProfileId) activeId = requestedProfileId;
 
@@ -1297,6 +1319,7 @@ document.addEventListener('DOMContentLoaded', function() {
       } catch(e) {}
     }
     applyAdvancedStyles();
+    try { sessionStorage.removeItem('exocv_adv_return_intent'); } catch(e) {}
     setTimeout(function() { goToStep(7); }, 150);
   }
 

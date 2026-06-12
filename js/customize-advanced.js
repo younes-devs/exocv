@@ -826,7 +826,18 @@ function advMarkPreviewDirty() {
 ══════════════════════════════════════════════ */
 function advGoBack() {
   advSave();
-  localStorage.setItem(getAdvancedReturnKey(), '1');
+  var activeId = getAdvancedActiveProfileId();
+  var scope = (window.ExoCVStorage && window.ExoCVStorage.scope) ? window.ExoCVStorage.scope() : 'guest';
+  var intent = {
+    id: activeId,
+    scope: scope,
+    ts: Date.now()
+  };
+  localStorage.setItem(getAdvancedReturnKey(activeId), '1');
+  try {
+    sessionStorage.setItem('exocv_adv_return_intent', JSON.stringify(intent));
+    sessionStorage.setItem('exocv_open_cv_lock', JSON.stringify(intent));
+  } catch(e) {}
   window.location.href = 'ai-cv-builder.html';
 }
 
