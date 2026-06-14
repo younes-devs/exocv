@@ -484,6 +484,9 @@ function _advApplySectionOrderDOM(order) {
    OPEN ADVANCED PAGE
 ══════════════════════════════════════════════ */
 function openAdvancedCustomize() {
+  if (typeof saveCurrentProfile === 'function') {
+    saveCurrentProfile();
+  }
   var data = (typeof collectCVData === 'function') ? collectCVData() : {};
   var activeId = getAdvancedActiveProfileId();
   var state = {
@@ -492,9 +495,18 @@ function openAdvancedCustomize() {
     tpl: (typeof currentTemplate !== 'undefined') ? currentTemplate : 'classic',
     cvLang: (typeof cvLang !== 'undefined') ? cvLang : 'fr',
     uiLang: (typeof uiLang !== 'undefined') ? uiLang : 'fr',
-    customize: getCustomizeState()
+    customize: getCustomizeState(),
+    updatedAt: Date.now()
   };
   localStorage.setItem(getAdvancedStateKey(activeId), JSON.stringify(state));
+  try {
+    var scope = (window.ExoCVStorage && window.ExoCVStorage.scope) ? window.ExoCVStorage.scope() : 'guest';
+    sessionStorage.setItem('exocv_open_cv_lock', JSON.stringify({
+      id: activeId,
+      scope: scope,
+      ts: Date.now()
+    }));
+  } catch(e) {}
   /* Navigation handled by the <a href> on the button */
 }
 

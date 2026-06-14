@@ -49,6 +49,8 @@ function migrateGuestProfilesToUser(user) {
     var guestActive = localStorage.getItem(key('guest', 'active')) || '';
     var activeAfterMigration = '';
     var changed = false;
+    var returnUrl = localStorage.getItem(AUTH_RETURN_KEY) || '';
+    var forceGuestActive = /ai-cv-builder\.html.*#step7/.test(returnUrl);
 
     guestList.forEach(function(meta) {
       if (!meta || !meta.id) return;
@@ -57,7 +59,6 @@ function migrateGuestProfilesToUser(user) {
         return p && (p.id === meta.id || p.sourceGuestId === meta.id);
       });
       if (migratedProfile) {
-        if (meta.id === guestActive) activeAfterMigration = migratedProfile.id;
         return;
       }
 
@@ -84,9 +85,9 @@ function migrateGuestProfilesToUser(user) {
       changed = true;
     });
 
-    if (!changed && !activeAfterMigration) return;
+    if (!changed) return;
     writeJson(userProfilesKey, userList);
-    if (activeAfterMigration) {
+    if (activeAfterMigration && (forceGuestActive || !localStorage.getItem(key(userScope, 'active')))) {
       localStorage.setItem(key(userScope, 'active'), activeAfterMigration);
       try {
         sessionStorage.setItem('exocv_open_cv_lock', JSON.stringify({

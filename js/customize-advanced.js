@@ -373,17 +373,20 @@ function advApplySettings() {
 ══════════════════════════════════════════════ */
 function advSave() {
   var activeIdForKeys = (typeof getAdvancedActiveProfileId === 'function') ? getAdvancedActiveProfileId() : '';
+  var customizeState = (typeof getCustomizeState === 'function') ? getCustomizeState() : null;
   localStorage.setItem(getAdvancedSettingsKey(activeIdForKeys), JSON.stringify(_advSettings));
-  var raw = localStorage.getItem(getAdvancedStateKey(activeIdForKeys));
-  if (raw) {
-    try {
-      var state = JSON.parse(raw);
-      state.activeId = activeIdForKeys;
-      state.customize = getCustomizeState();
-      state.tpl = _advTemplate;
-      localStorage.setItem(getAdvancedStateKey(activeIdForKeys), JSON.stringify(state));
-    } catch(e) {}
-  }
+
+  var state = {
+    activeId: activeIdForKeys,
+    data: _advCVData || null,
+    tpl: _advTemplate,
+    cvLang: (typeof cvLang !== 'undefined') ? cvLang : 'fr',
+    uiLang: (typeof uiLang !== 'undefined') ? uiLang : 'fr',
+    customize: customizeState,
+    updatedAt: Date.now()
+  };
+  localStorage.setItem(getAdvancedStateKey(activeIdForKeys), JSON.stringify(state));
+
   /* Also persist to active profile so the builder loads fresh values on return */
   try {
     var activeId = (window.ExoCVStorage && window.ExoCVStorage.activeKey)
@@ -396,10 +399,72 @@ function advSave() {
     if (profRaw) {
       var prof = JSON.parse(profRaw);
       prof.tpl = _advTemplate;
-      if (typeof getCustomizeState === 'function') prof.customize = getCustomizeState();
+      if (customizeState) prof.customize = customizeState;
       localStorage.setItem(key, JSON.stringify(prof));
     }
+
+    if (activeId && window.ExoCVStorage && window.ExoCVStorage.profilesKey) {
+      var listRaw = localStorage.getItem(window.ExoCVStorage.profilesKey());
+      var list = listRaw ? JSON.parse(listRaw) : [];
+      var meta = list.find(function(p) { return p && p.id === activeId; });
+      if (meta) {
+        meta.tpl = _advTemplate;
+        meta.updatedAt = Date.now();
+        localStorage.setItem(window.ExoCVStorage.profilesKey(), JSON.stringify(list));
+      }
+    }
   } catch(e) {}
+  advScheduleCloudSync();
+}
+
+function advSyncToMain() {
+  advSave();
+}
+
+function advCollectLocalProfilesForSync() {
+  if (!window.ExoCVStorage || !window.ExoCVStorage.profilesKey) return null;
+  var profiles = [];
+  var data = {};
+  var photos = {};
+  try {
+    profiles = JSON.parse(localStorage.getItem(window.ExoCVStorage.profilesKey()) || '[]');
+    if (!Array.isArray(profiles) || !profiles.length) return null;
+    profiles.forEach(function(meta) {
+      if (!meta || !meta.id) return;
+      var raw = localStorage.getItem(window.ExoCVStorage.profileKey(meta.id));
+      if (raw) data[meta.id] = JSON.parse(raw);
+      var photo = localStorage.getItem(window.ExoCVStorage.profilePhotoKey(meta.id));
+      if (photo) photos[meta.id] = photo;
+    });
+    return { profiles: profiles, data: data, photos: photos };
+  } catch(e) {
+    return null;
+  }
+}
+
+function advPushCloudSync(keepalive) {
+  if (!advIsAuthed() || typeof Auth === 'undefined' || !Auth.getToken()) return;
+  var payload = advCollectLocalProfilesForSync();
+  if (!payload) return;
+  try {
+    fetch((typeof EXOCV_API !== 'undefined' ? EXOCV_API : '') + '/cv/sync', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + Auth.getToken(),
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify(payload),
+      keepalive: !!keepalive
+    }).catch(function() {});
+  } catch(e) {}
+}
+
+function advScheduleCloudSync() {
+  clearTimeout(advScheduleCloudSync._timer);
+  advScheduleCloudSync._timer = setTimeout(function() {
+    advPushCloudSync(false);
+  }, 5000);
 }
 
 /* ══════════════════════════════════════════════
@@ -902,38 +967,38 @@ document.addEventListener('DOMContentLoaded', function() {
   /* ── Auth guard ── */
   if (!advIsAuthed()) { advShowLock(); return; }
 
-  /* ── Load CV state ── */
+  /* Load CV state: the active profile is authoritative; adv_state is fallback only. */
   var activeIdForKeys = getAdvancedActiveProfileId();
-  var raw = localStorage.getItem(getAdvancedStateKey(activeIdForKeys));
-  if (raw) {
-    try {
-      var state = JSON.parse(raw);
-      if (state && (!state.activeId || state.activeId === activeIdForKeys)) {
-        _advCVData   = state.data   || null;
-        _advTemplate = state.tpl    || 'classic';
-        cvLang       = state.cvLang || 'fr';
-        if (state.uiLang && LANG[state.uiLang]) {
-          uiLang = state.uiLang;
-          localStorage.setItem('exocv-ui-lang', uiLang);
+  var profileState = advProfileSnapshot();
+  if (profileState) {
+    _advCVData = profileState.data || null;
+    _advTemplate = profileState.tpl || 'classic';
+    cvLang = profileState.cvLang || 'fr';
+    if (profileState.uiLang && LANG[profileState.uiLang]) uiLang = profileState.uiLang;
+    if (profileState.customize && typeof restoreCustomizeState === 'function') {
+      restoreCustomizeState(profileState.customize);
+    }
+    localStorage.setItem(getAdvancedStateKey(activeIdForKeys), JSON.stringify(Object.assign({}, profileState, {
+      updatedAt: Date.now()
+    })));
+  } else {
+    var raw = localStorage.getItem(getAdvancedStateKey(activeIdForKeys));
+    if (raw) {
+      try {
+        var state = JSON.parse(raw);
+        if (state && (!state.activeId || state.activeId === activeIdForKeys)) {
+          _advCVData   = state.data   || null;
+          _advTemplate = state.tpl    || 'classic';
+          cvLang       = state.cvLang || 'fr';
+          if (state.uiLang && LANG[state.uiLang]) {
+            uiLang = state.uiLang;
+            localStorage.setItem('exocv-ui-lang', uiLang);
+          }
+          if (state.customize && typeof restoreCustomizeState === 'function') {
+            restoreCustomizeState(state.customize);
+          }
         }
-        if (state.customize && typeof restoreCustomizeState === 'function') {
-          restoreCustomizeState(state.customize);
-        }
-      }
-    } catch(e) {}
-  }
-
-  if (!_advCVData) {
-    var profileState = advProfileSnapshot();
-    if (profileState) {
-      _advCVData = profileState.data || null;
-      _advTemplate = profileState.tpl || 'classic';
-      cvLang = profileState.cvLang || 'fr';
-      if (profileState.uiLang && LANG[profileState.uiLang]) uiLang = profileState.uiLang;
-      if (profileState.customize && typeof restoreCustomizeState === 'function') {
-        restoreCustomizeState(profileState.customize);
-      }
-      localStorage.setItem(getAdvancedStateKey(activeIdForKeys), JSON.stringify(profileState));
+      } catch(e) {}
     }
   }
 
@@ -1081,4 +1146,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* ── Window resize ── */
   window.addEventListener('resize', function() { fitPreview(); });
+  window.addEventListener('pagehide', function() {
+    advSave();
+    advPushCloudSync(true);
+  });
 });
