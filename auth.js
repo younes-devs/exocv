@@ -274,3 +274,6 @@ var ExoCVStorage = window.ExoCVStorage || (function() {
   };
 })();
 window.ExoCVStorage = ExoCVStorage;
+try {
+  if (Auth.isLoggedIn()) migrateGuestProfilesToUser(Auth.getUser());
+} catch(e) {}
