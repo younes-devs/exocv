@@ -327,6 +327,7 @@ function restoreProfile(id) {
   }
 
   setActiveId(id);
+  if (typeof resetCvScoreState === 'function') resetCvScoreState();
   return true;
 }
 
