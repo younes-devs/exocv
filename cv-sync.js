@@ -249,12 +249,48 @@ var CVSync = (function() {
       return false;
     }
   }
+  async function hydrateFullProfile(localId) {
+    if (!isConnected() || !localId) return false;
+    try {
+      var res = await fetch(API_BASE + '/cv/' + encodeURIComponent(localId), { headers: headers() });
+      var data = await res.json();
+      if (!res.ok || !data.ok || !data.profile) return false;
+      var cp = data.profile;
+      if (cp.data) {
+        try { localStorage.setItem(store().profileKey(localId), JSON.stringify(cp.data)); } catch(e) {}
+      }
+      if (cp.photo) {
+        try { localStorage.setItem(store().profilePhotoKey(localId), cp.photo); } catch(e) {}
+      }
+      var raw = localStorage.getItem(store().profilesKey());
+      var list = raw ? JSON.parse(raw) : [];
+      var idx = list.findIndex(function(p) { return p && p.id === localId; });
+      var cloudTime = cp.updatedAt ? new Date(cp.updatedAt).getTime() : Date.now();
+      var meta = {
+        id: localId,
+        name: cp.name || 'Mon CV',
+        star: !!cp.star,
+        tpl: cp.tpl || 'classic',
+        preview: cp.preview || 'Nouveau CV',
+        thumb: cp.thumb || '?',
+        updatedAt: cloudTime
+      };
+      if (idx >= 0) list[idx] = Object.assign({}, list[idx], meta);
+      else list.unshift(meta);
+      localStorage.setItem(store().profilesKey(), JSON.stringify(list));
+      return true;
+    } catch(e) {
+      console.warn('CVSync full hydrate error:', e);
+      return false;
+    }
+  }
+
 
   /* ── Supprimer un CV du cloud ────────────────── */
   async function deleteFromCloud(localId) {
     if (!isConnected()) return;
     try {
-      await fetch(API_BASE + '/cv/' + localId, {
+      await fetch(API_BASE + '/cv/' + encodeURIComponent(localId), {
         method:  'DELETE',
         headers: headers()
       });
@@ -359,8 +395,9 @@ var CVSync = (function() {
 
           if (candidates.length > 0) {
             var target = candidates[0];
-            setTimeout(function() {
+            setTimeout(async function() {
               if (typeof loadProfileAndClose === 'function') {
+                await hydrateFullProfile(target.id);
                 loadProfileAndClose(target.id);
                 showToast && showToast(
                   '✓ CV "' + (target.name || target.preview || 'votre CV') + '" restauré',
@@ -376,6 +413,7 @@ var CVSync = (function() {
     if (explicitOpenId && typeof restoreProfile === 'function') {
       try {
         localStorage.setItem(store().activeKey(), explicitOpenId);
+        await hydrateFullProfile(explicitOpenId);
         if (restoreProfile(explicitOpenId)) {
           if (typeof updateActiveProfileName === 'function') updateActiveProfileName();
           if (typeof renderCV === 'function') renderCV();
