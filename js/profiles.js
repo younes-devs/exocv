@@ -372,6 +372,14 @@ function saveCurrentProfile() {
   }, 800);
 }
 
+function syncProfilesSoon(delay) {
+  if (typeof CVSync === 'undefined') return;
+  clearTimeout(syncProfilesSoon._timer);
+  syncProfilesSoon._timer = setTimeout(function() {
+    CVSync.push();
+  }, typeof delay === 'number' ? delay : 500);
+}
+
 /* ══════════════════════════════════════════════
    CAPTURE THUMBNAIL DU PREVIEW CV
 ══════════════════════════════════════════════ */
@@ -414,13 +422,14 @@ function createNewProfile(name) {
     id:        id,
     name:      name || ('CV ' + (list.length + 1)),
     star:      false,
+    tpl:       'classic',
     updatedAt: Date.now(),
     preview:   'Nouveau CV',
     thumb:     '+'
   });
   saveAllProfiles(list);
   // Save empty data
-  saveProfileData(id, { version: 5, fields: {}, exps: [], edus: [], langs: [], skills: [], soft: [], projs: [], certs: [], hobbies: [] });
+  saveProfileData(id, { version: 5, tpl: 'classic', fields: {}, exps: [], edus: [], langs: [], skills: [], soft: [], projs: [], certs: [], hobbies: [] });
   return id;
 }
 
@@ -676,9 +685,9 @@ function renderProfilesList() {
   });
 }
 
-function loadProfileAndClose(id) {
+function loadProfileAndClose(id, options) {
   // Save current first
-  saveCurrentProfile();
+  if (!options || !options.skipSave) saveCurrentProfile();
   var ok = restoreProfile(id);
   if (ok) {
     closeProfilesModal();
@@ -691,7 +700,13 @@ function loadProfileAndClose(id) {
 function toggleStar(id) {
   var list = getAllProfiles();
   var p = list.find(function(x) { return x.id === id; });
-  if (p) { p.star = !p.star; saveAllProfiles(list); renderProfilesList(); }
+  if (p) {
+    p.star = !p.star;
+    p.updatedAt = Date.now();
+    saveAllProfiles(list);
+    renderProfilesList();
+    syncProfilesSoon();
+  }
 }
 
 function renameProfile(id) {
@@ -701,9 +716,11 @@ function renameProfile(id) {
   var name = window.prompt(t('promptRenameCv'), p.name);
   if (name && name.trim()) {
     p.name = name.trim();
+    p.updatedAt = Date.now();
     saveAllProfiles(list);
     if (id === activeProfileId) updateActiveProfileName();
     renderProfilesList();
+    syncProfilesSoon();
   }
 }
 
@@ -718,6 +735,7 @@ function duplicateProfile(id) {
     id:        newId,
     name:      orig.name + ' (copy)',
     star:      false,
+    tpl:       orig.tpl || data.tpl || 'classic',
     updatedAt: Date.now(),
     preview:   orig.preview,
     thumb:     orig.thumb
@@ -732,6 +750,7 @@ function duplicateProfile(id) {
     try { localStorage.setItem(profileStore().profilePhotoKey(newId), photo); } catch(e) {}
   }
   renderProfilesList();
+  syncProfilesSoon();
   showToast(t('msgCvDuplicated'), 'ok');
 }
 
@@ -756,7 +775,7 @@ function deleteProfile(id) {
 
   // If deleted active, switch to first remaining
   if (id === activeProfileId) {
-    loadProfileAndClose(list[0].id);
+    loadProfileAndClose(list[0].id, { skipSave: true });
   } else {
     renderProfilesList();
   }
@@ -770,6 +789,7 @@ function createProfileFromModal() {
   if (!name || !name.trim()) return;
   var id = createNewProfile(name.trim());
   restoreProfile(id);
+  syncProfilesSoon();
   closeProfilesModal();
   goToStep(1);
   updateActiveProfileName();
