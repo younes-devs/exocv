@@ -982,11 +982,18 @@
       });
       var data = await res.json();
       if (!data.ok || !Array.isArray(data.profiles)) throw new Error('restore failed');
-      saveCloudProfilesToLocal(data.profiles, true);
+      saveCloudProfilesToLocal(data.profiles, replaceLocal);
       localStorage.setItem(scopeKey, currentScope);
     } catch(e) {
-      cloudCvIds = {};
-      clearScopedProfiles();
+      cloudCvIds = null;
+      var err = document.getElementById('emptyState');
+      if (err) {
+        err.hidden = false;
+        err.innerHTML =
+          '<div class="empty-icon">!</div>' +
+          '<h2>' + _t('mcv.sync.error.title', 'Synchronisation indisponible') + '</h2>' +
+          '<p>' + _t('mcv.sync.error.body', 'Impossible de charger vos CV cloud pour le moment. Les données locales existantes ont été conservées.') + '</p>';
+      }
     }
   }
   function getCvSearchText(cv) {
@@ -1299,7 +1306,7 @@
       var matchSearch = !q || (card.dataset.search || '').indexOf(q) !== -1;
       card.classList.toggle('is-hidden', !(matchFilter && matchSearch));
     });
-    applyCvFilters();
+    updateCount();
   }
 
   /* ══ Rendu principal ══ */
