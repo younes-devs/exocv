@@ -1025,6 +1025,7 @@ function closeDownloadModal() {
 
 // ── IMAGE EXPORT (JPG / PNG) via Puppeteer backend ───────────
 function exportImage(format) {
+  if (typeof saveCurrentProfile === 'function') saveCurrentProfile();
   renderCV();
 
   var scaler = document.getElementById('cvPreviewScaler');
@@ -1175,6 +1176,7 @@ function getCleanCvExportHtml(cvEl) {
 }
 
 function exportPDF() {
+  if (typeof saveCurrentProfile === 'function') saveCurrentProfile();
   // Re-render pour avoir le CV à jour
   renderCV();
 
