@@ -788,3 +788,47 @@ function escHtml(str) {
 function doSave() {
   saveCurrentProfile();
 }
+
+function clearAllData() {
+  if (!window.confirm(t('confirmClear'))) return;
+  var id = activeProfileId || getActiveId();
+  if (!id) return;
+
+  var blank = {
+    version: 5,
+    uiLang: uiLang,
+    cvLang: cvLang,
+    tpl: currentTemplate || 'classic',
+    usePhoto: false,
+    fields: {},
+    exps: [],
+    edus: [],
+    langs: [],
+    skills: [],
+    soft: [],
+    projs: [],
+    certs: [],
+    hobbies: [],
+    customize: (typeof getCustomizeState === 'function') ? getCustomizeState() : null
+  };
+
+  saveProfileData(id, blank);
+  localStorage.removeItem(profileStore().profilePhotoKey(id));
+  localStorage.removeItem(profileStore().profileThumbKey(id));
+
+  var list = getAllProfiles();
+  var meta = list.find(function(p) { return p && p.id === id; });
+  if (meta) {
+    meta.updatedAt = Date.now();
+    meta.preview = 'Nouveau CV';
+    meta.thumb = '+';
+    meta.tpl = blank.tpl;
+    saveAllProfiles(list);
+  }
+
+  restoreProfile(id);
+  updateActiveProfileName();
+  if (typeof renderCV === 'function') renderCV();
+  if (typeof CVSync !== 'undefined') setTimeout(function() { CVSync.push(); }, 300);
+  showToast(t('msgSaved'), 'ok');
+}
