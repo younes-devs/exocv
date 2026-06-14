@@ -61,7 +61,7 @@
   <script src="theme.js?v=20260528"></script>
   <script src="i18n.js?v=20260607tpl15"></script>
   <script src="security-frontend.js?v=20260429"></script>
-  <script src="auth.js?v=20260429"></script>
+  <script src="auth.js?v=20260614guestunlock"></script>
   <script src="cv-sync.js?v=20260612advreturn"></script>
   <link rel="stylesheet" href="main.css?v=20260607fixcvopen"/>
   <link rel="stylesheet" href="profiles.css?v=20260505"/>
@@ -823,7 +823,7 @@
                 </button>
                 <p class="lock-login-hint">
                   <span id="i18n-lockAlready">Déjà un compte ?</span>
-                  <a href="login.html" id="i18n-lockSignin">Se connecter</a>
+                  <a href="login.html" onclick="unlockStep7(); return false;" id="i18n-lockSignin">Se connecter</a>
                 </p>
               </div>
 

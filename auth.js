@@ -13,6 +13,92 @@ var API_BASE = (typeof EXOCV_API !== 'undefined')
       ? 'http://localhost:3000'
       : window.location.origin);
 
+function migrateGuestProfilesToUser(user) {
+  try {
+    var userScope = Auth.getStorageScope(user);
+    if (!userScope || userScope === 'guest') return;
+
+    function key(scope, name) { return 'exocv_' + scope + '_' + name; }
+    function readJson(k, fallback) {
+      try {
+        var raw = localStorage.getItem(k);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch(e) {
+        return fallback;
+      }
+    }
+    function writeJson(k, value) {
+      localStorage.setItem(k, JSON.stringify(value));
+    }
+    function makeId() {
+      return 'cv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    var guestList = readJson(key('guest', 'profiles'), []);
+    if (!Array.isArray(guestList) || !guestList.length) return;
+
+    var userProfilesKey = key(userScope, 'profiles');
+    var userList = readJson(userProfilesKey, []);
+    if (!Array.isArray(userList)) userList = [];
+
+    var existingIds = {};
+    userList.forEach(function(p) {
+      if (p && p.id) existingIds[p.id] = true;
+    });
+
+    var guestActive = localStorage.getItem(key('guest', 'active')) || '';
+    var activeAfterMigration = '';
+    var changed = false;
+
+    guestList.forEach(function(meta) {
+      if (!meta || !meta.id) return;
+
+      var migratedProfile = userList.find(function(p) {
+        return p && (p.id === meta.id || p.sourceGuestId === meta.id);
+      });
+      if (migratedProfile) {
+        if (meta.id === guestActive) activeAfterMigration = migratedProfile.id;
+        return;
+      }
+
+      var targetId = existingIds[meta.id] ? makeId() : meta.id;
+      existingIds[targetId] = true;
+
+      var copiedMeta = Object.assign({}, meta, {
+        id: targetId,
+        sourceGuestId: meta.id,
+        updatedAt: Date.now()
+      });
+      userList.unshift(copiedMeta);
+
+      var guestData = localStorage.getItem(key('guest', 'profile_' + meta.id));
+      if (guestData) localStorage.setItem(key(userScope, 'profile_' + targetId), guestData);
+
+      var guestPhoto = localStorage.getItem(key('guest', 'profile_' + meta.id + '_photo'));
+      if (guestPhoto) localStorage.setItem(key(userScope, 'profile_' + targetId + '_photo'), guestPhoto);
+
+      var guestThumb = localStorage.getItem(key('guest', 'profile_' + meta.id + '_thumb_img'));
+      if (guestThumb) localStorage.setItem(key(userScope, 'profile_' + targetId + '_thumb_img'), guestThumb);
+
+      if (meta.id === guestActive) activeAfterMigration = targetId;
+      changed = true;
+    });
+
+    if (!changed && !activeAfterMigration) return;
+    writeJson(userProfilesKey, userList);
+    if (activeAfterMigration) {
+      localStorage.setItem(key(userScope, 'active'), activeAfterMigration);
+      try {
+        sessionStorage.setItem('exocv_open_cv_lock', JSON.stringify({
+          id: activeAfterMigration,
+          scope: userScope,
+          ts: Date.now()
+        }));
+      } catch(e) {}
+    }
+  } catch(e) {}
+}
+
 // ══ TOKEN MANAGEMENT ══════════════════════════════════════════
 var Auth = {
 
@@ -57,6 +143,7 @@ var Auth = {
     localStorage.setItem(AUTH_TOKEN_KEY, token);
     localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
     localStorage.setItem(AUTH_SCOPE_KEY, Auth.getStorageScope(user));
+    migrateGuestProfilesToUser(user);
   },
 
   logout: function(redirect) {
