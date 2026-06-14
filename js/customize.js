@@ -512,6 +512,14 @@ function openAdvancedCustomize() {
 
 function getAdvancedActiveProfileId() {
   try {
+    if ((window.location.pathname || '').indexOf('customize-advanced') >= 0) {
+      var scope = (window.ExoCVStorage && window.ExoCVStorage.scope) ? window.ExoCVStorage.scope() : 'guest';
+      var lockRaw = sessionStorage.getItem('exocv_open_cv_lock');
+      var lock = lockRaw ? JSON.parse(lockRaw) : null;
+      if (lock && lock.id && lock.scope === scope && (!lock.ts || Date.now() - lock.ts < 60 * 60 * 1000)) {
+        return lock.id;
+      }
+    }
     if (window.ExoCVStorage && window.ExoCVStorage.activeKey) {
       return localStorage.getItem(window.ExoCVStorage.activeKey()) || '';
     }
