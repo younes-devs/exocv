@@ -256,16 +256,24 @@ var CVSync = (function() {
       var data = await res.json();
       if (!res.ok || !data.ok || !data.profile) return false;
       var cp = data.profile;
+      var cloudTime = cp.updatedAt ? new Date(cp.updatedAt).getTime() : Date.now();
+      var raw = localStorage.getItem(store().profilesKey());
+      var list = raw ? JSON.parse(raw) : [];
+      var idx = list.findIndex(function(p) { return p && p.id === localId; });
+      var localMeta = idx >= 0 ? list[idx] : null;
+      var localTime = localMeta ? (localMeta.updatedAt || 0) : 0;
+      var localDataRaw = localStorage.getItem(store().profileKey(localId));
+
+      if (localDataRaw && localTime > cloudTime) {
+        return false;
+      }
+
       if (cp.data) {
         try { localStorage.setItem(store().profileKey(localId), JSON.stringify(cp.data)); } catch(e) {}
       }
       if (cp.photo) {
         try { localStorage.setItem(store().profilePhotoKey(localId), cp.photo); } catch(e) {}
       }
-      var raw = localStorage.getItem(store().profilesKey());
-      var list = raw ? JSON.parse(raw) : [];
-      var idx = list.findIndex(function(p) { return p && p.id === localId; });
-      var cloudTime = cp.updatedAt ? new Date(cp.updatedAt).getTime() : Date.now();
       var meta = {
         id: localId,
         name: cp.name || 'Mon CV',

@@ -1038,6 +1038,13 @@
         var json = await res.json();
         if (json && json.ok && json.profile) {
           var cloud = json.profile;
+          var cloudTime = cloud.updatedAt ? new Date(cloud.updatedAt).getTime() : Date.now();
+          var localTime = meta ? (meta.updatedAt || 0) : 0;
+          if (hasLocalFields && localTime > cloudTime) {
+            rememberCvOpenIntent(id, meta, localData);
+            window.location.href = 'ai-cv-builder.html';
+            return;
+          }
           meta = Object.assign({}, meta || {}, {
             id: id,
             name: cloud.name || (meta && meta.name) || 'Mon CV',
@@ -1045,7 +1052,7 @@
             tpl: cloud.tpl || (meta && meta.tpl) || 'classic',
             preview: cloud.preview || (meta && meta.preview) || 'Nouveau CV',
             thumb: cloud.thumb || (meta && meta.thumb) || '?',
-            updatedAt: cloud.updatedAt ? new Date(cloud.updatedAt).getTime() : Date.now()
+            updatedAt: cloudTime
           });
           localData = normalizeCvSnapshot(cloud.data) || localData;
           if (localData) localStorage.setItem(cvStore().profileKey(id), JSON.stringify(localData));
