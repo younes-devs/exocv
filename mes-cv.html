@@ -1145,9 +1145,23 @@
   }
 
   /* ══ Supprimer un CV ══ */
-  function deleteCv(id, isCloud, btn) {
+  async function deleteCv(id, isCloud, btn) {
     if (!confirm(_t('mcv.delete.confirm','Supprimer ce CV ?'))) return;
     btn.disabled = true;
+    if (isCloud && isLoggedIn && typeof EXOCV_API !== 'undefined') {
+      try {
+        var res = await fetch(EXOCV_API + '/cv/' + encodeURIComponent(id), {
+          method: 'DELETE',
+          headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        var data = await res.json().catch(function() { return null; });
+        if (!res.ok || !data || !data.ok) throw new Error('delete failed');
+      } catch(e) {
+        btn.disabled = false;
+        alert(_t('mcv.sync.error', 'Synchronisation impossible pour le moment. Reessayez dans quelques secondes.'));
+        return;
+      }
+    }
     // Supprimer en local
     var list = getAllProfiles().filter(function(p){ return p.id !== id; });
     localStorage.setItem(cvStore().profilesKey(), JSON.stringify(list));
@@ -1155,13 +1169,7 @@
     localStorage.removeItem(cvStore().profilePhotoKey(id));
     localStorage.removeItem(cvStore().profileThumbKey(id));
     if (getActiveId() === id && list.length) localStorage.setItem(cvStore().activeKey(), list[0].id);
-    // Supprimer en cloud si connecté
-    if (isCloud && isLoggedIn && typeof EXOCV_API !== 'undefined') {
-      fetch(EXOCV_API + '/cv/' + id, {
-        method: 'DELETE',
-        headers: { 'Authorization': 'Bearer ' + Auth.getToken(), 'X-Requested-With': 'XMLHttpRequest' }
-      }).catch(function(){});
-    }
+    else if (getActiveId() === id) localStorage.removeItem(cvStore().activeKey());
     var card = btn.closest('.cv-doc-card');
     if (card) card.remove();
     applyCvFilters();

@@ -12,7 +12,7 @@ const router = express.Router();
 /* ── Rate limiter sync ── */
 const syncLimiter = rateLimit({
   windowMs: 2 * 60 * 1000,  // 2 min
-  max:      5,               // 5 syncs/2min max — stoppe les boucles retry
+  max:      30,              // autosave CV: allow normal editing, still blocks retry loops
   message:  { error: 'Trop de syncs. Ralentissez.' }
 });
 
@@ -148,6 +148,14 @@ router.post('/sync', syncLimiter, verifyToken, requireVerified, async (req, res)
       // Template : whitelist
       const VALID_TPLS = ['classic','modern','minimal','bold','elegant','compact','executive','tech','timeline','split','noir','terra','grid','studio','signature'];
       const safeTpl = VALID_TPLS.includes(meta.tpl) ? meta.tpl : 'classic';
+
+      const existing = await ExoCVfile.findOne(
+        { userId, localId: meta.id },
+        { updatedAt: 1 }
+      ).lean();
+      if (existing && existing.updatedAt && existing.updatedAt.getTime() > updatedAt.getTime()) {
+        continue;
+      }
 
       const update = {
         userId,
