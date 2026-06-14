@@ -1071,10 +1071,26 @@
     applyCvFilters();
   }
 
+  function removeLocalCvOnly(id, previousActiveId) {
+    var list = getAllProfiles().filter(function(p) { return p && p.id !== id; });
+    localStorage.setItem(cvStore().profilesKey(), JSON.stringify(list));
+    localStorage.removeItem(cvStore().profileKey(id));
+    localStorage.removeItem(cvStore().profilePhotoKey(id));
+    localStorage.removeItem(cvStore().profileThumbKey(id));
+    if (previousActiveId) {
+      localStorage.setItem(cvStore().activeKey(), previousActiveId);
+    } else if (list.length) {
+      localStorage.setItem(cvStore().activeKey(), list[0].id);
+    } else {
+      localStorage.removeItem(cvStore().activeKey());
+    }
+  }
+
   async function duplicateCv(id) {
     var list = getAllProfiles();
     var source = list.find(function(p) { return p.id === id; });
     if (!source) return;
+    var previousActiveId = getActiveId();
     var newId = 'cv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     var copy = Object.assign({}, source, {
       id: newId,
@@ -1096,6 +1112,7 @@
     if (isLoggedIn) {
       var ok = await pushLocalToCloud();
       if (!ok) {
+        removeLocalCvOnly(newId, previousActiveId);
         alert(_t('mcv.sync.error', 'Synchronisation impossible pour le moment. Réessayez dans quelques secondes.'));
         render();
         return;
@@ -1109,6 +1126,7 @@
   /* ══ Créer un nouveau CV vide ══ */
   async function createNewCv() {
     var list = getAllProfiles();
+    var previousActiveId = getActiveId();
     var id = 'cv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     list.push({ id: id, name: 'CV ' + (list.length + 1), star: false, updatedAt: Date.now(), preview: 'Nouveau CV', thumb: '+' });
     localStorage.setItem(cvStore().profilesKey(), JSON.stringify(list));
@@ -1117,6 +1135,7 @@
     if (isLoggedIn) {
       var ok = await pushLocalToCloud();
       if (!ok) {
+        removeLocalCvOnly(id, previousActiveId);
         alert(_t('mcv.sync.error', 'Synchronisation impossible pour le moment. Réessayez dans quelques secondes.'));
         render();
         return;
