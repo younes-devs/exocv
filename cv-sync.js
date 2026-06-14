@@ -170,6 +170,7 @@ var CVSync = (function() {
       var mergedIds = new Set(localList.map(function(p) { return p.id; }));
 
       var restored = 0;
+      var changedIds = [];
 
       cloudProfiles.forEach(function(cp) {
         var localId = cp.localId;
@@ -199,6 +200,7 @@ var CVSync = (function() {
             } catch(e) {}
           }
           restored++;
+          changedIds.push(localId);
         } else {
           // CV existe des deux côtés → prendre le plus récent
           var localMeta = localList.find(function(p) { return p.id === localId; });
@@ -211,6 +213,7 @@ var CVSync = (function() {
             if (idx > -1) {
               merged[idx].name      = cp.name;
               merged[idx].star      = cp.star;
+              merged[idx].tpl       = cp.tpl || merged[idx].tpl || 'classic';
               merged[idx].updatedAt = cloudTime;
               merged[idx].preview   = cp.preview;
               merged[idx].thumb     = cp.thumb;
@@ -218,9 +221,14 @@ var CVSync = (function() {
             if (cp.data) {
               try { localStorage.setItem(store().profileKey(localId), JSON.stringify(cp.data)); } catch(e) {}
             }
+            if (cp.photo) {
+              try { localStorage.setItem(store().profilePhotoKey(localId), cp.photo); } catch(e) {}
+            }
+            changedIds.push(localId);
           }
         }
       });
+      pullFromCloud._changedIds = changedIds;
 
       // Sauvegarder la liste fusionnée
       localStorage.setItem(store().profilesKey(), JSON.stringify(merged));
@@ -334,6 +342,8 @@ var CVSync = (function() {
       localStorage.setItem(cloudLoadedScopeKey(), currentScope);
     }
 
+    var changedIds = pullFromCloud._changedIds || [];
+
     if (restored > 0 && typeof renderProfilesList === 'function') {
       renderProfilesList();
       showToast && showToast('☁ ' + restored + ' CV récupéré' + (restored > 1 ? 's' : '') + ' depuis le cloud', 'ok');
@@ -371,6 +381,27 @@ var CVSync = (function() {
             }, 200);
           }
         } catch(e) { console.warn('CVSync auto-load error:', e); }
+      }
+    }
+
+    if (explicitOpenId && typeof restoreProfile === 'function') {
+      try {
+        localStorage.setItem(store().activeKey(), explicitOpenId);
+        if (restoreProfile(explicitOpenId)) {
+          if (typeof updateActiveProfileName === 'function') updateActiveProfileName();
+          if (typeof renderCV === 'function') renderCV();
+          try { sessionStorage.removeItem('exocv_open_cv_lock'); } catch(e2) {}
+        }
+      } catch(e) { console.warn('CVSync explicit-open restore error:', e); }
+    } else {
+      var currentActiveAfterPull = localStorage.getItem(store().activeKey());
+      if (currentActiveAfterPull && changedIds.indexOf(currentActiveAfterPull) >= 0 && typeof restoreProfile === 'function') {
+        try {
+          if (restoreProfile(currentActiveAfterPull)) {
+            if (typeof updateActiveProfileName === 'function') updateActiveProfileName();
+            if (typeof renderCV === 'function') renderCV();
+          }
+        } catch(e) { console.warn('CVSync active restore error:', e); }
       }
     }
 

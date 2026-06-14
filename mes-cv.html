@@ -940,7 +940,11 @@
       if (!cv || !cv.localId) return;
       var localId = cv.localId;
       var updatedAt = cv.updatedAt ? new Date(cv.updatedAt).getTime() : Date.now();
-      byId[localId] = Object.assign({}, byId[localId] || {}, {
+      var localMeta = byId[localId] || null;
+      var localTime = localMeta ? (localMeta.updatedAt || 0) : 0;
+      if (!replaceLocal && localMeta && localTime > updatedAt) return;
+
+      byId[localId] = Object.assign({}, localMeta || {}, {
         id: localId,
         name: cv.name || 'Mon CV',
         star: !!cv.star,
