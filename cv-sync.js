@@ -348,17 +348,6 @@ var CVSync = (function() {
       renderProfilesList();
       showToast && showToast('☁ ' + restored + ' CV récupéré' + (restored > 1 ? 's' : '') + ' depuis le cloud', 'ok');
 
-      // Sur appareil vierge : charger automatiquement le CV le plus récent du cloud
-      if (explicitOpenId && typeof restoreProfile === 'function') {
-        try {
-          localStorage.setItem(store().activeKey(), explicitOpenId);
-          if (restoreProfile(explicitOpenId)) {
-            if (typeof updateActiveProfileName === 'function') updateActiveProfileName();
-            if (typeof renderCV === 'function') renderCV();
-            try { sessionStorage.removeItem('exocv_open_cv_lock'); } catch(e2) {}
-          }
-        } catch(e) { console.warn('CVSync explicit-open restore error:', e); }
-      }
 
       if (!explicitOpenId && isNewDevice && typeof loadProfileAndClose === 'function') {
         try {
