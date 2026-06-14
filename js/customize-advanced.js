@@ -389,9 +389,7 @@ function advSave() {
 
   /* Also persist to active profile so the builder loads fresh values on return */
   try {
-    var activeId = (window.ExoCVStorage && window.ExoCVStorage.activeKey)
-      ? localStorage.getItem(window.ExoCVStorage.activeKey())
-      : localStorage.getItem('exocv_guest_active');
+    var activeId = activeIdForKeys;
     var key = activeId && window.ExoCVStorage && window.ExoCVStorage.profileKey
       ? window.ExoCVStorage.profileKey(activeId)
       : 'exocv_v4';

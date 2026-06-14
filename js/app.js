@@ -1182,6 +1182,7 @@ function importProfileJSON(file) {
       var newId   = createNewProfile(name);
       var data    = obj.data;
       data.version = 5;
+      data.tpl = (obj.profile && obj.profile.tpl) || data.tpl || 'classic';
 
       saveProfileData(newId, data);
 
@@ -1198,9 +1199,11 @@ function importProfileJSON(file) {
       // Mettre à jour le template dans la meta
       var list = getAllProfiles();
       var meta = list.find(function(p) { return p.id === newId; });
-      if (meta && obj.profile) {
-        meta.tpl     = obj.profile.tpl || 'classic';
-        meta.preview = name;
+      if (meta) {
+        meta.tpl       = data.tpl;
+        meta.preview   = (typeof buildPreviewName === 'function') ? buildPreviewName(data) : name;
+        meta.thumb     = (typeof buildThumb === 'function') ? buildThumb(data) : (meta.thumb || '?');
+        meta.updatedAt = Date.now();
         saveAllProfiles(list);
       }
 
