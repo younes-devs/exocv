@@ -235,6 +235,39 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/competences-cv.html"/>
   </url>
 
+  <url>
+    <loc>https://exocv.com/cv-stage.html</loc>
+    <lastmod>2026-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cv-stage.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/cv-stage.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/cv-stage.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/cv-stage.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/cv-alternance.html</loc>
+    <lastmod>2026-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cv-alternance.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/cv-alternance.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/cv-alternance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/cv-alternance.html"/>
+  </url>
+
+  <url>
+    <loc>https://exocv.com/cv-reconversion-professionnelle.html</loc>
+    <lastmod>2026-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://exocv.com/cv-reconversion-professionnelle.html"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://exocv.com/cv-reconversion-professionnelle.html"/>
+    <xhtml:link rel="alternate" hreflang="ar"        href="https://exocv.com/cv-reconversion-professionnelle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://exocv.com/cv-reconversion-professionnelle.html"/>
+  </url>
+
 
   <!-- English SEO Articles (US/Canada) -->
   <url>
