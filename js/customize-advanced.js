@@ -390,15 +390,48 @@ function advSave() {
   /* Also persist to active profile so the builder loads fresh values on return */
   try {
     var activeId = activeIdForKeys;
-    if (!activeId || !window.ExoCVStorage || !window.ExoCVStorage.profileKey) return;
+    if (!activeId || !window.ExoCVStorage || !window.ExoCVStorage.profileKey) {
+      advScheduleCloudSync();
+      return;
+    }
     var key = window.ExoCVStorage.profileKey(activeId);
     var profRaw = localStorage.getItem(key);
-    if (profRaw) {
-      var prof = JSON.parse(profRaw);
-      prof.tpl = _advTemplate;
-      if (customizeState) prof.customize = customizeState;
-      localStorage.setItem(key, JSON.stringify(prof));
+    var prof = profRaw ? JSON.parse(profRaw) : null;
+    if (!prof || typeof prof !== 'object') {
+      var d = _advCVData || {};
+      prof = {
+        version: 5,
+        uiLang: (typeof uiLang !== 'undefined') ? uiLang : 'fr',
+        cvLang: (typeof cvLang !== 'undefined') ? cvLang : 'fr',
+        tpl: _advTemplate || 'classic',
+        usePhoto: !!d.photo,
+        fields: {
+          firstName: d.firstName || '',
+          lastName: d.lastName || '',
+          jobTitle: d.jobTitle || '',
+          email: d.email || '',
+          phone: d.phone || '',
+          city: d.city || '',
+          country: d.country || '',
+          linkedin: d.linkedin || '',
+          website: d.website || '',
+          summary: d.summary || ''
+        },
+        exps: d.exps || [],
+        edus: d.edus || [],
+        skills: d.skills || [],
+        soft: d.soft || [],
+        langs: d.langs || [],
+        projs: d.projs || [],
+        certs: d.certs || [],
+        hobbies: d.hobbies || []
+      };
     }
+    prof.tpl = _advTemplate;
+    prof.uiLang = (typeof uiLang !== 'undefined') ? uiLang : prof.uiLang;
+    prof.cvLang = (typeof cvLang !== 'undefined') ? cvLang : prof.cvLang;
+    if (customizeState) prof.customize = customizeState;
+    localStorage.setItem(key, JSON.stringify(prof));
 
     if (activeId && window.ExoCVStorage && window.ExoCVStorage.profilesKey) {
       var listRaw = localStorage.getItem(window.ExoCVStorage.profilesKey());
