@@ -430,11 +430,11 @@ router.post('/webhook', async (req, res) => {
 router.get('/status', verifyToken, async (req, res) => {
   const user = req.user;
 
-  // FIX B3 : cooldown PDF = 10 min, free seulement (aligné avec User.js et planGate)
+  // Cooldown export restant, partage entre PDF/JPG/PNG et tous les plans.
   let pdfCooldownSec = 0;
-  if (user.plan === 'free' && user.lastPdfAt) {
+  if (user.lastPdfAt) {
     const diff     = Date.now() - new Date(user.lastPdfAt).getTime();
-    const remaining = (10 * 60 * 1000) - diff;
+    const remaining = (4 * 60 * 1000) - diff;
     pdfCooldownSec  = remaining > 0 ? Math.ceil(remaining / 1000) : 0;
   }
 
