@@ -1235,11 +1235,12 @@ function consumeAdvancedReturnIntent(activeId) {
   try {
     var intent = JSON.parse(raw);
     var scope = (window.ExoCVStorage && window.ExoCVStorage.scope) ? window.ExoCVStorage.scope() : 'guest';
-    var isFresh = !intent.ts || Date.now() - intent.ts < 5 * 60 * 1000;
+    var isFresh = !intent.ts || Date.now() - intent.ts < 12 * 60 * 60 * 1000;
     var list = (typeof getAllProfiles === 'function') ? getAllProfiles() : [];
     var exists = intent.id && list.some(function(p) { return p && p.id === intent.id; });
     if (intent.scope === scope && isFresh && exists) {
       if (typeof setActiveId === 'function') setActiveId(intent.id);
+      try { sessionStorage.setItem('exocv_open_cv_lock', JSON.stringify(intent)); } catch(e2) {}
       return intent.id;
     }
   } catch(e) {}
@@ -1299,6 +1300,11 @@ document.addEventListener('DOMContentLoaded', function() {
     if (advState) {
       try {
         var parsed = JSON.parse(advState);
+        if (parsed.activeId && parsed.activeId !== activeProfileId && typeof restoreProfile === 'function') {
+          restoreProfile(parsed.activeId);
+        } else if (parsed.activeId && typeof setActiveId === 'function') {
+          setActiveId(parsed.activeId);
+        }
         /* Restore template */
         if (parsed.tpl) {
           currentTemplate = parsed.tpl;

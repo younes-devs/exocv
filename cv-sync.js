@@ -15,6 +15,7 @@ var CVSync = (function() {
   var SYNC_INTERVAL_MS = 2 * 60 * 1000;   // sync auto toutes les 2 min si actif
   var syncTimer        = null;
   var isSyncing        = false;
+  var SESSION_INTENT_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
   /* ── Helpers ────────────────────────────────── */
   function isConnected() {
@@ -62,6 +63,24 @@ var CVSync = (function() {
       'Authorization':   'Bearer ' + Auth.getToken(),
       'X-Requested-With': 'XMLHttpRequest'
     };
+  }
+
+  function readSessionProfileIntent() {
+    var scope = store().scope ? store().scope() : 'guest';
+    var keys = ['exocv_open_cv_lock', 'exocv_adv_return_intent'];
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var raw = sessionStorage.getItem(keys[i]);
+        var intent = raw ? JSON.parse(raw) : null;
+        if (
+          intent && intent.id && intent.scope === scope &&
+          (!intent.ts || Date.now() - intent.ts < SESSION_INTENT_MAX_AGE_MS)
+        ) {
+          return intent;
+        }
+      } catch(e) {}
+    }
+    return null;
   }
 
   function showSyncBadge(state) {
@@ -340,15 +359,11 @@ var CVSync = (function() {
     var preActiveId = localStorage.getItem(store().activeKey());
     var isNewDevice = false;
     var explicitOpenId = null;
-    try {
-      var lockRaw = sessionStorage.getItem('exocv_open_cv_lock');
-      var lock = lockRaw ? JSON.parse(lockRaw) : null;
-      var lockScope = store().scope ? store().scope() : 'guest';
-      if (lock && lock.id && lock.scope === lockScope && (!lock.ts || Date.now() - lock.ts < 5 * 60 * 1000)) {
-        explicitOpenId = lock.id;
-        preActiveId = lock.id;
-      }
-    } catch(e) {}
+    var sessionIntent = readSessionProfileIntent();
+    if (sessionIntent) {
+      explicitOpenId = sessionIntent.id;
+      preActiveId = sessionIntent.id;
+    }
     try {
       var preListRaw = localStorage.getItem(store().profilesKey());
       var preList    = preListRaw ? JSON.parse(preListRaw) : [];
@@ -426,6 +441,7 @@ var CVSync = (function() {
           if (typeof updateActiveProfileName === 'function') updateActiveProfileName();
           if (typeof renderCV === 'function') renderCV();
           try { sessionStorage.removeItem('exocv_open_cv_lock'); } catch(e2) {}
+          try { sessionStorage.removeItem('exocv_adv_return_intent'); } catch(e3) {}
         }
       } catch(e) { console.warn('CVSync explicit-open restore error:', e); }
     } else {
