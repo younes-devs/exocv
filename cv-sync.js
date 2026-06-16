@@ -15,6 +15,7 @@ var CVSync = (function() {
   var SYNC_INTERVAL_MS = 2 * 60 * 1000;   // sync auto toutes les 2 min si actif
   var syncTimer        = null;
   var isSyncing        = false;
+  var isRestoring      = false;
   var SESSION_INTENT_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
   /* ── Helpers ────────────────────────────────── */
@@ -120,6 +121,7 @@ var CVSync = (function() {
   }
 
   function syncWithKeepalive() {
+    if (isRestoring) return;
     var local = collectLocalData();
     if (!local || !local.profiles.length || !isConnected()) return;
     try {
@@ -134,7 +136,7 @@ var CVSync = (function() {
 
   /* ── Sync vers cloud (push) ──────────────────── */
   async function pushToCloud() {
-    if (!isConnected() || isSyncing) return false;
+    if (!isConnected() || isSyncing || isRestoring) return false;
 
     var local = collectLocalData();
     if (!local || !local.profiles.length) return false;
@@ -391,14 +393,20 @@ var CVSync = (function() {
     var currentScope = store().scope ? store().scope() : 'guest';
     var replaceLocal = !explicitOpenId && localStorage.getItem(cloudLoadedScopeKey()) !== currentScope;
     if (replaceLocal && !explicitOpenId) isNewDevice = true;
-    var restored = await pullFromCloud({ replaceLocal: replaceLocal });
+    var restored = false;
+    isRestoring = true;
+    try {
+      restored = await pullFromCloud({ replaceLocal: replaceLocal });
+      if (restored !== false) {
+        localStorage.setItem(cloudLoadedScopeKey(), currentScope);
+      }
+    } finally {
+      isRestoring = false;
+    }
     if (restored === false) {
       showSyncBadge('error');
       startAutoSync();
       return;
-    }
-    if (restored !== false) {
-      localStorage.setItem(cloudLoadedScopeKey(), currentScope);
     }
 
     var changedIds = pullFromCloud._changedIds || [];
@@ -435,6 +443,7 @@ var CVSync = (function() {
 
     if (explicitOpenId && typeof restoreProfile === 'function') {
       try {
+        isRestoring = true;
         localStorage.setItem(store().activeKey(), explicitOpenId);
         await hydrateFullProfile(explicitOpenId);
         if (restoreProfile(explicitOpenId)) {
@@ -444,6 +453,7 @@ var CVSync = (function() {
           try { sessionStorage.removeItem('exocv_adv_return_intent'); } catch(e3) {}
         }
       } catch(e) { console.warn('CVSync explicit-open restore error:', e); }
+      finally { isRestoring = false; }
     } else {
       var currentActiveAfterPull = localStorage.getItem(store().activeKey());
       if (currentActiveAfterPull && changedIds.indexOf(currentActiveAfterPull) >= 0 && typeof restoreProfile === 'function') {
