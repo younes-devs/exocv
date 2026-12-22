@@ -13,7 +13,7 @@ server/.env.railway
 *.env.local
 *.env.production
 
-# ── Logs serveur ──────────────────────────────────
+# ── Logs serveurs ──────────────────────────────────
 *.log
 *.err
 server/server.log
